@@ -901,3 +901,12 @@ footer {
 #board .board rect.origin-active {
     fill: rgba(74, 185, 120, .22) !important;
 }
+
+
+/* v2.2.0 – Flippo-avatar en vaste speelsterkte. */
+.selected-bot-avatar,.game-bot-avatar{width:104px;height:104px;flex:0 0 104px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#ebe9e3;color:#67543f;font:700 48px/1 Arial,sans-serif}
+.flippo-avatar{background:linear-gradient(145deg,#253b4a,#17242d);color:#e7d7a8;font-size:58px}
+.bot-card.flippo-card .bot-image{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#253b4a,#17242d);color:#e7d7a8;font:700 58px/1 Arial,sans-serif}
+.fixed-strength{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:6px;border:1px solid #e4e5df;border-radius:9px;background:#f5f5f1;color:#777b72;font-size:12px}
+.fixed-strength strong{color:#3d463b;font-size:13px}
+@media(max-width:520px){.selected-bot-avatar,.game-bot-avatar{width:82px;height:82px;flex-basis:82px}}
