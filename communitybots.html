@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/arrows.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css">
-    <link rel="stylesheet" href="dimitribot2.css?v=2.1.7">
+    <link rel="stylesheet" href="dimitribot2.css?v=2.2.0">
     <style>
         .brand-heading .home-logo-link {
             display: inline-flex;
@@ -85,6 +85,7 @@
                         <span class="bot-byline">Door BebaardeSigaar</span>
                         <span class="availability available">Beschikbaar</span>
                     </button>
+                    <button type="button" id="flippoBotCard" class="bot-card flippo-card"><span class="bot-image flippo-avatar">♞</span><span class="bot-name">Flippo</span><span class="bot-byline">Maia-3 · zonder openingsboek</span><span class="availability available">Beschikbaar</span></button>
                     <div class="bot-card coming-soon" aria-label="Andere bots volgen">
                         <div class="placeholder-image"><span class="chess-symbol">♞</span><span>Binnenkort</span></div>
                         <span class="bot-name">Andere bots</span><span class="bot-byline">Nieuwe tegenstanders</span>
@@ -100,16 +101,13 @@
 
             <div id="bot-options" hidden>
                 <button type="button" id="backToBotsBtn" class="back-button">← Alle tegenstanders</button>
-                <div class="selected-bot">
-                    <img src="dimitri.jpg" alt="DimitriBot">
-                    <div><strong>DimitriBot</strong><small>Persoonlijk openingsboek + Maia-3</small></div>
-                </div>
+                <div class="selected-bot"><div id="selectedBotAvatar" class="selected-bot-avatar" aria-hidden="true">D</div><div><strong id="selectedBotName">DimitriBot</strong><small id="selectedBotDescription">Persoonlijk openingsboek + Maia-3</small></div></div>
                 <div class="settings game-settings">
                     <div class="eyebrow">PARTIJINSTELLINGEN</div>
                     <label for="playerColor">Jouw kleur</label>
                     <select id="playerColor"><option value="w" selected>Wit</option><option value="b">Zwart</option></select>
-                    <label for="botStrength">Speelsterkte</label>
-                    <select id="botStrength"><option value="800">800</option><option value="1000">1000</option><option value="1200">1200</option><option value="1500" selected>1500</option><option value="1700">1700</option><option value="1900">1900</option><option value="2100">2100</option></select>
+                    <div id="botStrengthControl"><label for="botStrength">Speelsterkte</label><select id="botStrength"><option value="800">800</option><option value="1000">1000</option><option value="1200">1200</option><option value="1500" selected>1500</option><option value="1700">1700</option><option value="1900">1900</option><option value="2100">2100</option></select></div>
+                    <div id="botFixedStrength" class="fixed-strength" hidden><span>Vaste speelsterkte</span><strong>2100 Elo</strong></div>
                     <label class="check-row" for="showEvaluation"><input id="showEvaluation" type="checkbox"><span>Evaluatiebalk tonen</span></label>
                     <p id="evaluationNote" class="feature-note" hidden>De evaluatiebalk is voorbereid; de enginekoppeling volgt in een volgende stap.</p>
                 </div>
@@ -118,10 +116,9 @@
 
             <section id="game-panel" class="game-panel" hidden aria-label="Partijbeheer">
                 <div class="game-player">
-                    <img src="dimitri.jpg" alt="DimitriBot">
-                    <div class="game-player-info">
-                        <strong>DimitriBot</strong>
-                        <span id="game-elo-label" class="game-elo-label">Elo 1500</span>
+                    <div id="gameBotAvatar" class="game-bot-avatar" aria-hidden="true">D</div>
+                    <div class="game-player-info"><strong id="gameBotName">DimitriBot</strong>
+                        <span id="game-elo-label" class="game-elo-label">Elo 2100</span>
                         <small id="game-strength-label">Persoonlijk openingsboek + Maia-3</small>
                         <span id="game-state" class="game-state">Partij bezig</span>
                     </div>
@@ -139,8 +136,8 @@
             <div class="status" hidden><div class="eyebrow">STATUS</div><strong id="status">Kies een tegenstander en start een partij</strong></div>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.1.7</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.2.0</span></footer>
 </main>
-<script type="module" src="dimitribot2.js?v=2.1.7"></script>
+<script type="module" src="dimitribot2.js?v=2.2.0"></script>
 </body>
 </html>
