@@ -585,7 +585,6 @@ function inputHandler(event) {
 }
 
 function build() {
-    clearOrigin();
     if (board) board.destroy();
     board = new Chessboard(el, {
         position: chess.fen(),
@@ -599,7 +598,7 @@ function build() {
             pieces: { file: new URL(`pieces/${pieces}.svg`, document.baseURI).href }
         },
         extensions: [
-            { class: Markers, props: { autoMarkers: false } },
+            { class: Markers },
             { class: RightClickAnnotator },
             { class: PromotionDialog }
         ]
