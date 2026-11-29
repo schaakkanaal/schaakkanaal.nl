@@ -235,9 +235,11 @@
       background: #d5ebf9;
     }
 
-    .music-row[draggable="true"] {
+     .music-row[draggable="true"] {
       cursor: grab;
     }
+    .music-row-play{border:1px solid #b68b45;border-radius:8px;background:#142b40;color:#f5d28e;padding:7px 10px;cursor:pointer;font-weight:700;white-space:nowrap}
+    .music-row-play:hover{background:#203f59}
 
     .music-row.dragging {
       opacity: .45;
@@ -727,6 +729,8 @@ async function loadSongs() {
     const songs = await response.json();
     allSongs = songs;
     window.SchaakMusicPlayer.setLibrary(songs);
+    window.SchaakMusicPlayer.setShuffle(playlistShuffle);
+    window.SchaakMusicPlayer.setRepeat(playlistRepeat);
 
     list.replaceChildren();
     audioPlayers.clear();
@@ -816,6 +820,10 @@ if (song.artist) {
     playlistIds = playlistIds.filter(id =>
       validIds.has(String(id))
     );
+    const activeId = window.SchaakMusicPlayer.getCurrentId();
+    if (activeId && playlistIds.includes(String(activeId))) {
+      playlistIndex = playlistIds.indexOf(String(activeId));
+    }
 
     savePlaylist();
     renderPlaylist();
@@ -909,6 +917,10 @@ function savePlaylist() {
       PLAYLIST_STORAGE_KEY,
       JSON.stringify(playlistIds)
     );
+    if (window.SchaakMusicPlayer && allSongs.length) {
+      window.SchaakMusicPlayer.setLibrary(allSongs);
+      window.SchaakMusicPlayer.setQueue(playlistIds);
+    }
   } catch (error) {
     console.warn(
       "Afspeellijst kon niet lokaal worden opgeslagen.",
@@ -1150,7 +1162,7 @@ function playNextPlaylistTrack() {
 }
 
 function stopPlaylist() {
-  pauseOtherPlayers(null);
+  window.SchaakMusicPlayer.pause();
   playlistIndex = -1;
 
   document.getElementById("playlistNowPlaying").textContent =
@@ -1248,12 +1260,14 @@ function setupPlaylist() {
   document.getElementById("playlistShuffle")
     .addEventListener("click", () => {
       playlistShuffle = !playlistShuffle;
+      window.SchaakMusicPlayer.setShuffle(playlistShuffle);
       renderPlaylist();
     });
 
   document.getElementById("playlistRepeat")
     .addEventListener("click", () => {
       playlistRepeat = !playlistRepeat;
+      window.SchaakMusicPlayer.setRepeat(playlistRepeat);
       renderPlaylist();
     });
 
