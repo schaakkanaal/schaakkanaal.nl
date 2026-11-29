@@ -611,8 +611,7 @@ function startGame() {
     botElo=activeBot.id==="dimitri"?activeBot.internalElo:(Number(document.getElementById("botStrength").value)||1500);
     orientation=playerColor==="w"?COLOR.white:COLOR.black;
     document.getElementById("gameBotName").textContent=activeBot.name;
-    document.getElementById("gameBotAvatar").textContent=activeBot.avatar;
-    document.getElementById("gameBotAvatar").classList.toggle("flippo-avatar",activeBot.id==="flippo");
+    setBotAvatar(document.getElementById("gameBotAvatar"), activeBot.id);
     document.getElementById("game-elo-label").textContent=`Elo ${activeBot.displayElo??botElo}`;
     document.getElementById("game-strength-label").textContent="";
     endSoundPlayed = false;
@@ -655,13 +654,30 @@ build();
 status.textContent = "Kies een tegenstander en start een partij";
 refreshGamePanel();
 
+function setBotAvatar(target, botId) {
+    target.replaceChildren();
+    target.classList.toggle("flippo-avatar", botId === "flippo");
+    if (botId === "dimitri") {
+        const source = document.querySelector("#dimitriBotCard .bot-image img");
+        if (source) {
+            const image = source.cloneNode(true);
+            image.alt = "Dimitri";
+            target.appendChild(image);
+        } else {
+            target.textContent = "D";
+        }
+    } else {
+        target.textContent = "♞";
+    }
+}
+
 function selectBot(id){
  activeBot=BOT_CONFIGS[id];
  document.getElementById("bot-gallery").hidden=true;
  document.getElementById("bot-options").hidden=false;
  document.getElementById("selectedBotName").textContent=activeBot.name;
  document.getElementById("selectedBotDescription").textContent="";
- const a=document.getElementById("selectedBotAvatar");a.textContent=activeBot.avatar;a.classList.toggle("flippo-avatar",id==="flippo");
+ setBotAvatar(document.getElementById("selectedBotAvatar"), id);
  document.getElementById("botStrengthControl").hidden=id==="dimitri";
  document.getElementById("botFixedStrength").hidden=id!=="dimitri";
  status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
