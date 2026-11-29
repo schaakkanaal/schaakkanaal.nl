@@ -1026,3 +1026,59 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
     #board-wrap { width: min(100%, 92vw, 68vh) !important; }
     .board-toolbar { width: min(100%, 92vw, 68vh) !important; }
 }
+
+
+/* CommunityBots v2.3.2 – verfijnde premium bediening boven het schaakbord. */
+.toolbar-actions {
+    gap: 9px;
+    align-items: center;
+}
+.toolbar-actions .icon-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 13px;
+    background: linear-gradient(145deg, rgba(37,56,77,.96), rgba(13,25,39,.98));
+    border: 1px solid rgba(184,202,220,.25);
+    color: #e8d2a4;
+    box-shadow: 0 5px 15px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.09);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.toolbar-actions .icon-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(224,180,95,.78);
+    background: linear-gradient(145deg, #30465d, #17283a);
+    box-shadow: 0 7px 20px rgba(0,0,0,.34), 0 0 16px rgba(217,166,78,.15), inset 0 1px rgba(255,255,255,.12);
+}
+.toolbar-actions .icon-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0,0,0,.3), inset 0 2px 5px rgba(0,0,0,.22);
+}
+.toolbar-actions .icon-button:focus-visible {
+    outline: 2px solid #f0cc86;
+    outline-offset: 3px;
+}
+.toolbar-actions .icon-button svg {
+    width: 22px;
+    height: 22px;
+    stroke: #f0d39a;
+    stroke-width: 1.8;
+}
+.toolbar-actions .flip-button img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    opacity: .94;
+    filter: brightness(0) invert(1);
+}
+@media (max-width: 520px) {
+    .toolbar-actions .icon-button {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+}
