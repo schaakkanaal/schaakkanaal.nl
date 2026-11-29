@@ -40,7 +40,12 @@ const pieceIds = ["bp", "bn", "bb", "br", "bq", "bk", "wp", "wn", "wb", "wr", "w
 const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
-let MAIA_ELO = 1500;
+const BOT_CONFIGS = {
+ dimitri:{id:"dimitri",name:"DimitriBot",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"Persoonlijk openingsboek + Maia-3",pgnName:"DimitriBot",avatar:"D"},
+ flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"Maia-3 · zonder openingsboek",pgnName:"Flippo",avatar:"♞"}
+};
+let activeBot=BOT_CONFIGS.dimitri;
+let botElo=activeBot.internalElo;
 let gameStarted = false;
 let gameFinished = false;
 let endSoundPlayed = false;
@@ -180,19 +185,14 @@ let pendingHumanMove = null;
 // Test 99: het persoonlijke openingsboek wordt in de browser geladen,
 // net als in de bewezen oude DimitriBot. Een fout bij het laden blokkeert Maia niet.
 let openingBook = {};
-const openingBookReady = fetch(new URL("openingbook.json", document.baseURI), { cache: "no-store" })
-    .then(response => {
-        if (!response.ok) throw new Error(`Openingboek HTTP ${response.status}`);
-        return response.json();
-    })
-    .then(data => {
-        openingBook = data && typeof data === "object" ? data : {};
-        console.info("DimitriBot: openingsboek geladen", Object.keys(openingBook).length, "stellingen");
-    })
-    .catch(error => {
-        openingBook = {};
-        console.warn("DimitriBot: openingsboek kon niet worden geladen; Maia wordt gebruikt", error);
-    });
+let openingBookReady = null;
+function loadOpeningBook() {
+ if (!openingBookReady) openingBookReady = fetch(new URL("openingbook.json", document.baseURI), {cache:"no-store"})
+  .then(response => {if(!response.ok) throw new Error(`Openingboek HTTP ${response.status}`);return response.json();})
+  .then(data => {openingBook=data&&typeof data==="object"?data:{};console.info("DimitriBot: openingsboek geladen",Object.keys(openingBook).length,"stellingen");})
+  .catch(error => {openingBook={};console.warn("DimitriBot: openingsboek kon niet worden geladen; Maia wordt gebruikt",error);});
+ return openingBookReady;
+}
 
 function chooseOpeningBookMove() {
     // De oude generator gebruikt alleen de stukplaatsing als sleutel.
@@ -252,14 +252,14 @@ function updateGameStatus() {
     if (isGameOver() || gameFinished) {
         if (chess.isGameOver() && !gameFinished) chess.header("Result", getPgnResult());
         if (!endSoundPlayed) { playSound(endSound); endSoundPlayed = true; }
-        if (chess.isCheckmate() && chess.turn() !== playerColor) {
+        if (activeBot.id==="dimitri" && chess.isCheckmate() && chess.turn() !== playerColor) {
             showBotMateAnimation();
         }
         updateStatus();
     } else if (botThinking) {
-        status.textContent = "DimitriBot denkt na…";
+        status.textContent = `${activeBot.name} denkt na…`;
     } else if (chess.turn() !== playerColor) {
-        status.textContent = "DimitriBot is aan zet";
+        status.textContent = `${activeBot.name} is aan zet`;
     } else {
         status.textContent = `Jij bent aan zet (${playerColor === "w" ? "wit" : "zwart"})`;
     }
@@ -283,7 +283,7 @@ function refreshGamePanel() {
 
     const finished = gameFinished || chess.isGameOver();
     const state = document.getElementById("game-state");
-    state.textContent = finished ? "Partij beëindigd" : (botThinking ? "DimitriBot denkt na…" : "Partij bezig");
+    state.textContent = finished ? "Partij beëindigd" : (botThinking ? `${activeBot.name} denkt na…` : "Partij bezig");
     state.classList.toggle("finished", finished);
     document.getElementById("resignBtn").disabled = finished;
     document.getElementById("restartBtn").disabled = false;
@@ -299,15 +299,8 @@ function refreshGamePanel() {
 }
 
 function setGameHeaders() {
-    chess.header(
-        "Event", "CommunityBots – DimitriBot",
-        "Site", "https://schaakkanaal.nl",
-        "Date", new Date().toISOString().slice(0, 10).replaceAll("-", "."),
-        "White", playerColor === "w" ? "Speler" : "DimitriBot",
-        "Black", playerColor === "b" ? "Speler" : "DimitriBot",
-        "Result", "*"
-    );
-    chess.header(playerColor === "w" ? "BlackElo" : "WhiteElo", String(MAIA_ELO));
+    chess.header("Event", `CommunityBots – ${activeBot.name}`, "Site", "https://schaakkanaal.nl", "Date", new Date().toISOString().slice(0,10).replaceAll("-","."), "White", playerColor==="w"?"Speler":activeBot.pgnName, "Black", playerColor==="b"?"Speler":activeBot.pgnName, "Result","*");
+    chess.header(playerColor==="w"?"BlackElo":"WhiteElo",String(botElo));
 }
 
 function resignGame() {
@@ -335,7 +328,7 @@ function downloadPgn() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `DimitriBot-${new Date().toISOString().slice(0, 10)}.pgn`;
+    link.download = `${activeBot.pgnName}-${new Date().toISOString().slice(0,10)}.pgn`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -407,27 +400,20 @@ async function requestBotMove() {
     updateGameStatus();
 
     try {
-        console.info("DimitriBot: openingsboek controleren", fenAtRequest);
-        await openingBookReady;
-        if (requestId !== botRequestId) return;
-        if (chess.fen() !== fenAtRequest) throw new Error("De stelling is tijdens het wachten op het openingsboek gewijzigd.");
-
-        const bookSan = chooseOpeningBookMove();
-        if (bookSan) {
-            await waitMinimumThinkTime(thinkingStartedAt);
-            if (requestId !== botRequestId) return;
-            const bookMove = chess.move(bookSan);
-            if (bookMove) {
-                playMoveSound(bookMove);
-                console.info("DimitriBot: boekzet gespeeld", bookMove.san);
-                await board.setPosition(chess.fen(), true);
-                updateCheckMarker();
-                return;
+        if (activeBot.useOpeningBook) {
+            await loadOpeningBook();
+            if(requestId!==botRequestId)return;
+            if(chess.fen()!==fenAtRequest)throw new Error("Stelling gewijzigd tijdens laden openingsboek.");
+            const bookSan=chooseOpeningBookMove();
+            if(bookSan){
+                await waitMinimumThinkTime(thinkingStartedAt);
+                if(requestId!==botRequestId)return;
+                const bookMove=chess.move(bookSan);
+                if(bookMove){playMoveSound(bookMove);await board.setPosition(chess.fen(),true);updateCheckMarker();return;}
+                console.warn("Boekzet ongeldig; Maia neemt over",bookSan);
             }
-            console.warn("DimitriBot: geselecteerde boekzet kon niet worden uitgevoerd; Maia neemt over", bookSan);
         }
-
-        console.info("DimitriBot: geen bruikbare boekzet; Maia-3 aanvragen", fenAtRequest);
+        console.info(`${activeBot.name}: Maia-3 aanvragen`,fenAtRequest);
         status.textContent = "Maia wordt geladen…";
         const engine = await getMaia();
         if (requestId !== botRequestId) return;
@@ -440,7 +426,7 @@ async function requestBotMove() {
         );
         const result = await engine.predict({
             fen: fenAtRequest,
-            selfElo: MAIA_ELO,
+            selfElo: botElo,
             priorMoves
         });
 
@@ -621,9 +607,14 @@ function startGame() {
     botRequestId++;
     botThinking = false;
     pendingHumanMove = null;
-    playerColor = document.getElementById("playerColor").value;
-    MAIA_ELO = Number(document.getElementById("botStrength").value) || 1500;
-    orientation = playerColor === "w" ? COLOR.white : COLOR.black;
+    playerColor=document.getElementById("playerColor").value;
+    botElo=activeBot.id==="dimitri"?activeBot.internalElo:(Number(document.getElementById("botStrength").value)||1500);
+    orientation=playerColor==="w"?COLOR.white:COLOR.black;
+    document.getElementById("gameBotName").textContent=activeBot.name;
+    document.getElementById("gameBotAvatar").textContent=activeBot.avatar;
+    document.getElementById("gameBotAvatar").classList.toggle("flippo-avatar",activeBot.id==="flippo");
+    document.getElementById("game-elo-label").textContent=`Elo ${activeBot.displayElo??botElo}`;
+    document.getElementById("game-strength-label").textContent=activeBot.description;
     endSoundPlayed = false;
     gameFinished = false;
     botMateAnimationPlayed = false;
@@ -664,11 +655,19 @@ build();
 status.textContent = "Kies een tegenstander en start een partij";
 refreshGamePanel();
 
-document.getElementById("dimitriBotCard").addEventListener("click", () => {
-    document.getElementById("bot-gallery").hidden = true;
-    document.getElementById("bot-options").hidden = false;
-    status.textContent = "DimitriBot geselecteerd – stel je partij in";
-});
+function selectBot(id){
+ activeBot=BOT_CONFIGS[id];
+ document.getElementById("bot-gallery").hidden=true;
+ document.getElementById("bot-options").hidden=false;
+ document.getElementById("selectedBotName").textContent=activeBot.name;
+ document.getElementById("selectedBotDescription").textContent=activeBot.description;
+ const a=document.getElementById("selectedBotAvatar");a.textContent=activeBot.avatar;a.classList.toggle("flippo-avatar",id==="flippo");
+ document.getElementById("botStrengthControl").hidden=id==="dimitri";
+ document.getElementById("botFixedStrength").hidden=id!=="dimitri";
+ status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
+}
+document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
+document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("startGameBtn").addEventListener("click", startGame);
 document.getElementById("resignBtn").addEventListener("click", resignGame);
