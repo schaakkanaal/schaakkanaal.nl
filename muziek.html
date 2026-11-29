@@ -346,10 +346,26 @@
     }
 
     .music-status {
-      text-align: center;
-      padding: 20px;
-      color: #777;
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
     }
+
+    .music-library-heading{
+      margin:0 0 18px;
+      color:#f2f5f8;
+      font-size:1.2rem;
+      font-weight:800;
+      letter-spacing:.1px;
+    }
+
+    body{font-size:17px}
 
     .vote-message {
       text-align: center;
@@ -639,7 +655,8 @@ footer{color:#8398aa;padding:20px 20px 10px}
   <main class="music-container" id="nummers">
     <div id="voteMessage" class="vote-message"></div>
 
-    <div id="musicStatus" class="music-status">
+    <h2 class="music-library-heading">Alle nummers van de community</h2>
+    <div id="musicStatus" class="music-status" aria-live="polite">
       Muzieknummers ophalen...
     </div>
 
