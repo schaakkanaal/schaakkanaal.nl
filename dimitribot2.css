@@ -1118,3 +1118,18 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
     .topbar { gap:14px; }
     .topbar-title { font-size:21px; }
 }
+
+
+/* CommunityBots v2.3.4 – herstel vierkante bordverhouding bij automatisch en handmatig schalen. */
+#board-wrap {
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    min-height: 0 !important;
+}
+#board {
+    width: 100%;
+    height: 100%;
+}
+#board-wrap > #board {
+    aspect-ratio: 1 / 1;
+}
