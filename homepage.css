@@ -78,3 +78,38 @@ body.home-page .home-hero .hero-actions .platform-arrow{
 @media(max-width:520px){
   body.home-page .home-hero .hero-actions a.platform-button{flex:1 1 100%}
 }
+
+
+/* Gouden schaakpaard: nieuw hero-beeldmerk */
+.home-hero .hero-art-knight{
+  height:390px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+}
+.home-hero .hero-knight-illustration{
+  position:absolute;
+  width: min(118%, 760px);
+  height:100%;
+  max-width:none;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.32));
+  z-index:1;
+}
+.home-hero .hero-art-knight .hero-art-caption{
+  z-index:2;
+  bottom:0;
+  width:100%;
+  pointer-events:none;
+}
+@media(max-width:900px){
+  .home-hero .hero-art-knight{height:300px}
+  .home-hero .hero-knight-illustration{width:125%}
+}
+@media(max-width:640px){
+  .home-hero .hero-art-knight{height:245px;margin-top:12px}
+  .home-hero .hero-knight-illustration{width:115%}
+}
