@@ -1467,8 +1467,16 @@ document.getElementById("globalPlayerVolume").addEventListener("input", event =>
   if (currentAudio) currentAudio.volume = Number(event.target.value);
 });
 document.getElementById("globalPlayerPrevious").addEventListener("click", () => {
-  if (playlistIndex > 0) playPlaylistIndex(playlistIndex - 1);
-  else if (currentAudio) currentAudio.currentTime = 0;
+  if (playlistIndex > 0) {
+    playPlaylistIndex(playlistIndex - 1);
+    return;
+  }
+  if (currentSong) {
+    const ids = allSongs.map(song => String(song.id));
+    const index = ids.indexOf(String(currentSong.id));
+    if (index > 0) playSongById(ids[index - 1]);
+    else if (currentAudio) currentAudio.currentTime = 0;
+  }
 });
 document.getElementById("globalPlayerNext").addEventListener("click", () => {
   if (playlistIndex >= 0) playNextPlaylistTrack();
