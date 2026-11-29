@@ -356,6 +356,7 @@ function showGameSettings() {
 function showGameAgain() {
     document.getElementById("bot-options").hidden = true;
     document.getElementById("game-panel").hidden = false;
+    board.setPosition(chess.fen(), true).then(() => updateCheckMarker());
     updateGameStatus();
 }
 
