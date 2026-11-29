@@ -113,3 +113,11 @@ body.home-page .home-hero .hero-actions .platform-arrow{
   .home-hero .hero-art-knight{height:245px;margin-top:12px}
   .home-hero .hero-knight-illustration{width:115%}
 }
+
+
+/* Laat het gouden schaakpaard naadloos overvloeien in de homepage-achtergrond */
+.home-hero .hero-knight-illustration{
+  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 49%, #000 53%, rgba(0,0,0,.88) 68%, rgba(0,0,0,.38) 86%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 76% at 50% 49%, #000 53%, rgba(0,0,0,.88) 68%, rgba(0,0,0,.38) 86%, transparent 100%);
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.22));
+}
