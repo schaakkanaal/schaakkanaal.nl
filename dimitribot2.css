@@ -1293,3 +1293,7 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .game-actions .action-button:focus-visible {
     border-color: rgba(231, 180, 95, .72);
 }
+
+
+/* CommunityBots v2.3.12-test – houd het tijdelijke sleepstuk boven de app-stack. */
+.cm-chessboard-draggable-piece{z-index:9999!important}
