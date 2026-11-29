@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Gouden schaakpaard op een schaakbord">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".28" stop-color="#ffd36f"/><stop offset=".62" stop-color="#d58a25"/><stop offset="1" stop-color="#704316"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#9a5d19"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#f8b94f" stop-opacity=".36"/><stop offset="1" stop-color="#f8b94f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b97522" stop-opacity="0"/><stop offset=".5" stop-color="#ffcf67"/><stop offset="1" stop-color="#fff0b2" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="470" cy="275" rx="300" ry="230" fill="url(#halo)"/>
+<path d="M35 365 C205 275 320 295 435 245 S680 105 865 145" fill="none" stroke="url(#trail)" stroke-width="5" opacity=".95" filter="url(#glow)"/>
+<path d="M20 430 C210 340 350 370 510 330 S730 260 885 300" fill="none" stroke="url(#trail)" stroke-width="3" opacity=".8"/>
+<!-- perspective chessboard -->
+<path d="M95 365 L805 365 L900 505 L0 505Z" fill="#081725" opacity=".7"/>
+<g opacity=".72">
+ <path d="M95 365H805L900 505H0Z" fill="none" stroke="#d99a3c" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M95 365L0 505M213 365L150 505M331 365L300 505M450 365L450 505M569 365L600 505M687 365L750 505M805 365L900 505" stroke="#d99a3c" stroke-opacity=".26" stroke-width="2"/>
+ <path d="M95 365L900 505M213 365L750 505M331 365L600 505M450 365L450 505M569 365L300 505M687 365L150 505M805 365L0 505" stroke="#d99a3c" stroke-opacity=".2" stroke-width="2"/>
+ <path d="M95 365H805L900 505H0Z" fill="#d79a3d" opacity=".08"/>
+</g>
+<ellipse cx="470" cy="438" rx="155" ry="24" fill="#000" opacity=".48" filter="url(#shadow)"/>
+<!-- knight silhouette -->
+<g filter="url(#glow)">
+ <path d="M348 410 C365 384 372 360 374 333 C376 302 363 280 344 259 C326 239 308 215 306 188 C304 162 319 141 338 125 L325 88 L366 111 L386 72 L403 124 C429 132 451 150 463 174 C478 203 474 229 461 251 C447 276 425 294 418 323 C414 345 425 374 449 410Z" fill="url(#gold)" stroke="#6d451b" stroke-width="10" stroke-linejoin="round"/>
+ <path d="M326 181 C342 165 360 155 381 154 C399 153 416 162 429 177 C411 177 396 184 386 198 C373 216 370 237 378 257 C351 244 332 222 326 199Z" fill="#142b3c" stroke="#f7cf72" stroke-width="8"/>
+ <path d="M341 270 C367 285 392 291 421 283 C409 309 405 333 413 356 L393 410 L347 410 C366 376 364 344 351 319Z" fill="#b87926" opacity=".85"/>
+ <path d="M305 190 L275 175 L300 210" fill="url(#edge)" stroke="#7b4c1c" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M361 112 L348 63 L379 99" fill="url(#edge)" stroke="#7b4c1c" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M402 130 C430 142 449 161 458 185" fill="none" stroke="#fff0b0" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+ <circle cx="430" cy="190" r="7" fill="#071522" stroke="#fff0b0" stroke-width="3"/>
+ <path d="M430 208 L456 218 L438 231" fill="none" stroke="#704316" stroke-width="7" stroke-linecap="round"/>
+ <path d="M366 302 C390 318 407 319 430 309" fill="none" stroke="#ffe6a0" stroke-width="6" opacity=".75"/>
+</g>
+<!-- pedestal -->
+<path d="M325 405 L475 405 L500 430 L300 430Z" fill="url(#gold)" stroke="#754819" stroke-width="5"/>
+<path d="M300 430H500L485 455H315Z" fill="url(#edge)" stroke="#704316" stroke-width="5"/>
+<path d="M320 455H480L495 475H305Z" fill="#8d581e" stroke="#efbb5c" stroke-width="4"/>
+</svg>
