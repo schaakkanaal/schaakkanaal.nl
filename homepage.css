@@ -121,3 +121,11 @@ body.home-page .home-hero .hero-actions .platform-arrow{
   mask-image: radial-gradient(ellipse 78% 76% at 50% 49%, #000 53%, rgba(0,0,0,.88) 68%, rgba(0,0,0,.38) 86%, transparent 100%);
   filter: drop-shadow(0 14px 28px rgba(0,0,0,.22));
 }
+
+/* Hero paard: laat de illustratie overvloeien in de nachtblauwe achtergrond */
+.hero-art-knight{height:390px;isolation:isolate;}
+.hero-art-knight::before{content:"";position:absolute;inset:8% 2% 12%;border-radius:50%;background:radial-gradient(ellipse,rgba(232,173,67,.16) 0%,rgba(30,75,105,.12) 42%,transparent 72%);filter:blur(24px);z-index:0;pointer-events:none;}
+.hero-knight-illustration{position:relative;z-index:1;display:block;width:min(100%,640px);height:auto;max-height:350px;object-fit:contain;mix-blend-mode:screen;opacity:.94;-webkit-mask-image:radial-gradient(ellipse 76% 76% at 50% 50%,#000 48%,rgba(0,0,0,.92) 64%,transparent 100%);mask-image:radial-gradient(ellipse 76% 76% at 50% 50%,#000 48%,rgba(0,0,0,.92) 64%,transparent 100%);filter:drop-shadow(0 12px 24px rgba(0,0,0,.24));}
+.hero-art-knight .hero-art-caption{z-index:2;bottom:0;}
+@media(max-width:900px){.hero-art-knight{height:300px;}}
+@media(max-width:640px){.hero-art-knight{height:230px;margin-top:15px;}.hero-knight-illustration{max-height:230px;}}
