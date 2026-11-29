@@ -915,3 +915,85 @@ footer {
 /* Flippo – eigen avatar */
 .flippo-avatar{background-image:url('flippo-avatar.jpg');background-size:cover;background-position:center;color:transparent;font-size:0}
 .bot-card.flippo-card .bot-image{background-image:url('flippo-avatar.jpg');background-size:cover;background-position:center;color:transparent;font-size:0}
+
+
+/* CommunityBots v2.3.0 – premium nachtblauw, staal en subtiel goud. */
+:root{color-scheme:dark;--cb-bg:#071321;--cb-panel:#101c2a;--cb-panel2:#172536;--cb-line:rgba(160,185,208,.24);--cb-gold:#d9a64e;--cb-gold-light:#f4d18a;--cb-text:#f2f4f7;--cb-muted:#9eacbb}
+html,body{min-height:100%;background:#071321!important;color:var(--cb-text)}
+body{background:radial-gradient(ellipse at 50% 12%,#18304a 0%,#0b1b2c 42%,#050d17 100%)!important;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(130deg,transparent 0 34%,rgba(73,112,151,.10) 34.2%,transparent 55%),linear-gradient(35deg,transparent 0 68%,rgba(217,166,78,.07) 68.2%,transparent 84%);opacity:.9}
+body:after{content:"♞";position:fixed;left:-.02em;bottom:-.24em;font: min(42vw,520px)/1 Georgia,serif;color:rgba(70,105,143,.10);pointer-events:none;z-index:0;text-shadow:0 12px 50px #000}
+.app{position:relative;z-index:1;width:min(1440px,calc(100% - 72px));max-width:1440px;margin:0 auto;padding:24px 0 30px}
+.topbar{margin:0 auto 18px;padding:0 4px 14px;border-bottom:1px solid rgba(166,190,214,.19)}
+.brand-heading .home-logo{width:118px;filter:brightness(0) invert(1);opacity:.94}
+.top-note{color:#aab8c7;font-size:10px;font-weight:700;letter-spacing:1.8px}
+.page-heading{display:flex;align-items:center;gap:14px;margin:4px 0 20px 4px}
+.heading-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(217,166,78,.42);border-radius:14px;background:linear-gradient(145deg,#1d3043,#101b29);color:var(--cb-gold-light);font:32px Georgia,serif;box-shadow:0 8px 26px #0005,inset 0 1px #ffffff18}
+.page-heading .eyebrow{color:#d8aa5c;margin-bottom:3px}
+.page-heading h1{font-size:clamp(25px,3vw,34px);line-height:1.05;margin:0;color:#f5f6f8;letter-spacing:-.8px}
+.page-heading h1 span{color:var(--cb-gold-light)}
+.workspace{width:100%;grid-template-columns:minmax(0,1fr) minmax(320px,360px);gap:clamp(22px,3vw,38px);align-items:stretch}
+.board-panel,.side-panel{background:linear-gradient(145deg,rgba(23,38,55,.94),rgba(9,18,29,.97));border:1px solid var(--cb-line);border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.055)}
+.board-panel{padding:18px;justify-content:center;align-items:center}
+.board-toolbar{width:min(100%,min(78vh,720px))!important;margin:0 auto 12px;justify-content:flex-end}
+.icon-button{background:linear-gradient(145deg,#203349,#111d2b);color:#e4eaf0;border:1px solid rgba(170,193,215,.22);border-radius:10px;box-shadow:0 5px 14px #0004}
+.icon-button:hover{border-color:rgba(217,166,78,.7);background:#26384b}
+#board-wrap{width:min(100%,min(78vh,720px));padding:11px;aspect-ratio:1;background:linear-gradient(145deg,#f3d19a,#b77d3c 48%,#f1cb88);border:1px solid #f6d69d;border-radius:13px;box-shadow:0 0 0 1px rgba(255,221,159,.22),0 0 32px rgba(210,151,69,.23),0 22px 48px rgba(0,0,0,.46);overflow:visible}
+#board{border-radius:3px;overflow:hidden}
+#board-wrap .cm-chessboard .board .border{stroke:#98652f!important;stroke-width:1.5px}
+#board-resize-handle{border-color:rgba(240,204,139,.75)}
+.side-panel{box-sizing:border-box;width:100%;margin:0;padding:24px 22px;min-height:0;height:100%;overflow-y:auto}
+.side-panel>.eyebrow{color:#e0b15f;display:flex;align-items:center;gap:10px}
+.side-panel>.eyebrow:before,.side-panel>.eyebrow:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(217,166,78,.65))}
+.side-panel h2{color:#f3f5f7;font-size:20px;margin:10px 0 22px;text-align:center;letter-spacing:-.3px}
+.bot-grid{gap:14px}
+.bot-card,button.bot-card{background:linear-gradient(150deg,rgba(37,54,73,.72),rgba(14,25,38,.9));border:1px solid rgba(161,185,209,.19);border-radius:16px;padding:12px 10px 13px;color:#f3f5f7;box-shadow:0 8px 20px rgba(0,0,0,.22);gap:8px;transition:transform .2s,border-color .2s,box-shadow .2s}
+button.bot-card:hover{transform:translateY(-3px);border-color:rgba(217,166,78,.6);box-shadow:0 12px 26px #0005}
+button.bot-card:focus-visible{outline:2px solid var(--cb-gold-light);outline-offset:3px}
+.bot-image,.bot-card .placeholder-image{width:100%;max-width:none;aspect-ratio:1;border-radius:11px;background:#0b1725;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 8px #0005}
+.bot-image img{object-fit:cover}
+.bot-name{font-size:16px;color:#f5f6f8;letter-spacing:.1px}
+.bot-byline{display:none}
+.availability{font-size:9px;letter-spacing:.6px;text-transform:uppercase;background:rgba(151,169,188,.12);color:#aab9c8;border:1px solid rgba(151,169,188,.15)}
+.availability.available{background:rgba(79,151,111,.13);color:#9ed2ad;border-color:rgba(105,185,135,.2)}
+.bot-card:has(.availability.available){position:relative}
+button.bot-card[aria-pressed=true],button.bot-card.selected,.bot-card.active{border-color:#e0b45f;box-shadow:0 0 0 1px rgba(224,180,95,.32),0 0 24px rgba(211,155,66,.22),0 12px 28px #0005}
+.coming-soon{opacity:.55;background:rgba(20,32,46,.55)!important}
+.placeholder-image{border:1px dashed rgba(160,181,201,.24)!important;color:#8798aa}
+.chess-symbol{color:#8b9bad}
+.selected-bot{background:linear-gradient(140deg,rgba(39,57,76,.75),rgba(14,25,38,.9));border:1px solid var(--cb-line);border-radius:14px;padding:12px;margin:16px 0}
+.selected-bot strong{color:#f4f6f8;font-size:17px}
+.selected-bot small{display:none}
+.selected-bot-avatar,.game-bot-avatar{border:1px solid rgba(217,166,78,.42);box-shadow:0 0 18px rgba(217,166,78,.13);overflow:hidden}
+.settings{border-color:var(--cb-line)}
+.settings>.eyebrow,.game-section-label,.pgn-heading .eyebrow{color:#dcb365}
+.settings>label{color:#d7e0e9}
+select{background:#0d1a29;color:#f0f3f6;border:1px solid rgba(157,181,205,.25);border-radius:10px}
+select:focus{outline:2px solid rgba(217,166,78,.5);outline-offset:1px}
+.fixed-strength{background:rgba(217,166,78,.09);border-color:rgba(217,166,78,.25);color:#aebdca}
+.fixed-strength strong{color:#f0c879}
+.check-row{color:#d7e0e9}
+.check-row input{accent-color:#d6a34d}
+.feature-note,.pgn-help{color:#98a8b8}
+.back-button{color:#d6b16d}
+.back-button:hover{color:#ffe0a2}
+button.primary{background:linear-gradient(135deg,#e1b45f,#a9742d);color:#111923;border:1px solid #f1ce86;box-shadow:0 7px 20px rgba(180,126,48,.22)}
+button.primary:hover{background:linear-gradient(135deg,#f0c879,#bd883e)}
+button.secondary{background:linear-gradient(145deg,#26394e,#172637);color:#e7edf3;border:1px solid rgba(159,184,207,.22)}
+button.secondary:hover{background:#30465d}
+.start-button{letter-spacing:1.5px}
+.settings-popover{background:#111f2e;color:#edf2f7;border:1px solid rgba(166,190,214,.25);box-shadow:0 16px 35px #0008}
+.settings-popover label{color:#d7e0e9}
+.settings-popover select{background:#0b1725}
+.game-panel{color:#eaf0f6}
+.game-player{background:linear-gradient(140deg,rgba(39,57,76,.75),rgba(14,25,38,.9));border:1px solid var(--cb-line);border-radius:14px;padding:12px}
+.game-player-info strong{color:#f4f6f8}
+.game-elo-label{color:#e3b968}
+.game-state{color:#9fceaa}
+.pgn-display{background:#0a1623;color:#dce5ed;border:1px solid var(--cb-line);border-radius:12px}
+.status{background:rgba(12,24,37,.7);border:1px solid var(--cb-line);border-radius:12px;color:#eaf0f6}
+footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
+.version-tag{color:#d9b36b}
+@media(max-width:1050px){.app{width:calc(100% - 36px)}.workspace{grid-template-columns:minmax(0,1fr) 320px;gap:18px}.side-panel{padding:20px 16px}}
+@media(max-width:820px){.app{width:auto;padding:16px 18px 24px}.workspace{grid-template-columns:minmax(0,1fr);gap:18px}.board-panel{padding:14px}.side-panel{height:auto;min-height:0;width:100%;padding:22px}.board-toolbar,#board-wrap{width:min(100%,min(82vw,76vh,700px))!important}}
+@media(max-width:520px){.app{padding:12px}.topbar{margin-bottom:14px}.brand-heading .home-logo{width:96px}.page-heading{margin:0 0 14px}.heading-mark{width:42px;height:42px}.board-panel{padding:9px}.side-panel{padding:18px 14px}.bot-grid{gap:10px}.bot-card,button.bot-card{padding:9px 8px}.bot-name{font-size:14px}.board-toolbar{margin-bottom:8px}}
