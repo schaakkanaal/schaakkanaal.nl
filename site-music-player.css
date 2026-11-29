@@ -1,0 +1,3 @@
+/* Shared sitewide music player slot */
+#siteMusicPlayerSlot{display:flex;align-items:center;justify-content:flex-end;min-width:0}
+@media(max-width:760px){#siteMusicPlayerSlot{width:100%;justify-content:center}}
