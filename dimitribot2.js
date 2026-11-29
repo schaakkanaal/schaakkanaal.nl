@@ -48,6 +48,7 @@ let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
 let gameStarted = false;
 let gameFinished = false;
+let reviewIndex = null;
 let endSoundPlayed = false;
 let botMateAnimationPlayed = false;
 let botMateOverlay = null;
@@ -290,12 +291,73 @@ function refreshGamePanel() {
 
     const moves = chess.history();
     const pgn = chess.pgn({ maxWidth: 38, newline: "\n" });
+    const navigation = document.getElementById("move-navigation");
+    const isReviewAvailable = finished && moves.length > 0;
+    navigation.hidden = !isReviewAvailable;
+    if (isReviewAvailable) {
+        const positions = getReviewPositions();
+        if (reviewIndex === null) reviewIndex = positions.length - 1;
+        reviewIndex = Math.max(0, Math.min(reviewIndex, positions.length - 1));
+        document.getElementById("previousMoveBtn").disabled = reviewIndex <= 0;
+        document.getElementById("nextMoveBtn").disabled = reviewIndex >= positions.length - 1;
+        document.getElementById("move-navigation-position").textContent = `${reviewIndex} / ${positions.length - 1}`;
+    } else {
+        reviewIndex = null;
+    }
+    document.getElementById("returnToGameBtn").hidden = !gameStarted;
     document.getElementById("pgn-display").textContent = pgn || "De zetten verschijnen hier automatisch…";
     document.getElementById("pgn-move-count").textContent = `${moves.length} ${moves.length === 1 ? "zet" : "zetten"}`;
     document.getElementById("downloadPgnBtn").disabled = !finished;
     document.getElementById("pgn-help").textContent = finished
         ? "Je kunt de volledige partij nu downloaden als PGN-bestand."
         : "De notatie wordt automatisch bijgewerkt. Downloaden kan na afloop.";
+}
+
+function getReviewPositions() {
+    const replay = new Chess();
+    const positions = [replay.fen()];
+    for (const move of chess.history({ verbose: true })) {
+        replay.move({ from: move.from, to: move.to, ...(move.promotion ? { promotion: move.promotion } : {}) });
+        positions.push(replay.fen());
+    }
+    return positions;
+}
+
+function showReviewPosition(direction) {
+    if (!gameStarted || !(gameFinished || chess.isGameOver())) return;
+    const positions = getReviewPositions();
+    if (!positions.length) return;
+    if (reviewIndex === null) reviewIndex = positions.length - 1;
+    reviewIndex = Math.max(0, Math.min(reviewIndex + direction, positions.length - 1));
+    const replay = new Chess();
+    const history = chess.history({ verbose: true });
+    for (let i = 0; i < reviewIndex; i++) {
+        const move = history[i];
+        replay.move({ from: move.from, to: move.to, ...(move.promotion ? { promotion: move.promotion } : {}) });
+    }
+    board.setPosition(positions[reviewIndex], true).then(() => {
+        board.removeMarkers(CHECK_MARKER);
+        if (replay.isCheck()) {
+            const king = replay.board().flat().find(piece => piece && piece.type === "k" && piece.color === replay.turn());
+            if (king) board.addMarker(CHECK_MARKER, king.square);
+        }
+    });
+    document.getElementById("previousMoveBtn").disabled = reviewIndex <= 0;
+    document.getElementById("nextMoveBtn").disabled = reviewIndex >= positions.length - 1;
+    document.getElementById("move-navigation-position").textContent = `${reviewIndex} / ${positions.length - 1}`;
+}
+
+function showGameSettings() {
+    document.getElementById("game-panel").hidden = true;
+    document.getElementById("bot-options").hidden = false;
+    document.getElementById("returnToGameBtn").hidden = false;
+}
+
+function showGameAgain() {
+    document.getElementById("bot-options").hidden = true;
+    document.getElementById("game-panel").hidden = false;
+    board.setPosition(chess.fen(), true).then(() => updateCheckMarker());
+    updateGameStatus();
 }
 
 function setGameHeaders() {
@@ -510,9 +572,8 @@ function inputHandler(event) {
 
     if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
         const legalMoves = chess.moves({ square: event.squareFrom, verbose: true });
-        event.chessboard.addLegalMovesMarkers?.(legalMoves);
 
-        // Geen DOM/SVG-markeringen aanpassen tijdens de sleepactie.
+        // Mogelijke zetten blijven intern beschikbaar, maar worden niet op het bord gemarkeerd.
         return legalMoves.length > 0;
     }
 
@@ -619,6 +680,7 @@ function startGame() {
     document.getElementById("game-strength-label").textContent="";
     endSoundPlayed = false;
     gameFinished = false;
+    reviewIndex = null;
     botMateAnimationPlayed = false;
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
     gameStarted = true;
@@ -688,6 +750,10 @@ function selectBot(id){
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
+document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
+document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
+document.getElementById("previousMoveBtn").addEventListener("click", () => showReviewPosition(-1));
+document.getElementById("nextMoveBtn").addEventListener("click", () => showReviewPosition(1));
 document.getElementById("startGameBtn").addEventListener("click", startGame);
 document.getElementById("resignBtn").addEventListener("click", resignGame);
 document.getElementById("restartBtn").addEventListener("click", restartGame);
