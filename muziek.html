@@ -593,6 +593,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 <body>
 
 <nav>
+  <div id="siteMusicPlayerSlot"></div>
   <h2>Schaakkanaal.nl</h2>
   <div>
     <a href="index.html">Home</a>
@@ -667,34 +668,10 @@ footer{color:#8398aa;padding:20px 20px 10px}
 </div>
 
 
-<div class="global-music-player is-idle" id="globalMusicPlayer" aria-label="Muziekspeler">
-  <div class="global-player-track">
-    <div class="global-player-art" aria-hidden="true">♫</div>
-    <div class="global-player-meta">
-      <div class="global-player-title" id="globalPlayerTitle">Nog niets wordt afgespeeld</div>
-      <div class="global-player-artist" id="globalPlayerArtist">Community Muziek</div>
-    </div>
-  </div>
-  <div class="global-player-center">
-    <div class="equalizer" id="musicEqualizer" aria-hidden="true"></div>
-    <div class="global-player-progress">
-      <span id="globalPlayerCurrent">0:00</span>
-      <input id="globalPlayerSeek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer">
-      <span id="globalPlayerDuration">0:00</span>
-    </div>
-  </div>
-  <div class="global-player-actions">
-    <button type="button" id="globalPlayerPrevious" title="Vorig nummer" aria-label="Vorig nummer">⏮</button>
-    <button type="button" id="globalPlayerToggle" class="main-play" title="Afspelen" aria-label="Afspelen">▶</button>
-    <button type="button" id="globalPlayerNext" title="Volgend nummer" aria-label="Volgend nummer">⏭</button>
-  </div>
-  <div class="global-player-volume"><span aria-hidden="true">🔊</span><input id="globalPlayerVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
-</div>
 
 <footer>
   <p>Schaakkanaal.nl • Community Muziek</p>
 </footer>
-<script src="site-music-player.js"></script>
 <script>
 const API = "https://api.schaakkanaal.nl/api";
 
