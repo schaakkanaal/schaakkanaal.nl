@@ -1282,3 +1282,14 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
         top: calc(100% + 10px);
     }
 }
+
+
+/* CommunityBots v2.3.9 – behoud sleepstuk tijdens responsive resize en leesbare actietekst. */
+.game-actions .action-button:hover strong,
+.game-actions .action-button:focus-visible strong {
+    color: #e7b45f !important;
+}
+.game-actions .action-button:hover,
+.game-actions .action-button:focus-visible {
+    border-color: rgba(231, 180, 95, .72);
+}
