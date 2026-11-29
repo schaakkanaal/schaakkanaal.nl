@@ -876,14 +876,17 @@ audio.addEventListener("play", () => {
 });
 
 audio.addEventListener("pause", () => {
-  updateMusicVisualizer();
-
-  if (
-    playlistIndex >= 0 &&
-    playlistIds[playlistIndex] === String(song.id)
-  ) {
-    renderPlaylist();
-  }
+  if (currentAudio === audio) updateMusicVisualizer();
+  if (playlistIndex >= 0 && playlistIds[playlistIndex] === String(song.id)) renderPlaylist();
+});
+audio.addEventListener("timeupdate", () => {
+  if (currentAudio === audio) updateGlobalPlayerProgress();
+});
+audio.addEventListener("loadedmetadata", () => {
+  if (currentAudio === audio) updateGlobalPlayerProgress();
+});
+audio.addEventListener("durationchange", () => {
+  if (currentAudio === audio) updateGlobalPlayerProgress();
 });
 
       const voteArea = document.createElement("div");
