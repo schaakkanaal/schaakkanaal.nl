@@ -512,19 +512,7 @@ function inputHandler(event) {
         const legalMoves = chess.moves({ square: event.squareFrom, verbose: true });
         event.chessboard.addLegalMovesMarkers?.(legalMoves);
 
-        // Test 97: verwijder alleen de automatische bevel-markers
-        // (de hoekmarkeringen op bezette slagvelden). Gebruik de exacte
-        // type-objecten uit getMarkers(), zodat de Markers-API ze herkent.
-        requestAnimationFrame(() => {
-            if (!board) return;
-            const currentMarkers = board.getMarkers?.() || [];
-            for (const marker of currentMarkers) {
-                if (marker.type?.class === "marker-bevel") {
-                    board.removeMarkers(marker.type, marker.square);
-                }
-            }
-        });
-
+        // Geen DOM/SVG-markeringen aanpassen tijdens de sleepactie.
         return legalMoves.length > 0;
     }
 
