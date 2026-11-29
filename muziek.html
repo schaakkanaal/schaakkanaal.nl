@@ -260,6 +260,7 @@
      .music-row[draggable="true"] {
       cursor: grab;
     }
+    .music-row{position:relative;transition:background .2s ease,border-color .2s ease}.music-row.is-current{background:linear-gradient(90deg,rgba(232,173,67,.13),rgba(232,173,67,.035));border-bottom-color:rgba(232,173,67,.38)}.music-row.is-current::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:4px;background:#e8ad43}.music-row.is-current .music-title{color:#ffd27a;font-weight:800}.music-row.is-current .music-artist{color:#c4b18e}.music-row.is-playing .music-row-play{background:linear-gradient(135deg,#ffd27a,#d99424);color:#152637;border-color:#ffd27a}.music-title-line{display:inline-flex;align-items:center;gap:7px;min-width:0}.music-mini-eq{display:none;align-items:center;gap:2px;height:13px;flex:0 0 auto}.music-row.is-playing .music-mini-eq{display:inline-flex}.music-mini-eq span{display:block;width:3px;height:4px;border-radius:2px;background:#e8ad43}.music-row.is-playing .music-mini-eq span{animation:music-mini-bounce .58s ease-in-out infinite alternate}.music-mini-eq span:nth-child(2){animation-delay:.16s}.music-mini-eq span:nth-child(3){animation-delay:.3s}@keyframes music-mini-bounce{from{height:3px}to{height:12px}}@media(prefers-reduced-motion:reduce){.music-row.is-playing .music-mini-eq span{animation:none;height:7px}}
     .music-row-play{border:1px solid #b68b45;border-radius:8px;background:#142b40;color:#f5d28e;padding:7px 10px;cursor:pointer;font-weight:700;white-space:nowrap}
     .music-row-play:hover{background:#203f59}
 
@@ -711,6 +712,20 @@ const PLAYLIST_STORAGE_KEY = "schaakkanaal-community-playlist";
 let currentAudio = window.SchaakMusicPlayer.audio;
 let currentSong = null;
 function updateMusicVisualizer() { window.SchaakMusicPlayer.render(); }
+
+function updatePlayingSongHighlight() {
+  const player = window.SchaakMusicPlayer;
+  if (!player) return;
+  const activeId = String(player.getCurrentId() ?? "");
+  const isPlaying = !player.audio.paused && !player.audio.ended;
+  document.querySelectorAll(".music-row[data-song-id]").forEach(row => {
+    const isCurrent = activeId !== "" && row.dataset.songId === activeId;
+    row.classList.toggle("is-current", isCurrent);
+    row.classList.toggle("is-playing", isCurrent && isPlaying);
+    const button = row.querySelector(".music-row-play");
+    if (button) button.textContent = isCurrent && isPlaying ? "Ⅱ Speelt af" : "▶ Afspelen";
+  });
+}
 function connectAudioToVisualizer() {}
 function startMusicEqualizer() {}
 function formatMusicTime(seconds) {
@@ -774,9 +789,16 @@ async function loadSongs() {
 
       const title = document.createElement("div");
       title.className = "music-title";
+      const titleLine = document.createElement("span");
+      titleLine.className = "music-title-line";
       const songTitle = document.createElement("span");
-songTitle.textContent = "🎵 " + song.title;
-title.appendChild(songTitle);
+      songTitle.textContent = "🎵 " + song.title;
+      const miniEqualizer = document.createElement("span");
+      miniEqualizer.className = "music-mini-eq";
+      miniEqualizer.setAttribute("aria-label", "Speelt nu");
+      miniEqualizer.innerHTML = "<span></span><span></span><span></span>";
+      titleLine.append(songTitle, miniEqualizer);
+      title.appendChild(titleLine);
 
 if (song.artist) {
   const artist = document.createElement("span");
@@ -844,6 +866,7 @@ if (song.artist) {
 
     savePlaylist();
     renderPlaylist();
+    updatePlayingSongHighlight();
 
   } catch (error) {
     status.textContent = "Het ophalen van de muziek is niet gelukt.";
@@ -1354,10 +1377,14 @@ function connectMusicEqualizer(){
   const visualizer=document.getElementById("musicEqualizer");
   const audio=window.SchaakMusicPlayer?.audio;
   if(!visualizer||!audio)return;
-  const sync=()=>visualizer.classList.toggle("is-playing",!audio.paused&&!audio.ended);
+  const sync=()=>{
+    visualizer.classList.toggle("is-playing",!audio.paused&&!audio.ended);
+    updatePlayingSongHighlight();
+  };
   audio.addEventListener("play",sync);
   audio.addEventListener("pause",sync);
   audio.addEventListener("ended",sync);
+  audio.addEventListener("loadedmetadata",updatePlayingSongHighlight);
   sync();
 }
 connectMusicEqualizer();
