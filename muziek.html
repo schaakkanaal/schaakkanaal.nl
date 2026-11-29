@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Community Muziek | Schaakkanaal</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site-music-player.css">
 
   <style>
     .music-intro {
@@ -593,7 +594,6 @@ footer{color:#8398aa;padding:20px 20px 10px}
 <body>
 
 <nav>
-  <div id="siteMusicPlayerSlot"></div>
   <h2>Schaakkanaal.nl</h2>
   <div>
     <a href="index.html">Home</a>
@@ -601,6 +601,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
     <a href="#mijnAfspeellijst">Mijn afspeellijst</a>
     <a href="#top10">Top 10</a>
   </div>
+  <div id="siteMusicPlayerSlot"></div>
 </nav>
 
 <header class="music-intro">
@@ -672,6 +673,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 <footer>
   <p>Schaakkanaal.nl • Community Muziek</p>
 </footer>
+<script src="site-music-player.js"></script>
 <script>
 const API = "https://api.schaakkanaal.nl/api";
 
@@ -687,84 +689,21 @@ let draggedPlaylistIndex = null;
 
 const PLAYLIST_STORAGE_KEY = "schaakkanaal-community-playlist";
 
-function updateMusicVisualizer() {
-  const active = currentAudio && !currentAudio.paused && !currentAudio.ended;
-  document.getElementById("globalMusicPlayer")?.classList.toggle("is-idle", !active);
-  document.getElementById("globalPlayerToggle").textContent = active ? "⏸" : "▶";
-  document.getElementById("globalPlayerToggle").setAttribute("aria-label", active ? "Pauzeren" : "Afspelen");
-  if (active) {
-    document.getElementById("globalPlayerTitle").textContent = currentSong?.title || "Community Muziek";
-    document.getElementById("globalPlayerArtist").textContent = currentSong?.artist || "Schaakkanaal";
-  }
-}
-const equalizerElement = document.getElementById("musicEqualizer");
-const equalizerBars = [];
-for (let i = 0; i < 36; i++) {
-  const bar = document.createElement("span");
-  equalizerElement.appendChild(bar);
-  equalizerBars.push(bar);
-}
-let currentAudio = null;
+let currentAudio = window.SchaakMusicPlayer.audio;
 let currentSong = null;
-let audioContext = null;
-let audioAnalyser = null;
-let visualizerAnimation = null;
-const connectedAudioPlayers = new WeakSet();
-const frequencyData = new Uint8Array(128);
-function connectAudioToVisualizer(audio) {
-  if (!audioContext) {
-    audioContext = new AudioContext();
-    audioAnalyser = audioContext.createAnalyser();
-    audioAnalyser.fftSize = 256;
-    audioAnalyser.smoothingTimeConstant = 0.72;
-    audioAnalyser.connect(audioContext.destination);
-  }
-  if (!connectedAudioPlayers.has(audio)) {
-    const source = audioContext.createMediaElementSource(audio);
-    source.connect(audioAnalyser);
-    connectedAudioPlayers.add(audio);
-  }
-  audioContext.resume();
-  startMusicEqualizer();
-}
-function startMusicEqualizer() {
-  if (visualizerAnimation) return;
-  const animate = () => {
-    if (!audioAnalyser) return;
-    audioAnalyser.getByteFrequencyData(frequencyData);
-    equalizerBars.forEach((bar, index) => {
-      const bucket = Math.min(95, Math.floor((index / equalizerBars.length) * 90) + 2);
-      const strength = frequencyData[bucket] / 255;
-      bar.style.height = (3 + Math.pow(strength, .7) * 31) + "px";
-      bar.style.opacity = String(.45 + strength * .55);
-    });
-    if (currentAudio && !currentAudio.paused && !currentAudio.ended) {
-      visualizerAnimation = requestAnimationFrame(animate);
-    } else {
-      equalizerBars.forEach(bar => { bar.style.height = "3px"; bar.style.opacity = ".5"; });
-      visualizerAnimation = null;
-    }
-  };
-  visualizerAnimation = requestAnimationFrame(animate);
-}
+function updateMusicVisualizer() { window.SchaakMusicPlayer.render(); }
+function connectAudioToVisualizer() {}
+function startMusicEqualizer() {}
 function formatMusicTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
   return mins + ":" + secs;
 }
-function updateGlobalPlayerProgress() {
-  if (!currentAudio) return;
-  const duration = Number.isFinite(currentAudio.duration) ? currentAudio.duration : 0;
-  document.getElementById("globalPlayerCurrent").textContent = formatMusicTime(currentAudio.currentTime);
-  document.getElementById("globalPlayerDuration").textContent = formatMusicTime(duration);
-  document.getElementById("globalPlayerSeek").value = duration ? String(Math.round(currentAudio.currentTime / duration * 1000)) : "0";
-}
-function setCurrentTrack(song, audio) {
+function updateGlobalPlayerProgress() { window.SchaakMusicPlayer.render(); }
+function setCurrentTrack(song) {
   currentSong = song;
-  currentAudio = audio;
-  document.getElementById("globalPlayerTitle").textContent = song?.title || "Community Muziek";
-  document.getElementById("globalPlayerArtist").textContent = song?.artist || "Schaakkanaal";
+  currentAudio = window.SchaakMusicPlayer.audio;
   updateGlobalPlayerProgress();
   updateMusicVisualizer();
 }
@@ -787,6 +726,7 @@ async function loadSongs() {
 
     const songs = await response.json();
     allSongs = songs;
+    window.SchaakMusicPlayer.setLibrary(songs);
 
     list.replaceChildren();
     audioPlayers.clear();
@@ -824,48 +764,13 @@ if (song.artist) {
   title.appendChild(artist);
 }
 
-      const audio = document.createElement("audio");
-      audio.controls = true;
-      audio.preload = "none";
-      audio.setAttribute("controlsList", "nodownload");
-
-      const source = document.createElement("source");
-
-      // Muziekbestanden staan in de map 'muziek'
-      source.src = "muziek/" + encodeURIComponent(song.filename);
-      source.type = "audio/mpeg";
-
-      audio.appendChild(source);
+      const audio = window.SchaakMusicPlayer.audio;
       audioPlayers.set(String(song.id), audio);
-
-     audio.addEventListener("ended", () => {
-  if (currentAudio === audio) {
-    updateMusicVisualizer();
-    if (playlistIndex >= 0 && playlistIds[playlistIndex] === String(song.id)) playNextPlaylistTrack();
-  }
-});
-
-audio.addEventListener("play", () => {
-  pauseOtherPlayers(audio);
-  setCurrentTrack(song, audio);
-  connectAudioToVisualizer(audio);
-  updateMusicVisualizer();
-  if (playlistIndex >= 0 && playlistIds[playlistIndex] === String(song.id)) renderPlaylist();
-});
-
-audio.addEventListener("pause", () => {
-  if (currentAudio === audio) updateMusicVisualizer();
-  if (playlistIndex >= 0 && playlistIds[playlistIndex] === String(song.id)) renderPlaylist();
-});
-audio.addEventListener("timeupdate", () => {
-  if (currentAudio === audio) updateGlobalPlayerProgress();
-});
-audio.addEventListener("loadedmetadata", () => {
-  if (currentAudio === audio) updateGlobalPlayerProgress();
-});
-audio.addEventListener("durationchange", () => {
-  if (currentAudio === audio) updateGlobalPlayerProgress();
-});
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.className = "music-row-play";
+      playButton.textContent = "▶ Afspelen";
+      playButton.addEventListener("click", () => playSongById(song.id, allSongs.map(item => String(item.id))));
 
       const voteArea = document.createElement("div");
       voteArea.className = "music-vote";
@@ -896,7 +801,7 @@ audio.addEventListener("durationchange", () => {
       });
 
       row.appendChild(title);
-      row.appendChild(audio);
+      row.appendChild(playButton);
       row.appendChild(voteArea);
       row.appendChild(addButton);
 
@@ -978,26 +883,8 @@ async function loadTop10() {
 
         if (!player) return;
 
-        document.querySelectorAll(".music-row audio").forEach(other => {
-          if (other !== player) {
-            other.pause();
-          }
-        });
-
-        player.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-
-        try {
-          player.currentTime = 0;
-          await player.play();
-        } catch (error) {
-          showVoteMessage(
-            "Het nummer kon niet worden afgespeeld.",
-            "error"
-          );
-        }
+        playSongById(song.id, allSongs.map(item => String(item.id)));
+        document.querySelector('[data-song-id="' + song.id + '"]')?.scrollIntoView({behavior:"smooth",block:"center"});
       });
 
       controls.appendChild(likes);
@@ -1205,12 +1092,8 @@ function removeFromPlaylist(songId) {
     .setAttribute("aria-pressed", String(playlistRepeat));
 }
 
-function pauseOtherPlayers(activePlayer) {
-  audioPlayers.forEach(player => {
-    if (player !== activePlayer) {
-      player.pause();
-    }
-  });
+function pauseOtherPlayers() {
+  // Alle pagina's gebruiken dezelfde centrale audio-instance.
 }
 
 async function playPlaylistIndex(index) {
@@ -1227,26 +1110,11 @@ async function playPlaylistIndex(index) {
   playlistIndex = index;
 
   const song = songs[index];
-  const player = audioPlayers.get(String(song.id));
-
-  if (!player) return;
-
-  pauseOtherPlayers(player);
-
-  document.getElementById("playlistNowPlaying").textContent =
-    "▶ " + song.title;
-
+  if (!song) return;
+  window.SchaakMusicPlayer.setQueue(playlistIds);
+  await playSongById(song.id, playlistIds);
+  document.getElementById("playlistNowPlaying").textContent = "▶ " + song.title;
   renderPlaylist();
-
-  try {
-    player.currentTime = 0;
-    await player.play();
-  } catch (error) {
-    document.getElementById("playlistNowPlaying").textContent =
-      "Afspelen is niet gelukt. Druk nogmaals op play.";
-
-    console.error(error);
-  }
 }
 
 function playNextPlaylistTrack() {
@@ -1432,46 +1300,15 @@ async function voteForSong(songId) {
 }
 
 
-document.getElementById("globalPlayerToggle").addEventListener("click", async () => {
-  if (!currentAudio) return;
-  if (currentAudio.paused) {
-    try { await currentAudio.play(); } catch (error) { console.error(error); }
-  } else currentAudio.pause();
-});
-document.getElementById("globalPlayerSeek").addEventListener("input", event => {
-  if (currentAudio && Number.isFinite(currentAudio.duration)) currentAudio.currentTime = currentAudio.duration * Number(event.target.value) / 1000;
-});
-document.getElementById("globalPlayerVolume").addEventListener("input", event => {
-  if (currentAudio) currentAudio.volume = Number(event.target.value);
-});
-document.getElementById("globalPlayerPrevious").addEventListener("click", () => {
-  if (playlistIndex > 0) {
-    playPlaylistIndex(playlistIndex - 1);
-    return;
-  }
-  if (currentSong) {
-    const ids = allSongs.map(song => String(song.id));
-    const index = ids.indexOf(String(currentSong.id));
-    if (index > 0) playSongById(ids[index - 1]);
-    else if (currentAudio) currentAudio.currentTime = 0;
-  }
-});
-document.getElementById("globalPlayerNext").addEventListener("click", () => {
-  if (playlistIndex >= 0) playNextPlaylistTrack();
-  else {
-    const ids = allSongs.map(song => String(song.id));
-    const index = currentSong ? ids.indexOf(String(currentSong.id)) : -1;
-    if (index >= 0 && index < ids.length - 1) playSongById(ids[index + 1]);
-  }
-});
-async function playSongById(id) {
-  const song = allSongs.find(item => String(item.id) === String(id));
-  const audio = audioPlayers.get(String(id));
-  if (!song || !audio) return;
-  pauseOtherPlayers(audio);
-  setCurrentTrack(song, audio);
-  try { audio.currentTime = 0; await audio.play(); }
-  catch (error) { showVoteMessage("Het nummer kon niet worden afgespeeld.", "error"); }
+async function playSongById(id, queueIds = allSongs.map(item => String(item.id))) {
+  const selectedSong = allSongs.find(item => String(item.id) === String(id));
+  if (!selectedSong) return;
+  currentSong = selectedSong;
+  currentAudio = window.SchaakMusicPlayer.audio;
+  window.SchaakMusicPlayer.setLibrary(allSongs);
+  window.SchaakMusicPlayer.setQueue(queueIds);
+  await window.SchaakMusicPlayer.playSong(selectedSong, {queue: queueIds});
+  updateMusicVisualizer();
 }
 
 async function initializeMusicPage() {
