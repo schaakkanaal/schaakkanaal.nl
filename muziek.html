@@ -505,6 +505,88 @@
         grid-template-columns: 1fr;
       }
     }
+
+/* Community Muziek – navy/gold redesign */
+:root{color-scheme:dark;--music-bg:#071522;--music-panel:#102438;--music-panel2:#0b1c2b;--music-line:#38536a;--music-gold:#e9ad43;--music-gold2:#ffd27a;--music-muted:#9aafc1}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 50% 0%,#183653 0%,#0b1b2b 48%,#06111c 100%);color:#f3f6fa;font-family:Arial,Segoe UI,sans-serif;line-height:1.55;padding-bottom:116px;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(132deg,transparent 0 34%,rgba(51,89,123,.13) 34.1% 47%,transparent 47.1%),radial-gradient(ellipse at 0% 85%,rgba(31,67,96,.18),transparent 35%)}
+nav{background:rgba(7,21,34,.94);border-bottom:1px solid rgba(233,173,67,.7);box-shadow:0 8px 30px rgba(0,0,0,.2);padding:14px clamp(18px,4vw,64px);backdrop-filter:blur(16px)}
+nav h2{color:#f5f7fb;font-size:1.25rem;letter-spacing:.01em}
+nav a{color:#d8e2ec;margin-left:20px;transition:color .18s}
+nav a:hover{color:var(--music-gold2)}
+.music-intro{background:transparent;color:#f5f7fb;padding:34px 20px 24px}
+.music-intro h1{font-size:clamp(2rem,3vw,2.7rem);margin:0 0 8px;font-weight:800;letter-spacing:-.03em}
+.music-intro h1::first-letter{color:var(--music-gold)}
+.music-intro p{color:#d1dce7;margin:0 auto 18px;max-width:760px}
+.music-intro .btn{background:linear-gradient(135deg,#ffd27a,#d99424);color:#101b25;font-weight:800;border:1px solid #ffdc94;box-shadow:0 5px 18px rgba(224,158,51,.24);margin:4px;padding:11px 22px}
+.music-intro .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.music-chess-visualizer{display:none!important}
+.music-layout{max-width:1480px;grid-template-columns:minmax(0,1fr) 270px 270px;gap:16px;margin:12px auto 28px;padding:0 22px;align-items:start}
+.music-container,.playlist-container,.top10-container{background:linear-gradient(155deg,rgba(21,43,64,.97),rgba(8,24,38,.98));border:1px solid var(--music-line);border-radius:17px;box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);color:#f2f5f8}
+.music-container{padding:24px;min-width:0}
+.playlist-container,.top10-container{padding:17px;position:sticky;top:82px}
+.playlist-container{border-top:3px solid #5ba8e5}
+.top10-container{border-top:3px solid var(--music-gold)}
+.music-container h2,.playlist-heading,.top10-heading{color:#f7f8fb;font-size:1.2rem;margin:0 0 6px}
+.music-container>p,.playlist-description,.top10-description{color:#aebdcb}
+.music-status{color:#aebdcb}
+.music-list{margin-top:20px}
+.music-row{grid-template-columns:minmax(130px,1fr) minmax(180px,280px) 128px 38px;gap:12px;padding:11px 7px;border-bottom:1px solid rgba(150,178,202,.16)}
+.music-title{color:#f5f7fa;font-size:.94rem;line-height:1.35}
+.music-title span:first-child{font-weight:700}
+.music-artist{color:#a9bac9;font-size:.76rem}
+.music-row audio{height:36px;filter:invert(.88) hue-rotate(170deg) saturate(.72);opacity:.93}
+.music-likes,.top10-likes{color:#d4deea}
+.vote-button{background:linear-gradient(135deg,#ffd27a,#d99424);color:#182330;border:1px solid #f6c96f;box-shadow:0 3px 10px rgba(0,0,0,.2);padding:8px 12px}
+.vote-button:hover{background:#ffcf6a;color:#111}
+.add-to-playlist{background:linear-gradient(145deg,#17344d,#10283d);border:1px solid #a7772b;color:#ffcb68;padding:6px 10px}
+.add-to-playlist:hover{background:#23435f}
+.playlist-dropzone{border:1px dashed #3e607b;background:rgba(5,18,29,.3);border-radius:11px}
+.playlist-dropzone.drag-over{background:rgba(54,116,158,.18);border-color:#e8b653}
+.playlist-item{border-bottom-color:rgba(154,180,201,.15);color:#edf3f9;padding:7px 3px}
+.playlist-number{color:#9eafbf}
+.playlist-song-title{color:#eef3f8}
+.playlist-remove{color:#c1ced9}
+.playlist-remove:hover{background:rgba(255,255,255,.08);color:#ffd27a}
+.playlist-empty{color:#9fb0bf}
+.playlist-controls button,.playlist-mode button{background:#1b344a;color:#dce7f1;border:1px solid #38536a}
+.playlist-controls button:hover,.playlist-mode button:hover{background:#294963}
+.playlist-controls .playlist-main-button{background:linear-gradient(135deg,#ffd27a,#d99424);color:#142332;border:1px solid #ffdc94}
+.playlist-controls .playlist-main-button:hover{background:#ffcf6a}
+.playlist-mode button.active{background:rgba(226,166,63,.18);color:#ffd27a;box-shadow:inset 0 0 0 1px #b98535}
+.playlist-now-playing{color:#aebdcb}
+.top10-item{border-bottom-color:rgba(154,180,201,.15);padding:8px 2px}
+.top10-position{color:#ffc45c}
+.top10-title{color:#f1f5f8}
+.top10-play{background:linear-gradient(135deg,#ffd27a,#d99424);color:#172431;border:1px solid #ffdb91}
+.top10-play:hover{background:#ffcf6a;color:#101a24}
+footer{color:#8398aa;padding:20px 20px 10px}
+.vote-message.success{background:rgba(51,130,86,.18);color:#a9e3bd;border:1px solid rgba(89,181,125,.3)}
+.vote-message.error{background:rgba(160,63,51,.18);color:#ffc0b5;border:1px solid rgba(202,104,89,.3)}
+/* Persistent player dock */
+.global-music-player{position:fixed;z-index:500;left:clamp(12px,4vw,60px);right:clamp(12px,4vw,60px);bottom:14px;display:grid;grid-template-columns:minmax(170px,1fr) minmax(180px,1.6fr) auto minmax(110px,.55fr);align-items:center;gap:22px;padding:12px 18px;border:1px solid #536e84;border-top:2px solid #e8ad43;border-radius:17px;background:linear-gradient(115deg,rgba(13,34,52,.97),rgba(7,21,34,.98));box-shadow:0 12px 38px rgba(0,0,0,.45),0 0 18px rgba(232,173,67,.08);backdrop-filter:blur(18px)}
+.global-player-track{display:flex;align-items:center;gap:13px;min-width:0}
+.global-player-art{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#28445c,#102338);border:1px solid #8a682e;color:#ffc65e;font-size:1.7rem}
+.global-player-meta{min-width:0}
+.global-player-title{font-weight:800;color:#f6f8fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.global-player-artist{font-size:.78rem;color:#aabaca}
+.global-player-center{min-width:0;display:grid;grid-template-rows:35px auto;gap:3px}
+.equalizer{height:35px;display:flex;align-items:center;justify-content:center;gap:3px;overflow:hidden}
+.equalizer span{width:4px;height:4px;border-radius:4px;background:linear-gradient(180deg,#ffe39a,#d99024);box-shadow:0 0 8px rgba(244,181,71,.45);transform-origin:center;transition:height .08s linear}
+.global-player-progress{display:grid;grid-template-columns:38px minmax(40px,1fr) 38px;gap:8px;align-items:center;color:#b6c4d1;font-size:.72rem;font-variant-numeric:tabular-nums}
+.global-player-progress input,.global-player-volume input{width:100%;accent-color:#e8ad43;cursor:pointer}
+.global-player-actions{display:flex;align-items:center;gap:10px}
+.global-player-actions button{border:0;background:transparent;color:#e5edf4;font-size:1.05rem;cursor:pointer;padding:7px;border-radius:8px}
+.global-player-actions button:hover{background:rgba(255,255,255,.09);color:#ffd27a}
+.global-player-actions .main-play{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffd27a,#d99424);color:#172431;font-size:1.1rem;box-shadow:0 4px 14px rgba(225,159,47,.25)}
+.global-player-volume{display:flex;align-items:center;gap:9px;color:#dce6ef}
+.global-player-volume input{min-width:60px}
+.global-music-player.is-idle .equalizer span{height:3px!important;opacity:.5}
+@media(max-width:900px){.music-layout{grid-template-columns:minmax(0,1fr) 260px}.music-container{grid-column:1/-1}.playlist-container,.top10-container{position:static}.global-music-player{grid-template-columns:minmax(120px,1fr) minmax(120px,1.3fr) auto;gap:12px}.global-player-volume{display:none}}
+@media(max-width:650px){body{padding-bottom:148px}nav{padding:10px 14px;flex-direction:column;gap:6px}nav h2{margin:0}nav a{margin:0 7px;font-size:.85rem}.music-intro{padding:25px 14px 18px}.music-intro h1{font-size:1.8rem}.music-layout{grid-template-columns:1fr;padding:0 12px;margin-top:8px}.music-container{grid-column:auto;padding:15px;order:0}.playlist-container{order:1}.top10-container{order:2}.music-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:11px 3px}.music-title{grid-column:1}.music-row audio{grid-column:1/-1;grid-row:2}.music-vote{grid-column:2;grid-row:1;gap:5px}.add-to-playlist{grid-column:2;grid-row:3;justify-self:end}.global-music-player{left:8px;right:8px;bottom:8px;grid-template-columns:minmax(90px,1fr) auto;gap:8px;padding:9px 10px}.global-player-art{width:38px;height:38px;font-size:1.35rem}.global-player-center{grid-column:1/-1;grid-row:2;grid-template-rows:24px auto}.equalizer{height:24px}.global-player-actions{grid-column:2;grid-row:1;gap:3px}.global-player-actions button{padding:5px}.global-player-actions .main-play{width:38px;height:38px}.global-player-progress{grid-template-columns:32px minmax(30px,1fr) 32px}.global-player-title{font-size:.86rem}.global-player-artist{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.equalizer span{transition:none}}
+
   </style>
 </head>
 
@@ -584,6 +666,31 @@
 
 </div>
 
+
+<div class="global-music-player is-idle" id="globalMusicPlayer" aria-label="Muziekspeler">
+  <div class="global-player-track">
+    <div class="global-player-art" aria-hidden="true">♫</div>
+    <div class="global-player-meta">
+      <div class="global-player-title" id="globalPlayerTitle">Nog niets wordt afgespeeld</div>
+      <div class="global-player-artist" id="globalPlayerArtist">Community Muziek</div>
+    </div>
+  </div>
+  <div class="global-player-center">
+    <div class="equalizer" id="musicEqualizer" aria-hidden="true"></div>
+    <div class="global-player-progress">
+      <span id="globalPlayerCurrent">0:00</span>
+      <input id="globalPlayerSeek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer">
+      <span id="globalPlayerDuration">0:00</span>
+    </div>
+  </div>
+  <div class="global-player-actions">
+    <button type="button" id="globalPlayerPrevious" title="Vorig nummer" aria-label="Vorig nummer">⏮</button>
+    <button type="button" id="globalPlayerToggle" class="main-play" title="Afspelen" aria-label="Afspelen">▶</button>
+    <button type="button" id="globalPlayerNext" title="Volgend nummer" aria-label="Volgend nummer">⏭</button>
+  </div>
+  <div class="global-player-volume"><span aria-hidden="true">🔊</span><input id="globalPlayerVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+</div>
+
 <footer>
   <p>Schaakkanaal.nl • Community Muziek</p>
 </footer>
@@ -601,97 +708,88 @@ let draggedSongId = null;
 let draggedPlaylistIndex = null;
 
 const PLAYLIST_STORAGE_KEY = "schaakkanaal-community-playlist";
-  function updateMusicVisualizer() {
-  const intro = document.querySelector(".music-intro");
-  const isPlaying = Array.from(audioPlayers.values()).some(
-    player => !player.paused && !player.ended
-  );
 
-  intro?.classList.toggle("is-playing", isPlaying);
+function updateMusicVisualizer() {
+  const active = currentAudio && !currentAudio.paused && !currentAudio.ended;
+  document.getElementById("globalMusicPlayer")?.classList.toggle("is-idle", !active);
+  document.getElementById("globalPlayerToggle").textContent = active ? "⏸" : "▶";
+  document.getElementById("globalPlayerToggle").setAttribute("aria-label", active ? "Pauzeren" : "Afspelen");
+  if (active) {
+    document.getElementById("globalPlayerTitle").textContent = currentSong?.title || "Community Muziek";
+    document.getElementById("globalPlayerArtist").textContent = currentSong?.artist || "Schaakkanaal";
+  }
 }
-const chessPieceSymbols = ["♟", "♜", "♞", "♝", "♛", "♚"];
-
-const visualizerElement = document.getElementById("musicChessVisualizer");
-const visualizerPieces = [];
-
-for (let i = 0; i < 24; i++) {
-  const piece = document.createElement("span");
-  piece.className = "music-chess-piece";
-  piece.textContent = chessPieceSymbols[i % chessPieceSymbols.length];
-
-  visualizerElement.appendChild(piece);
-  visualizerPieces.push(piece);
+const equalizerElement = document.getElementById("musicEqualizer");
+const equalizerBars = [];
+for (let i = 0; i < 36; i++) {
+  const bar = document.createElement("span");
+  equalizerElement.appendChild(bar);
+  equalizerBars.push(bar);
 }
-
+let currentAudio = null;
+let currentSong = null;
 let audioContext = null;
 let audioAnalyser = null;
 let visualizerAnimation = null;
-
 const connectedAudioPlayers = new WeakSet();
 const frequencyData = new Uint8Array(128);
-
 function connectAudioToVisualizer(audio) {
   if (!audioContext) {
     audioContext = new AudioContext();
     audioAnalyser = audioContext.createAnalyser();
     audioAnalyser.fftSize = 256;
-    audioAnalyser.smoothingTimeConstant = 0.55;
+    audioAnalyser.smoothingTimeConstant = 0.72;
     audioAnalyser.connect(audioContext.destination);
   }
-
   if (!connectedAudioPlayers.has(audio)) {
     const source = audioContext.createMediaElementSource(audio);
     source.connect(audioAnalyser);
     connectedAudioPlayers.add(audio);
   }
-
   audioContext.resume();
-  startChessVisualizer();
+  startMusicEqualizer();
 }
-
-function startChessVisualizer() {
+function startMusicEqualizer() {
   if (visualizerAnimation) return;
-
-  function animate() {
+  const animate = () => {
     if (!audioAnalyser) return;
-
     audioAnalyser.getByteFrequencyData(frequencyData);
-
-   visualizerPieces.forEach((piece, index) => {
-  const position = index / (visualizerPieces.length - 1);
-
-  const frequencyIndex = Math.floor(
-    2 + Math.pow(position, 1.15) * 85
-  );
-
-  const rawIntensity = frequencyData[frequencyIndex] / 255;
-  const intensity = Math.pow(rawIntensity, 0.55);
-
-  const height = 0.55 + intensity * 2.8;
-  const movement = (0.5 - intensity) * 18;
-
-  piece.style.transform =
-    `translateY(${movement}px) scaleY(${height})`;
-});
-
-    const musicPlaying = Array.from(audioPlayers.values()).some(
-      player => !player.paused && !player.ended
-    );
-
-    if (musicPlaying) {
+    equalizerBars.forEach((bar, index) => {
+      const bucket = Math.min(95, Math.floor((index / equalizerBars.length) * 90) + 2);
+      const strength = frequencyData[bucket] / 255;
+      bar.style.height = (3 + Math.pow(strength, .7) * 31) + "px";
+      bar.style.opacity = String(.45 + strength * .55);
+    });
+    if (currentAudio && !currentAudio.paused && !currentAudio.ended) {
       visualizerAnimation = requestAnimationFrame(animate);
     } else {
-      visualizerPieces.forEach(piece => {
-        piece.style.transform = "scaleY(0.25)";
-      });
-
+      equalizerBars.forEach(bar => { bar.style.height = "3px"; bar.style.opacity = ".5"; });
       visualizerAnimation = null;
     }
-  }
-
+  };
   visualizerAnimation = requestAnimationFrame(animate);
 }
-  
+function formatMusicTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
+  return mins + ":" + secs;
+}
+function updateGlobalPlayerProgress() {
+  if (!currentAudio) return;
+  const duration = Number.isFinite(currentAudio.duration) ? currentAudio.duration : 0;
+  document.getElementById("globalPlayerCurrent").textContent = formatMusicTime(currentAudio.currentTime);
+  document.getElementById("globalPlayerDuration").textContent = formatMusicTime(duration);
+  document.getElementById("globalPlayerSeek").value = duration ? String(Math.round(currentAudio.currentTime / duration * 1000)) : "0";
+}
+function setCurrentTrack(song, audio) {
+  currentSong = song;
+  currentAudio = audio;
+  document.getElementById("globalPlayerTitle").textContent = song?.title || "Community Muziek";
+  document.getElementById("globalPlayerArtist").textContent = song?.artist || "Schaakkanaal";
+  updateGlobalPlayerProgress();
+  updateMusicVisualizer();
+}
 function showVoteMessage(message, type) {
   const element = document.getElementById("voteMessage");
   element.textContent = message;
@@ -763,26 +861,18 @@ if (song.artist) {
       audioPlayers.set(String(song.id), audio);
 
      audio.addEventListener("ended", () => {
-  if (
-    playlistIndex >= 0 &&
-    playlistIds[playlistIndex] === String(song.id)
-  ) {
-    playNextPlaylistTrack();
+  if (currentAudio === audio) {
+    updateMusicVisualizer();
+    if (playlistIndex >= 0 && playlistIds[playlistIndex] === String(song.id)) playNextPlaylistTrack();
   }
-
-  updateMusicVisualizer();
 });
 
 audio.addEventListener("play", () => {
+  pauseOtherPlayers(audio);
+  setCurrentTrack(song, audio);
   connectAudioToVisualizer(audio);
   updateMusicVisualizer();
-
-  if (
-    playlistIndex >= 0 &&
-    playlistIds[playlistIndex] === String(song.id)
-  ) {
-    renderPlaylist();
-  }
+  if (playlistIndex >= 0 && playlistIds[playlistIndex] === String(song.id)) renderPlaylist();
 });
 
 audio.addEventListener("pause", () => {
@@ -1358,6 +1448,41 @@ async function voteForSong(songId) {
   } finally {
     voting = false;
   }
+}
+
+
+document.getElementById("globalPlayerToggle").addEventListener("click", async () => {
+  if (!currentAudio) return;
+  if (currentAudio.paused) {
+    try { await currentAudio.play(); } catch (error) { console.error(error); }
+  } else currentAudio.pause();
+});
+document.getElementById("globalPlayerSeek").addEventListener("input", event => {
+  if (currentAudio && Number.isFinite(currentAudio.duration)) currentAudio.currentTime = currentAudio.duration * Number(event.target.value) / 1000;
+});
+document.getElementById("globalPlayerVolume").addEventListener("input", event => {
+  if (currentAudio) currentAudio.volume = Number(event.target.value);
+});
+document.getElementById("globalPlayerPrevious").addEventListener("click", () => {
+  if (playlistIndex > 0) playPlaylistIndex(playlistIndex - 1);
+  else if (currentAudio) currentAudio.currentTime = 0;
+});
+document.getElementById("globalPlayerNext").addEventListener("click", () => {
+  if (playlistIndex >= 0) playNextPlaylistTrack();
+  else {
+    const ids = allSongs.map(song => String(song.id));
+    const index = currentSong ? ids.indexOf(String(currentSong.id)) : -1;
+    if (index >= 0 && index < ids.length - 1) playSongById(ids[index + 1]);
+  }
+});
+async function playSongById(id) {
+  const song = allSongs.find(item => String(item.id) === String(id));
+  const audio = audioPlayers.get(String(id));
+  if (!song || !audio) return;
+  pauseOtherPlayers(audio);
+  setCurrentTrack(song, audio);
+  try { audio.currentTime = 0; await audio.play(); }
+  catch (error) { showVoteMessage("Het nummer kon niet worden afgespeeld.", "error"); }
 }
 
 async function initializeMusicPage() {
