@@ -77,7 +77,6 @@
         </section>
 
         <aside class="side-panel">
-            <div class="eyebrow">COMMUNITYBOTS</div>
             <div id="bot-gallery">
                 <h2>Kies je tegenstander</h2>
                 <div class="bot-grid">
@@ -101,6 +100,7 @@
             </div>
 
             <div id="bot-options" hidden>
+                <button type="button" id="returnToGameBtn" class="back-button return-to-game-button" hidden>← Terug naar partij</button>
                 <button type="button" id="backToBotsBtn" class="back-button">← Alle tegenstanders</button>
                 <div class="selected-bot"><div id="selectedBotAvatar" class="selected-bot-avatar" aria-hidden="true">D</div><div><strong id="selectedBotName">Dimitri</strong><small id="selectedBotDescription" hidden></small></div></div>
                 <div class="settings game-settings">
@@ -116,6 +116,7 @@
             </div>
 
             <section id="game-panel" class="game-panel" hidden aria-label="Partijbeheer">
+                <button type="button" id="backToSettingsBtn" class="back-button game-back-button">← Instellingen</button>
                 <div class="game-player">
                     <div id="gameBotAvatar" class="game-bot-avatar" aria-hidden="true">D</div>
                     <div class="game-player-info"><strong id="gameBotName">Dimitri</strong>
@@ -133,11 +134,16 @@
                 <pre id="pgn-display" class="pgn-display" aria-live="polite">De zetten verschijnen hier automatisch…</pre>
                 <button type="button" id="downloadPgnBtn" class="primary download-pgn-button" disabled>↓&nbsp; DOWNLOAD PGN</button>
                 <p id="pgn-help" class="pgn-help">Na afloop kun je de volledige partij downloaden.</p>
+                <div id="move-navigation" class="move-navigation" hidden aria-label="Zetnavigatie">
+                    <button type="button" id="previousMoveBtn" class="secondary move-nav-button" aria-label="Vorige zet" title="Vorige zet">←</button>
+                    <span id="move-navigation-position" class="move-navigation-position">1 / 1</span>
+                    <button type="button" id="nextMoveBtn" class="secondary move-nav-button" aria-label="Volgende zet" title="Volgende zet">→</button>
+                </div>
             </section>
             <div class="status" hidden><div class="eyebrow">STATUS</div><strong id="status">Kies een tegenstander en start een partij</strong></div>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.12-test</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.13-test</span></footer>
 </main>
 <script type="module" src="dimitribot2.js?v=2.3.12-test"></script>
 </body>
