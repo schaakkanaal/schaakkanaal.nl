@@ -136,7 +136,39 @@
   audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);}});
   audio.addEventListener("ended",next);
   restore();
+
+  // Load the saved Community Muziek playlist on page startup.
+  // This lets the homepage show the user's playlist before visiting muziek.html.
+  async function loadSavedPlaylistOnStartup() {
+    const savedIds = (() => {
+      try {
+        const value = JSON.parse(localStorage.getItem("schaakkanaal-community-playlist") || "[]");
+        return Array.isArray(value) ? value.map(String) : [];
+      } catch (_) {
+        return [];
+      }
+    })();
+    if (!savedIds.length) { render(); return; }
+
+    const title = $("#schaakGlobalPlayer .sgp-artist");
+    if (title && !state.library.length) title.textContent = "Afspeellijst laden…";
+    try {
+      const response = await fetch("https://api.schaakkanaal.nl/api/songs");
+      if (!response.ok) throw new Error("Muziekbibliotheek niet beschikbaar");
+      const items = await response.json();
+      if (!Array.isArray(items)) throw new Error("Ongeldige muziekbibliotheek");
+      setLibrary(items);
+      setQueue(savedIds);
+      render();
+    } catch (error) {
+      console.warn("Opgeslagen afspeellijst kon niet automatisch worden geladen:", error);
+      // Keep any previously restored playlist visible if the API is temporarily unavailable.
+      render();
+    }
+  }
+
   window.SchaakMusicPlayer={audio,setLibrary,setQueue,playSong,playId,addToQueue(id){id=String(id);if(!state.queue.includes(id))state.queue.push(id);persist();render();},removeFromQueue,getQueue:()=>state.queue.slice(),getCurrentId:()=>state.currentId,isPlaying:()=>!audio.paused,pause:()=>audio.pause(),resume:()=>audio.play(),setShuffle(v){state.shuffle=!!v;persist();},setRepeat(v){state.repeat=!!v;persist();},render,navigate};
   mount();
+  loadSavedPlaylistOnStartup();
   window.addEventListener("DOMContentLoaded",mount);
 })();
