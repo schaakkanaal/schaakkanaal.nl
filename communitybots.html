@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/arrows.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css">
-    <link rel="stylesheet" href="dimitribot2.css?v=2.3.7">
+    <link rel="stylesheet" href="dimitribot2.css?v=2.3.8">
     <style>
         .brand-heading .home-logo-link {
             display: inline-flex;
@@ -50,6 +50,7 @@
 
     <section class="workspace">
         <section class="board-panel" aria-label="Schaakbord">
+            <div id="board-wrap">
             <div class="board-toolbar">
                 <div class="toolbar-actions">
                     <button id="boardSettingsToggle" class="icon-button settings-toggle" type="button" aria-label="Bordinstellingen" title="Bordinstellingen" aria-expanded="false" aria-controls="boardSettingsPopover">
@@ -71,7 +72,8 @@
                     <button id="flipBtn" class="icon-button flip-button" type="button" aria-label="Draai bord" title="Draai bord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h11l-2.8-2.8M18 7l-2.8 2.8M17 17H6l2.8 2.8M6 17l2.8-2.8"/></svg></button>
                 </div>
             </div>
-            <div id="board-wrap"><div id="board"></div><div id="board-resize-handle" title="Sleep om het schaakbord te vergroten of verkleinen"></div></div>
+                <div id="board"></div><div id="board-resize-handle" title="Sleep om het schaakbord te vergroten of verkleinen"></div>
+            </div></div>
         </section>
 
         <aside class="side-panel">
@@ -135,8 +137,8 @@
             <div class="status" hidden><div class="eyebrow">STATUS</div><strong id="status">Kies een tegenstander en start een partij</strong></div>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.7</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.8</span></footer>
 </main>
-<script type="module" src="dimitribot2.js?v=2.3.7"></script>
+<script type="module" src="dimitribot2.js?v=2.3.8"></script>
 </body>
 </html>
