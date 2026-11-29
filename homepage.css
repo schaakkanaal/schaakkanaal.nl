@@ -26,3 +26,55 @@ body.home-page{font-size:17px}
 .hero-actions .discord-button{background:#5865f2;border-color:#7882ff}
 .hero-actions .platform-arrow{margin-left:3px;font-size:15px;opacity:.85}
 @media(max-width:520px){.hero-actions .platform-button{flex:1 1 100%}}
+
+
+/* Definitieve, expliciete styling voor de YouTube- en Discord-knoppen */
+body.home-page .home-hero .hero-actions a.platform-button{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:12px !important;
+  min-height:50px !important;
+  padding:13px 20px !important;
+  border:1px solid transparent !important;
+  border-radius:10px !important;
+  color:#fff !important;
+  text-decoration:none !important;
+  font-family:Arial,Helvetica,sans-serif !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+  line-height:1.2 !important;
+  white-space:nowrap;
+  box-shadow:0 7px 22px #0003;
+  transition:transform .2s,filter .2s,box-shadow .2s;
+}
+body.home-page .home-hero .hero-actions a.platform-button img{
+  display:block !important;
+  width:21px !important;
+  height:21px !important;
+  min-width:21px !important;
+  max-width:21px !important;
+  object-fit:contain !important;
+  flex:0 0 21px !important;
+}
+body.home-page .home-hero .hero-actions a.platform-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 10px 26px #0005;
+}
+body.home-page .home-hero .hero-actions a.youtube-button{
+  background:#e62117 !important;
+  border-color:#ff5148 !important;
+}
+body.home-page .home-hero .hero-actions a.discord-button{
+  background:#5865f2 !important;
+  border-color:#7882ff !important;
+}
+body.home-page .home-hero .hero-actions .platform-arrow{
+  margin-left:3px;
+  font-size:15px;
+  opacity:.9;
+}
+@media(max-width:520px){
+  body.home-page .home-hero .hero-actions a.platform-button{flex:1 1 100%}
+}
