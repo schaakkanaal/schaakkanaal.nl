@@ -599,7 +599,7 @@ function build() {
             pieces: { file: new URL(`pieces/${pieces}.svg`, document.baseURI).href }
         },
         extensions: [
-            { class: Markers },
+            { class: Markers, props: { autoMarkers: false } },
             { class: RightClickAnnotator },
             { class: PromotionDialog }
         ]
@@ -728,7 +728,7 @@ function selectBot(id){
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
-document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
+document.getElementById("backToSettingsBtn").addEventListener("click", () => { resetToStartingPosition(); returnToBotGallery(); });
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
 document.getElementById("previousMoveBtn").addEventListener("click", () => showReviewPosition(-1));
 document.getElementById("nextMoveBtn").addEventListener("click", () => showReviewPosition(1));
