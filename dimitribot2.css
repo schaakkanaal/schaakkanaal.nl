@@ -939,7 +939,7 @@ body:after{content:"♞";position:fixed;left:-.02em;bottom:-.24em;font: min(42vw
 .icon-button{background:linear-gradient(145deg,#203349,#111d2b);color:#e4eaf0;border:1px solid rgba(170,193,215,.22);border-radius:10px;box-shadow:0 5px 14px #0004}
 .icon-button:hover{border-color:rgba(217,166,78,.7);background:#26384b}
 #board-wrap{width:min(100%,min(78vh,720px));padding:11px;aspect-ratio:1;background:linear-gradient(145deg,#f3d19a,#b77d3c 48%,#f1cb88);border:1px solid #f6d69d;border-radius:13px;box-shadow:0 0 0 1px rgba(255,221,159,.22),0 0 32px rgba(210,151,69,.23),0 22px 48px rgba(0,0,0,.46);overflow:visible}
-#board{border-radius:3px;overflow:hidden}
+#board{border-radius:3px;overflow:visible}
 #board-wrap .cm-chessboard .board .border{stroke:#98652f!important;stroke-width:1.5px}
 #board-resize-handle{border-color:rgba(240,204,139,.75)}
 .side-panel{box-sizing:border-box;width:100%;margin:0;padding:24px 22px;min-height:0;height:100%;overflow-y:auto}
