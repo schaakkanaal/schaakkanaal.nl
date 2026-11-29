@@ -9,32 +9,6 @@ const el = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
 const status = document.getElementById("status");
 
-// Vertrekmarkering uit bordtest v7: alleen het veld markeren waar de speler
-// een eigen stuk oppakt. Geen legale-zettenmarkers of sleepanimatie.
-function clearOrigin() {
-    if (activeOrigin) activeOrigin.classList.remove("origin-active");
-    activeOrigin = null;
-}
-
-wrap.addEventListener("mousedown", (event) => {
-    const squareEl = event.target.closest?.("[data-square]");
-    if (!squareEl || !board || !gameStarted || botThinking ||
-        chess.turn() !== playerColor || isGameOver()) return;
-
-    const square = squareEl.getAttribute("data-square");
-    const piece = chess.get(square);
-    if (!piece || piece.color !== playerColor) return;
-
-    clearOrigin();
-    activeOrigin = wrap.querySelector(`.board [data-square="${square}"]`);
-    activeOrigin?.classList.add("origin-active");
-}, true);
-
-window.addEventListener("mouseup", () => {
-    // Geef de bordbibliotheek kort de tijd om de sleepactie af te handelen.
-    window.setTimeout(clearOrigin, 80);
-}, true);
-
 const assetsUrl = "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/";
 const pieceIds = ["bp", "bn", "bb", "br", "bq", "bk", "wp", "wn", "wb", "wr", "wq", "wk"];
 const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
@@ -48,6 +22,7 @@ let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
 let gameStarted = false;
 let gameFinished = false;
+let showingGameSettings = false;
 let reviewIndex = null;
 let endSoundPlayed = false;
 let botMateAnimationPlayed = false;
@@ -276,11 +251,12 @@ function getPgnResult() {
 function refreshGamePanel() {
     const panel = document.getElementById("game-panel");
     if (!panel) return;
-    const active = gameStarted;
+    const active = gameStarted && !showingGameSettings;
+    const options = document.getElementById("bot-options");
     panel.hidden = !active;
-    document.getElementById("bot-gallery").hidden = active || !document.getElementById("bot-options").hidden;
-    document.getElementById("bot-options").hidden = active || document.getElementById("bot-options").hidden;
-    if (!active) return;
+    options.hidden = gameStarted ? !showingGameSettings : options.hidden;
+    document.getElementById("bot-gallery").hidden = gameStarted || !options.hidden;
+    if (!gameStarted || showingGameSettings) return;
 
     const finished = gameFinished || chess.isGameOver();
     const state = document.getElementById("game-state");
@@ -348,14 +324,15 @@ function showReviewPosition(direction) {
 }
 
 function showGameSettings() {
-    document.getElementById("game-panel").hidden = true;
-    document.getElementById("bot-options").hidden = false;
+    if (!gameStarted) return;
+    showingGameSettings = true;
     document.getElementById("returnToGameBtn").hidden = false;
+    refreshGamePanel();
 }
 
 function showGameAgain() {
-    document.getElementById("bot-options").hidden = true;
-    document.getElementById("game-panel").hidden = false;
+    showingGameSettings = false;
+    refreshGamePanel();
     board.setPosition(chess.fen(), true).then(() => updateCheckMarker());
     updateGameStatus();
 }
@@ -680,6 +657,7 @@ function startGame() {
     document.getElementById("game-strength-label").textContent="";
     endSoundPlayed = false;
     gameFinished = false;
+    showingGameSettings = false;
     reviewIndex = null;
     botMateAnimationPlayed = false;
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
