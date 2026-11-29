@@ -767,7 +767,7 @@ function syncBoardLayout() {
         const maxWidth = getBoardMaxWidth();
         const minWidth = Math.min(240, maxWidth);
         manuallyResizedBoardWidth = Math.max(minWidth, Math.min(manuallyResizedBoardWidth, maxWidth));
-        wrap.style.width = `${manuallyResizedBoardWidth}px`;
+        wrap.style.setProperty("width", `${manuallyResizedBoardWidth}px`, "important");
         wrap.style.height = "";
     }
 
@@ -813,7 +813,7 @@ if (resizeHandle) {
         const minWidth = Math.min(240, maxWidth);
         const nextWidth = Math.max(minWidth, Math.min(startWidth + event.clientX - startX, maxWidth));
         manuallyResizedBoardWidth = nextWidth;
-        wrap.style.width = `${nextWidth}px`;
+        wrap.style.setProperty("width", `${nextWidth}px`, "important");
         wrap.style.height = "";
         syncBoardLayout();
     });
