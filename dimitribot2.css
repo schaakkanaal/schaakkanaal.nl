@@ -897,11 +897,6 @@ footer {
 }
 
 
-/* Vertrekveldmarkering: subtiel transparant groen, passend bij de pijl. */
-#board .board rect.origin-active {
-    fill: rgba(74, 185, 120, .22) !important;
-}
-
 
 /* v2.2.0 – Flippo-avatar en vaste speelsterkte. */
 .selected-bot-avatar,.game-bot-avatar{width:104px;height:104px;flex:0 0 104px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#ebe9e3;color:#67543f;font:700 48px/1 Arial,sans-serif}
