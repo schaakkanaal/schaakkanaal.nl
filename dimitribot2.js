@@ -572,9 +572,8 @@ function inputHandler(event) {
 
     if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
         const legalMoves = chess.moves({ square: event.squareFrom, verbose: true });
-        event.chessboard.addLegalMovesMarkers?.(legalMoves);
 
-        // Geen DOM/SVG-markeringen aanpassen tijdens de sleepactie.
+        // Mogelijke zetten blijven intern beschikbaar, maar worden niet op het bord gemarkeerd.
         return legalMoves.length > 0;
     }
 
