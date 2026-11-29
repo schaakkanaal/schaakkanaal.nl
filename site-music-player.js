@@ -13,12 +13,12 @@
   const fmt = (n) => Number.isFinite(n) ? Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2,"0") : "0:00";
   const song = (id) => state.library.find(item => String(item.id) === String(id));
   function persist() {
-    try { localStorage.setItem(STORE, JSON.stringify({queue:state.queue,currentId:state.currentId,volume:audio.volume,shuffle:state.shuffle,repeat:state.repeat})); } catch (_) {}
+    try { localStorage.setItem(STORE, JSON.stringify({library:state.library,queue:state.queue,currentId:state.currentId,volume:audio.volume,shuffle:state.shuffle,repeat:state.repeat})); } catch (_) {}
   }
   function restore() {
     try {
       const s=JSON.parse(localStorage.getItem(STORE)||"{}");
-      if(Array.isArray(s.queue)) state.queue=s.queue.map(String);
+      if(Array.isArray(s.library)) state.library=s.library;\n      if(Array.isArray(s.queue)) state.queue=s.queue.map(String);
       if(s.currentId!=null) state.currentId=String(s.currentId);
       if(Number.isFinite(s.volume)) audio.volume=Math.max(0,Math.min(1,s.volume));
       state.shuffle=!!s.shuffle; state.repeat=!!s.repeat;
@@ -120,8 +120,8 @@
     }).catch(e=>{console.warn("Navigatie via speler mislukt",e);location.href=target.href;});
   }
   document.addEventListener("click",e=>{
-    const action=e.target.closest("#schaakGlobalPlayer [data-act]");
-    if(action){e.preventDefault();switch(action.dataset.act){case"toggle":audio.paused?audio.play().catch(()=>{}):audio.pause();break;case"previous":previous();break;case"next":next();break;case"expand":state.expanded=!state.expanded;render();break;case"close":state.expanded=false;render();break;case"shuffle":state.shuffle=!state.shuffle;persist();break;case"repeat":state.repeat=!state.repeat;persist();break;}return;}
+    const player=$("#schaakGlobalPlayer");\n    if(state.expanded&&player&&!player.contains(e.target)){state.expanded=false;render();}\n    const action=e.target.closest("#schaakGlobalPlayer [data-act]");
+    if(action){e.preventDefault();switch(action.dataset.act){case"toggle":if(audio.paused){if(!audio.src&&state.currentId)playId(state.currentId);else if(audio.src)audio.play().catch(e=>console.warn("Afspelen mislukt",e));else if(state.queue.length)playId(state.queue[0]);}else audio.pause();break;case"previous":previous();break;case"next":next();break;case"expand":state.expanded=!state.expanded;render();break;case"close":state.expanded=false;render();break;case"shuffle":state.shuffle=!state.shuffle;persist();break;case"repeat":state.repeat=!state.repeat;persist();break;}return;}
     const link=e.target.closest("a[href]");
     if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target||link.hasAttribute("download"))return;
     const u=new URL(link.href,location.href);
