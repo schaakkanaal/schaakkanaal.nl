@@ -483,7 +483,22 @@ function handlePromotion(event) {
     return true;
 }
 
+let boardMoveInProgress = false;
+let boardResizePending = false;
+
 function inputHandler(event) {
+    // Tijdens slepen mag de ResizeObserver het SVG-bord niet opnieuw tekenen:
+    // dat kan de tijdelijke sleepweergave van cm-chessboard laten verdwijnen.
+    if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
+        boardMoveInProgress = true;
+    }
+    if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
+        boardMoveInProgress = false;
+        if (boardResizePending) {
+            boardResizePending = false;
+            requestAnimationFrame(() => board?.resize());
+        }
+    }
     if (!gameStarted) return false;
     // De engine krijgt exclusief de beurt; invoer van de speler wordt dan geweigerd.
     if (botThinking || chess.turn() !== playerColor || isGameOver()) return false;
@@ -797,7 +812,11 @@ function syncBoardLayout() {
         sidePanel.style.height = "";
     }
     if (boardToolbar) boardToolbar.style.width = liveWidth;
-    board?.resize();
+    if (boardMoveInProgress) {
+        boardResizePending = true;
+    } else {
+        board?.resize();
+    }
 }
 
 const resizeObserver = new ResizeObserver(() => {
