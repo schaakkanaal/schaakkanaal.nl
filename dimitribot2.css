@@ -1082,3 +1082,39 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
         flex: 0 0 42px;
     }
 }
+
+
+/* CommunityBots v2.3.3 – titel naast logo en verfijnde lijniconen. */
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:22px;
+}
+.topbar-title {
+    color:#f4f6f8;
+    font-size:clamp(20px,2.4vw,27px);
+    font-weight:750;
+    letter-spacing:-.7px;
+    line-height:1;
+}
+.topbar-title span { color:var(--cb-gold-light, #e5bd75); }
+.page-heading { display:none !important; }
+.toolbar-actions .icon-button svg {
+    width:22px;
+    height:22px;
+    fill:none;
+    stroke:#f0d39a;
+    stroke-width:1.65;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.toolbar-actions .flip-button svg {
+    width:23px;
+    height:23px;
+}
+.toolbar-actions .flip-button img { display:none !important; }
+@media(max-width:520px) {
+    .topbar { gap:14px; }
+    .topbar-title { font-size:21px; }
+}
