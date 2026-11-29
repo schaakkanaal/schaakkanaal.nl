@@ -997,3 +997,32 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 @media(max-width:1050px){.app{width:calc(100% - 36px)}.workspace{grid-template-columns:minmax(0,1fr) 320px;gap:18px}.side-panel{padding:20px 16px}}
 @media(max-width:820px){.app{width:auto;padding:16px 18px 24px}.workspace{grid-template-columns:minmax(0,1fr);gap:18px}.board-panel{padding:14px}.side-panel{height:auto;min-height:0;width:100%;padding:22px}.board-toolbar,#board-wrap{width:min(100%,min(82vw,76vh,700px))!important}}
 @media(max-width:520px){.app{padding:12px}.topbar{margin-bottom:14px}.brand-heading .home-logo{width:96px}.page-heading{margin:0 0 14px}.heading-mark{width:42px;height:42px}.board-panel{padding:9px}.side-panel{padding:18px 14px}.bot-grid{gap:10px}.bot-card,button.bot-card{padding:9px 8px}.bot-name{font-size:14px}.board-toolbar{margin-bottom:8px}}
+
+
+/* CommunityBots v2.3.1 – bordpaneel verwijderd, schaakbord krijgt meer ruimte. */
+.board-panel {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+#board-wrap {
+    width: min(100%, min(84vh, 820px)) !important;
+}
+.board-toolbar {
+    width: min(100%, min(84vh, 820px)) !important;
+}
+@media (max-width: 1050px) {
+    #board-wrap { width: min(100%, min(82vw, 82vh, 760px)) !important; }
+    .board-toolbar { width: min(100%, min(82vw, 82vh, 760px)) !important; }
+}
+@media (max-width: 820px) {
+    .board-panel { padding: 0 !important; }
+    #board-wrap { width: min(100%, min(88vw, 78vh, 760px)) !important; }
+    .board-toolbar { width: min(100%, min(88vw, 78vh, 760px)) !important; }
+}
+@media (max-width: 520px) {
+    #board-wrap { width: min(100%, 92vw, 68vh) !important; }
+    .board-toolbar { width: min(100%, 92vw, 68vh) !important; }
+}
