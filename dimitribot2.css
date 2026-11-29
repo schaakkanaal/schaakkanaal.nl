@@ -1196,7 +1196,7 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .board-toolbar {
     top: 0 !important;
     right: auto !important;
-    left: calc(50% + min(42vh, 410px) + 8px) !important;
+    left: calc(50% + min(38vh, 330px) + 6px) !important;
     transform: none !important;
 }
 .board-toolbar .toolbar-actions {
