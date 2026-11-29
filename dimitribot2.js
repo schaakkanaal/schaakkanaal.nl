@@ -41,8 +41,8 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
- dimitri:{id:"dimitri",name:"DimitriBot",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"Persoonlijk openingsboek + Maia-3",pgnName:"DimitriBot",avatar:"D"},
- flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"Maia-3 · zonder openingsboek",pgnName:"Flippo",avatar:"♞"}
+ dimitri:{id:"dimitri",name:"Dimitri",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
+ flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"}
 };
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
@@ -614,7 +614,7 @@ function startGame() {
     document.getElementById("gameBotAvatar").textContent=activeBot.avatar;
     document.getElementById("gameBotAvatar").classList.toggle("flippo-avatar",activeBot.id==="flippo");
     document.getElementById("game-elo-label").textContent=`Elo ${activeBot.displayElo??botElo}`;
-    document.getElementById("game-strength-label").textContent=activeBot.description;
+    document.getElementById("game-strength-label").textContent="";
     endSoundPlayed = false;
     gameFinished = false;
     botMateAnimationPlayed = false;
@@ -660,7 +660,7 @@ function selectBot(id){
  document.getElementById("bot-gallery").hidden=true;
  document.getElementById("bot-options").hidden=false;
  document.getElementById("selectedBotName").textContent=activeBot.name;
- document.getElementById("selectedBotDescription").textContent=activeBot.description;
+ document.getElementById("selectedBotDescription").textContent="";
  const a=document.getElementById("selectedBotAvatar");a.textContent=activeBot.avatar;a.classList.toggle("flippo-avatar",id==="flippo");
  document.getElementById("botStrengthControl").hidden=id==="dimitri";
  document.getElementById("botFixedStrength").hidden=id!=="dimitri";
