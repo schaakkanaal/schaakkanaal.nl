@@ -897,6 +897,11 @@ footer {
 }
 
 
+/* Vertrekveldmarkering: subtiel transparant groen, passend bij de pijl. */
+#board .board rect.origin-active {
+    fill: rgba(74, 185, 120, .22) !important;
+}
+
 
 /* v2.2.0 – Flippo-avatar en vaste speelsterkte. */
 .selected-bot-avatar,.game-bot-avatar{width:104px;height:104px;flex:0 0 104px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#ebe9e3;color:#67543f;font:700 48px/1 Arial,sans-serif}
@@ -1303,16 +1308,3 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .move-nav-button { width:42px; height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0; border-radius:9px; font-size:20px; line-height:1; cursor:pointer; }
 .move-nav-button:disabled { opacity:.35; cursor:not-allowed; }
 .move-navigation-position { min-width:64px; text-align:center; color:#aab8c7; font:600 10px/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
-
-
-/* CommunityBots v2.3.15-test – verberg automatische frame/bevel-markeringen. */
-#board .marker-frame,
-#board marker.marker-frame,
-#board use.marker-frame,
-#board use[href*="markerFrame"],
-#board use[xlink\:href*="markerFrame"] {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    fill-opacity: 0 !important;
-    stroke: transparent !important;
-}
