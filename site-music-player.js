@@ -113,7 +113,7 @@
       document.body.replaceChildren(...bodyNodes.map(n=>n.cloneNode(true)));
       if(root){const slot=$("#siteMusicPlayerSlot");if(slot)slot.append(root);}
       if(push)history.pushState({}, "",target.href);
-      scripts.forEach(old=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));s.textContent=old.textContent;document.body.append(s);});
+      scripts.forEach(old=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.type==="module"&&old.src){const u=new URL(old.src,location.href);u.searchParams.set("spa",String(Date.now()));s.src=u.href;}else{s.textContent=old.textContent;}document.body.append(s);});
       mount();
       window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
       if(target.hash)setTimeout(()=>document.querySelector(target.hash)?.scrollIntoView(),40);else window.scrollTo(0,0);
