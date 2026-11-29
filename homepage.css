@@ -17,3 +17,12 @@
 /* Kleine leesbaarheidsverbetering voor de homepage */
 body.home-page{font-size:17px}
 .home-nav a,.home-footer a{font-size:14px}
+
+/* Herkenbare social-platformknoppen in de homepage-hero */
+.hero-actions .platform-button{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;padding:12px 19px;border:1px solid transparent;border-radius:9px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.01em;box-shadow:0 7px 22px #0002;transition:transform .2s,filter .2s,box-shadow .2s}
+.hero-actions .platform-button img{display:block;width:19px;height:19px;flex:0 0 19px}
+.hero-actions .platform-button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 26px #0003}
+.hero-actions .youtube-button{background:#e62117;border-color:#ff5148}
+.hero-actions .discord-button{background:#5865f2;border-color:#7882ff}
+.hero-actions .platform-arrow{margin-left:3px;font-size:15px;opacity:.85}
+@media(max-width:520px){.hero-actions .platform-button{flex:1 1 100%}}
