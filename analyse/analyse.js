@@ -165,7 +165,8 @@ function renderMoveList() {
             branchButton.type = "button";
             branchButton.className = "analysis-move-button";
             branchButton.textContent = moveLabel(branch.move, ply);
-            branchButton.classList.toggle("active", activeNode === branch || activePathNodes.includes(branch));
+            branchButton.dataset.nodeId = String(branch.id);
+            branchButton.classList.toggle("active", activeNode === branch);
             branchButton.addEventListener("click", () => selectVariationNode(branch));
             branchRow.append(branchButton);
             const branchList = document.createElement("ol");
@@ -182,7 +183,8 @@ function renderMoveList() {
         button.type = "button";
         button.className = "analysis-move-button";
         button.textContent = moveLabel(next.move, ply);
-        button.classList.toggle("active", activePathNodes.includes(next));
+        button.dataset.nodeId = String(next.id);
+        button.classList.toggle("active", activeNode === next);
         button.addEventListener("click", () => selectVariationNode(next));
         row.append(button);
         list.append(row);
@@ -218,8 +220,8 @@ function showPosition(ply, withSound = false) {
   document.getElementById("previousMoveBtn").disabled = currentPly === 0;
   document.getElementById("nextMoveBtn").disabled = currentPly >= positions.length - 1;
   document.getElementById("lastMoveBtn").disabled = currentPly >= positions.length - 1;
-  [...moveListElement.children].forEach((item) => {
-    item.classList.toggle("active", Number(item.dataset.ply) === currentPly);
+  moveListElement.querySelectorAll(".analysis-move-button").forEach(button => {
+    button.classList.toggle("active", Number(button.dataset.nodeId) === activeNode.id);
   });
   if (engineEnabled) requestEngineAnalysis(fen);
 }
