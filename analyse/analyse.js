@@ -160,7 +160,7 @@ async function switchPieceSet(nextSet) {
     const svgText = await response.text();
     const parsed = new DOMParser().parseFromString(svgText, "image/svg+xml");
     if (parsed.querySelector("parsererror")) throw new Error("Het SVG-bestand is ongeldig.");
-    const requiredPieces = ["white-king","white-queen","white-rook","white-bishop","white-knight","white-pawn","black-king","black-queen","black-rook","black-bishop","black-knight","black-pawn"];
+    const requiredPieces = ["wk","wq","wr","wb","wn","wp","bk","bq","br","bb","bn","bp"];
     const missing = requiredPieces.filter(id => !parsed.getElementById(id));
     if (missing.length) throw new Error("Onvolledige stukset: " + missing.join(", "));
     if (requestNumber !== pieceLoadNumber) return;
