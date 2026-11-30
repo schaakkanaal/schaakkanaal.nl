@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Review PGN-test | Schaakkanaal</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1725;--panel:#172638;--line:#30445a;--gold:#e4b85c;--muted:#a9b8c8;--text:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;padding:28px 16px;background:var(--bg);color:var(--text);font:14px/1.5 Arial,sans-serif}main{max-width:980px;margin:auto}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}h1{font-size:26px;margin:5px 0}.intro,.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:16px 0}
+textarea{width:100%;min-height:180px;background:#0d1b2a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 monospace}
+button,.file{display:inline-block;background:var(--gold);color:#182332;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:8px 8px 0 0}
+button:disabled{opacity:.5;cursor:wait}.file input{display:none}.status{margin-top:12px;color:var(--muted)}.progress{height:7px;background:#0d1b2a;border-radius:9px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#0d1b2a;padding:13px;border-radius:9px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:24px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.good{color:#7ed6a3}.bad{color:#f18a75}
+.note{font-size:12px;color:var(--muted)}@media(max-width:600px){body{padding:18px 10px}.panel{padding:13px}.summary{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<div class="eyebrow">Schaakkanaal · experimenteel</div><h1>Game Review – PGN-test</h1>
+<p class="intro">Laad één partij in. Schaakkanaal analyseert iedere zet met onze eigen Stockfish 18 Lite-engine in je browser. Dit is een technische test, nog geen definitieve Game Review.</p>
+<section class="panel"><h2>1. Partij invoeren</h2>
+<textarea id="pgn" placeholder="Plak hier een PGN-partij..."></textarea>
+<label class="file">PGN-bestand kiezen<input id="file" type="file" accept=".pgn,.txt"></label>
+<button id="analyse">Analyseer partij</button><div class="status" id="status">Wacht op een PGN.</div><div class="progress"><div class="bar" id="bar"></div></div></section>
+<section class="panel"><h2>2. Resultaat</h2><div class="summary"><div class="metric"><span>Wit – nauwkeurigheid voorlopig</span><strong id="white">—</strong></div><div class="metric"><span>Zwart – nauwkeurigheid voorlopig</span><strong id="black">—</strong></div></div><p class="note">Dit eerste prototype toont het gemiddelde van de individuele zetnauwkeurigheden. De definitieve partijscore wordt later vervangen door de volledige Lichess-aggregatie.</p></section>
+<section class="panel"><h2>3. Beoordeling per zet</h2><div class="table-wrap"><table><thead><tr><th>Zet</th><th>Speler</th><th>Eval. vóór</th><th>Eval. na</th><th>Verlies (cp)</th><th>Winstkansverlies</th><th>Nauwkeurigheid</th><th>Beoordeling</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="muted">Nog geen analyse uitgevoerd.</td></tr></tbody></table></div></section>
+<p class="note">Engineanalyse draait lokaal in je browser. Laat dit tabblad open tijdens de analyse. De eerste versie gebruikt een vaste zoekdiepte; matstellingen en speciale eindspelcorrecties worden nog apart afgehandeld.</p>
+</main><script type="module" src="./pgn-test.js"></script></body></html>
