@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091522">
+  <meta name="description" content="Analyseer schaakpartijen op Schaakkanaal.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Partij Analyse – Schaakkanaal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/chessboard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
+  <link rel="stylesheet" href="../dimitribot2.css">
+  <link rel="stylesheet" href="../site-music-player.css">
+  <link rel="stylesheet" href="analyse.css">
+</head>
+<body>
+<main class="app analysis-app">
+  <header class="topbar">
+    <div class="brand-heading">
+      <a class="home-logo-link" href="/" aria-label="Ga naar de homepage van Schaakkanaal" title="Naar Schaakkanaal">
+        <img class="home-logo" src="../schaakkanaal-logo.png" alt="Schaakkanaal">
+      </a>
+    </div>
+    <div class="topbar-title">Schaak<span>Analyse</span></div>
+    <div id="siteMusicPlayerSlot"></div>
+  </header>
+
+  <section class="workspace analysis-workspace">
+    <section class="board-panel" aria-label="Schaakbord en zetnavigatie">
+      <div id="board-wrap">
+        <div class="board-toolbar">
+          <div class="toolbar-actions">
+            <button id="flipBtn" class="icon-button flip-button" type="button" aria-label="Draai bord" title="Draai bord">↻</button>
+          </div>
+          <span class="analysis-mode-label" id="positionLabel">Startpositie</span>
+        </div>
+        <div id="board"></div>
+      </div>
+      <div class="analysis-navigation" aria-label="Zetnavigatie">
+        <button id="firstMoveBtn" class="secondary" type="button" title="Begin">|◀</button>
+        <button id="previousMoveBtn" class="secondary" type="button" title="Vorige zet">◀</button>
+        <span id="moveCounter" aria-live="polite">0 / 0</span>
+        <button id="nextMoveBtn" class="secondary" type="button" title="Volgende zet">▶</button>
+        <button id="lastMoveBtn" class="secondary" type="button" title="Laatste zet">▶|</button>
+      </div>
+    </section>
+
+    <aside class="side-panel analysis-panel">
+      <div class="analysis-heading">
+        <div class="eyebrow">SCHAAKKANAAL</div>
+        <h1>Partij Analyse</h1>
+        <p>Speel een stelling na, laad een partij of analyseer een eerder gespeelde partij.</p>
+      </div>
+
+      <section class="analysis-card" aria-label="Partij importeren">
+        <h2>Partij openen</h2>
+        <label for="pgnInput">PGN-notatie</label>
+        <textarea id="pgnInput" rows="7" placeholder='Plak hier een PGN-partij, bijvoorbeeld:&#10;1. e4 e5 2. Nf3 Nc6'></textarea>
+        <div class="analysis-actions">
+          <button id="loadPgnBtn" class="primary" type="button">Laad PGN</button>
+          <label class="secondary file-button" for="pgnFile">PGN uploaden</label>
+          <input id="pgnFile" type="file" accept=".pgn,text/plain">
+        </div>
+        <label for="fenInput">Of laad een stelling (FEN)</label>
+        <input id="fenInput" type="text" placeholder="Plak hier een FEN-stelling">
+        <button id="loadFenBtn" class="secondary full-button" type="button">Laad FEN-stelling</button>
+        <p id="analysisStatus" class="analysis-status" role="status" aria-live="polite">Klaar om een partij of stelling te openen.</p>
+      </section>
+
+      <section class="analysis-card engine-card" aria-label="Engine analyse">
+        <div class="card-heading-row">
+          <h2>Engine analyse</h2>
+          <span class="coming-label">Binnenkort</span>
+        </div>
+        <div class="engine-placeholder">
+          <span class="engine-symbol">♟</span>
+          <strong>Stockfish</strong>
+          <p>De browserengine, evaluatiebalk en zetbeoordelingen worden hier aangesloten.</p>
+        </div>
+      </section>
+
+      <section class="analysis-card moves-card" aria-label="Partijzetten">
+        <div class="card-heading-row">
+          <h2>Zetten</h2>
+          <span id="moveCountLabel">0 zetten</span>
+        </div>
+        <ol id="moveList" class="analysis-move-list"><li class="empty-moves">Nog geen zetten geladen.</li></ol>
+      </section>
+    </aside>
+  </section>
+  <footer>Schaakkanaal · Partij Analyse</footer>
+</main>
+<script src="../site-music-player.js"></script>
+<script type="module" src="analyse.js"></script>
+</body>
+</html>

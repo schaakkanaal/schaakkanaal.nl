@@ -1,0 +1,42 @@
+/* Schaakkanaal Analyse – eigen styling boven op de gedeelde Community Bots-basis */
+.analysis-app .topbar-title{font-size:19px;font-weight:800;letter-spacing:.2px;color:#26313a;white-space:nowrap}
+.analysis-app .topbar-title span{color:#bd7737;margin-left:5px}
+.analysis-workspace{grid-template-columns:minmax(0,1fr) 370px;align-items:stretch}
+.analysis-workspace .board-panel{min-width:0}
+.analysis-workspace #board-wrap{width:min(100%,min(72vh,680px));}
+.analysis-mode-label{font-size:11px;color:#7b8178;font-weight:700}
+.analysis-navigation{display:flex;justify-content:center;align-items:center;gap:9px;margin:20px auto 0}
+.analysis-navigation button{min-width:42px;padding:10px 12px}
+#moveCounter{min-width:70px;text-align:center;font-size:12px;font-weight:700;color:#555d56;font-variant-numeric:tabular-nums}
+.analysis-panel{display:flex;flex-direction:column;gap:15px}
+.analysis-heading h1{font-size:23px;margin:5px 0 7px;letter-spacing:-.5px}
+.analysis-heading p{margin:0;color:#747a73;font-size:12px;line-height:1.6}
+.analysis-card{padding:15px;border:1px solid #e9e9e4;border-radius:12px;background:#fbfbf9}
+.analysis-card h2{font-size:14px;margin:0 0 12px}
+.analysis-card label{display:block;font-size:11px;font-weight:700;color:#596057;margin:10px 0 6px}
+.analysis-card textarea,.analysis-card input[type=text]{width:100%;border:1px solid #dedfd8;border-radius:8px;padding:10px;background:#fff;color:#252821;font:12px/1.5 Arial;resize:vertical}
+.analysis-card textarea:focus,.analysis-card input[type=text]:focus{outline:2px solid #c47a3644;border-color:#c47a36}
+.analysis-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.analysis-actions button,.file-button{font-size:11px;padding:10px 12px}
+.file-button{display:inline-flex;align-items:center;cursor:pointer}
+#pgnFile{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.full-button{width:100%;margin-top:8px}
+.analysis-status{margin:10px 0 0;font-size:11px;color:#737970;line-height:1.5}
+.analysis-status.error{color:#a53d32}
+.card-heading-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-heading-row h2{margin:0}
+.card-heading-row>span{font-size:10px;color:#7c8179}
+.coming-label{padding:4px 7px;border-radius:20px;background:#f0eee8;color:#92704b!important;font-weight:700}
+.engine-placeholder{display:grid;grid-template-columns:30px 1fr;column-gap:9px;align-items:center;padding:13px 0 2px}
+.engine-symbol{grid-row:span 2;font-size:25px;color:#bd873f}
+.engine-placeholder strong{font-size:12px}
+.engine-placeholder p{grid-column:2;margin:2px 0 0;font-size:11px;line-height:1.5;color:#777d75}
+.analysis-move-list{max-height:245px;overflow:auto;margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.analysis-move-list li{font-size:11px;color:#42483f;padding:6px 7px;border-radius:6px;cursor:pointer}
+.analysis-move-list li:hover{background:#f0eee8}
+.analysis-move-list li.active{background:#f4e6d4;color:#8d5726;font-weight:700}
+.analysis-move-list .empty-moves{grid-column:1/-1;color:#858a82;cursor:default}
+.analysis-app footer{margin-top:20px}
+@media(max-width:1000px){.analysis-workspace{grid-template-columns:minmax(0,1fr) 320px}}
+@media(max-width:760px){.analysis-workspace{grid-template-columns:1fr}.analysis-workspace .side-panel{order:2}.analysis-workspace .board-panel{order:1}.analysis-panel{gap:12px}}
+@media(max-width:520px){.analysis-heading h1{font-size:20px}.analysis-card{padding:12px}.analysis-navigation{gap:5px}.analysis-navigation button{min-width:36px;padding:9px 8px}}
