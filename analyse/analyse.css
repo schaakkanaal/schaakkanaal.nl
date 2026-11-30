@@ -40,3 +40,40 @@
 @media(max-width:1000px){.analysis-workspace{grid-template-columns:minmax(0,1fr) 320px}}
 @media(max-width:760px){.analysis-workspace{grid-template-columns:1fr}.analysis-workspace .side-panel{order:2}.analysis-workspace .board-panel{order:1}.analysis-panel{gap:12px}}
 @media(max-width:520px){.analysis-heading h1{font-size:20px}.analysis-card{padding:12px}.analysis-navigation{gap:5px}.analysis-navigation button{min-width:36px;padding:9px 8px}}
+
+
+/* Analyse – visuele aansluiting op Community Bots 2.0 */
+.analysis-app .topbar-title{color:#f3f5f7!important;font-size:20px;font-weight:800;letter-spacing:-.25px}
+.analysis-app .topbar-title span{color:#e0a33f!important;margin-left:4px}
+.analysis-app .side-panel{
+  background:linear-gradient(145deg,rgba(23,38,55,.94),rgba(9,18,29,.97))!important;
+  border:1px solid rgba(161,185,209,.2)!important;border-radius:20px!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.055)!important;
+  color:#edf2f6;padding:24px 22px!important;
+}
+.analysis-heading h1{color:#f3f5f7}
+.analysis-heading p{color:#aabaca}
+.analysis-heading .eyebrow{color:#e0b15f;letter-spacing:2px;font-weight:800;font-size:9px}
+.analysis-card{background:linear-gradient(150deg,rgba(37,54,73,.72),rgba(14,25,38,.9));border:1px solid rgba(161,185,209,.14);border-radius:12px;color:#edf2f6}
+.analysis-card h2{color:#e9eef3}
+.analysis-card label{color:#b8c6d2}
+.analysis-status,.engine-placeholder p,.card-heading-row>span{color:#aabaca}
+.analysis-card textarea,.analysis-card input[type=text]{background:#fdfdfb;color:#252821}
+.coming-label{background:rgba(224,177,95,.14);color:#e0b15f!important}
+.analysis-move-list li{color:#d5dee7}
+.analysis-move-list li:hover{background:rgba(255,255,255,.08)}
+.analysis-move-list li.active{background:rgba(224,177,95,.18);color:#ffd27a}
+.analysis-move-list .empty-moves{color:#aabaca}
+.analysis-mode-label{color:#aabaca}
+.analysis-navigation #moveCounter{color:#aabaca}
+.analysis-app .board-toolbar{position:relative}
+.analysis-app .toolbar-actions{position:relative}
+.analysis-app .icon-button{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:9px;background:linear-gradient(145deg,#203349,#111d2b);color:#e4eaf0;border:1px solid rgba(170,193,215,.22);border-radius:10px;box-shadow:0 5px 14px #0004}
+.analysis-app .icon-button:hover{border-color:rgba(217,166,78,.7);background:linear-gradient(145deg,#2a4057,#172638)}
+.analysis-app .icon-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.analysis-app .settings-popover{position:absolute;z-index:20;top:calc(100% + 8px);left:0;width:230px;padding:15px;background:linear-gradient(145deg,#172b3e,#0b1724);border:1px solid rgba(170,193,215,.25);border-radius:13px;box-shadow:0 14px 35px #0009;color:#edf2f6}
+.analysis-app .settings-popover[hidden]{display:none}
+.analysis-app .settings-popover .eyebrow{color:#e0b15f;font-size:9px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
+.analysis-app .settings-popover label{display:block;color:#b8c6d2;font-size:11px;font-weight:700;margin:10px 0 5px}
+.analysis-app .settings-popover select{width:100%;padding:9px 10px;border:1px solid rgba(170,193,215,.22);border-radius:8px;background:#203349;color:#edf2f6;font:12px Arial}
+@media(max-width:520px){.analysis-app .settings-popover{left:0;right:auto}}
