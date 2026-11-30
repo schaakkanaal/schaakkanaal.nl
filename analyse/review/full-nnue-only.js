@@ -35,12 +35,12 @@ function boot(){
   worker.postMessage("uci");
  });
 }
-function evaluate(fen,depth){
+function evaluate(fen,searchCommand){
  return new Promise((resolve,reject)=>{
   if(!worker||!ready)return reject(new Error("Stockfish is niet gereed."));
   active={resolve,reject,score:0,depth:0,engineTime:0,nodes:0,nps:0};
   worker.postMessage("position fen "+fen);
-  worker.postMessage("go depth "+depth);
+  worker.postMessage(searchCommand);
  });
 }
 function render(rows,accuracy){
@@ -60,7 +60,7 @@ function makeReport(rows,accuracy,depth,startup,analysis){
 }
 async function run(){
  const pgn=$("pgn").value.trim();if(!pgn){status("Plak eerst een PGN.");return}
- const depth=Number($("depth").value);let history;
+ const setting=$("depth").value;\n const searchCommand=setting==="nodes"?"go nodes 1000000":"go depth "+Number(setting);\n const settingLabel=setting==="nodes"?"1.000.000 nodes per stelling":"diepte "+setting;\n let history;
  try{const game=new Chess();game.loadPgn(pgn);history=game.history({verbose:true});if(!history.length)throw new Error("De PGN bevat geen zetten.")}
  catch(e){status("PGN niet gelezen: "+e.message);return}
  $("start").disabled=true;$("copy").disabled=true;$("bar").style.width="0%";
@@ -71,14 +71,14 @@ async function run(){
   await boot();startup=performance.now()-bootStart;$("startup").textContent=timeFmt(startup);
   const replay=new Chess(),rows=[],whiteCps=[];
   status("Analyseert de beginstelling…");
-  const initial=await evaluate(replay.fen(),depth);
+  const initial=await evaluate(replay.fen(),searchCommand);
   let whiteCp=replay.turn()==="w"?initial.score:-initial.score;
   whiteCps.push(whiteCp);
   const analysisStart=performance.now();
   for(let i=0;i<history.length;i++){
    const move=history[i];replay.move(move);
-   status("Full NNUE analyseert zet "+(i+1)+" van "+history.length+" · diepte "+depth);
-   const started=performance.now(),result=await evaluate(replay.fen(),depth),elapsed=performance.now()-started;
+   status("Full NNUE analyseert zet "+(i+1)+" van "+history.length+" · "+settingLabel);
+   const started=performance.now(),result=await evaluate(replay.fen(),searchCommand),elapsed=performance.now()-started;
    const afterWhiteCp=replay.turn()==="w"?result.score:-result.score;
    const beforePlayerCp=move.color==="w"?whiteCp:-whiteCp;
    const afterPlayerCp=move.color==="w"?afterWhiteCp:-afterWhiteCp;
@@ -91,7 +91,7 @@ async function run(){
   const analysis=performance.now()-analysisStart;
   const accuracy=calculateGameAccuracy({whiteCentipawnsAfterMoves:whiteCps.slice(1),startColor:history[0].color});
   $("analysis").textContent=timeFmt(analysis);$("average").textContent=timeFmt(analysis/(history.length+1));
-  render(rows,accuracy);lastReport=makeReport(rows,accuracy,depth,startup,analysis);$("copy").disabled=false;
+  render(rows,accuracy);lastReport=makeReport(rows,accuracy,settingLabel,startup,analysis);$("copy").disabled=false;
   status("Klaar: "+history.length+" zetten plus de beginstelling geanalyseerd. Alle berekeningen gebeurden lokaal op jouw computer.");
  }catch(e){console.error(e);status("Test mislukt: "+e.message)}
  finally{stop();$("start").disabled=false}
