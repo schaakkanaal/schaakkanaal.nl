@@ -1,7 +1,7 @@
-// Dedicated Stockfish 18 Full NNUE worker — proof of concept v0.3.2.
+// Dedicated Stockfish 18 Full NNUE worker — proof of concept v0.3.3.
 // The existing Lite engine and its worker are not touched.
 
-const FULL_NNUE_WORKER_VERSION = "0.3.2";
+const FULL_NNUE_WORKER_VERSION = "0.3.3";
 const FULL_NNUE_WASM_URL = "https://api.schaakkanaal.nl/stockfish-full/stockfish-18-single.wasm";
 
 console.log("[Full NNUE worker] LOADED v" + FULL_NNUE_WORKER_VERSION);
