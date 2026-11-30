@@ -16,6 +16,14 @@ const moveCountLabelElement = document.getElementById("moveCountLabel");
 
 const TRANSFER_KEY = "schaakkanaal-analysis-pgn";
 const assetsUrl = "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/";
+const SOUND_SETTING_KEY = "schaakkanaal-sound-enabled";
+let soundEnabled = localStorage.getItem(SOUND_SETTING_KEY) !== "false";
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.checked = soundEnabled;
+soundToggle.addEventListener("change", () => {
+  soundEnabled = soundToggle.checked;
+  localStorage.setItem(SOUND_SETTING_KEY, String(soundEnabled));
+});
 
 // Dezelfde zetgeluiden als op Community Bots.
 const moveSound = new Audio(new URL("../move.mp3", import.meta.url).href);
@@ -25,6 +33,7 @@ const castleSound = new Audio(new URL("../castle.mp3", import.meta.url).href);
 for (const sound of [moveSound, captureSound, checkSound, castleSound]) sound.preload = "auto";
 
 function playSound(audio) {
+  if (!soundEnabled) return;
   try {
     audio.currentTime = 0;
     const playback = audio.play();
@@ -125,15 +134,21 @@ function renderMoveList() {
       const black = moves[i + 1];
       row.textContent = `${Math.floor(i / 2) + 1}. ${white.san}${black ? "   " + black.san : ""}`;
       row.dataset.ply = String(i + (black ? 2 : 1));
-      row.addEventListener("click", () => showPosition(Number(row.dataset.ply)));
+      row.addEventListener("click", () => showPosition(Number(row.dataset.ply), true));
       moveListElement.append(row);
     }
   }
   moveCountLabelElement.textContent = `${moves.length} ${moves.length === 1 ? "zet" : "zetten"}`;
 }
 
-function showPosition(ply) {
+function showPosition(ply, withSound = false) {
+  const previousPly = currentPly;
   currentPly = Math.max(0, Math.min(ply, positions.length - 1));
+  if (withSound && currentPly !== previousPly) {
+    const soundPly = Math.max(currentPly, previousPly);
+    const traversedMove = moves[soundPly - 1];
+    if (traversedMove) playMoveSound(traversedMove, new Chess(positions[soundPly]));
+  }
   const fen = positions[currentPly];
   chess = new Chess(fen);
   board.setPosition(fen, true);
@@ -263,10 +278,10 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
   }
 });
 
-document.getElementById("firstMoveBtn").addEventListener("click", () => showPosition(0));
-document.getElementById("previousMoveBtn").addEventListener("click", () => showPosition(currentPly - 1));
-document.getElementById("nextMoveBtn").addEventListener("click", () => showPosition(currentPly + 1));
-document.getElementById("lastMoveBtn").addEventListener("click", () => showPosition(positions.length - 1));
+document.getElementById("firstMoveBtn").addEventListener("click", () => showPosition(0, true));
+document.getElementById("previousMoveBtn").addEventListener("click", () => showPosition(currentPly - 1, true));
+document.getElementById("nextMoveBtn").addEventListener("click", () => showPosition(currentPly + 1, true));
+document.getElementById("lastMoveBtn").addEventListener("click", () => showPosition(positions.length - 1, true));
 let pieceLoadNumber = 0;
 async function switchPieceSet(nextSet) {
   if (!allowedPieceSets.has(nextSet)) return;
