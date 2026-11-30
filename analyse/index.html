@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.6">
+  <link rel="stylesheet" href="analyse.css?v=0.2.7">
 </head>
 <body>
 <main class="app analysis-app">
@@ -28,12 +28,12 @@
   <section class="workspace analysis-workspace">
     <section class="board-panel" aria-label="Schaakbord en zetnavigatie">
       <div class="board-stage">
-        <div class="evaluation-labels" id="evaluationBarLabels" aria-label="Evaluatie voor zwart en wit">
-          <span class="evaluation-bar-label evaluation-bar-black" id="evaluationBarBlack">−0.00</span>
-          <span class="evaluation-bar-label evaluation-bar-white-label" id="evaluationBarWhiteLabel">+0.00</span>
-        </div>
         <div class="evaluation-bar" id="evaluationBar" role="img" aria-label="Stellingsevaluatie: gelijkspel">
           <div class="evaluation-bar-white" id="evaluationBarWhite"></div>
+          <div class="evaluation-labels" id="evaluationBarLabels" aria-label="Evaluatie voor zwart en wit">
+            <span class="evaluation-bar-label evaluation-bar-black" id="evaluationBarBlack">−0.00</span>
+            <span class="evaluation-bar-label evaluation-bar-white-label" id="evaluationBarWhiteLabel">+0.00</span>
+          </div>
         </div>
         <div id="board-wrap">
           <div id="board"></div>
@@ -125,9 +125,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.6-test</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.7-test</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.6"></script>
+<script type="module" src="analyse.js?v=0.2.7"></script>
 </body>
 </html>
