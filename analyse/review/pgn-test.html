@@ -19,12 +19,12 @@ button:disabled{opacity:.45;cursor:wait}.file input{display:none}.status{margin-
 @media(max-width:650px){body{padding:10px 7px}.panel{padding:9px;margin:8px 0}table{font-size:10px}th,td{padding:4px 3px}.tag{margin:0 2px}.move{min-width:30px}.pct{font-size:9px}}
 @media print{body{background:#fff;color:#111;padding:0}.panel{background:#fff;border-color:#ccc}.metric{background:#f4f4f4}.count{border-color:#ccc}.count b,.move{color:#111}.note,.intro,.muted,.status{color:#444}}
 </style></head><body><main>
-<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">v0.2.11-test</span></div><h1>Game Review – PGN-test</h1>
+<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">v0.2.12-test</span></div><h1>Game Review – PGN-test</h1>
 <p class="intro">Laad één partij in. Stockfish 18 Lite analyseert iedere zet lokaal in je browser. Dit is een technische test, nog geen definitieve Game Review.</p>
 <section class="panel"><h2>1. Partij invoeren</h2>
 <textarea id="pgn" placeholder="Plak hier een PGN-partij..."></textarea>
 <label class="file">PGN-bestand kiezen<input id="file" type="file" accept=".pgn,.txt"></label>
-<div class="engine-settings"><label for="depth">Stockfish-zoekdiepte:</label><select id="depth"><option value="12" selected>12 · Snel</option><option value="16">16 · Grondiger</option><option value="18">18 · Uitgebreid</option></select><button id="analyse">Analyseer partij</button></div>
+<div class="engine-settings"><label for="depth">Stockfish-zoekdiepte:</label><select id="depth"><option value="12" selected>12 · Snel</option><option value="16">16 · Grondiger</option><option value="18">18 · Uitgebreid</option><option value="24">24 · Zeer diep (test)</option><option value="26">26 · Extreem diep (test)</option></select><button id="analyse">Analyseer partij</button></div>
 <p class="engine-help">Een hogere zoekdiepte kan de analyse verbeteren, maar kost meer tijd en rekenkracht op je eigen computer. De VPS voert het rekenwerk niet uit.</p>
 <div class="status" id="status">Wacht op een PGN.</div><div class="progress"><div class="bar" id="bar"></div></div></section>
 <section class="panel" id="report" hidden><div class="actions"><h2>2. Resultaat per partij</h2><button id="copy" disabled>Kopieer volledig testrapport</button></div>
@@ -33,4 +33,4 @@ button:disabled{opacity:.45;cursor:wait}.file input{display:none}.status{margin-
 </section>
 <section class="panel" id="moves"><h2>3. Beoordeling per zet · wit en zwart naast elkaar</h2><div class="table-wrap"><table><thead><tr><th style="width:38px">Zet</th><th>Wit</th><th>Zwart</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="muted">Na de analyse verschijnen hier alle zetten compact naast elkaar.</td></tr></tbody></table></div></section>
 <p class="note">Engineanalyse draait lokaal in je browser. Zoekdiepte is instelbaar. Matstellingen en speciale eindspelcorrecties zijn nog niet volledig afgehandeld.</p>
-</main><script type="module" src="./pgn-test.js?v=6"></script></body></html>
+</main><script type="module" src="./pgn-test.js?v=7"></script></body></html>
