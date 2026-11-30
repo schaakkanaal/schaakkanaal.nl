@@ -99,7 +99,7 @@
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
   // Staged persistent navigation: Home and Music only (v0.1.0-test).
   // Complex pages retain native navigation until their own scripts are lifecycle-safe.
-  const SHELL_VERSION = "v0.1.0-test";
+  const SHELL_VERSION = "v0.1.1-test";
   const SHELL_PATHS = new Set(["/index.html", "/muziek.html", "/"]);
   let navigationBusy = false;
 
@@ -123,6 +123,8 @@
       if (!response.ok) throw new Error("Pagina kon niet worden geladen");
       const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
       absolutizePageAssets(parsed, target.href);
+      // Laat de actieve pagina haar tijdelijke listeners opruimen voordat de DOM wordt vervangen.
+      window.dispatchEvent(new Event("schaak:pagehide"));
       const persistentRoot = $("#schaakGlobalPlayer");
       if (persistentRoot && persistentRoot.parentElement) persistentRoot.parentElement.removeChild(persistentRoot);
       document.title = parsed.title || document.title;
