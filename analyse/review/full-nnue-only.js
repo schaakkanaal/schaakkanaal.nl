@@ -60,7 +60,10 @@ function makeReport(rows,accuracy,depth,startup,analysis){
 }
 async function run(){
  const pgn=$("pgn").value.trim();if(!pgn){status("Plak eerst een PGN.");return}
- const setting=$("depth").value;\n const searchCommand=setting==="nodes"?"go nodes 1000000":"go depth "+Number(setting);\n const settingLabel=setting==="nodes"?"1.000.000 nodes per stelling":"diepte "+setting;\n let history;
+ const setting=$("depth").value;
+ const searchCommand=setting==="nodes"?"go nodes 1000000":"go depth "+Number(setting);
+ const settingLabel=setting==="nodes"?"1.000.000 nodes per stelling":"diepte "+setting;
+ let history;
  try{const game=new Chess();game.loadPgn(pgn);history=game.history({verbose:true});if(!history.length)throw new Error("De PGN bevat geen zetten.")}
  catch(e){status("PGN niet gelezen: "+e.message);return}
  $("start").disabled=true;$("copy").disabled=true;$("bar").style.width="0%";
