@@ -49,8 +49,8 @@ function render(rows,accuracy){
  $("white").textContent=accuracy.byColor.w===null?"—":accuracy.byColor.w.toFixed(1)+"%";
  $("black").textContent=accuracy.byColor.b===null?"—":accuracy.byColor.b.toFixed(1)+"%";
 }
-function makeReport(rows,accuracy,depth,startup,analysis){
- const lines=["Schaakkanaal – Stockfish 18 Full NNUE (alleen Full)","Zoekdiepte: "+depth,
+function makeReport(rows,accuracy,settingLabel,startup,analysis){
+ const lines=["Schaakkanaal – Stockfish 18 Full NNUE (alleen Full)","Zoekinstelling: "+settingLabel,
  "Engine laden + starten: "+timeFmt(startup),"Partijanalyse: "+timeFmt(analysis),
  "Wit partijnauwkeurigheid: "+(accuracy.byColor.w===null?"—":accuracy.byColor.w.toFixed(1)+"%"),
  "Zwart partijnauwkeurigheid: "+(accuracy.byColor.b===null?"—":accuracy.byColor.b.toFixed(1)+"%"),
