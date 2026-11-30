@@ -19,9 +19,14 @@ let positions = [chess.fen()];
 let moves = [];
 let currentPly = 0;
 let orientation = COLOR.white;
-let theme = "classic-wood";
-let pieces = "cburnett";
+const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night"]);
+const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon"]);
+const incomingStyle = new URLSearchParams(window.location.search);
+let theme = allowedThemes.has(incomingStyle.get("theme")) ? incomingStyle.get("theme") : "classic-wood";
+let pieces = allowedPieceSets.has(incomingStyle.get("pieces")) ? incomingStyle.get("pieces") : "cburnett";
 let coordinateMode = "outside";
+document.getElementById("theme").value = theme;
+document.getElementById("pieceSet").value = pieces;
 
 function setStatus(message, isError = false) {
   statusElement.textContent = message;
@@ -143,6 +148,34 @@ document.getElementById("firstMoveBtn").addEventListener("click", () => showPosi
 document.getElementById("previousMoveBtn").addEventListener("click", () => showPosition(currentPly - 1));
 document.getElementById("nextMoveBtn").addEventListener("click", () => showPosition(currentPly + 1));
 document.getElementById("lastMoveBtn").addEventListener("click", () => showPosition(positions.length - 1));
+let pieceLoadNumber = 0;
+async function switchPieceSet(nextSet) {
+  if (!allowedPieceSets.has(nextSet)) return;
+  const requestNumber = ++pieceLoadNumber;
+  const spriteUrl = new URL(`../pieces/${nextSet}.svg`, document.baseURI).href;
+  setStatus(`${nextSet} wordt geladen…`);
+  try {
+    const response = await fetch(spriteUrl, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const svgText = await response.text();
+    const parsed = new DOMParser().parseFromString(svgText, "image/svg+xml");
+    if (parsed.querySelector("parsererror")) throw new Error("Het SVG-bestand is ongeldig.");
+    const requiredPieces = ["wk","wq","wr","wb","wn","wp","bk","bq","br","bb","bn","bp"];
+    const missing = requiredPieces.filter(id => !parsed.getElementById(id));
+    if (missing.length) throw new Error("Onvolledige stukset: " + missing.join(", "));
+    if (requestNumber !== pieceLoadNumber) return;
+    pieces = nextSet;
+    buildBoard();
+    showPosition(currentPly);
+    setStatus(`Stukken gewijzigd naar ${nextSet}.`);
+  } catch (error) {
+    if (requestNumber !== pieceLoadNumber) return;
+    document.getElementById("pieceSet").value = pieces;
+    setStatus(`Wisselen mislukt: ${error.message}`, true);
+    console.error("SchaakAnalyse stukset:", error);
+  }
+}
+
 function applyTheme() {
   const wrap = document.getElementById("board-wrap");
   wrap.classList.remove("theme-classic-wood","theme-tournament","theme-anthracite","theme-ocean","theme-lavender","theme-minimalist","theme-mahogany","theme-night");
@@ -168,9 +201,7 @@ document.getElementById("theme").addEventListener("change", event => {
   applyTheme();
 });
 document.getElementById("pieceSet").addEventListener("change", event => {
-  pieces = event.target.value;
-  buildBoard();
-  showPosition(currentPly);
+  switchPieceSet(event.target.value);
 });
 document.getElementById("coordinateMode").addEventListener("change", event => {
   coordinateMode = event.target.value;
