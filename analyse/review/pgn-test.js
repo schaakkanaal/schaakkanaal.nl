@@ -17,8 +17,8 @@ function boot(){
    const line=String(e.data||"").trim();
    if(line==="uciok"){worker.postMessage("setoption name Threads value 1");worker.postMessage("setoption name Hash value 64");worker.postMessage("setoption name MultiPV value 1");worker.postMessage("isready")}
    else if(line==="readyok"){clearTimeout(timer);ready=true;resolve()}
-   else if(active&&line.startsWith("info ")&&/\\bscore cp (-?\\d+)/.test(line)){active.score=Number(line.match(/\\bscore cp (-?\\d+)/)[1])}
-   else if(active&&line.startsWith("info ")&&/\\bscore mate (-?\\d+)/.test(line)){active.score=Number(line.match(/\\bscore mate (-?\\d+)/)[1])>0?10000:-10000}
+   else if(active&&line.startsWith("info ")&&/\bscore cp (-?\\d+)/.test(line)){active.score=Number(line.match(/\bscore cp (-?\\d+)/)[1])}
+   else if(active&&line.startsWith("info ")&&/\bscore mate (-?\\d+)/.test(line)){active.score=Number(line.match(/\bscore mate (-?\\d+)/)[1])>0?10000:-10000}
    else if(active&&line.startsWith("bestmove ")){const done=active;active=null;done.resolve(done.score??0)}
   };
   worker.postMessage("uci");
@@ -57,7 +57,7 @@ function reportText(results){
  const lines=["Schaakkanaal Game Review – experimenteel","Zet | Kleur | Evaluatie vóór | Evaluatie na | Verlies cp | Winstkansverlies pp | Nauwkeurigheid | Beoordeling"];
  for(const r of results)lines.push([r.fullMove+(r.color==="w"?".":"..."),r.color==="w"?"Wit":"Zwart",fmt(r.beforeCp),fmt(r.afterCp),Math.round(r.cpLoss),r.review.winChanceLoss.toFixed(2),r.review.accuracy.toFixed(1)+"%",labels[r.review.classification]].join(" | "));
  for(const c of ["w","b"]){const a=results.filter(r=>r.color===c);const avg=a.reduce((s,r)=>s+r.review.accuracy,0)/Math.max(1,a.length);lines.push((c==="w"?"Wit":"Zwart")+" gemiddelde nauwkeurigheid: "+avg.toFixed(1)+"%");}
- return lines.join("\\n");
+ return lines.join("\n");
 }
 async function copyReport(){
  const text=reportText(lastResults);
@@ -84,7 +84,7 @@ async function run(){
    const {beforeCentipawns,afterCentipawns}=scoresFromSideToMove(beforeRaw,afterRaw);
    const cpLoss=Math.max(0,beforeCentipawns-afterCentipawns);
    const review=reviewMove({beforeCentipawns,afterCentipawns,centipawnLoss:cpLoss});
-   results.push({move:move.san,color:move.color,fullMove:move.moveNumber,review,cpLoss,beforeCp:beforeCentipawns,afterCp:afterCentipawns});
+   results.push({move:move.san,color:move.color,fullMove:Math.floor(i/2)+1,review,cpLoss,beforeCp:beforeCentipawns,afterCp:afterCentipawns});
    $("bar").style.width=((i+1)/history.length*100)+"%";
   }
   lastResults=results;render(results);
