@@ -709,6 +709,10 @@ footer{color:#8398aa;padding:20px 20px 10px}
 <script src="site-music-player.js?v=0.2.0-test"></script>
 <script>
 (() => {
+window.__schaakMusicPageCleanup?.();
+const musicPageController = new AbortController();
+window.__schaakMusicPageCleanup = () => musicPageController.abort();
+window.addEventListener("schaak:pagehide", window.__schaakMusicPageCleanup, {once:true});
 const API = "https://api.schaakkanaal.nl/api";
 
 let voting = false;
@@ -1395,10 +1399,10 @@ function connectMusicEqualizer(){
     visualizer.classList.toggle("is-playing",!audio.paused&&!audio.ended);
     updatePlayingSongHighlight();
   };
-  audio.addEventListener("play",sync);
-  audio.addEventListener("pause",sync);
-  audio.addEventListener("ended",sync);
-  audio.addEventListener("loadedmetadata",updatePlayingSongHighlight);
+  audio.addEventListener("play",sync,{signal:musicPageController.signal});
+  audio.addEventListener("pause",sync,{signal:musicPageController.signal});
+  audio.addEventListener("ended",sync,{signal:musicPageController.signal});
+  audio.addEventListener("loadedmetadata",updatePlayingSongHighlight,{signal:musicPageController.signal});
   sync();
 }
 connectMusicEqualizer();
