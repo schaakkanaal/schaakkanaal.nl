@@ -243,3 +243,22 @@
     min-height: 0 !important;
   }
 }
+
+
+/* Compacte engine-schakelaar en drie MultiPV-varianten */
+.engine-heading-tools{display:flex;align-items:center;gap:12px}
+.engine-switch{display:inline-flex;align-items:center;cursor:pointer;flex:0 0 auto}
+.engine-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.engine-switch-track{width:42px;height:24px;padding:3px;border-radius:20px;background:#34465a;border:1px solid rgba(221,190,135,.28);display:block;transition:background .2s,border-color .2s;box-sizing:border-box}
+.engine-switch-thumb{display:block;width:16px;height:16px;border-radius:50%;background:#d7e0e8;box-shadow:0 1px 4px #0006;transition:transform .2s,background .2s}
+.engine-switch input:checked+.engine-switch-track{background:#b88743;border-color:#e5bd75}
+.engine-switch input:checked+.engine-switch-track .engine-switch-thumb{transform:translateX(18px);background:#fff4d8}
+.engine-switch input:focus-visible+.engine-switch-track{outline:2px solid #f2d18c;outline-offset:3px}
+.engine-depth-row{display:flex;justify-content:space-between;align-items:center;color:#aabaca;font-size:10px;margin:6px 0 9px}
+.engine-depth-row strong{color:#f2d18c;font-variant-numeric:tabular-nums}
+.engine-variations{display:flex;flex-direction:column;gap:7px}
+.engine-variation{display:grid;grid-template-columns:22px 48px minmax(0,1fr);align-items:start;gap:8px;padding:8px 9px;border:1px solid rgba(161,185,209,.14);border-radius:8px;background:rgba(4,13,22,.24);min-width:0}
+.engine-variation-number{width:20px;height:20px;border-radius:6px;background:rgba(229,189,117,.14);color:#e5bd75;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.engine-variation strong{color:#f2d18c;font-size:11px;font-variant-numeric:tabular-nums;padding-top:3px}
+.engine-variation p{font-size:10px;line-height:1.45;color:#e0e7ed;margin:2px 0 0;overflow-wrap:anywhere;min-width:0}
+.engine-note{margin-top:10px}
