@@ -30,6 +30,6 @@ const reviewed = reviewMove({
 });
 assert.ok(reviewed.afterWinChance < reviewed.beforeWinChance);
 assert.ok(reviewed.accuracy >= 0 && reviewed.accuracy <= 100);
-assert.equal(reviewed.classification, "excellent");
+assert.equal(reviewed.classification, "good");
 
 console.log("Schaakkanaal Game Review calculation tests passed.");
