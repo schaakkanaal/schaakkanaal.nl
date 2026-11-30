@@ -20,7 +20,7 @@ function makeWorker(){
   else if(line==="readyok"){ready=true;status("Full NNUE is geladen en klaar voor analyse.");$("engineState").textContent="Engine: gereed · 1 thread · 128 MB hash"}
   else if(line.startsWith("info string")||line.startsWith("info WillOutput")){status(line)}
   else if(active&&line.startsWith("info ")){
-   const d=line.match(/\\bdepth (\\d+)/),cp=line.match(/\\bscore cp (-?\\d+)/),mate=line.match(/\\bscore mate (-?\\d+)/),time=line.match(/\\btime (\\d+)/),nodes=line.match(/\\bnodes (\\d+)/),nps=line.match(/\\bnps (\\d+)/);
+   const d=line.match(/\bdepth (\\d+)/),cp=line.match(/\bscore cp (-?\\d+)/),mate=line.match(/\bscore mate (-?\\d+)/),time=line.match(/\btime (\\d+)/),nodes=line.match(/\bnodes (\\d+)/),nps=line.match(/\bnps (\\d+)/);
    if(cp||mate)active.score=mate?(Number(mate[1])>0?10000:-10000):Number(cp[1]);
    if(d)active.depth=Number(d[1]);if(time)active.time=Number(time[1]);if(nodes)active.nodes=Number(nodes[1]);if(nps)active.nps=Number(nps[1]);
   }else if(active&&line.startsWith("bestmove ")){const done=active;active=null;done.resolve(done)}
