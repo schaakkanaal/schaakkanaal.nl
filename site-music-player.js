@@ -139,19 +139,14 @@
       if(target.hash)setTimeout(()=>document.querySelector(target.hash)?.scrollIntoView(),40);else window.scrollTo(0,0);
     }).catch(e=>{console.warn("Navigatie via speler mislukt",e);location.href=target.href;});
   }
+  // Tijdelijk native browsernavigatie gebruiken. Zo wordt iedere pagina volledig
+  // geladen met zijn eigen stylesheets; de SPA-wissel is uitgeschakeld tot die veilig
+  // opnieuw kan worden opgebouwd. De playlist blijft bewaard via localStorage.
   document.addEventListener("click",e=>{
     const player=$("#schaakGlobalPlayer");
     if(state.expanded&&player&&!player.contains(e.target)){state.expanded=false;render();}
-    const action=e.target.closest("#schaakGlobalPlayer [data-act]");
-    if(action){e.preventDefault();switch(action.dataset.act){case"toggle":if(audio.paused){if(!audio.src&&state.currentId)playId(state.currentId);else if(audio.src)audio.play().catch(e=>console.warn("Afspelen mislukt",e));else if(state.queue.length)playId(state.queue[0]);}else audio.pause();break;case"previous":previous();break;case"next":next();break;case"expand":state.expanded=!state.expanded;render();break;case"close":state.expanded=false;render();break;case"shuffle":state.shuffle=!state.shuffle;persist();break;case"repeat":state.repeat=!state.repeat;persist();break;}return;}
-    const link=e.target.closest("a[href]");
-    if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target||link.hasAttribute("download"))return;
-    const u=new URL(link.href,location.href);
-    if(u.origin!==location.origin||u.protocol!=="http:"&&u.protocol!=="https:"||u.pathname===location.pathname&&u.hash)return;
-    e.preventDefault();navigate(u.href,true);
   });
   document.addEventListener("input",e=>{if(e.target.matches("#schaakGlobalPlayer .sgp-seek")&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;});
-  window.addEventListener("popstate",()=>navigate(location.href,false));
   audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);}});
   audio.addEventListener("ended",next);
   restore();
