@@ -19,6 +19,10 @@ let positions = [chess.fen()];
 let moves = [];
 let currentPly = 0;
 let orientation = COLOR.white;
+let engineWorker = null;
+let engineReady = false;
+let engineEnabled = false;
+let latestEngineFen = null;
 const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night"]);
 const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon"]);
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
@@ -99,6 +103,7 @@ function showPosition(ply) {
   [...moveListElement.children].forEach((item) => {
     item.classList.toggle("active", Number(item.dataset.ply) === currentPly);
   });
+  if (engineEnabled) requestEngineAnalysis(fen);
 }
 
 function loadPgn(pgn, source = "PGN") {
@@ -216,6 +221,99 @@ document.getElementById("flipBtn").addEventListener("click", () => {
   orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
   board.setOrientation(orientation);
 });
+
+
+// Stockfish 18 Lite Single draait volledig lokaal in de browser van de bezoeker.
+const engineStartBtn = document.getElementById("engineStartBtn");
+const engineStopBtn = document.getElementById("engineStopBtn");
+const engineState = document.getElementById("engineState");
+const engineScore = document.getElementById("engineScore");
+const engineDepth = document.getElementById("engineDepth");
+const engineBestMove = document.getElementById("engineBestMove");
+
+function setEngineState(message, error = false) {
+  engineState.textContent = message;
+  engineState.classList.toggle("error", error);
+}
+
+function formatEngineScore(line) {
+  const mate = line.match(/\bscore mate (-?\d+)/);
+  if (mate) return `#${mate[1]}`;
+  const cp = line.match(/\bscore cp (-?\d+)/);
+  if (!cp) return null;
+  const value = Number(cp[1]) / 100;
+  return `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
+}
+
+function startEngine() {
+  if (engineWorker) return;
+  setEngineState("Stockfish wordt gestart…");
+  engineScore.textContent = "—";
+  engineDepth.textContent = "—";
+  engineBestMove.textContent = "—";
+  try {
+    engineWorker = new Worker(new URL("./stockfish-18-lite-single.js", import.meta.url));
+    engineWorker.onerror = (event) => {
+      console.error("Stockfish worker:", event);
+      setEngineState("Engine kon niet worden gestart. Controleer of de WASM bereikbaar is.", true);
+      stopEngine();
+    };
+    engineWorker.onmessage = (event) => {
+      const line = String(event.data || "").trim();
+      if (line === "uciok") {
+        engineWorker.postMessage("setoption name Threads value 1");
+        engineWorker.postMessage("setoption name Hash value 64");
+        engineWorker.postMessage("isready");
+      } else if (line === "readyok") {
+        engineReady = true;
+        engineEnabled = true;
+        engineStartBtn.disabled = true;
+        engineStopBtn.disabled = false;
+        setEngineState("Engine actief · analyse op je eigen computer");
+        requestEngineAnalysis(positions[currentPly]);
+      } else if (line.startsWith("info ")) {
+        const score = formatEngineScore(line);
+        const depth = line.match(/\bdepth (\d+)/);
+        if (score) engineScore.textContent = score;
+        if (depth) engineDepth.textContent = depth[1];
+      } else if (line.startsWith("bestmove ")) {
+        const match = line.match(/^bestmove (\S+)(?: ponder (\S+))?/);
+        if (match && match[1] !== "(none)") engineBestMove.textContent = match[1] + (match[2] ? ` · ${match[2]}` : "");
+      }
+    };
+    engineWorker.postMessage("uci");
+  } catch (error) {
+    console.error("Stockfish start:", error);
+    setEngineState("Engine starten is mislukt.", true);
+    stopEngine();
+  }
+}
+
+function requestEngineAnalysis(fen) {
+  if (!engineWorker || !engineReady || !fen) return;
+  latestEngineFen = fen;
+  engineWorker.postMessage("stop");
+  engineWorker.postMessage(`position fen ${fen}`);
+  engineWorker.postMessage("go depth 12");
+  engineDepth.textContent = "…";
+  engineBestMove.textContent = "Analyseren…";
+}
+
+function stopEngine() {
+  engineEnabled = false;
+  engineReady = false;
+  if (engineWorker) {
+    try { engineWorker.postMessage("quit"); } catch (_) {}
+    engineWorker.terminate();
+    engineWorker = null;
+  }
+  engineStartBtn.disabled = false;
+  engineStopBtn.disabled = true;
+  setEngineState("Engine gestopt.");
+}
+
+engineStartBtn.addEventListener("click", startEngine);
+engineStopBtn.addEventListener("click", stopEngine);
 
 buildBoard();
 renderMoveList();
