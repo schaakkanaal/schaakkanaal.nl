@@ -16,12 +16,12 @@ button{display:inline-block;background:var(--gold);color:#182332;border:0;border
 .note{font-size:10px;margin:8px 0 0}
 @media(max-width:650px){body{padding:10px 7px}.panel{padding:9px}.metrics,.scores{grid-template-columns:1fr 1fr}table{font-size:10px}th,td{padding:4px 3px}}
 </style></head><body><main>
-<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">🔴 v0.3.2 · FULL NNUE TEST</span></div>
+<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">🔴 v0.3.3 · FULL NNUE TEST</span></div>
 <h1>Stockfish 18 Full NNUE – partijanalyse</h1>
 <p class="intro">Deze test gebruikt uitsluitend Stockfish 18 Full NNUE. De engine wordt pas gestart nadat je op de knop klikt. De VPS levert de enginebestanden; alle schaakberekeningen gebeuren lokaal in je browser.</p>
 <section class="panel"><h2>1. Partij invoeren</h2>
 <textarea id="pgn" placeholder="Plak hier een PGN-partij..."></textarea>
-<div class="engine-settings"><label for="depth">Zoekdiepte:</label><select id="depth"><option value="16" selected>16 · Grondiger</option><option value="18">18 · Uitgebreid</option></select>
+<div class="engine-settings"><label for="depth">Zoekinstelling:</label><select id="depth"><option value="16" selected>16 · Grondiger</option><option value="18">18 · Uitgebreid</option><option value="nodes">1.000.000 nodes · Lichess-test</option></select>
 <button id="start">Analyseer met Full NNUE</button><button id="copy" disabled>Kopieer meetrapport</button></div>
 <p class="note">De eerste start downloadt ongeveer 108 MiB aan enginegegevens. De browser kan deze bestanden daarna cachen. Er wordt geen Lite-engine gestart.</p>
 <div class="status" id="status">Klaar. Full NNUE is nog niet geladen.</div><div class="progress"><div class="bar" id="bar"></div></div></section>
@@ -31,4 +31,4 @@ button{display:inline-block;background:var(--gold);color:#182332;border:0;border
 <p class="note" id="engine">Engine: nog niet gestart</p></section>
 <section class="panel"><h2>3. Evaluaties en nauwkeurigheid per zet</h2><div class="table-wrap"><table><thead><tr><th>Zet</th><th>Kleur</th><th>Evaluatie · wit-perspectief (cp)</th><th>Verlies (cp)</th><th>Zetnauwkeurigheid</th><th>Beoordeling</th><th>Diepte</th><th>Engine-tijd</th><th>Nodes</th><th>NPS</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="muted">Na de test verschijnen hier de resultaten.</td></tr></tbody></table></div></section>
 <p class="note">Let op: de nauwkeurigheid gebruikt onze huidige Lichess-geïnspireerde berekening op basis van de Full NNUE-evaluaties. Dit is een experimentele meting, geen garantie dat de score exact overeenkomt met Lichess of Chess.com. Zetclassificaties zijn voorlopig.</p>
-</main><script type="module" src="./full-nnue-only.js?v=0.3.2"></script></body></html>
+</main><script type="module" src="./full-nnue-only.js?v=0.3.3"></script></body></html>
