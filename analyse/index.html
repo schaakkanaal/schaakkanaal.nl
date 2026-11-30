@@ -30,7 +30,23 @@
       <div id="board-wrap">
         <div class="board-toolbar">
           <div class="toolbar-actions">
-            <button id="flipBtn" class="icon-button flip-button" type="button" aria-label="Draai bord" title="Draai bord">↻</button>
+            <button id="boardSettingsToggle" class="icon-button settings-toggle" type="button" aria-label="Bordinstellingen" title="Bordinstellingen" aria-expanded="false" aria-controls="boardSettingsPopover">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M5.99 5.99l1.42 1.42m9.18 9.18 1.42 1.42m0-12.02-1.42 1.42m-9.18 9.18-1.42 1.42"/><circle cx="12" cy="12" r="3.2"/><path d="M19.2 8.4a7.8 7.8 0 0 1 0 7.2M4.8 15.6a7.8 7.8 0 0 1 0-7.2"/></svg>
+            </button>
+            <div id="boardSettingsPopover" class="settings-popover" hidden>
+              <div class="eyebrow">WEERGAVE</div>
+              <label for="theme">Bordthema</label>
+              <select id="theme">
+                <option value="classic-wood" selected>Klassiek hout</option><option value="tournament">Toernooi</option><option value="anthracite">Antraciet</option><option value="ocean">Oceaan</option><option value="lavender">Lavendel</option><option value="minimalist">Minimalistisch</option><option value="mahogany">Mahonie</option><option value="night">Nacht</option>
+              </select>
+              <label for="pieceSet">Schaakstukken</label>
+              <select id="pieceSet">
+                <option value="staunty">Staunty</option><option value="alpha">Alpha</option><option value="anarchy">Anarchy</option><option value="cardinal">Cardinal</option><option value="cburnett" selected>CBurnett</option><option value="chicago">Chicago</option><option value="fantasy">Fantasy</option><option value="governor_bw">Governor BW</option><option value="livius">Livius</option><option value="pixel_neon">Pixel Neon</option>
+              </select>
+              <label for="coordinateMode">Coördinaten</label>
+              <select id="coordinateMode"><option value="outside" selected>Aan (in het kader)</option><option value="off">Uit</option></select>
+            </div>
+            <button id="flipBtn" class="icon-button flip-button" type="button" aria-label="Draai bord" title="Draai bord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h11l-2.8-2.8M18 7l-2.8 2.8M17 17H6l2.8 2.8M6 17l2.8-2.8"/></svg></button>
           </div>
           <span class="analysis-mode-label" id="positionLabel">Startpositie</span>
         </div>
