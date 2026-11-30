@@ -17,8 +17,8 @@ function boot(){
    const line=String(e.data||"").trim();
    if(line==="uciok"){worker.postMessage("setoption name Threads value 1");worker.postMessage("setoption name Hash value 64");worker.postMessage("setoption name MultiPV value 1");worker.postMessage("isready")}
    else if(line==="readyok"){clearTimeout(timer);ready=true;resolve()}
-   else if(active&&line.startsWith("info ")&&/\bscore cp (-?\\d+)/.test(line)){active.score=Number(line.match(/\bscore cp (-?\\d+)/)[1])}
-   else if(active&&line.startsWith("info ")&&/\bscore mate (-?\\d+)/.test(line)){active.score=Number(line.match(/\bscore mate (-?\\d+)/)[1])>0?10000:-10000}
+   else if(active&&line.startsWith("info ")&&/\bscore cp (-?\d+)/.test(line)){active.score=Number(line.match(/\bscore cp (-?\d+)/)[1])}
+   else if(active&&line.startsWith("info ")&&/\bscore mate (-?\d+)/.test(line)){active.score=Number(line.match(/\bscore mate (-?\d+)/)[1])>0?10000:-10000}
    else if(active&&line.startsWith("bestmove ")){const done=active;active=null;done.resolve(done.score??0)}
   };
   worker.postMessage("uci");
