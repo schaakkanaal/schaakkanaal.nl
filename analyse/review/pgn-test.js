@@ -1,10 +1,12 @@
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
-import { reviewMove } from "./accuracy.js";
+import { reviewMove, scoresFromSideToMove } from "./accuracy.js";
 
 const $=id=>document.getElementById(id);
 const workerUrl=new URL("../stockfish-18-lite-single.js",import.meta.url);
-let worker=null,ready=false,queue=[],active=null;
+let worker=null,ready=false,active=null,lastResults=[];
 const depth=12;
+const labels={best:"Best",excellent:"Excellent",good:"Goed",inaccuracy:"Onnauwkeurig",mistake:"Fout",blunder:"Blunder"};
+const classes=["best","excellent","good","inaccuracy","mistake","blunder"];
 function setStatus(s){$("status").textContent=s}
 function boot(){
  return new Promise((resolve,reject)=>{
@@ -15,8 +17,8 @@ function boot(){
    const line=String(e.data||"").trim();
    if(line==="uciok"){worker.postMessage("setoption name Threads value 1");worker.postMessage("setoption name Hash value 64");worker.postMessage("setoption name MultiPV value 1");worker.postMessage("isready")}
    else if(line==="readyok"){clearTimeout(timer);ready=true;resolve()}
-   else if(active&&line.startsWith("info ")&&/\bscore cp (-?\d+)/.test(line)){active.score=Number(line.match(/\bscore cp (-?\d+)/)[1])}
-   else if(active&&line.startsWith("info ")&&/\bscore mate (-?\d+)/.test(line)){active.score=Number(line.match(/\bscore mate (-?\d+)/)[1])>0?10000:-10000}
+   else if(active&&line.startsWith("info ")&&/\\bscore cp (-?\\d+)/.test(line)){active.score=Number(line.match(/\\bscore cp (-?\\d+)/)[1])}
+   else if(active&&line.startsWith("info ")&&/\\bscore mate (-?\\d+)/.test(line)){active.score=Number(line.match(/\\bscore mate (-?\\d+)/)[1])>0?10000:-10000}
    else if(active&&line.startsWith("bestmove ")){const done=active;active=null;done.resolve(done.score??0)}
   };
   worker.postMessage("uci");
@@ -28,12 +30,43 @@ function evaluate(fen){
   active={resolve,reject,score:null};worker.postMessage("position fen "+fen);worker.postMessage("go depth "+depth);
  });
 }
-function scoreToWinChance(cp){return 100/(1+Math.exp(-0.00368208*cp))}
 function fmt(n){return (n/100).toFixed(2)}
-function label(s){return ({best:"Best",excellent:"Excellent",good:"Good",inaccuracy:"Inaccuracy",mistake:"Mistake",blunder:"Blunder"})[s]||s}
+function cellFor(r){
+ if(!r)return '<span class="empty">—</span>';
+ const name=labels[r.review.classification]||r.review.classification;
+ return '<span class="move">'+r.move+'</span><span class="tag '+r.review.classification+'">'+name+'</span><span class="pct">'+r.review.accuracy.toFixed(1)+'%</span>';
+}
+function render(results){
+ const white=results.filter(r=>r.color==="w"),black=results.filter(r=>r.color==="b");
+ for(const [color,arr] of [["w",white],["b",black]]){
+  const avg=arr.reduce((s,r)=>s+r.review.accuracy,0)/Math.max(1,arr.length);
+  $(color==="w"?"white":"black").textContent=avg.toFixed(1)+"%";
+  const counts=Object.fromEntries(classes.map(c=>[c,arr.filter(r=>r.review.classification===c).length]));
+  $("counts-"+color).innerHTML=classes.map(c=>'<span class="count '+c+'">'+labels[c]+' <b>'+counts[c]+'</b></span>').join("");
+ }
+ const rows=[];
+ for(let i=0;i<Math.max(white.length,black.length);i++){
+  const w=white[i],b=black[i];
+  rows.push('<tr><th>'+(i+1)+'.</th><td>'+cellFor(w)+'</td><td>'+cellFor(b)+'</td></tr>');
+ }
+ $("rows").innerHTML=rows.join("");
+ $("report").hidden=false;
+ $("copy").disabled=false;
+}
+function reportText(results){
+ const lines=["Schaakkanaal Game Review – experimenteel","Zet | Kleur | Evaluatie vóór | Evaluatie na | Verlies cp | Winstkansverlies pp | Nauwkeurigheid | Beoordeling"];
+ for(const r of results)lines.push([r.fullMove+(r.color==="w"?".":"..."),r.color==="w"?"Wit":"Zwart",fmt(r.beforeCp),fmt(r.afterCp),Math.round(r.cpLoss),r.review.winChanceLoss.toFixed(2),r.review.accuracy.toFixed(1)+"%",labels[r.review.classification]].join(" | "));
+ for(const c of ["w","b"]){const a=results.filter(r=>r.color===c);const avg=a.reduce((s,r)=>s+r.review.accuracy,0)/Math.max(1,a.length);lines.push((c==="w"?"Wit":"Zwart")+" gemiddelde nauwkeurigheid: "+avg.toFixed(1)+"%");}
+ return lines.join("\\n");
+}
+async function copyReport(){
+ const text=reportText(lastResults);
+ try{await navigator.clipboard.writeText(text);setStatus("Testrapport gekopieerd. Plak het hier in de chat.");}
+ catch{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();setStatus(ok?"Testrapport gekopieerd. Plak het hier in de chat.":"Kopiëren lukte niet; selecteer de tabel en kopieer handmatig.");}
+}
 async function run(){
  const pgn=$("pgn").value.trim();if(!pgn){setStatus("Plak eerst een PGN of kies een bestand.");return}
- $("analyse").disabled=true;$("rows").innerHTML="";$("bar").style.width="0%";$("white").textContent="—";$("black").textContent="—";
+ $("analyse").disabled=true;$("copy").disabled=true;$("report").hidden=true;$("bar").style.width="0%";$("white").textContent="—";$("black").textContent="—";
  try{
   const game=new Chess();game.loadPgn(pgn);
   const history=game.history({verbose:true});
@@ -41,25 +74,24 @@ async function run(){
   const replay=new Chess(),results=[];
   setStatus("Stockfish wordt gestart…");await boot();
   for(let i=0;i<history.length;i++){
-   const move=history[i],beforeFen=replay.fen(),mover=replay.turn();
+   const move=history[i],beforeFen=replay.fen();
    setStatus("Analyseert zet "+(i+1)+" van "+history.length+" · zoekdiepte "+depth);
    const beforeRaw=await evaluate(beforeFen);
-   const beforeCp=mover==="w"?beforeRaw:-beforeRaw;
    replay.move(move);const afterFen=replay.fen();
    const afterRaw=await evaluate(afterFen);
-   const afterCp=mover==="w"?-afterRaw:afterRaw;
-   const cpLoss=Math.max(0,beforeCp-afterCp);
-   const review=reviewMove({beforeCentipawns:beforeCp,afterCentipawns:afterCp,centipawnLoss:cpLoss});
-   results.push({move:move.san,color:mover,review,cpLoss,beforeCp,afterCp});
-   const tr=document.createElement("tr");
-   const vals=[(Math.floor(i/2)+1)+(mover==="w"?".":"..."),mover==="w"?"Wit":"Zwart",fmt(beforeCp),fmt(afterCp),String(Math.round(cpLoss)),review.winChanceLoss.toFixed(2)+" pp",review.accuracy.toFixed(1)+"%",label(review.classification)];
-   vals.forEach((v,j)=>{const td=document.createElement("td");td.textContent=j===0?v+" "+move.san:v;if(j===7)td.className=review.classification==="blunder"||review.classification==="mistake"?"bad":"good";tr.appendChild(td)});$("rows").appendChild(tr);
+   // UCI scores are relative to the side to move in each position.
+   // Before the move that is the player being reviewed; after the move it is the opponent.
+   const {beforeCentipawns,afterCentipawns}=scoresFromSideToMove(beforeRaw,afterRaw);
+   const cpLoss=Math.max(0,beforeCentipawns-afterCentipawns);
+   const review=reviewMove({beforeCentipawns,afterCentipawns,centipawnLoss:cpLoss});
+   results.push({move:move.san,color:move.color,fullMove:move.moveNumber,review,cpLoss,beforeCp:beforeCentipawns,afterCp:afterCentipawns});
    $("bar").style.width=((i+1)/history.length*100)+"%";
   }
-  for(const color of ["w","b"]){const vals=results.filter(r=>r.color===color).map(r=>r.review.accuracy);const avg=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length);$(color==="w"?"white":"black").textContent=avg.toFixed(1)+"%"}
+  lastResults=results;render(results);
   setStatus("Klaar! "+history.length+" zetten geanalyseerd. De engine draait lokaal op je computer.");
- }catch(e){console.error(e);setStatus("Analyse mislukt: "+e.message);$("rows").innerHTML='<tr><td colspan="8">Controleer de PGN en probeer opnieuw.</td></tr>'}
+ }catch(e){console.error(e);setStatus("Analyse mislukt: "+e.message);}
  finally{$("analyse").disabled=false;if(worker){worker.terminate();worker=null;ready=false;active=null}}
 }
 $("analyse").addEventListener("click",run);
+$("copy").addEventListener("click",copyReport);
 $("file").addEventListener("change",async e=>{const f=e.target.files?.[0];if(f)$("pgn").value=await f.text()});
