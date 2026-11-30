@@ -262,3 +262,41 @@
 .engine-variation strong{color:#f2d18c;font-size:11px;font-variant-numeric:tabular-nums;padding-top:3px}
 .engine-variation p{font-size:10px;line-height:1.45;color:#e0e7ed;margin:2px 0 0;overflow-wrap:anywhere;min-width:0}
 .engine-note{margin-top:10px}
+
+
+/* Engine bovenaan het zijpaneel en een elegante evaluatiebalk naast het bord */
+.analysis-panel{display:flex;flex-direction:column}
+.analysis-panel>.engine-card{order:0}
+.analysis-panel>.analysis-heading{order:1}
+.analysis-panel>.analysis-card:not(.engine-card){order:2}
+.analysis-app .board-stage{align-items:stretch!important;gap:12px!important}
+.analysis-app .evaluation-bar{
+  position:relative;align-self:stretch;flex:0 0 24px;
+  min-height:180px;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(229,189,117,.58);
+  background:linear-gradient(to bottom,#111a26 0%,#26364a 48%,#f0e2c7 52%,#fff8e9 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.28);
+}
+.analysis-app .evaluation-bar-white{
+  position:absolute;left:0;right:0;bottom:0;height:50%;
+  background:linear-gradient(180deg,#f8f0df,#d9c39d);
+  border-top:1px solid rgba(255,255,255,.65);
+  transition:height .35s ease;
+}
+.analysis-app .evaluation-bar-score{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  padding:3px 4px;border-radius:5px;background:rgba(13,25,39,.88);
+  border:1px solid rgba(229,189,117,.55);color:#f5d69c;
+  font-size:9px;font-weight:800;font-variant-numeric:tabular-nums;
+  writing-mode:vertical-rl;max-height:70px;overflow:hidden;
+}
+.analysis-app .evaluation-bar-score.mate{color:#fff}
+@media(max-width:820px){
+  .analysis-app .board-stage{align-items:stretch!important}
+  .analysis-app .evaluation-bar{flex-basis:18px;min-height:120px}
+}
+@media(max-width:520px){
+  .analysis-app .board-stage{gap:7px!important}
+  .analysis-app .evaluation-bar{flex-basis:15px;border-radius:7px}
+  .analysis-app .evaluation-bar-score{font-size:8px;padding:2px}
+}
