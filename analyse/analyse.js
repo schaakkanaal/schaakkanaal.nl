@@ -237,6 +237,7 @@ const evaluationBar = document.getElementById("evaluationBar");
 const evaluationBarWhite = document.getElementById("evaluationBarWhite");
 const evaluationBarBlack = document.getElementById("evaluationBarBlack");
 const evaluationBarWhiteLabel = document.getElementById("evaluationBarWhiteLabel");
+const evaluationBarLabels = document.getElementById("evaluationBarLabels");
 function updateEvaluationBar(scoreText) {
   const raw = String(scoreText);
   const isMate = raw.startsWith("#");
@@ -248,6 +249,7 @@ function updateEvaluationBar(scoreText) {
   const whitePercent = 100 / (1 + Math.pow(10, -clamped / 4));
   evaluationBarWhite.style.height = whitePercent + "%";
   evaluationBar.classList.toggle("orientation-black", orientation === COLOR.black);
+  evaluationBarLabels.classList.toggle("orientation-black", orientation === COLOR.black);
   const whiteText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? "Mat" : raw) : (numeric > 0 ? "+" : "") + numeric.toFixed(2));
   const blackText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? raw : "Mat") : (numeric > 0 ? "-" : numeric < 0 ? "+" : "") + Math.abs(numeric).toFixed(2));
   evaluationBarWhiteLabel.textContent = whiteText;
