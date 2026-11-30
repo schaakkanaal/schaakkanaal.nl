@@ -66,7 +66,7 @@ async function copyReport(){
 async function run(){
  const pgn=$("pgn").value.trim();if(!pgn){setStatus("Plak eerst een PGN of kies een bestand.");return}
  depth=Number($("depth").value);
- if(![12,16,18].includes(depth)){setStatus("Ongeldige zoekdiepte.");return}
+ if(![12,16,18,24,26].includes(depth)){setStatus("Ongeldige zoekdiepte.");return}
  $("analyse").disabled=true;$("copy").disabled=true;$("report").hidden=true;$("bar").style.width="0%";$("white").textContent="—";$("black").textContent="—";
  try{
   const game=new Chess();game.loadPgn(pgn);
