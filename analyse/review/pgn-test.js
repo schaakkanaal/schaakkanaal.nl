@@ -1,5 +1,5 @@
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
-import { reviewMove, scoresFromSideToMove } from "./accuracy.js";
+import { reviewMove, scoresFromSideToMove } from "./accuracy.js?v=3";
 
 const $=id=>document.getElementById(id);
 const workerUrl=new URL("../stockfish-18-lite-single.js",import.meta.url);
