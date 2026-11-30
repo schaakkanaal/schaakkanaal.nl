@@ -482,3 +482,21 @@
   color:#fff!important;
   box-shadow:0 3px 12px rgba(0,0,0,.18);
 }
+
+
+/* Variantenboom: zetten blijven afzonderlijk aanklikbaar, aftakkingen staan ingesprongen. */
+.analysis-move-list li{display:block;min-width:0;cursor:default;padding:2px 3px}
+.analysis-move-list .analysis-move-button{
+  display:block;width:100%;text-align:left;border:0;border-radius:6px;
+  padding:6px 8px;background:transparent;color:inherit;
+  font:inherit;font-size:11px;cursor:pointer;
+}
+.analysis-move-list .analysis-move-button:hover{background:rgba(224,177,95,.13)}
+.analysis-move-list .analysis-move-button.active{
+  background:rgba(224,177,95,.2);color:#ffd27a;font-weight:700;
+}
+.analysis-move-list .analysis-variation-line{
+  list-style:none;margin:3px 0 5px 12px;padding:3px 0 3px 9px;
+  border-left:1px solid rgba(224,177,95,.42);
+}
+.analysis-move-list .analysis-variation-branch{margin:2px 0}
