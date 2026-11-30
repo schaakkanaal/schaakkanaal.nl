@@ -97,47 +97,11 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  function navigate(url,push=true){
+  // Always use a full browser navigation. The old DOM-swapping SPA implementation
+  // is intentionally removed because it could leave destination pages without styles.
+  function navigate(url){
     const target=new URL(url,location.href);
-    if(target.origin!==location.origin){location.href=target.href;return;}
-    const current=new URL(location.href);
-    if(target.pathname===current.pathname&&target.search===current.search&&target.hash){history.pushState({}, "",target.href);document.querySelector(target.hash)?.scrollIntoView({behavior:"smooth"});return;}
-    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(async source=>{
-      const parsed=new DOMParser().parseFromString(source,"text/html");
-      // Resolve relative page assets against the destination URL, not the page being left.
-      const base=parsed.createElement("base");base.href=target.href;parsed.head.prepend(base);
-      // Load destination stylesheets before replacing the visible page. This prevents
-      // the brief (or persistent, on slow connections) unstyled homepage flash.
-      const destinationStyles=[...parsed.head.querySelectorAll('link[rel="stylesheet"]')];
-      const loadedStyles=new Map();
-      const stylesheetResults=await Promise.all(destinationStyles.map(link=>new Promise(resolve=>{
-        const preload=link.cloneNode(false);
-        preload.href=link.href;
-        loadedStyles.set(link,preload);
-        let settled=false;
-        const finish=ok=>{if(settled)return;settled=true;resolve(ok);};
-        preload.onload=()=>finish(true);
-        preload.onerror=()=>finish(false);
-        document.head.append(preload);
-        setTimeout(()=>finish(false),10000);
-      })));
-      // If a stylesheet cannot be loaded, use a normal navigation rather than show a broken page.
-      if(stylesheetResults.some(ok=>!ok)){location.href=target.href;return;}
-      const root=$("#schaakGlobalPlayer"),style=$("#sgpStyles");
-      document.title=parsed.title||document.title;
-      const headNodes=[...parsed.head.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT"));
-      document.head.replaceChildren(...headNodes.map(n=>loadedStyles.get(n)||n.cloneNode(true)));
-      if(style)document.head.append(style);
-      const scripts=[...parsed.body.querySelectorAll("script")];
-      const bodyNodes=[...parsed.body.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT")&&!(n.nodeType===1&&n.id==="schaakGlobalPlayer"));
-      document.body.replaceChildren(...bodyNodes.map(n=>n.cloneNode(true)));
-      if(root){const slot=$("#siteMusicPlayerSlot");if(slot)slot.append(root);}
-      if(push)history.pushState({}, "",target.href);
-      scripts.forEach(old=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.type==="module"&&old.src){const u=new URL(old.src,location.href);u.searchParams.set("spa",String(Date.now()));s.src=u.href;}else{s.textContent=old.textContent;}document.body.append(s);});
-      mount();
-      window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
-      if(target.hash)setTimeout(()=>document.querySelector(target.hash)?.scrollIntoView(),40);else window.scrollTo(0,0);
-    }).catch(e=>{console.warn("Navigatie via speler mislukt",e);location.href=target.href;});
+    location.assign(target.href);
   }
   // Tijdelijk native browsernavigatie gebruiken. Zo wordt iedere pagina volledig
   // geladen met zijn eigen stylesheets; de SPA-wissel is uitgeschakeld tot die veilig
