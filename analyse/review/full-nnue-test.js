@@ -12,7 +12,7 @@ function makeWorker(){
  const bootstrap='importScripts("'+ENGINE_JS_URL+'");';
  const blob=new Blob([bootstrap],{type:"text/javascript"});
  workerBlobUrl=URL.createObjectURL(blob);
- worker=new Worker(workerBlobUrl+"#"+encodeURIComponent(WASM_URL),{name:"Schaakkanaal-Stockfish18-Full"});
+ worker=new Worker(workerBlobUrl+"#"+encodeURIComponent(WASM_URL)+",worker",{name:"Schaakkanaal-Stockfish18-Full"});
  worker.onerror=e=>{status("Workerfout: "+(e.message||"onbekende fout")+" (regel "+(e.lineno||"?")+")");$("engineState").textContent="Engine: workerfout";$("start").disabled=false};
  worker.onmessage=e=>{
   const line=String(e.data||"");
