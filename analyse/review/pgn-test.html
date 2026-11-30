@@ -25,9 +25,9 @@ button:disabled{opacity:.45;cursor:wait}.file input{display:none}.status{margin-
 <label class="file">PGN-bestand kiezen<input id="file" type="file" accept=".pgn,.txt"></label>
 <button id="analyse">Analyseer partij</button><div class="status" id="status">Wacht op een PGN.</div><div class="progress"><div class="bar" id="bar"></div></div></section>
 <section class="panel" id="report" hidden><div class="actions"><h2>2. Resultaat per partij</h2><button id="copy" disabled>Kopieer volledig testrapport</button></div>
-<div class="summary"><div class="metric"><span>Wit · voorlopige nauwkeurigheid</span><strong id="white">—</strong><div class="counts" id="counts-w"></div></div><div class="metric"><span>Zwart · voorlopige nauwkeurigheid</span><strong id="black">—</strong><div class="counts" id="counts-b"></div></div></div>
-<p class="note">Voorlopig gemiddelde van individuele zetten; nog niet de definitieve Lichess-aggregatie. Zetlabels zijn experimenteel.</p>
+<div class="summary"><div class="metric"><span>Wit · Lichess-methode</span><strong id="white">—</strong><div class="counts" id="counts-w"></div></div><div class="metric"><span>Zwart · Lichess-methode</span><strong id="black">—</strong><div class="counts" id="counts-b"></div></div></div>
+<p class="note">Partijnauwkeurigheid volgens de actuele Lichess-aggregatie (volatiliteitsgewogen gemiddelde + harmonisch gemiddelde). Zetclassificaties zijn nog experimenteel.</p>
 </section>
 <section class="panel" id="moves"><h2>3. Beoordeling per zet · wit en zwart naast elkaar</h2><div class="table-wrap"><table><thead><tr><th style="width:38px">Zet</th><th>Wit</th><th>Zwart</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="muted">Na de analyse verschijnen hier alle zetten compact naast elkaar.</td></tr></tbody></table></div></section>
 <p class="note">Engineanalyse draait lokaal in je browser. Vaste zoekdiepte 12. Matstellingen en speciale eindspelcorrecties zijn nog niet volledig afgehandeld.</p>
-</main><script type="module" src="./pgn-test.js?v=3"></script></body></html>
+</main><script type="module" src="./pgn-test.js?v=4"></script></body></html>
