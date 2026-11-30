@@ -300,3 +300,40 @@
   .analysis-app .evaluation-bar{flex-basis:15px;border-radius:7px}
   .analysis-app .evaluation-bar-score{font-size:8px;padding:2px}
 }
+
+
+/* Compacte evaluatiebalk: scores aan de uiteinden, meedraaiend met het bord */
+.analysis-app .board-stage{gap:6px!important}
+.analysis-app .evaluation-bar{
+  flex:0 0 19px!important;min-height:0!important;
+  align-self:stretch;border-radius:8px;
+}
+.analysis-app .evaluation-bar-white{
+  left:0;right:0;bottom:0;top:auto;
+  transition:height .35s ease,top .35s ease,bottom .35s ease;
+}
+.analysis-app .evaluation-bar-label{
+  position:absolute;left:50%;transform:translateX(-50%);
+  z-index:2;white-space:nowrap;
+  font-size:8px;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;
+  padding:3px 2px;border-radius:4px;
+  background:rgba(13,25,39,.88);
+  border:1px solid rgba(229,189,117,.5);
+  color:#f5d69c;
+  writing-mode:vertical-rl;
+}
+.analysis-app .evaluation-bar-black{top:5px}
+.analysis-app .evaluation-bar-white-label{bottom:5px;color:#fff4df}
+.analysis-app .evaluation-bar.orientation-black .evaluation-bar-white{top:0;bottom:auto}
+.analysis-app .evaluation-bar.orientation-black .evaluation-bar-black{top:auto;bottom:5px}
+.analysis-app .evaluation-bar.orientation-black .evaluation-bar-white-label{bottom:auto;top:5px}
+@media(max-width:820px){
+  .analysis-app .board-stage{gap:5px!important}
+  .analysis-app .evaluation-bar{flex-basis:17px!important}
+}
+@media(max-width:520px){
+  .analysis-app .board-stage{gap:4px!important}
+  .analysis-app .evaluation-bar{flex-basis:15px!important}
+  .analysis-app .evaluation-bar-label{font-size:7px}
+}
