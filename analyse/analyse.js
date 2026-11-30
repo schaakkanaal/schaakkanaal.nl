@@ -16,6 +16,9 @@ let positions = [chess.fen()];
 let moves = [];
 let currentPly = 0;
 let orientation = COLOR.white;
+let theme = "classic-wood";
+let pieces = "cburnett";
+let coordinateMode = "outside";
 
 function setStatus(message, isError = false) {
   statusElement.textContent = message;
@@ -31,11 +34,12 @@ function buildBoard() {
     assetsCache: true,
     style: {
       aspectRatio: 1,
-      showCoordinates: true,
+      showCoordinates: coordinateMode !== "off",
       borderType: BORDER_TYPE.frame,
-      pieces: { file: new URL("../pieces/cburnett.svg", document.baseURI).href }
+      pieces: { file: new URL(`../pieces/${pieces}.svg`, document.baseURI).href }
     }
   });
+  applyTheme();
   requestAnimationFrame(() => board?.resize());
 }
 
@@ -136,6 +140,41 @@ document.getElementById("firstMoveBtn").addEventListener("click", () => showPosi
 document.getElementById("previousMoveBtn").addEventListener("click", () => showPosition(currentPly - 1));
 document.getElementById("nextMoveBtn").addEventListener("click", () => showPosition(currentPly + 1));
 document.getElementById("lastMoveBtn").addEventListener("click", () => showPosition(positions.length - 1));
+function applyTheme() {
+  const wrap = document.getElementById("board-wrap");
+  wrap.classList.remove("theme-classic-wood","theme-tournament","theme-anthracite","theme-ocean","theme-lavender","theme-minimalist","theme-mahogany","theme-night");
+  wrap.classList.add(`theme-${theme}`);
+}
+
+document.getElementById("boardSettingsToggle").addEventListener("click", () => {
+  const panel = document.getElementById("boardSettingsPopover");
+  const isOpen = !panel.hidden;
+  panel.hidden = isOpen;
+  document.getElementById("boardSettingsToggle").setAttribute("aria-expanded", String(!isOpen));
+});
+document.addEventListener("click", event => {
+  const panel = document.getElementById("boardSettingsPopover");
+  const toggle = document.getElementById("boardSettingsToggle");
+  if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  }
+});
+document.getElementById("theme").addEventListener("change", event => {
+  theme = event.target.value;
+  applyTheme();
+});
+document.getElementById("pieceSet").addEventListener("change", event => {
+  pieces = event.target.value;
+  buildBoard();
+  showPosition(currentPly);
+});
+document.getElementById("coordinateMode").addEventListener("change", event => {
+  coordinateMode = event.target.value;
+  buildBoard();
+  showPosition(currentPly);
+});
+
 document.getElementById("flipBtn").addEventListener("click", () => {
   orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
   board.setOrientation(orientation);
