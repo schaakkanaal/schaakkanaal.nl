@@ -235,7 +235,9 @@ let engineLinesData = new Map();
 const evaluationBarWhite = document.getElementById("evaluationBarWhite");
 const evaluationBarScore = document.getElementById("evaluationBarScore");
 function updateEvaluationBar(scoreText) {
-  const numeric = Number.parseFloat(String(scoreText).replace(",",".").replace(/^#/,""));
+  const raw = String(scoreText);
+  const isMate = raw.startsWith("#");
+  const numeric = isMate ? (raw.startsWith("#-") ? -5 : 5) : Number.parseFloat(raw.replace(",","."));
   if (!Number.isFinite(numeric)) return;
   const clamped = Math.max(-5,Math.min(5,numeric));
   const whitePercent = 50 + (clamped / 5) * 50;
@@ -285,9 +287,6 @@ function renderEngineLines() {
     engineLines[n-1].pv.textContent=data?.pv || (n===1 ? "Analyseren…" : "—");
   }
   updateEvaluationBar(engineLinesData.get(1)?.score || "0.00");
-}
-function _unusedRenderEngineLinesEnd() {
-  }
 }
 function startEngine() {
   if (engineWorker) return;
