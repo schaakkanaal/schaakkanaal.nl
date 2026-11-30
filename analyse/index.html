@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.1">
+  <link rel="stylesheet" href="analyse.css?v=0.2.2">
 </head>
 <body>
 <main class="app analysis-app">
@@ -89,17 +89,20 @@
       <section class="analysis-card engine-card" aria-label="Engine analyse">
         <div class="card-heading-row">
           <h2>Engine analyse</h2>
-          <span class="engine-live-label">Stockfish 18</span>
+          <div class="engine-heading-tools">
+            <span class="engine-live-label">Stockfish 18</span>
+            <label class="engine-switch" title="Engine aan of uit">
+              <input id="engineToggle" type="checkbox" checked aria-label="Engine aan of uit">
+              <span class="engine-switch-track"><span class="engine-switch-thumb"></span></span>
+            </label>
+          </div>
         </div>
-        <div class="engine-controls">
-          <button id="engineStartBtn" class="primary" type="button">Start analyse</button>
-          <button id="engineStopBtn" class="secondary" type="button" disabled>Stop</button>
-        </div>
-        <p id="engineState" class="engine-state" role="status" aria-live="polite">Klaar om lokaal te analyseren.</p>
-        <div class="engine-results">
-          <div><span>Evaluatie</span><strong id="engineScore">—</strong></div>
-          <div><span>Diepte</span><strong id="engineDepth">—</strong></div>
-          <div class="best-move-result"><span>Beste zet · ponder</span><strong id="engineBestMove">—</strong></div>
+        <p id="engineState" class="engine-state" role="status" aria-live="polite">Stockfish wordt gestart…</p>
+        <div class="engine-depth-row"><span>Zoekdiepte</span><strong id="engineDepth">—</strong></div>
+        <div class="engine-variations" aria-label="Drie beste enginevarianten">
+          <div class="engine-variation"><span class="engine-variation-number">1</span><strong id="engineScore1">—</strong><p id="enginePv1">Analyseren…</p></div>
+          <div class="engine-variation"><span class="engine-variation-number">2</span><strong id="engineScore2">—</strong><p id="enginePv2">—</p></div>
+          <div class="engine-variation"><span class="engine-variation-number">3</span><strong id="engineScore3">—</strong><p id="enginePv3">—</p></div>
         </div>
         <p class="engine-note">De analyse draait op je eigen apparaat. Er wordt geen engineberekening naar de Schaakkanaal-server gestuurd.</p>
       </section>
@@ -113,9 +116,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.1-test</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.2-test</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.1"></script>
+<script type="module" src="analyse.js?v=0.2.2"></script>
 </body>
 </html>
