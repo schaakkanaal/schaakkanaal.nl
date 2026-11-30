@@ -1317,6 +1317,6 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .sound-switch input{position:absolute;opacity:0;width:1px;height:1px}
 .sound-slider{position:absolute;inset:0;border-radius:20px;background:#c9ccc6;transition:background .18s}
 .sound-slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}
-.sound-switch input:checked+.sound-slider{background:#527b61}
+.sound-switch input:checked+.sound-slider{background:#c99a3b}
 .sound-switch input:checked+.sound-slider:before{transform:translateX(18px)}
-.sound-switch input:focus-visible+.sound-slider{outline:2px solid #527b61;outline-offset:3px}
+.sound-switch input:focus-visible+.sound-slider{outline:2px solid #d6ad61;outline-offset:3px}
