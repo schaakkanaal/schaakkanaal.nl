@@ -23,6 +23,10 @@ let engineWorker = null;
 let engineReady = false;
 let engineEnabled = false;
 let latestEngineFen = null;
+let activeSearchFen = null;
+let pendingEngineFen = null;
+let engineSearchInProgress = false;
+let engineStopRequested = false;
 const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night"]);
 const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon"]);
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
@@ -311,6 +315,7 @@ function startEngine() {
     engineWorker.onerror = (event) => {
       console.error("Stockfish worker error:",event.message,event.filename,event.lineno);
       engineEnabled=false; engineReady=false;
+      pendingEngineFen=null; engineSearchInProgress=false; engineStopRequested=false; activeSearchFen=null;
       engineWorker?.terminate(); engineWorker=null;
       engineToggle.checked=false;
       setEngineState("Stockfish startte niet: "+(event.message||"workerfout"),true);
@@ -326,7 +331,17 @@ function startEngine() {
         engineReady=true; engineEnabled=true;
         setEngineState("Engine actief · analyse op je eigen computer");
         requestEngineAnalysis(positions[currentPly]);
+      } else if(line.startsWith("bestmove ")) {
+        engineSearchInProgress = false;
+        engineStopRequested = false;
+        activeSearchFen = null;
+        if (engineEnabled && pendingEngineFen) {
+          const nextFen = pendingEngineFen;
+          pendingEngineFen = null;
+          startQueuedEngineSearch(nextFen);
+        }
       } else if(line.startsWith("info ")) {
+        if (!engineSearchInProgress || pendingEngineFen || !activeSearchFen) return;
         const depth=line.match(/\bdepth (\d+)/);
         const multipv=line.match(/\bmultipv (\d+)/);
         const pv=line.match(/\bpv (.+)$/);
@@ -349,17 +364,43 @@ function startEngine() {
     setEngineState("Engine starten is mislukt: "+error.message,true);
   }
 }
-function requestEngineAnalysis(fen) {
-  if(!engineWorker||!engineReady||!fen) return;
-  latestEngineFen=fen;
-  engineLinesData.clear(); renderEngineLines();
-  engineWorker.postMessage("stop");
+function startQueuedEngineSearch(fen) {
+  if (!engineWorker || !engineReady || !engineEnabled || !fen) return;
+  activeSearchFen = fen;
+  latestEngineFen = fen;
+  engineSearchInProgress = true;
+  engineStopRequested = false;
+  engineLinesData.clear();
+  renderEngineLines();
+  engineDepth.textContent = "…";
   engineWorker.postMessage(`position fen ${fen}`);
   engineWorker.postMessage("go depth 14");
-  engineDepth.textContent="…";
+}
+
+function requestEngineAnalysis(fen) {
+  if (!engineWorker || !engineReady || !engineEnabled || !fen) return;
+  // Bewaar alleen de meest recente positie. Bij snel navigeren worden
+  // tussenliggende posities bewust overgeslagen.
+  pendingEngineFen = fen;
+  engineLinesData.clear();
+  renderEngineLines();
+  engineDepth.textContent = "…";
+
+  if (engineSearchInProgress) {
+    if (!engineStopRequested) {
+      engineStopRequested = true;
+      engineWorker.postMessage("stop");
+    }
+    return;
+  }
+
+  const nextFen = pendingEngineFen;
+  pendingEngineFen = null;
+  startQueuedEngineSearch(nextFen);
 }
 function stopEngine() {
   engineEnabled=false; engineReady=false;
+  pendingEngineFen=null; engineSearchInProgress=false; engineStopRequested=false; activeSearchFen=null;
   if(engineWorker) {
     try {engineWorker.postMessage("quit");} catch(_){}
     engineWorker.terminate(); engineWorker=null;
