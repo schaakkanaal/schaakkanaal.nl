@@ -203,6 +203,7 @@ function moveLabel(move, ply) {
 function showPosition(ply, withSound = false) {
   const previousPly = currentPly;
   currentPly = Math.max(0, Math.min(ply, positions.length - 1));
+  activeNode = currentPly === 0 ? variationRoot : activePathNodes[currentPly - 1];
   if (withSound && currentPly !== previousPly) {
     const soundPly = Math.max(currentPly, previousPly);
     const traversedMove = moves[soundPly - 1];
@@ -339,6 +340,10 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
     startFen = candidate.fen();
     positions = [candidate.fen()];
     moves = [];
+    variationRoot = { id: 0, move: null, fen: candidate.fen(), parent: null, children: [] };
+    activeNode = variationRoot;
+    activePathNodes = [];
+    nextVariationNodeId = 1;
     currentPly = 0;
     renderMoveList();
     showPosition(0);
