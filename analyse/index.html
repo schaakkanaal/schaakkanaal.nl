@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.17">
+  <link rel="stylesheet" href="analyse.css?v=0.2.18">
 </head>
 <body>
 <main class="app analysis-app">
@@ -114,6 +114,7 @@
           <button id="loadPgnBtn" class="primary" type="button">Laad PGN</button>
           <label class="secondary file-button" for="pgnFile" title="Kies een PGN-bestand van je apparaat">PGN uploaden</label>
           <input id="pgnFile" type="file" accept=".pgn,text/plain">
+          <button id="resetAnalysisBtn" class="secondary reset-analysis-button" type="button">Reset</button>
         </div>
         <label for="fenInput">Of laad een stelling (FEN)</label>
         <input id="fenInput" type="text" placeholder="Plak hier een FEN-stelling">
@@ -132,9 +133,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.17</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.18</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.17"></script>
+<script type="module" src="analyse.js?v=0.2.18"></script>
 </body>
 </html>
