@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Review – rekentest | Schaakkanaal</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1725;--panel:#172638;--line:#30445a;--gold:#e4b85c;--muted:#a9b8c8;--text:#f4f6f8}
+    *{box-sizing:border-box}body{margin:0;padding:32px 18px;background:var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+    main{max-width:760px;margin:0 auto}.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+    h1{margin:5px 0 8px;font-size:27px}.intro{color:var(--muted);margin:0 0 24px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+    input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#0d1b2a;color:var(--text);font:inherit}
+    button{border:1px solid #e8c879;border-radius:8px;background:var(--gold);color:#182332;font-weight:bold;padding:11px 16px;cursor:pointer;margin-top:14px}
+    .result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .metric{background:#0e1d2c;border:1px solid var(--line);border-radius:10px;padding:13px}
+    .metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:23px}
+    #classification{color:var(--gold);text-transform:capitalize}
+    .samples{display:flex;flex-wrap:wrap;gap:8px}.samples button{margin:0;background:#24394f;color:var(--text);border-color:var(--line);font-size:12px}
+    .note{font-size:12px;color:var(--muted)}@media(max-width:560px){.grid{grid-template-columns:1fr}.result{grid-template-columns:1fr 1fr}.panel{padding:15px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Schaakkanaal · experimenteel</div>
+  <h1>Game Review – rekentest</h1>
+  <p class="intro">Dit is een losse testpagina voor de eerste berekeningen. Hij is nog niet gekoppeld aan een PGN of aan Stockfish.</p>
+  <section class="panel">
+    <h2>Test een zet</h2>
+    <div class="grid">
+      <div><label for="before">Evaluatie vóór de zet (cp)</label><input id="before" type="number" value="100" step="1"></div>
+      <div><label for="after">Evaluatie na de zet (cp)</label><input id="after" type="number" value="50" step="1"></div>
+      <div><label for="loss">Centipawnverlies t.o.v. beste zet</label><input id="loss" type="number" value="50" min="0" step="1"></div>
+    </div>
+    <button id="calculate" type="button">Bereken zet</button>
+  </section>
+  <section class="panel">
+    <h2>Resultaat</h2>
+    <div class="result" aria-live="polite">
+      <div class="metric"><span>Winstkans vóór</span><strong id="beforeChance">—</strong></div>
+      <div class="metric"><span>Winstkans na</span><strong id="afterChance">—</strong></div>
+      <div class="metric"><span>Verlies winstkans</span><strong id="chanceLoss">—</strong></div>
+      <div class="metric"><span>Zetnauwkeurigheid</span><strong id="accuracy">—</strong></div>
+      <div class="metric"><span>Zetclassificatie</span><strong id="classification">—</strong></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Voorbeeldtests</h2>
+    <p class="note">Laad een paar vaste invoervoorbeelden om de classificatiegrenzen te bekijken.</p>
+    <div class="samples">
+      <button data-values="100,100,0">Geen verlies</button>
+      <button data-values="100,90,20">Kleine achteruitgang</button>
+      <button data-values="100,50,50">Duidelijk verlies</button>
+      <button data-values="100,-100,200">Grote blunder</button>
+    </div>
+  </section>
+  <p class="note">Let op: evaluaties moeten vanuit het perspectief van de speler die de zet deed worden ingevoerd. Dit testscherm behandelt nog geen matstellingen, geforceerde zetten of totale partijnauwkeurigheid.</p>
+</main>
+<script type="module">
+  import { reviewMove } from "./accuracy.js";
+  const fields = ["before","after","loss"];
+  const format = value => value.toFixed(2) + "%";
+  function calculate(){
+    const [beforeCentipawns,afterCentipawns,centipawnLoss] = fields.map(id => Number(document.getElementById(id).value));
+    try {
+      const result = reviewMove({beforeCentipawns,afterCentipawns,centipawnLoss});
+      document.getElementById("beforeChance").textContent = format(result.beforeWinChance);
+      document.getElementById("afterChance").textContent = format(result.afterWinChance);
+      document.getElementById("chanceLoss").textContent = result.winChanceLoss.toFixed(2) + " pp";
+      document.getElementById("accuracy").textContent = format(result.accuracy);
+      document.getElementById("classification").textContent = result.classification;
+    } catch(error) {
+      document.getElementById("classification").textContent = error.message;
+    }
+  }
+  document.getElementById("calculate").addEventListener("click",calculate);
+  document.querySelectorAll("[data-values]").forEach(button => button.addEventListener("click",() => {
+    button.dataset.values.split(",").forEach((value,index) => document.getElementById(fields[index]).value=value);
+    calculate();
+  }));
+  calculate();
+</script>
+</body>
+</html>
