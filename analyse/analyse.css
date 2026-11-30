@@ -197,3 +197,20 @@
 .engine-results .best-move-result{grid-column:1/-1}
 .engine-results .best-move-result strong{font-size:13px}
 .engine-note{font-size:9px;line-height:1.5;color:#879bad;margin:9px 0 0}
+
+
+/* Analyse werkruimte: groter bord en ruimer bedieningspaneel */
+.analysis-app.app{width:min(1580px,calc(100% - 64px));max-width:1580px}
+.analysis-workspace{grid-template-columns:minmax(0,1fr) minmax(400px,430px)!important;gap:clamp(28px,3vw,48px)!important}
+.analysis-workspace .board-panel{min-width:0}
+.analysis-app #board-wrap{width:min(100%,min(82vh,820px))!important}
+@media(max-width:1050px){
+  .analysis-app.app{width:calc(100% - 36px)}
+  .analysis-workspace{grid-template-columns:minmax(0,1fr) 380px!important;gap:20px!important}
+  .analysis-app #board-wrap{width:min(100%,min(78vh,720px))!important}
+}
+@media(max-width:820px){
+  .analysis-app.app{width:auto}
+  .analysis-workspace{grid-template-columns:minmax(0,1fr)!important}
+  .analysis-app #board-wrap{width:min(100%,min(82vw,76vh,760px))!important}
+}
