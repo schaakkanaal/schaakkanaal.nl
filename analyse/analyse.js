@@ -232,6 +232,20 @@ const engineLines = [1,2,3].map(n => ({
   pv: document.getElementById(`enginePv${n}`)
 }));
 let engineLinesData = new Map();
+const evaluationBarWhite = document.getElementById("evaluationBarWhite");
+const evaluationBarScore = document.getElementById("evaluationBarScore");
+function updateEvaluationBar(scoreText) {
+  const numeric = Number.parseFloat(String(scoreText).replace(",",".").replace(/^#/,""));
+  if (!Number.isFinite(numeric)) return;
+  const clamped = Math.max(-5,Math.min(5,numeric));
+  const whitePercent = 50 + (clamped / 5) * 50;
+  evaluationBarWhite.style.height = whitePercent + "%";
+  evaluationBarScore.textContent = scoreText;
+  evaluationBarScore.classList.toggle("mate",String(scoreText).startsWith("#"));
+  const label = "Stellingsevaluatie: " + (numeric > 0 ? "wit staat beter" : numeric < 0 ? "zwart staat beter" : "gelijkspel") + ", " + scoreText;
+  document.querySelector(".evaluation-bar").setAttribute("aria-label",label);
+}
+
 
 function setEngineState(message, error = false) {
   engineState.textContent = message;
@@ -269,6 +283,10 @@ function renderEngineLines() {
     const data=engineLinesData.get(n);
     engineLines[n-1].score.textContent=data?.score || "—";
     engineLines[n-1].pv.textContent=data?.pv || (n===1 ? "Analyseren…" : "—");
+  }
+  updateEvaluationBar(engineLinesData.get(1)?.score || "0.00");
+}
+function _unusedRenderEngineLinesEnd() {
   }
 }
 function startEngine() {
