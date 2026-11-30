@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockfish 18 Full NNUE-test | Schaakkanaal</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1725;--panel:#172638;--line:#30445a;--gold:#e4b85c;--muted:#a9b8c8;--text:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;padding:18px 14px;background:var(--bg);color:var(--text);font:13px/1.45 Arial,sans-serif}main{max-width:1080px;margin:auto}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}.version{float:right;color:var(--muted);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px}h1{font-size:23px;margin:3px 0}.intro,.muted,.note{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px;margin:11px 0}h2{font-size:16px;margin:0 0 10px}
+textarea{width:100%;min-height:120px;background:#0d1b2a;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px;font:12px/1.4 monospace}
+button,select{background:var(--gold);color:#182332;border:0;border-radius:7px;padding:8px 12px;font-weight:bold;cursor:pointer;margin:7px 7px 0 0}button:disabled{opacity:.45;cursor:wait}select{background:#0d1b2a;color:var(--text);border:1px solid var(--line)}
+.status{margin-top:8px;color:var(--muted);font-size:12px}.progress{height:6px;background:#0d1b2a;border-radius:8px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:var(--gold);transition:width .15s}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#0d1b2a;padding:10px;border-radius:8px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:20px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.note{font-size:11px}
+@media(max-width:650px){body{padding:10px 7px}.panel{padding:9px}.metrics{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">v0.2.1-full-test</span></div>
+<h1>Stockfish 18 Full NNUE – test</h1>
+<p class="intro">Een afzonderlijke technische proef met de volledige Stockfish 18-engine. De engine wordt pas gedownload wanneer je op Start Full NNUE-test klikt. De VPS levert alleen de bestanden; alle schaakberekeningen gebeuren lokaal op je computer.</p>
+<section class="panel">
+<h2>1. Partij invoeren</h2>
+<textarea id="pgn" placeholder="Plak hier een PGN-partij..."></textarea>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
+<label for="depth">Zoekdiepte:</label><select id="depth"><option value="12">12 · Snel</option><option value="16" selected>16 · Grondiger</option><option value="18">18 · Uitgebreid</option></select>
+<button id="start">Start Full NNUE-test</button>
+</div>
+<p class="note">De eerste start downloadt ongeveer 108 MiB aan enginegegevens. De browser kan de bestanden daarna cachen. Dit is een aparte test; de bestaande Lite-analyse blijft onaangeroerd.</p>
+<div class="status" id="status">Klaar. De grote engine is nog niet geladen.</div><div class="progress"><div class="bar" id="bar"></div></div>
+</section>
+<section class="panel"><h2>2. Prestatiemetingen</h2>
+<div class="metrics"><div class="metric"><span>Engine laden + starten</span><strong id="load">—</strong></div><div class="metric"><span>Partijanalyse</span><strong id="analysis">—</strong></div><div class="metric"><span>Gemiddeld per zet</span><strong id="permove">—</strong></div></div>
+<p class="note" id="engineState">Engine: nog niet gestart</p></section>
+<section class="panel"><h2>3. Ruwe evaluaties per zet</h2>
+<div class="table-wrap"><table><thead><tr><th>Zet</th><th>Kleur</th><th>Evaluatie · wit-perspectief (cp)</th><th>Diepte</th><th>Engine-tijd</th><th>Nodes</th><th>NPS</th></tr></thead><tbody id="rows"><tr><td colspan="7">Na de test verschijnen hier de resultaten.</td></tr></tbody></table></div>
+</section>
+<p class="note">We tonen hier bewust nog geen nauwkeurigheid of zetclassificaties. Eerst vergelijken we de ruwe evaluaties en de snelheid van Full NNUE met Lite.</p>
+</main><script type="module" src="./full-nnue-test.js?v=1"></script></body></html>
