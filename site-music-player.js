@@ -70,7 +70,7 @@
     let root=$("#schaakGlobalPlayer");
     if(!root){
       root=document.createElement("section"); root.id="schaakGlobalPlayer"; root.className="sgp";
-      root.innerHTML=`<div class="sgp-main"><div class="sgp-meta"><strong class="sgp-title">Community Muziek</strong><span class="sgp-artist">Kies een nummer</span></div><div class="sgp-progress"><span class="sgp-current">0:00</span><input class="sgp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer"><span class="sgp-duration">0:00</span></div><button data-act="previous" title="Vorig nummer" aria-label="Vorig nummer">⏮</button><button class="sgp-play" data-act="toggle" aria-label="Afspelen">▶</button><button data-act="next" title="Volgend nummer" aria-label="Volgend nummer">⏭</button><button class="sgp-list-toggle" data-act="expand" aria-label="Afspeellijst">☷ <span class="sgp-count">0</span></button></div><div class="sgp-panel" hidden><div class="sgp-panel-head"><strong>Jouw afspeellijst</strong><div><button data-act="shuffle">🔀</button><button data-act="repeat">🔁</button><button data-act="close">×</button></div></div><ol class="sgp-queue"></ol><p class="sgp-empty">Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.</p><a class="sgp-link" href="/muziek.html">Naar Community Muziek</a></div>`;
+      root.innerHTML=`<div class="sgp-main"><div class="sgp-meta"><strong class="sgp-title">Community Muziek</strong><span class="sgp-artist">Kies een nummer</span></div><div class="sgp-progress"><span class="sgp-current">0:00</span><input class="sgp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer"><span class="sgp-duration">0:00</span></div><button data-act="previous" title="Vorig nummer" aria-label="Vorig nummer">⏮</button><button class="sgp-play" data-act="toggle" aria-label="Afspelen">▶</button><button data-act="next" title="Volgend nummer" aria-label="Volgend nummer">⏭</button><button class="sgp-list-toggle" data-act="expand" aria-label="Afspeellijst">☷ <span class="sgp-count">0</span></button></div><div class="sgp-panel" hidden><div class="sgp-panel-head"><strong>Jouw afspeellijst</strong><div><button data-act="shuffle">🔀</button><button data-act="repeat">🔁</button><button data-act="close">×</button></div></div><ol class="sgp-queue"></ol><p class="sgp-empty">Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.</p><a class="sgp-link" href="muziek.html">Naar Community Muziek</a></div>`;
     }
     if(root.parentElement!==slot)slot.append(root);
     render();
@@ -82,7 +82,7 @@
     state.currentId=String(item.id);
     if(Array.isArray(opts.queue))state.queue=opts.queue.map(String);
     if(opts.addToQueue&&!state.queue.includes(state.currentId))state.queue.push(state.currentId);
-    const src=new URL("/muziek/"+encodeURIComponent(item.filename),location.origin).href;
+    const src=new URL("muziek/"+encodeURIComponent(item.filename),location.href).href;
     if(audio.src!==src){audio.src=src;audio.load();}
     persist();render();
     try{await audio.play();}catch(e){console.warn("Afspelen mislukt",e);}
@@ -97,20 +97,43 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  // Always use a full browser navigation. The old DOM-swapping SPA implementation
-  // is intentionally removed because it could leave destination pages without styles.
-  function navigate(url){
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html"]);
+  function navigate(url,push=true){
     const target=new URL(url,location.href);
-    location.assign(target.href);
+    if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
+    const current=new URL(location.href);
+    if(target.pathname===current.pathname&&target.search===current.search&&target.hash){history.pushState({}, "",target.href);document.querySelector(target.hash)?.scrollIntoView({behavior:"smooth"});return;}
+    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
+      const parsed=new DOMParser().parseFromString(source,"text/html");
+      const root=$("#schaakGlobalPlayer"),style=$("#sgpStyles");
+      document.title=parsed.title||document.title;
+      const headNodes=[...parsed.head.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT"));
+      document.head.replaceChildren(...headNodes.map(n=>n.cloneNode(true)));
+      if(style)document.head.append(style);
+      const scripts=[...parsed.body.querySelectorAll("script")];
+      const bodyNodes=[...parsed.body.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT")&&!(n.nodeType===1&&n.id==="schaakGlobalPlayer"));
+      document.body.replaceChildren(...bodyNodes.map(n=>n.cloneNode(true)));
+      if(root){const slot=$("#siteMusicPlayerSlot");if(slot)slot.append(root);}
+      if(push)history.pushState({}, "",target.href);
+      scripts.forEach(old=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.type==="module"&&old.src){const u=new URL(old.src,location.href);u.searchParams.set("spa",String(Date.now()));s.src=u.href;}else{s.textContent=old.textContent;}document.body.append(s);});
+      mount();
+      window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
+      if(target.hash)setTimeout(()=>document.querySelector(target.hash)?.scrollIntoView(),40);else window.scrollTo(0,0);
+    }).catch(e=>{console.warn("Navigatie via speler mislukt",e);location.href=target.href;});
   }
-  // Tijdelijk native browsernavigatie gebruiken. Zo wordt iedere pagina volledig
-  // geladen met zijn eigen stylesheets; de SPA-wissel is uitgeschakeld tot die veilig
-  // opnieuw kan worden opgebouwd. De playlist blijft bewaard via localStorage.
   document.addEventListener("click",e=>{
     const player=$("#schaakGlobalPlayer");
     if(state.expanded&&player&&!player.contains(e.target)){state.expanded=false;render();}
+    const action=e.target.closest("#schaakGlobalPlayer [data-act]");
+    if(action){e.preventDefault();switch(action.dataset.act){case"toggle":if(audio.paused){if(!audio.src&&state.currentId)playId(state.currentId);else if(audio.src)audio.play().catch(e=>console.warn("Afspelen mislukt",e));else if(state.queue.length)playId(state.queue[0]);}else audio.pause();break;case"previous":previous();break;case"next":next();break;case"expand":state.expanded=!state.expanded;render();break;case"close":state.expanded=false;render();break;case"shuffle":state.shuffle=!state.shuffle;persist();break;case"repeat":state.repeat=!state.repeat;persist();break;}return;}
+    const link=e.target.closest("a[href]");
+    if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target||link.hasAttribute("download"))return;
+    const u=new URL(link.href,location.href);
+    if(u.origin!==location.origin||u.protocol!=="http:"&&u.protocol!=="https:"||!SPA_PATHS.has(u.pathname)||u.pathname===location.pathname&&u.hash)return;
+    e.preventDefault();navigate(u.href,true);
   });
   document.addEventListener("input",e=>{if(e.target.matches("#schaakGlobalPlayer .sgp-seek")&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;});
+  window.addEventListener("popstate",()=>navigate(location.href,false));
   audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);}});
   audio.addEventListener("ended",next);
   restore();
