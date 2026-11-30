@@ -104,6 +104,8 @@
     if(target.pathname===current.pathname&&target.search===current.search&&target.hash){history.pushState({}, "",target.href);document.querySelector(target.hash)?.scrollIntoView({behavior:"smooth"});return;}
     fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
       const parsed=new DOMParser().parseFromString(source,"text/html");
+      // Resolve relative page assets against the destination URL, not the page being left.
+      const base=parsed.createElement("base");base.href=target.href;parsed.head.prepend(base);
       const root=$("#schaakGlobalPlayer"),style=$("#sgpStyles");
       document.title=parsed.title||document.title;
       const headNodes=[...parsed.head.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT"));
