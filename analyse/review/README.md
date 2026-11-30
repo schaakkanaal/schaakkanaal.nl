@@ -1,49 +1,20 @@
 # Schaakkanaal Game Review – calculation foundation
 
-This folder contains the first independent calculation layer for the future
-Schaakkanaal Game Review.
+The isolated prototype converts Stockfish scores into win-chance changes and preliminary move labels.
 
-## Current scope
+## Score perspective
+UCI score values are relative to the side to move in the analysed position. Before a move, that is the player being reviewed; after the move, it is the opponent. `scoresFromSideToMove` keeps the before score and negates the after score. Regression tests cover both colors.
 
-- Convert Stockfish centipawn scores to win-chance percentages using the
-  publicly documented Lichess win-chance curve.
-- Calculate the loss in win chance after a move.
-- Convert a single move's win-chance loss to an accuracy percentage using
-  the Lichess-style move-accuracy curve.
-- Apply the initial Schaakkanaal move labels and thresholds.
+## Initial labels
+- Best: played-move loss <= 10 centipawns (provisional proxy; deeper best-move comparison still needs validation).
+- Excellent: win-chance loss < 2 percentage points.
+- Good: 2 to < 5 pp.
+- Inaccuracy: 5 to < 10 pp.
+- Mistake: 10 to < 20 pp.
+- Blunder: >= 20 pp.
 
-## Initial classification thresholds
-
-| Label | Initial rule |
-| --- | --- |
-| Best | Played move is within 10 centipawns of the engine's best move |
-| Excellent | Win-chance loss < 2 percentage points |
-| Good | Win-chance loss >= 2 and < 5 percentage points |
-| Inaccuracy | Win-chance loss >= 5 and < 10 percentage points |
-| Mistake | Win-chance loss >= 10 and < 20 percentage points |
-| Blunder | Win-chance loss >= 20 percentage points |
-
-The table's original upper-bound descriptions overlap. The implementation
-therefore checks the tightest band first and treats the bands as non-overlapping.
-
-## Important boundaries
-
-- Evaluations passed to the functions must be from the reviewed player's
-  perspective. The caller is responsible for normalizing Stockfish's side
-  to move / score perspective.
-- Centipawn values are expressed in centipawns (e.g. +100 = +1.00).
-- Win-chance loss is expressed in percentage points (e.g. 5 = five points).
-- Whole-game accuracy aggregation is not implemented yet.
-- Mate scores, forced moves, opening/book labels, Brilliant and Great are not
-  implemented yet.
-- This module is not connected to the existing Analyse page. It is isolated
-  so the current board, PGN handling, variations and Stockfish controls remain
-  unchanged while the calculation layer is validated.
-
-## Tests
-
-Run with a Node.js version supporting ES modules:
-
-```sh
-node --experimental-default-type=module analyse/review/accuracy.test.mjs
-```
+## Current limitations
+- Whole-game score is a simple average of individual move accuracies, not Lichess's volatility-weighted harmonic aggregation.
+- Mate scores, forced moves, FEN-start PGNs, opening/book labels, Brilliant and Great are not fully implemented.
+- Fixed Stockfish depth 12.
+- This remains separate from the existing Analyse page.
