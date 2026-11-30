@@ -223,118 +223,131 @@ document.getElementById("flipBtn").addEventListener("click", () => {
 });
 
 
-// Stockfish 18 Lite Single draait volledig lokaal in de browser van de bezoeker.
-const engineStartBtn = document.getElementById("engineStartBtn");
-const engineStopBtn = document.getElementById("engineStopBtn");
+// Stockfish 18 Lite Single draait volledig lokaal in de browser.
+const engineToggle = document.getElementById("engineToggle");
 const engineState = document.getElementById("engineState");
-const engineScore = document.getElementById("engineScore");
 const engineDepth = document.getElementById("engineDepth");
-const engineBestMove = document.getElementById("engineBestMove");
+const engineLines = [1,2,3].map(n => ({
+  score: document.getElementById(`engineScore${n}`),
+  pv: document.getElementById(`enginePv${n}`)
+}));
+let engineLinesData = new Map();
 
 function setEngineState(message, error = false) {
   engineState.textContent = message;
   engineState.classList.toggle("error", error);
 }
-
-function formatEngineScore(line) {
-  const mate = line.match(/\bscore mate (-?\d+)/);
+function formatEngineScore(line, fen) {
+  const mate = line.match(/\\bscore mate (-?\\d+)/);
   if (mate) return `#${mate[1]}`;
-  const cp = line.match(/\bscore cp (-?\d+)/);
-  if (!cp) return null;
-  const value = Number(cp[1]) / 100;
+  const cp = line.match(/\\bscore cp (-?\\d+)/);
+  if (!cp) return "—";
+  let value = Number(cp[1]) / 100;
+  try {
+    if (new Chess(fen).turn() === "b") value *= -1;
+  } catch (_) {}
   return `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
 }
-
+function formatPv(fen, uciPv) {
+  try {
+    const replay = new Chess(fen);
+    const san = [];
+    for (const uci of uciPv.trim().split(/\\s+/).slice(0, 9)) {
+      if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci)) break;
+      const move = replay.move({
+        from: uci.slice(0,2), to: uci.slice(2,4),
+        ...(uci[4] ? {promotion:uci[4]} : {})
+      });
+      if (!move) break;
+      san.push(move.san);
+    }
+    return san.join(" ") || "Variatie wordt berekend…";
+  } catch (_) { return "Variatie wordt berekend…"; }
+}
+function renderEngineLines() {
+  for (let n=1;n<=3;n++) {
+    const data=engineLinesData.get(n);
+    engineLines[n-1].score.textContent=data?.score || "—";
+    engineLines[n-1].pv.textContent=data?.pv || (n===1 ? "Analyseren…" : "—");
+  }
+}
 function startEngine() {
   if (engineWorker) return;
-  setEngineState("Startknop ontvangen · Stockfish-worker wordt geladen…");
-  engineScore.textContent = "—";
-  engineDepth.textContent = "—";
-  engineBestMove.textContent = "—";
+  engineToggle.checked = true;
+  engineLinesData.clear();
+  renderEngineLines();
+  engineDepth.textContent = "…";
+  setEngineState("Stockfish wordt gestart…");
   try {
     const workerUrl = new URL("./stockfish-18-lite-single.js", import.meta.url);
-    engineWorker = new Worker(workerUrl, { type: "classic", name: "Schaakkanaal-Stockfish" });
+    engineWorker = new Worker(workerUrl, {type:"classic",name:"Schaakkanaal-Stockfish"});
     engineWorker.onerror = (event) => {
-      console.error("Stockfish worker error:", event.message, event.filename, event.lineno);
-      engineEnabled = false;
-      engineReady = false;
-      engineWorker?.terminate();
-      engineWorker = null;
-      engineStartBtn.disabled = false;
-      engineStopBtn.disabled = true;
-      setEngineState("Stockfish startte niet: " + (event.message || "workerfout") + ". Open de browserconsole voor details.", true);
-    };
-    engineWorker.onmessageerror = (event) => {
-      console.error("Stockfish worker message error:", event);
-      setEngineState("De communicatie met Stockfish is mislukt.", true);
+      console.error("Stockfish worker error:",event.message,event.filename,event.lineno);
+      engineEnabled=false; engineReady=false;
+      engineWorker?.terminate(); engineWorker=null;
+      engineToggle.checked=false;
+      setEngineState("Stockfish startte niet: "+(event.message||"workerfout"),true);
     };
     engineWorker.onmessage = (event) => {
-      const line = String(event.data || "").trim();
-      if (line === "uciok") {
-        setEngineState("Stockfish geladen · engine wordt geïnitialiseerd…");
+      const line=String(event.data||"").trim();
+      if(line==="uciok") {
         engineWorker.postMessage("setoption name Threads value 1");
         engineWorker.postMessage("setoption name Hash value 64");
+        engineWorker.postMessage("setoption name MultiPV value 3");
         engineWorker.postMessage("isready");
-      } else if (line === "readyok") {
-        engineReady = true;
-        engineEnabled = true;
-        engineStartBtn.disabled = true;
-        engineStopBtn.disabled = false;
+      } else if(line==="readyok") {
+        engineReady=true; engineEnabled=true;
         setEngineState("Engine actief · analyse op je eigen computer");
         requestEngineAnalysis(positions[currentPly]);
-      } else if (line.startsWith("info ")) {
-        const score = formatEngineScore(line);
-        const depth = line.match(/\bdepth (\d+)/);
-        if (score) engineScore.textContent = score;
-        if (depth) engineDepth.textContent = depth[1];
-      } else if (line.startsWith("bestmove ")) {
-        const match = line.match(/^bestmove (\S+)(?: ponder (\S+))?/);
-        if (match && match[1] !== "(none)") engineBestMove.textContent = match[1] + (match[2] ? ` · ${match[2]}` : "");
+      } else if(line.startsWith("info ")) {
+        const depth=line.match(/\\bdepth (\\d+)/);
+        const multipv=line.match(/\\bmultipv (\\d+)/);
+        const pv=line.match(/\\bpv (.+)$/);
+        const index=multipv ? Number(multipv[1]) : 1;
+        if(depth) engineDepth.textContent=depth[1];
+        if(pv && index>=1 && index<=3) {
+          engineLinesData.set(index,{
+            score:formatEngineScore(line,latestEngineFen),
+            pv:formatPv(latestEngineFen,pv[1])
+          });
+          renderEngineLines();
+        }
       }
     };
     engineWorker.postMessage("uci");
-  } catch (error) {
-    console.error("Stockfish start:", error);
-    engineEnabled = false;
-    engineReady = false;
-    engineWorker = null;
-    engineStartBtn.disabled = false;
-    engineStopBtn.disabled = true;
-    setEngineState("Engine starten is mislukt: " + error.message, true);
+  } catch(error) {
+    console.error("Stockfish start:",error);
+    engineWorker=null; engineEnabled=false; engineReady=false;
+    engineToggle.checked=false;
+    setEngineState("Engine starten is mislukt: "+error.message,true);
   }
 }
-
 function requestEngineAnalysis(fen) {
-  if (!engineWorker || !engineReady || !fen) return;
-  latestEngineFen = fen;
+  if(!engineWorker||!engineReady||!fen) return;
+  latestEngineFen=fen;
+  engineLinesData.clear(); renderEngineLines();
   engineWorker.postMessage("stop");
   engineWorker.postMessage(`position fen ${fen}`);
-  engineWorker.postMessage("go depth 12");
-  engineDepth.textContent = "…";
-  engineBestMove.textContent = "Analyseren…";
+  engineWorker.postMessage("go depth 14");
+  engineDepth.textContent="…";
 }
-
 function stopEngine() {
-  engineEnabled = false;
-  engineReady = false;
-  if (engineWorker) {
-    try { engineWorker.postMessage("quit"); } catch (_) {}
-    engineWorker.terminate();
-    engineWorker = null;
+  engineEnabled=false; engineReady=false;
+  if(engineWorker) {
+    try {engineWorker.postMessage("quit");} catch(_){}
+    engineWorker.terminate(); engineWorker=null;
   }
-  engineStartBtn.disabled = false;
-  engineStopBtn.disabled = true;
-  setEngineState("Engine gestopt.");
+  engineToggle.checked=false;
+  engineDepth.textContent="—";
+  engineLinesData.clear(); renderEngineLines();
+  setEngineState("Engine staat uit.");
 }
-
-engineStartBtn.addEventListener("click", startEngine);
-engineStopBtn.addEventListener("click", stopEngine);
+engineToggle.addEventListener("change",()=>engineToggle.checked ? startEngine() : stopEngine());
 
 buildBoard();
 renderMoveList();
 showPosition(0);
-
-
+startEngine();
 
 // Sleepbare bordgrootte, overgenomen uit Community Bots.
 const resizeHandle = document.getElementById("board-resize-handle");
