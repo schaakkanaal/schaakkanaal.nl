@@ -500,3 +500,26 @@
   border-left:1px solid rgba(224,177,95,.42);
 }
 .analysis-move-list .analysis-variation-branch{margin:2px 0}
+
+
+/* Variantenlijst: terug naar de compacte, subtiele tekstweergave. */
+.analysis-move-list li{padding:1px 3px!important;border-radius:4px}
+.analysis-move-list .analysis-move-button{
+  display:inline!important;width:auto!important;min-width:0!important;
+  padding:2px 3px!important;margin:0!important;
+  border:0!important;border-radius:3px!important;
+  background:transparent!important;color:inherit!important;
+  font:inherit!important;font-size:10px!important;font-weight:400!important;
+  line-height:1.35!important;text-align:left!important;box-shadow:none!important;
+}
+.analysis-move-list .analysis-move-button:hover{
+  background:rgba(255,255,255,.07)!important;color:#f0c779!important;
+}
+.analysis-move-list .analysis-move-button.active{
+  background:rgba(224,177,95,.16)!important;color:#ffd27a!important;
+  font-weight:700!important;
+}
+.analysis-move-list .analysis-variation-line{
+  margin:1px 0 2px 8px!important;padding:1px 0 1px 6px!important;
+}
+.analysis-move-list .analysis-variation-branch{margin:0!important}
