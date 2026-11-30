@@ -1,5 +1,5 @@
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
-import { reviewMove, scoresFromSideToMove } from "./accuracy.js?v=3";
+import { reviewMove, calculateGameAccuracy } from "./accuracy.js?v=4";
 
 const $=id=>document.getElementById(id);
 const workerUrl=new URL("../stockfish-18-lite-single.js",import.meta.url);
@@ -56,7 +56,7 @@ function render(results){
 function reportText(results){
  const lines=["Schaakkanaal Game Review – experimenteel","Zet | Kleur | Evaluatie vóór | Evaluatie na | Verlies cp | Winstkansverlies pp | Nauwkeurigheid | Beoordeling"];
  for(const r of results)lines.push([r.fullMove+(r.color==="w"?".":"..."),r.color==="w"?"Wit":"Zwart",fmt(r.beforeCp),fmt(r.afterCp),Math.round(r.cpLoss),r.review.winChanceLoss.toFixed(2),r.review.accuracy.toFixed(1)+"%",labels[r.review.classification]].join(" | "));
- for(const c of ["w","b"]){const a=results.filter(r=>r.color===c);const avg=a.reduce((s,r)=>s+r.review.accuracy,0)/Math.max(1,a.length);lines.push((c==="w"?"Wit":"Zwart")+" gemiddelde nauwkeurigheid: "+avg.toFixed(1)+"%");}
+ for(const c of ["w","b"]){const a=results.filter(r=>r.color===c);const avg=a.length?a.reduce((s,r)=>s+r.review.accuracy,0)/a.length:0;lines.push((c==="w"?"Wit":"Zwart")+" gemiddelde zetnauwkeurigheid (niet de partijscores): "+avg.toFixed(1)+"%");}
  return lines.join("\n");
 }
 async function copyReport(){
@@ -71,7 +71,7 @@ async function run(){
   const game=new Chess();game.loadPgn(pgn);
   const history=game.history({verbose:true});
   if(!history.length)throw new Error("Deze PGN bevat geen zetten.");
-  const replay=new Chess(),results=[];
+  const replay=new Chess(),results=[],whiteCentipawnsAfterMoves=[];
   setStatus("Stockfish wordt gestart…");await boot();
   for(let i=0;i<history.length;i++){
    const move=history[i],beforeFen=replay.fen();
@@ -87,7 +87,7 @@ async function run(){
    results.push({move:move.san,color:move.color,fullMove:Math.floor(i/2)+1,review,cpLoss,beforeCp:beforeCentipawns,afterCp:afterCentipawns});
    $("bar").style.width=((i+1)/history.length*100)+"%";
   }
-  lastResults=results;render(results);
+  const gameAccuracy=calculateGameAccuracy({whiteCentipawnsAfterMoves,startColor:history[0].color});\n  for(let i=0;i<results.length;i++)results[i].review.accuracy=gameAccuracy.moveAccuracies[i];\n  lastResults=results;render(results,gameAccuracy);
   setStatus("Klaar! "+history.length+" zetten geanalyseerd. De engine draait lokaal op je computer.");
  }catch(e){console.error(e);setStatus("Analyse mislukt: "+e.message);}
  finally{$("analyse").disabled=false;if(worker){worker.terminate();worker=null;ready=false;active=null}}
