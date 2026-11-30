@@ -704,18 +704,11 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 
 <footer>
-  <p>Schaakkanaal.nl • Community Muziek <span class="site-version">v0.1.1-test</span></p>
+  <p>Schaakkanaal.nl • Community Muziek</p>
 </footer>
-<script src="site-music-player.js?v=0.1.1-test"></script>
+<script src="site-music-player.js?v=20261130-full-nav-2"></script>
 <script>
 (() => {
-// Ruim eventlisteners van een eerdere instantie op voordat de muziekpagina opnieuw wordt opgebouwd.
-window.__schaakMusicPageCleanup?.();
-const musicPageController = new AbortController();
-const cleanupMusicPage = () => musicPageController.abort();
-window.__schaakMusicPageCleanup = cleanupMusicPage;
-window.addEventListener("schaak:pagehide", cleanupMusicPage, { once: true });
-
 const API = "https://api.schaakkanaal.nl/api";
 
 let voting = false;
@@ -1402,10 +1395,10 @@ function connectMusicEqualizer(){
     visualizer.classList.toggle("is-playing",!audio.paused&&!audio.ended);
     updatePlayingSongHighlight();
   };
-  audio.addEventListener("play",sync,{signal:musicPageController.signal});
-  audio.addEventListener("pause",sync,{signal:musicPageController.signal});
-  audio.addEventListener("ended",sync,{signal:musicPageController.signal});
-  audio.addEventListener("loadedmetadata",updatePlayingSongHighlight,{signal:musicPageController.signal});
+  audio.addEventListener("play",sync);
+  audio.addEventListener("pause",sync);
+  audio.addEventListener("ended",sync);
+  audio.addEventListener("loadedmetadata",updatePlayingSongHighlight);
   sync();
 }
 connectMusicEqualizer();
