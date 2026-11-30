@@ -585,7 +585,6 @@ boardElement.addEventListener("mouseup", event => {
   else board.addMarker(MARKER_TYPE.square,press.square);
 });
 boardElement.addEventListener("click", event => {
-  if (event.button === 0 && !event.detail === 0) return;
   if (event.button === 0) {
     board.removeArrows();
     board.removeMarkers();
