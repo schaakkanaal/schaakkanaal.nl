@@ -242,8 +242,10 @@ function updateEvaluationBar(scoreText) {
   const isMate = raw.startsWith("#");
   let numeric = isMate ? (raw.startsWith("#-") ? -99 : 99) : Number.parseFloat(raw.replace(",","."));
   if (!Number.isFinite(numeric)) numeric = 0;
-  const clamped = Math.max(-5,Math.min(5,numeric));
-  const whitePercent = 50 + (clamped / 5) * 50;
+  // Niet-lineaire, symmetrische schaal: kleine voordelen blijven zichtbaar,
+  // terwijl een grote voorsprong (zoals -5.00) vrijwel de hele balk inneemt.
+  const clamped = Math.max(-10,Math.min(10,numeric));
+  const whitePercent = 100 / (1 + Math.pow(10, -clamped / 4));
   evaluationBarWhite.style.height = whitePercent + "%";
   evaluationBar.classList.toggle("orientation-black", orientation === COLOR.black);
   const whiteText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? "Mat" : raw) : (numeric > 0 ? "+" : "") + numeric.toFixed(2));

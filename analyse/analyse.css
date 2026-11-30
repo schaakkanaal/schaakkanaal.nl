@@ -337,3 +337,9 @@
   .analysis-app .evaluation-bar{flex-basis:15px!important}
   .analysis-app .evaluation-bar-label{font-size:7px}
 }
+
+
+/* v0.2.5 – evaluatiebalk dichter tegen het bord en duidelijkere voordeelverhouding */
+.analysis-app .board-stage{gap:2px!important}
+@media(max-width:820px){.analysis-app .board-stage{gap:2px!important}}
+@media(max-width:520px){.analysis-app .board-stage{gap:2px!important}}
