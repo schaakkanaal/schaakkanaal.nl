@@ -114,6 +114,7 @@
       if(style)document.head.append(style);
       const scripts=[...parsed.body.querySelectorAll("script")];
       const bodyNodes=[...parsed.body.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT")&&!(n.nodeType===1&&n.id==="schaakGlobalPlayer"));
+      document.body.className = parsed.body.className;
       document.body.replaceChildren(...bodyNodes.map(n=>n.cloneNode(true)));
       if(root){const slot=$("#siteMusicPlayerSlot");if(slot)slot.append(root);}
       if(push)history.pushState({}, "",target.href);
