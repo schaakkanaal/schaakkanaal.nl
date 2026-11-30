@@ -2,6 +2,9 @@ import { Chessboard, COLOR, BORDER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 
 const boardElement = document.getElementById("board");
+const wrap = document.getElementById("board-wrap");
+const boardPanel = document.querySelector(".board-panel");
+const boardStage = document.querySelector(".board-stage");
 const statusElement = document.getElementById("analysisStatus");
 const moveListElement = document.getElementById("moveList");
 const moveCounterElement = document.getElementById("moveCounter");
@@ -183,6 +186,58 @@ document.getElementById("flipBtn").addEventListener("click", () => {
 buildBoard();
 renderMoveList();
 showPosition(0);
+
+
+
+// Sleepbare bordgrootte, overgenomen uit Community Bots.
+const resizeHandle = document.getElementById("board-resize-handle");
+let manuallyResizedBoardWidth = null;
+
+function getBoardMaxWidth() {
+  if (!boardStage) return 720;
+  const style = getComputedStyle(boardStage);
+  const padding = (parseFloat(style.paddingLeft)||0)+(parseFloat(style.paddingRight)||0);
+  const availableWidth = Math.max(0, boardStage.clientWidth - padding - 54);
+  const availableHeight = Math.max(0, window.innerHeight * 0.82);
+  return Math.min(availableWidth, availableHeight, 1100);
+}
+function syncBoardLayout() {
+  if (!wrap) return;
+  if (manuallyResizedBoardWidth !== null) {
+    const maxWidth = getBoardMaxWidth();
+    const minWidth = Math.min(240,maxWidth);
+    manuallyResizedBoardWidth = Math.max(minWidth,Math.min(manuallyResizedBoardWidth,maxWidth));
+    wrap.style.setProperty("width",`${manuallyResizedBoardWidth}px`,"important");
+  }
+  board?.resize();
+}
+const boardResizeObserver = new ResizeObserver(() => requestAnimationFrame(syncBoardLayout));
+boardResizeObserver.observe(boardStage);
+window.addEventListener("resize",syncBoardLayout);
+if (resizeHandle) {
+  let startX=0,startWidth=0;
+  resizeHandle.addEventListener("pointerdown",event=>{
+    event.preventDefault();
+    startX=event.clientX;
+    startWidth=wrap.getBoundingClientRect().width;
+    resizeHandle.setPointerCapture(event.pointerId);
+  });
+  resizeHandle.addEventListener("pointermove",event=>{
+    if(!resizeHandle.hasPointerCapture(event.pointerId))return;
+    const maxWidth=getBoardMaxWidth();
+    const minWidth=Math.min(240,maxWidth);
+    const nextWidth=Math.max(minWidth,Math.min(startWidth+event.clientX-startX,maxWidth));
+    manuallyResizedBoardWidth=nextWidth;
+    wrap.style.setProperty("width",`${nextWidth}px`,"important");
+    wrap.style.height="";
+    syncBoardLayout();
+  });
+  const finishResize=event=>{
+    if(resizeHandle.hasPointerCapture(event.pointerId))resizeHandle.releasePointerCapture(event.pointerId);
+  };
+  resizeHandle.addEventListener("pointerup",finishResize);
+  resizeHandle.addEventListener("pointercancel",finishResize);
+}
 
 // Ontvangt later automatisch de partij die vanuit Community Bots wordt doorgestuurd.
 try {
