@@ -77,3 +77,7 @@
 .analysis-app .settings-popover label{display:block;color:#b8c6d2;font-size:11px;font-weight:700;margin:10px 0 5px}
 .analysis-app .settings-popover select{width:100%;padding:9px 10px;border:1px solid rgba(170,193,215,.22);border-radius:8px;background:#203349;color:#edf2f6;font:12px Arial}
 @media(max-width:520px){.analysis-app .settings-popover{left:0;right:auto}}
+
+
+.analysis-app .analysis-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:0 4px;color:#9aaabd;font-size:10px}
+.analysis-app .analysis-footer .version-number{color:#d0a15a;font-size:10px;font-weight:700;letter-spacing:.3px}
