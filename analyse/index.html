@@ -27,7 +27,11 @@
 
   <section class="workspace analysis-workspace">
     <section class="board-panel" aria-label="Schaakbord en zetnavigatie">
-      <div id="board-wrap">
+      <div class="board-stage">
+        <div id="board-wrap">
+          <div id="board"></div>
+          <div id="board-resize-handle" title="Sleep om het schaakbord te vergroten of verkleinen" aria-label="Schaakbord vergroten of verkleinen"></div>
+        </div>
         <div class="board-toolbar">
           <div class="toolbar-actions">
             <button id="boardSettingsToggle" class="icon-button settings-toggle" type="button" aria-label="Bordinstellingen" title="Bordinstellingen" aria-expanded="false" aria-controls="boardSettingsPopover">
@@ -48,10 +52,9 @@
             </div>
             <button id="flipBtn" class="icon-button flip-button" type="button" aria-label="Draai bord" title="Draai bord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h11l-2.8-2.8M18 7l-2.8 2.8M17 17H6l2.8 2.8M6 17l2.8-2.8"/></svg></button>
           </div>
-          <span class="analysis-mode-label" id="positionLabel">Startpositie</span>
         </div>
-        <div id="board"></div>
       </div>
+      <span class="analysis-mode-label" id="positionLabel">Startpositie</span>
       <div class="analysis-navigation" aria-label="Zetnavigatie">
         <button id="firstMoveBtn" class="secondary" type="button" title="Begin">|◀</button>
         <button id="previousMoveBtn" class="secondary" type="button" title="Vorige zet">◀</button>
