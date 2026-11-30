@@ -1,4 +1,7 @@
-import { Chessboard, COLOR, BORDER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
+import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
+import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 
 const boardElement = document.getElementById("board");
@@ -16,6 +19,10 @@ const assetsUrl = "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/";
 let chess = new Chess();
 let board;
 let positions = [chess.fen()];
+let startFen = chess.fen();
+let pendingHumanMove = null;
+let boardMoveInProgress = false;
+let boardResizePending = false;
 let moves = [];
 let currentPly = 0;
 let orientation = COLOR.white;
@@ -54,14 +61,21 @@ function buildBoard() {
       showCoordinates: coordinateMode !== "off",
       borderType: BORDER_TYPE.frame,
       pieces: { file: new URL(`../pieces/${pieces}.svg`, document.baseURI).href }
-    }
+    },
+    extensions: [
+      { class: Markers },
+      { class: RightClickAnnotator },
+      { class: PromotionDialog }
+    ]
   });
+  board.enableMoveInput(handleBoardInput);
   applyTheme();
   requestAnimationFrame(() => board?.resize());
 }
 
 function rebuildPositions() {
   const replay = new Chess();
+  startFen = replay.fen();
   positions = [replay.fen()];
   moves = chess.history({ verbose: true });
   for (const move of moves) {
@@ -97,6 +111,7 @@ function renderMoveList() {
 function showPosition(ply) {
   currentPly = Math.max(0, Math.min(ply, positions.length - 1));
   const fen = positions[currentPly];
+  chess = new Chess(fen);
   board.setPosition(fen, true);
   moveCounterElement.textContent = `${currentPly} / ${positions.length - 1}`;
   positionLabelElement.textContent = currentPly === 0 ? "Startpositie" : `Na ${currentPly} ${currentPly === 1 ? "zet" : "zetten"}`;
@@ -108,6 +123,73 @@ function showPosition(ply) {
     item.classList.toggle("active", Number(item.dataset.ply) === currentPly);
   });
   if (engineEnabled) requestEngineAnalysis(fen);
+}
+
+function handlePromotion(event) {
+  const promotions = chess.moves({ square: event.squareFrom, verbose: true })
+    .filter(move => move.to === event.squareTo && move.promotion);
+  if (!promotions.length) return false;
+  const movingColor = chess.turn() === "w" ? COLOR.white : COLOR.black;
+  event.chessboard.showPromotionDialog(event.squareTo, movingColor, result => {
+    if (result.type === PROMOTION_DIALOG_RESULT_TYPE.pieceSelected) {
+      const promotion = result.piece.charAt(1);
+      applyUserMove({ from: event.squareFrom, to: event.squareTo, promotion });
+    } else {
+      event.chessboard.setPosition(chess.fen(), true);
+    }
+  });
+  return true;
+}
+
+function applyUserMove(moveData) {
+  const position = new Chess(positions[currentPly]);
+  let move;
+  try { move = position.move(moveData); } catch (_) { move = null; }
+  if (!move) return false;
+
+  // Totdat de volledige variantenboom in de volgende fase wordt gebouwd,
+  // speelt een afwijkende zet een nieuwe voortzetting vanaf de gekozen zet.
+  positions = positions.slice(0, currentPly + 1);
+  moves = moves.slice(0, currentPly);
+  positions.push(position.fen());
+  moves.push(move);
+  chess = position;
+  currentPly = positions.length - 1;
+  renderMoveList();
+  showPosition(currentPly);
+  setStatus(`Zet uitgevoerd: ${move.san}. De engine analyseert de nieuwe stelling.`);
+  return true;
+}
+
+function handleBoardInput(event) {
+  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) boardMoveInProgress = true;
+  if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
+    boardMoveInProgress = false;
+    if (boardResizePending) {
+      boardResizePending = false;
+      requestAnimationFrame(() => board?.resize());
+    }
+  }
+  if (event.type === INPUT_EVENT_TYPE.movingOverSquare) return;
+  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
+    const legalMoves = chess.moves({ square: event.squareFrom, verbose: true });
+    return legalMoves.length > 0;
+  }
+  if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
+    const candidates = chess.moves({ square: event.squareFrom, verbose: true })
+      .filter(move => move.to === event.squareTo);
+    if (!candidates.length) return false;
+    if (candidates.some(move => move.promotion)) return handlePromotion(event);
+    pendingHumanMove = { from: event.squareFrom, to: event.squareTo };
+    return true;
+  }
+  if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
+    const moveData = pendingHumanMove;
+    pendingHumanMove = null;
+    if (event.legalMove && moveData) applyUserMove(moveData);
+    return false;
+  }
+  return false;
 }
 
 function loadPgn(pgn, source = "PGN") {
@@ -143,6 +225,7 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
   try {
     const candidate = new Chess(fen);
     chess = candidate;
+    startFen = candidate.fen();
     positions = [candidate.fen()];
     moves = [];
     currentPly = 0;
@@ -437,7 +520,8 @@ function syncBoardLayout() {
     manuallyResizedBoardWidth = Math.max(minWidth,Math.min(manuallyResizedBoardWidth,maxWidth));
     wrap.style.setProperty("width",`${manuallyResizedBoardWidth}px`,"important");
   }
-  board?.resize();
+  if (boardMoveInProgress) boardResizePending = true;
+  else board?.resize();
 }
 const boardResizeObserver = new ResizeObserver(() => requestAnimationFrame(syncBoardLayout));
 boardResizeObserver.observe(boardStage);
@@ -477,3 +561,32 @@ try {
 } catch (error) {
   console.warn("Partijoverdracht niet beschikbaar:", error);
 }
+
+
+// Analysatieannotaties: dezelfde bediening als Community Bots.
+// Rechtermuisknop slepen = pijl; korte rechtermuisknopklik = veldcirkel.
+// Linkermuisknop op het bord wist alle annotaties.
+let rightPress = null;
+boardElement.addEventListener("contextmenu", event => event.preventDefault());
+boardElement.addEventListener("mousedown", event => {
+  if (event.button !== 2) return;
+  const square = event.target.closest?.("[data-square]")?.getAttribute("data-square");
+  rightPress = square ? { x:event.clientX, y:event.clientY, square } : null;
+});
+boardElement.addEventListener("mouseup", event => {
+  if (event.button !== 2 || !rightPress) return;
+  const press = rightPress;
+  rightPress = null;
+  const distance = Math.hypot(event.clientX-press.x,event.clientY-press.y);
+  const releaseSquare = event.target.closest?.("[data-square]")?.getAttribute("data-square");
+  if (distance > 5 || releaseSquare !== press.square) return;
+  const existing = board.getMarkers(MARKER_TYPE.square,press.square);
+  if (existing.length) board.removeMarkers(MARKER_TYPE.square,press.square);
+  else board.addMarker(MARKER_TYPE.square,press.square);
+});
+boardElement.addEventListener("click", event => {
+  if (event.button === 0) {
+    board.removeArrows();
+    board.removeMarkers();
+  }
+});
