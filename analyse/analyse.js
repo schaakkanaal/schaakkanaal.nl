@@ -247,20 +247,31 @@ function formatEngineScore(line) {
 
 function startEngine() {
   if (engineWorker) return;
-  setEngineState("Stockfish wordt gestart…");
+  setEngineState("Startknop ontvangen · Stockfish-worker wordt geladen…");
   engineScore.textContent = "—";
   engineDepth.textContent = "—";
   engineBestMove.textContent = "—";
   try {
-    engineWorker = new Worker(new URL("./stockfish-18-lite-single.js", import.meta.url));
+    const workerUrl = new URL("./stockfish-18-lite-single.js", import.meta.url);
+    engineWorker = new Worker(workerUrl, { type: "classic", name: "Schaakkanaal-Stockfish" });
     engineWorker.onerror = (event) => {
-      console.error("Stockfish worker:", event);
-      setEngineState("Engine kon niet worden gestart. Controleer of de WASM bereikbaar is.", true);
-      stopEngine();
+      console.error("Stockfish worker error:", event.message, event.filename, event.lineno);
+      engineEnabled = false;
+      engineReady = false;
+      engineWorker?.terminate();
+      engineWorker = null;
+      engineStartBtn.disabled = false;
+      engineStopBtn.disabled = true;
+      setEngineState("Stockfish startte niet: " + (event.message || "workerfout") + ". Open de browserconsole voor details.", true);
+    };
+    engineWorker.onmessageerror = (event) => {
+      console.error("Stockfish worker message error:", event);
+      setEngineState("De communicatie met Stockfish is mislukt.", true);
     };
     engineWorker.onmessage = (event) => {
       const line = String(event.data || "").trim();
       if (line === "uciok") {
+        setEngineState("Stockfish geladen · engine wordt geïnitialiseerd…");
         engineWorker.postMessage("setoption name Threads value 1");
         engineWorker.postMessage("setoption name Hash value 64");
         engineWorker.postMessage("isready");
@@ -284,8 +295,12 @@ function startEngine() {
     engineWorker.postMessage("uci");
   } catch (error) {
     console.error("Stockfish start:", error);
-    setEngineState("Engine starten is mislukt.", true);
-    stopEngine();
+    engineEnabled = false;
+    engineReady = false;
+    engineWorker = null;
+    engineStartBtn.disabled = false;
+    engineStopBtn.disabled = true;
+    setEngineState("Engine starten is mislukt: " + error.message, true);
   }
 }
 
