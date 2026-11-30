@@ -426,3 +426,31 @@
  .analysis-app .evaluation-labels.orientation-black .evaluation-bar-black{bottom:-21px}
  .analysis-app .evaluation-labels.orientation-black .evaluation-bar-white-label{top:-21px}
 }
+
+
+/* v0.2.8 – alleen grotere evaluatiecijfers, zonder labelkader */
+.analysis-app .evaluation-bar-label{
+  width:max-content!important;min-width:0!important;min-height:0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  font-size:12px!important;font-weight:800;line-height:1.2;
+  text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+.analysis-app .evaluation-bar-black{top:-23px}
+.analysis-app .evaluation-bar-white-label{bottom:-23px}
+.analysis-app .evaluation-labels.orientation-black .evaluation-bar-black{top:auto;bottom:-23px}
+.analysis-app .evaluation-labels.orientation-black .evaluation-bar-white-label{bottom:auto;top:-23px}
+@media(max-width:820px){
+  .analysis-app .evaluation-bar-label{font-size:11px!important}
+  .analysis-app .evaluation-bar-black{top:-21px}
+  .analysis-app .evaluation-bar-white-label{bottom:-21px}
+  .analysis-app .evaluation-labels.orientation-black .evaluation-bar-black{bottom:-21px}
+  .analysis-app .evaluation-labels.orientation-black .evaluation-bar-white-label{top:-21px}
+}
+@media(max-width:520px){
+  .analysis-app .evaluation-bar-label{font-size:10px!important}
+  .analysis-app .evaluation-bar-black{top:-19px}
+  .analysis-app .evaluation-bar-white-label{bottom:-19px}
+  .analysis-app .evaluation-labels.orientation-black .evaluation-bar-black{bottom:-19px}
+  .analysis-app .evaluation-labels.orientation-black .evaluation-bar-white-label{top:-19px}
+}
