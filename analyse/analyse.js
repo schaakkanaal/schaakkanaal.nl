@@ -247,7 +247,7 @@ function updateEvaluationBar(scoreText) {
   evaluationBarWhite.style.height = whitePercent + "%";
   evaluationBar.classList.toggle("orientation-black", orientation === COLOR.black);
   const whiteText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? "Mat" : raw) : (numeric > 0 ? "+" : "") + numeric.toFixed(2));
-  const blackText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? raw : "Mat") : (numeric < 0 ? "+" : "") + Math.abs(numeric).toFixed(2));
+  const blackText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? raw : "Mat") : (numeric > 0 ? "-" : numeric < 0 ? "+" : "") + Math.abs(numeric).toFixed(2));
   evaluationBarWhiteLabel.textContent = whiteText;
   evaluationBarBlack.textContent = blackText;
   const side = numeric > 0 ? "wit staat beter" : numeric < 0 ? "zwart staat beter" : "gelijkspel";
