@@ -102,29 +102,31 @@
     if(target.origin!==location.origin){location.href=target.href;return;}
     const current=new URL(location.href);
     if(target.pathname===current.pathname&&target.search===current.search&&target.hash){history.pushState({}, "",target.href);document.querySelector(target.hash)?.scrollIntoView({behavior:"smooth"});return;}
-    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
+    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(async source=>{
       const parsed=new DOMParser().parseFromString(source,"text/html");
       // Resolve relative page assets against the destination URL, not the page being left.
       const base=parsed.createElement("base");base.href=target.href;parsed.head.prepend(base);
       // Load destination stylesheets before replacing the visible page. This prevents
       // the brief (or persistent, on slow connections) unstyled homepage flash.
       const destinationStyles=[...parsed.head.querySelectorAll('link[rel="stylesheet"]')];
-      await Promise.all(destinationStyles.map(link=>new Promise(resolve=>{
-        const preload=document.createElement("link");
-        preload.rel="stylesheet";
+      const loadedStyles=new Map();
+      const stylesheetResults=await Promise.all(destinationStyles.map(link=>new Promise(resolve=>{
+        const preload=link.cloneNode(false);
         preload.href=link.href;
-        if(link.media)preload.media=link.media;
+        loadedStyles.set(link,preload);
         let settled=false;
-        const finish=()=>{if(settled)return;settled=true;resolve();};
-        preload.onload=finish;
-        preload.onerror=finish;
+        const finish=ok=>{if(settled)return;settled=true;resolve(ok);};
+        preload.onload=()=>finish(true);
+        preload.onerror=()=>finish(false);
         document.head.append(preload);
-        setTimeout(finish,10000);
+        setTimeout(()=>finish(false),10000);
       })));
+      // If a stylesheet cannot be loaded, use a normal navigation rather than show a broken page.
+      if(stylesheetResults.some(ok=>!ok)){location.href=target.href;return;}
       const root=$("#schaakGlobalPlayer"),style=$("#sgpStyles");
       document.title=parsed.title||document.title;
       const headNodes=[...parsed.head.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT"));
-      document.head.replaceChildren(...headNodes.map(n=>n.cloneNode(true)));
+      document.head.replaceChildren(...headNodes.map(n=>loadedStyles.get(n)||n.cloneNode(true)));
       if(style)document.head.append(style);
       const scripts=[...parsed.body.querySelectorAll("script")];
       const bodyNodes=[...parsed.body.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT")&&!(n.nodeType===1&&n.id==="schaakGlobalPlayer"));
