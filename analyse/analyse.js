@@ -238,9 +238,9 @@ function setEngineState(message, error = false) {
   engineState.classList.toggle("error", error);
 }
 function formatEngineScore(line, fen) {
-  const mate = line.match(/\\bscore mate (-?\\d+)/);
+  const mate = line.match(/\bscore mate (-?\d+)/);
   if (mate) return `#${mate[1]}`;
-  const cp = line.match(/\\bscore cp (-?\\d+)/);
+  const cp = line.match(/\bscore cp (-?\d+)/);
   if (!cp) return "—";
   let value = Number(cp[1]) / 100;
   try {
@@ -252,7 +252,7 @@ function formatPv(fen, uciPv) {
   try {
     const replay = new Chess(fen);
     const san = [];
-    for (const uci of uciPv.trim().split(/\\s+/).slice(0, 9)) {
+    for (const uci of uciPv.trim().split(/\s+/).slice(0, 9)) {
       if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci)) break;
       const move = replay.move({
         from: uci.slice(0,2), to: uci.slice(2,4),
@@ -300,9 +300,9 @@ function startEngine() {
         setEngineState("Engine actief · analyse op je eigen computer");
         requestEngineAnalysis(positions[currentPly]);
       } else if(line.startsWith("info ")) {
-        const depth=line.match(/\\bdepth (\\d+)/);
-        const multipv=line.match(/\\bmultipv (\\d+)/);
-        const pv=line.match(/\\bpv (.+)$/);
+        const depth=line.match(/\bdepth (\d+)/);
+        const multipv=line.match(/\bmultipv (\d+)/);
+        const pv=line.match(/\bpv (.+)$/);
         const index=multipv ? Number(multipv[1]) : 1;
         if(depth) engineDepth.textContent=depth[1];
         if(pv && index>=1 && index<=3) {
