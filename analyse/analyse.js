@@ -220,6 +220,7 @@ document.getElementById("coordinateMode").addEventListener("change", event => {
 document.getElementById("flipBtn").addEventListener("click", () => {
   orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
   board.setOrientation(orientation);
+  updateEvaluationBar(engineLinesData.get(1)?.score || "0.00");
 });
 
 
@@ -232,20 +233,25 @@ const engineLines = [1,2,3].map(n => ({
   pv: document.getElementById(`enginePv${n}`)
 }));
 let engineLinesData = new Map();
+const evaluationBar = document.getElementById("evaluationBar");
 const evaluationBarWhite = document.getElementById("evaluationBarWhite");
-const evaluationBarScore = document.getElementById("evaluationBarScore");
+const evaluationBarBlack = document.getElementById("evaluationBarBlack");
+const evaluationBarWhiteLabel = document.getElementById("evaluationBarWhiteLabel");
 function updateEvaluationBar(scoreText) {
   const raw = String(scoreText);
   const isMate = raw.startsWith("#");
-  const numeric = isMate ? (raw.startsWith("#-") ? -5 : 5) : Number.parseFloat(raw.replace(",","."));
-  if (!Number.isFinite(numeric)) return;
+  let numeric = isMate ? (raw.startsWith("#-") ? -99 : 99) : Number.parseFloat(raw.replace(",","."));
+  if (!Number.isFinite(numeric)) numeric = 0;
   const clamped = Math.max(-5,Math.min(5,numeric));
   const whitePercent = 50 + (clamped / 5) * 50;
   evaluationBarWhite.style.height = whitePercent + "%";
-  evaluationBarScore.textContent = scoreText;
-  evaluationBarScore.classList.toggle("mate",String(scoreText).startsWith("#"));
-  const label = "Stellingsevaluatie: " + (numeric > 0 ? "wit staat beter" : numeric < 0 ? "zwart staat beter" : "gelijkspel") + ", " + scoreText;
-  document.querySelector(".evaluation-bar").setAttribute("aria-label",label);
+  evaluationBar.classList.toggle("orientation-black", orientation === COLOR.black);
+  const whiteText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? "Mat" : raw) : (numeric > 0 ? "+" : "") + numeric.toFixed(2));
+  const blackText = raw === "—" ? "—" : (raw.startsWith("#") ? (raw.startsWith("#-") ? raw : "Mat") : (numeric < 0 ? "+" : "") + Math.abs(numeric).toFixed(2));
+  evaluationBarWhiteLabel.textContent = whiteText;
+  evaluationBarBlack.textContent = blackText;
+  const side = numeric > 0 ? "wit staat beter" : numeric < 0 ? "zwart staat beter" : "gelijkspel";
+  evaluationBar.setAttribute("aria-label", "Stellingsevaluatie: " + side + ", " + raw);
 }
 
 
