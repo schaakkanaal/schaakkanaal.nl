@@ -89,13 +89,19 @@
       <section class="analysis-card engine-card" aria-label="Engine analyse">
         <div class="card-heading-row">
           <h2>Engine analyse</h2>
-          <span class="coming-label">Binnenkort</span>
+          <span class="engine-live-label">Stockfish 18</span>
         </div>
-        <div class="engine-placeholder">
-          <span class="engine-symbol">♟</span>
-          <strong>Stockfish</strong>
-          <p>De browserengine, evaluatiebalk en zetbeoordelingen worden hier aangesloten.</p>
+        <div class="engine-controls">
+          <button id="engineStartBtn" class="primary" type="button">Start analyse</button>
+          <button id="engineStopBtn" class="secondary" type="button" disabled>Stop</button>
         </div>
+        <p id="engineState" class="engine-state" role="status" aria-live="polite">Klaar om lokaal te analyseren.</p>
+        <div class="engine-results">
+          <div><span>Evaluatie</span><strong id="engineScore">—</strong></div>
+          <div><span>Diepte</span><strong id="engineDepth">—</strong></div>
+          <div class="best-move-result"><span>Beste zet · ponder</span><strong id="engineBestMove">—</strong></div>
+        </div>
+        <p class="engine-note">De analyse draait op je eigen apparaat. Er wordt geen engineberekening naar de Schaakkanaal-server gestuurd.</p>
       </section>
 
       <section class="analysis-card moves-card" aria-label="Partijzetten">
