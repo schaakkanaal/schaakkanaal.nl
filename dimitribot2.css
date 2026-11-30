@@ -1308,3 +1308,15 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .move-nav-button { width:42px; height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0; border-radius:9px; font-size:20px; line-height:1; cursor:pointer; }
 .move-nav-button:disabled { opacity:.35; cursor:not-allowed; }
 .move-navigation-position { min-width:64px; text-align:center; color:#aab8c7; font:600 10px/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+
+
+/* Geluid aan/uit in het tandwielmenu */
+.sound-setting{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding-top:13px;border-top:1px solid #e9e9e5}
+.sound-setting>label:first-child{margin:0;font-size:12px;font-weight:700}
+.sound-switch{position:relative;display:inline-flex!important;width:42px;height:24px;margin:0!important;flex:0 0 42px;cursor:pointer}
+.sound-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.sound-slider{position:absolute;inset:0;border-radius:20px;background:#c9ccc6;transition:background .18s}
+.sound-slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.sound-switch input:checked+.sound-slider{background:#527b61}
+.sound-switch input:checked+.sound-slider:before{transform:translateX(18px)}
+.sound-switch input:focus-visible+.sound-slider{outline:2px solid #527b61;outline-offset:3px}

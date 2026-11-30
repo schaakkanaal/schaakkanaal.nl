@@ -58,16 +58,25 @@ const moveSound = new Audio(new URL("move.mp3", document.baseURI).href);
 const captureSound = new Audio(new URL("capture.mp3", document.baseURI).href);
 const checkSound = new Audio(new URL("check.mp3", document.baseURI).href);
 const castleSound = new Audio(new URL("castle.mp3", document.baseURI).href);
+const SOUND_SETTING_KEY = "schaakkanaal-sound-enabled";
+let soundEnabled = localStorage.getItem(SOUND_SETTING_KEY) !== "false";
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.checked = soundEnabled;
+soundToggle.addEventListener("change", () => {
+    soundEnabled = soundToggle.checked;
+    localStorage.setItem(SOUND_SETTING_KEY, String(soundEnabled));
+});
 startSound.preload = "auto";
 endSound.preload = "auto";
 for (const sound of [moveSound, captureSound, checkSound, castleSound]) sound.preload = "auto";
 function playSound(audio) {
+    if (!soundEnabled) return;
     try { audio.currentTime = 0; const result = audio.play(); if (result?.catch) result.catch(() => {}); }
     catch (error) { console.warn("Geluid kon niet worden afgespeeld:", error); }
 }
 
-function playMoveSound(move) {
-    if (chess.isCheck()) playSound(checkSound);
+function playMoveSound(move, resultingPosition = chess) {
+    if (resultingPosition.isCheck()) playSound(checkSound);
     else if (move?.flags?.includes("k") || move?.flags?.includes("q")) playSound(castleSound);
     else if (move?.captured) playSound(captureSound);
     else playSound(moveSound);
@@ -335,6 +344,7 @@ function showReviewPosition(direction) {
         const move = history[i];
         replay.move({ from: move.from, to: move.to, ...(move.promotion ? { promotion: move.promotion } : {}) });
     }
+    if (direction !== 0 && reviewIndex > 0) playMoveSound(history[reviewIndex - 1], replay);
     board.setPosition(positions[reviewIndex], true).then(() => {
         board.removeMarkers(CHECK_MARKER);
         if (replay.isCheck()) {
