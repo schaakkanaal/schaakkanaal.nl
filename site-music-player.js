@@ -116,7 +116,7 @@
       const parsed=new DOMParser().parseFromString(await response.text(),"text/html");
       parsed.querySelectorAll("[src],[href]").forEach(el=>{
         const attr=el.hasAttribute("src")?"src":"href", value=el.getAttribute(attr);
-        if(value&&!value.startsWith("#")&&!/^(?:[a-z]+:|\\/\\/)/i.test(value))el.setAttribute(attr,new URL(value,target.href).href);
+        if(value&&!value.startsWith("#")&&!value.startsWith("//")&&!/^[a-z]+:/i.test(value))el.setAttribute(attr,new URL(value,target.href).href);
       });
       window.dispatchEvent(new Event("schaak:pagehide"));
       const root=$("#schaakGlobalPlayer");
@@ -137,9 +137,6 @@
     } catch(error){console.warn("Testnavigatie mislukt; gewone paginalading wordt gebruikt.",error);location.assign(target.href);}
     finally{navigationBusy=false;}
   }
-  // Tijdelijk native browsernavigatie gebruiken. Zo wordt iedere pagina volledig
-  // geladen met zijn eigen stylesheets; de SPA-wissel is uitgeschakeld tot die veilig
-  // opnieuw kan worden opgebouwd. De playlist blijft bewaard via localStorage.
   document.addEventListener("click",async e=>{
     const control=e.target.closest("#schaakGlobalPlayer [data-act]");
     if(control){
