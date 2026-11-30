@@ -228,16 +228,17 @@ function showPosition(ply, withSound = false) {
 }
 
 function handlePromotion(event) {
-  const promotions = chess.moves({ square: event.squareFrom, verbose: true })
+  const position = new Chess(positions[currentPly]);
+  const promotions = position.moves({ square: event.squareFrom, verbose: true })
     .filter(move => move.to === event.squareTo && move.promotion);
   if (!promotions.length) return false;
-  const movingColor = chess.turn() === "w" ? COLOR.white : COLOR.black;
+  const movingColor = position.turn() === "w" ? COLOR.white : COLOR.black;
   event.chessboard.showPromotionDialog(event.squareTo, movingColor, result => {
     if (result.type === PROMOTION_DIALOG_RESULT_TYPE.pieceSelected) {
       const promotion = result.piece.charAt(1);
       applyUserMove({ from: event.squareFrom, to: event.squareTo, promotion });
     } else {
-      event.chessboard.setPosition(chess.fen(), true);
+      event.chessboard.setPosition(positions[currentPly], true);
     }
   });
   return true;
@@ -278,32 +279,34 @@ function applyUserMove(moveData) {
 }
 
 function handleBoardInput(event) {
-  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) boardMoveInProgress = true;
+  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
+    boardMoveInProgress = true;
+    pendingHumanMove = null;
+    const position = new Chess(positions[currentPly]);
+    return position.moves({ square: event.squareFrom, verbose: true }).length > 0;
+  }
   if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
     boardMoveInProgress = false;
     if (boardResizePending) {
       boardResizePending = false;
       requestAnimationFrame(() => board?.resize());
     }
+    const moveData = pendingHumanMove;
+    pendingHumanMove = null;
+    // validateMoveInput is the legality gate; some board events do not expose
+    // legalMove consistently, so use the accepted pending move as authority.
+    if (moveData) applyUserMove(moveData);
+    return false;
   }
   if (event.type === INPUT_EVENT_TYPE.movingOverSquare) return;
-  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
-    const legalMoves = chess.moves({ square: event.squareFrom, verbose: true });
-    return legalMoves.length > 0;
-  }
   if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
-    const candidates = chess.moves({ square: event.squareFrom, verbose: true })
+    const position = new Chess(positions[currentPly]);
+    const candidates = position.moves({ square: event.squareFrom, verbose: true })
       .filter(move => move.to === event.squareTo);
     if (!candidates.length) return false;
     if (candidates.some(move => move.promotion)) return handlePromotion(event);
     pendingHumanMove = { from: event.squareFrom, to: event.squareTo };
     return true;
-  }
-  if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
-    const moveData = pendingHumanMove;
-    pendingHumanMove = null;
-    if (event.legalMove && moveData) applyUserMove(moveData);
-    return false;
   }
   return false;
 }
