@@ -97,15 +97,72 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  // Always use a full browser navigation. The old DOM-swapping SPA implementation
-  // is intentionally removed because it could leave destination pages without styles.
-  function navigate(url){
-    const target=new URL(url,location.href);
-    location.assign(target.href);
+  // Staged persistent navigation: Home and Music only (v0.1.0-test).
+  // Complex pages retain native navigation until their own scripts are lifecycle-safe.
+  const SHELL_VERSION = "v0.1.0-test";
+  const SHELL_PATHS = new Set(["/index.html", "/muziek.html", "/"]);
+  let navigationBusy = false;
+
+  function absolutizePageAssets(doc, pageUrl) {
+    doc.querySelectorAll("[src], [href], [action]").forEach(el => {
+      const attr = el.hasAttribute("src") ? "src" : (el.hasAttribute("href") ? "href" : (el.hasAttribute("action") ? "action" : null));
+      if (!attr) return;
+      const value = el.getAttribute(attr);
+      if (!value || value.startsWith("#") || /^(?:[a-z]+:|\\/\\/)/i.test(value)) return;
+      try { el.setAttribute(attr, new URL(value, pageUrl).href); } catch (_) {}
+    });
   }
-  // Tijdelijk native browsernavigatie gebruiken. Zo wordt iedere pagina volledig
-  // geladen met zijn eigen stylesheets; de SPA-wissel is uitgeschakeld tot die veilig
-  // opnieuw kan worden opgebouwd. De playlist blijft bewaard via localStorage.
+
+  async function navigate(url, options = {}) {
+    const target = new URL(url, location.href);
+    if (target.origin !== location.origin || !SHELL_PATHS.has(target.pathname)) { location.assign(target.href); return; }
+    if (navigationBusy) return;
+    navigationBusy = true;
+    try {
+      const response = await fetch(target.href, { credentials: "same-origin", headers: { "X-Requested-With": "SchaakMusicShell" } });
+      if (!response.ok) throw new Error("Pagina kon niet worden geladen");
+      const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
+      absolutizePageAssets(parsed, target.href);
+      const persistentRoot = $("#schaakGlobalPlayer");
+      if (persistentRoot && persistentRoot.parentElement) persistentRoot.parentElement.removeChild(persistentRoot);
+      document.title = parsed.title || document.title;
+      document.head.querySelectorAll('link[rel="stylesheet"]:not([href*="site-music-player.css"]),style[data-page-style]').forEach(node => node.remove());
+      parsed.head.querySelectorAll('link[rel="stylesheet"],style').forEach(node => {
+        const copy = node.cloneNode(true);
+        if (copy.tagName === "STYLE") copy.dataset.pageStyle = "true";
+        document.head.appendChild(copy);
+      });
+      document.body.className = parsed.body.className;
+      document.body.innerHTML = parsed.body.innerHTML;
+      const newSlot = $("#siteMusicPlayerSlot");
+      if (persistentRoot && newSlot) newSlot.appendChild(persistentRoot);
+      else if (persistentRoot) mount();
+      for (const oldScript of Array.from(document.body.querySelectorAll("script"))) {
+        if (oldScript.src && oldScript.src.includes("site-music-player.js")) { oldScript.remove(); continue; }
+        if (oldScript.type === "module" || oldScript.src) continue;
+        const fresh = document.createElement("script");
+        fresh.textContent = oldScript.textContent;
+        oldScript.replaceWith(fresh);
+      }
+      if (!options.popstate) history.pushState({ musicShell: SHELL_VERSION }, "", target.href);
+      window.scrollTo(0, 0);
+      render();
+    } catch (error) {
+      console.warn("Persistent navigatie niet beschikbaar; gewone paginalading wordt gebruikt.", error);
+      location.assign(target.href);
+    } finally { navigationBusy = false; }
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if ((link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+    const target = new URL(link.href, location.href);
+    if (target.origin !== location.origin || !SHELL_PATHS.has(target.pathname)) return;
+    event.preventDefault();
+    navigate(target.href);
+  });
+  window.addEventListener("popstate", () => { if (SHELL_PATHS.has(location.pathname)) navigate(location.href, { popstate: true }); });
   document.addEventListener("click",e=>{
     const player=$("#schaakGlobalPlayer");
     if(state.expanded&&player&&!player.contains(e.target)){state.expanded=false;render();}
@@ -145,7 +202,7 @@
     }
   }
 
-  window.SchaakMusicPlayer={audio,setLibrary,setQueue,playSong,playId,addToQueue(id){id=String(id);if(!state.queue.includes(id))state.queue.push(id);persist();render();},removeFromQueue,getQueue:()=>state.queue.slice(),getCurrentId:()=>state.currentId,isPlaying:()=>!audio.paused,pause:()=>audio.pause(),resume:()=>audio.play(),setShuffle(v){state.shuffle=!!v;persist();},setRepeat(v){state.repeat=!!v;persist();},render,navigate};
+  window.SchaakMusicPlayer={audio,setLibrary,setQueue,playSong,playId,addToQueue(id){id=String(id);if(!state.queue.includes(id))state.queue.push(id);persist();render();},removeFromQueue,getQueue:()=>state.queue.slice(),getCurrentId:()=>state.currentId,isPlaying:()=>!audio.paused,pause:()=>audio.pause(),resume:()=>audio.play(),setShuffle(v){state.shuffle=!!v;persist();},setRepeat(v){state.repeat=!!v;persist();},render,navigate,version:SHELL_VERSION};
   mount();
   loadSavedPlaylistOnStartup();
   window.addEventListener("DOMContentLoaded",mount);
