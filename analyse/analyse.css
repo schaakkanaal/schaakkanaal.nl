@@ -523,3 +523,32 @@
   margin:1px 0 2px 8px!important;padding:1px 0 1px 6px!important;
 }
 .analysis-move-list .analysis-variation-branch{margin:0!important}
+
+
+/* Resetknop en compacte bevestigingsdialoog voor een nieuwe analyse. */
+.analysis-app .analysis-actions .reset-analysis-button{
+  min-height:36px;
+  padding:8px 13px!important;
+  border-color:rgba(229,189,117,.42)!important;
+  color:#f0d39a!important;
+}
+.analysis-confirm-backdrop[hidden]{display:none!important}
+.analysis-confirm-backdrop{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;box-sizing:border-box;
+  background:rgba(3,10,18,.72);
+  backdrop-filter:blur(4px);
+}
+.analysis-confirm-dialog{
+  width:min(100%,360px);padding:22px;
+  border:1px solid rgba(229,189,117,.38);
+  border-radius:14px;
+  background:linear-gradient(145deg,#1b2b3e,#101d2c);
+  box-shadow:0 18px 55px rgba(0,0,0,.48);
+  color:#e7edf3;
+}
+.analysis-confirm-dialog h2{margin:0 0 10px;font-size:16px;color:#fff}
+.analysis-confirm-dialog p{margin:0;color:#bdc9d5;font-size:12px;line-height:1.6}
+.analysis-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.analysis-confirm-actions button{min-width:72px}
