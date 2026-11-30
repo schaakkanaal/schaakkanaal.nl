@@ -21,6 +21,7 @@ let currentPly = 0;
 let orientation = COLOR.white;
 const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night"]);
 const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon"]);
+const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
 const incomingStyle = new URLSearchParams(window.location.search);
 let theme = allowedThemes.has(incomingStyle.get("theme")) ? incomingStyle.get("theme") : "classic-wood";
 let pieces = allowedPieceSets.has(incomingStyle.get("pieces")) ? incomingStyle.get("pieces") : "cburnett";
@@ -160,13 +161,15 @@ async function switchPieceSet(nextSet) {
     const svgText = await response.text();
     const parsed = new DOMParser().parseFromString(svgText, "image/svg+xml");
     if (parsed.querySelector("parsererror")) throw new Error("Het SVG-bestand is ongeldig.");
-    const requiredPieces = ["wk","wq","wr","wb","wn","wp","bk","bq","br","bb","bn","bp"];
-    const missing = requiredPieces.filter(id => !parsed.getElementById(id));
-    if (missing.length) throw new Error("Onvolledige stukset: " + missing.join(", "));
+    const missing = pieceIds.filter(id => !parsed.getElementById(id));
+    if (missing.length) throw new Error("Ontbrekende stukken: " + missing.join(", "));
     if (requestNumber !== pieceLoadNumber) return;
+    const spriteCache = document.getElementById("cm-chessboard-sprite");
+    if (!spriteCache) throw new Error("De interne sprite-cache is niet gevonden.");
+    spriteCache.innerHTML = svgText;
+    board.props.style.pieces.file = spriteUrl;
+    board.view.redrawPieces();
     pieces = nextSet;
-    buildBoard();
-    showPosition(currentPly);
     setStatus(`Stukken gewijzigd naar ${nextSet}.`);
   } catch (error) {
     if (requestNumber !== pieceLoadNumber) return;
