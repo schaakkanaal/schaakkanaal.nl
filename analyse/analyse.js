@@ -16,6 +16,30 @@ const moveCountLabelElement = document.getElementById("moveCountLabel");
 
 const TRANSFER_KEY = "schaakkanaal-analysis-pgn";
 const assetsUrl = "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/";
+
+// Dezelfde zetgeluiden als op Community Bots.
+const moveSound = new Audio(new URL("../move.mp3", import.meta.url).href);
+const captureSound = new Audio(new URL("../capture.mp3", import.meta.url).href);
+const checkSound = new Audio(new URL("../check.mp3", import.meta.url).href);
+const castleSound = new Audio(new URL("../castle.mp3", import.meta.url).href);
+for (const sound of [moveSound, captureSound, checkSound, castleSound]) sound.preload = "auto";
+
+function playSound(audio) {
+  try {
+    audio.currentTime = 0;
+    const playback = audio.play();
+    if (playback?.catch) playback.catch(() => {});
+  } catch (error) {
+    console.warn("Schaakgeluid kon niet worden afgespeeld:", error);
+  }
+}
+
+function playMoveSound(move, resultingPosition) {
+  if (resultingPosition.isCheck()) playSound(checkSound);
+  else if (move?.flags?.includes("k") || move?.flags?.includes("q")) playSound(castleSound);
+  else if (move?.captured) playSound(captureSound);
+  else playSound(moveSound);
+}
 let chess = new Chess();
 let board;
 let positions = [chess.fen()];
@@ -146,6 +170,8 @@ function applyUserMove(moveData) {
   let move;
   try { move = position.move(moveData); } catch (_) { move = null; }
   if (!move) return false;
+
+  playMoveSound(move, position);
 
   // Totdat de volledige variantenboom in de volgende fase wordt gebouwd,
   // speelt een afwijkende zet een nieuwe voortzetting vanaf de gekozen zet.
