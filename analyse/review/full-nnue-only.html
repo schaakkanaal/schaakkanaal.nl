@@ -4,7 +4,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1725;--panel:#172638;--line:#30445a;--gold:#e4b85c;--muted:#a9b8c8;--text:#f4f6f8}
 *{box-sizing:border-box}body{margin:0;padding:18px 14px;background:var(--bg);color:var(--text);font:13px/1.45 Arial,sans-serif}main{max-width:1120px;margin:auto}
-.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}.version{float:right;color:var(--muted);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px}h1{font-size:23px;margin:3px 0}.intro,.muted,.note{color:var(--muted)}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}.version{float:right;color:#fff;background:#9f1d24;border:2px solid #ff3434;box-shadow:0 0 12px #ff343488;font-size:11px;font-weight:900;letter-spacing:.5px;font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px}h1{font-size:23px;margin:3px 0}.intro,.muted,.note{color:var(--muted)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px;margin:11px 0}h2{font-size:16px;margin:0 0 10px}
 textarea{width:100%;min-height:125px;background:#0d1b2a;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px;font:12px/1.4 monospace}
 button{display:inline-block;background:var(--gold);color:#182332;border:0;border-radius:7px;padding:8px 12px;font-weight:bold;cursor:pointer;margin:7px 7px 0 0}button:disabled{opacity:.45;cursor:wait}
@@ -16,7 +16,7 @@ button{display:inline-block;background:var(--gold);color:#182332;border:0;border
 .note{font-size:10px;margin:8px 0 0}
 @media(max-width:650px){body{padding:10px 7px}.panel{padding:9px}.metrics,.scores{grid-template-columns:1fr 1fr}table{font-size:10px}th,td{padding:4px 3px}}
 </style></head><body><main>
-<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">v0.3.1-full-only</span></div>
+<div class="eyebrow">Schaakkanaal · experimenteel <span class="version">🔴 v0.3.2 · FULL NNUE TEST</span></div>
 <h1>Stockfish 18 Full NNUE – partijanalyse</h1>
 <p class="intro">Deze test gebruikt uitsluitend Stockfish 18 Full NNUE. De engine wordt pas gestart nadat je op de knop klikt. De VPS levert de enginebestanden; alle schaakberekeningen gebeuren lokaal in je browser.</p>
 <section class="panel"><h2>1. Partij invoeren</h2>
@@ -31,4 +31,4 @@ button{display:inline-block;background:var(--gold);color:#182332;border:0;border
 <p class="note" id="engine">Engine: nog niet gestart</p></section>
 <section class="panel"><h2>3. Evaluaties en nauwkeurigheid per zet</h2><div class="table-wrap"><table><thead><tr><th>Zet</th><th>Kleur</th><th>Evaluatie · wit-perspectief (cp)</th><th>Verlies (cp)</th><th>Zetnauwkeurigheid</th><th>Beoordeling</th><th>Diepte</th><th>Engine-tijd</th><th>Nodes</th><th>NPS</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="muted">Na de test verschijnen hier de resultaten.</td></tr></tbody></table></div></section>
 <p class="note">Let op: de nauwkeurigheid gebruikt onze huidige Lichess-geïnspireerde berekening op basis van de Full NNUE-evaluaties. Dit is een experimentele meting, geen garantie dat de score exact overeenkomt met Lichess of Chess.com. Zetclassificaties zijn voorlopig.</p>
-</main><script type="module" src="./full-nnue-only.js?v=0.3.1"></script></body></html>
+</main><script type="module" src="./full-nnue-only.js?v=0.3.2"></script></body></html>
