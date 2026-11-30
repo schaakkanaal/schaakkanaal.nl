@@ -3,8 +3,7 @@ import { reviewMove, calculateGameAccuracy } from "./accuracy.js?v=4";
 
 const $=id=>document.getElementById(id);
 const workerUrl=new URL("../stockfish-18-lite-single.js",import.meta.url);
-let worker=null,ready=false,active=null,lastResults=[];
-const depth=12;
+let worker=null,ready=false,active=null,lastResults=[],depth=12;
 const labels={best:"Best",excellent:"Excellent",good:"Goed",inaccuracy:"Onnauwkeurig",mistake:"Fout",blunder:"Blunder"};
 const classes=["best","excellent","good","inaccuracy","mistake","blunder"];
 function setStatus(s){$("status").textContent=s}
@@ -17,8 +16,8 @@ function boot(){
    const line=String(e.data||"").trim();
    if(line==="uciok"){worker.postMessage("setoption name Threads value 1");worker.postMessage("setoption name Hash value 64");worker.postMessage("setoption name MultiPV value 1");worker.postMessage("isready")}
    else if(line==="readyok"){clearTimeout(timer);ready=true;resolve()}
-   else if(active&&line.startsWith("info ")&&/\bscore cp (-?\d+)/.test(line)){active.score=Number(line.match(/\bscore cp (-?\d+)/)[1])}
-   else if(active&&line.startsWith("info ")&&/\bscore mate (-?\d+)/.test(line)){active.score=Number(line.match(/\bscore mate (-?\d+)/)[1])>0?10000:-10000}
+   else if(active&&line.startsWith("info ")&&/\\bscore cp (-?\\d+)/.test(line)){active.score=Number(line.match(/\\bscore cp (-?\\d+)/)[1])}
+   else if(active&&line.startsWith("info ")&&/\\bscore mate (-?\\d+)/.test(line)){active.score=Number(line.match(/\\bscore mate (-?\\d+)/)[1])>0?10000:-10000}
    else if(active&&line.startsWith("bestmove ")){const done=active;active=null;done.resolve(done.score??0)}
   };
   worker.postMessage("uci");
@@ -54,10 +53,10 @@ function render(results,gameAccuracy){
  $("copy").disabled=false;
 }
 function reportText(results){
- const lines=["Schaakkanaal Game Review – experimenteel","Zet | Kleur | Evaluatie vóór | Evaluatie na | Verlies cp | Winstkansverlies pp | Nauwkeurigheid | Beoordeling"];
+ const lines=["Schaakkanaal Game Review – experimenteel","Stockfish-zoekdiepte: "+depth,"Zet | Kleur | Evaluatie vóór | Evaluatie na | Verlies cp | Winstkansverlies pp | Nauwkeurigheid | Beoordeling"];
  for(const r of results)lines.push([r.fullMove+(r.color==="w"?".":"..."),r.color==="w"?"Wit":"Zwart",fmt(r.beforeCp),fmt(r.afterCp),Math.round(r.cpLoss),r.review.winChanceLoss.toFixed(2),r.review.accuracy.toFixed(1)+"%",labels[r.review.classification]].join(" | "));
  for(const c of ["w","b"]){const a=results.filter(r=>r.color===c);const avg=a.length?a.reduce((s,r)=>s+r.review.accuracy,0)/a.length:0;lines.push((c==="w"?"Wit":"Zwart")+" gemiddelde zetnauwkeurigheid (niet de partijscores): "+avg.toFixed(1)+"%");}
- return lines.join("\n");
+ return lines.join("\\n");
 }
 async function copyReport(){
  const text=reportText(lastResults);
@@ -66,6 +65,8 @@ async function copyReport(){
 }
 async function run(){
  const pgn=$("pgn").value.trim();if(!pgn){setStatus("Plak eerst een PGN of kies een bestand.");return}
+ depth=Number($("depth").value);
+ if(![12,16,18].includes(depth)){setStatus("Ongeldige zoekdiepte.");return}
  $("analyse").disabled=true;$("copy").disabled=true;$("report").hidden=true;$("bar").style.width="0%";$("white").textContent="—";$("black").textContent="—";
  try{
   const game=new Chess();game.loadPgn(pgn);
@@ -92,7 +93,7 @@ async function run(){
   const gameAccuracy=calculateGameAccuracy({whiteCentipawnsAfterMoves,startColor:history[0].color});
   for(let i=0;i<results.length;i++)results[i].review.accuracy=gameAccuracy.moveAccuracies[i];
   lastResults=results;render(results,gameAccuracy);
-  setStatus("Klaar! "+history.length+" zetten geanalyseerd. De engine draait lokaal op je computer.");
+  setStatus("Klaar! "+history.length+" zetten geanalyseerd op zoekdiepte "+depth+". De engine draaide lokaal op je computer.");
  }catch(e){console.error(e);setStatus("Analyse mislukt: "+e.message);}
  finally{$("analyse").disabled=false;if(worker){worker.terminate();worker=null;ready=false;active=null}}
 }
