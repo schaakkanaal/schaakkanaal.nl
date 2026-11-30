@@ -125,7 +125,8 @@ function rebuildPositions() {
       move,
       fen: replay.fen(),
       parent,
-      children: []
+      children: [],
+      isMainline: true
     };
     parent.children.push(node);
     parent = node;
@@ -265,7 +266,8 @@ function applyUserMove(moveData) {
       move,
       fen: position.fen(),
       parent: activeNode,
-      children: []
+      children: [],
+      isMainline: false
     };
     activeNode.children.push(node);
     selectVariationNode(node, false);
@@ -355,10 +357,28 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
   }
 });
 
-document.getElementById("firstMoveBtn").addEventListener("click", () => showPosition(0, true));
-document.getElementById("previousMoveBtn").addEventListener("click", () => showPosition(currentPly - 1, true));
-document.getElementById("nextMoveBtn").addEventListener("click", () => showPosition(currentPly + 1, true));
-document.getElementById("lastMoveBtn").addEventListener("click", () => showPosition(positions.length - 1, true));
+function getMainlinePath() {
+  const path = [];
+  let node = variationRoot;
+  while (true) {
+    const next = node.children.find(child => child.isMainline);
+    if (!next) break;
+    path.push(next);
+    node = next;
+  }
+  return path;
+}
+
+function showMainlinePosition(ply, withSound = true) {
+  const path = getMainlinePath();
+  const targetPly = Math.max(0, Math.min(ply, path.length));
+  selectVariationNode(targetPly === 0 ? variationRoot : path[targetPly - 1], withSound);
+}
+
+document.getElementById("firstMoveBtn").addEventListener("click", () => showMainlinePosition(0));
+document.getElementById("previousMoveBtn").addEventListener("click", () => showMainlinePosition(currentPly - 1));
+document.getElementById("nextMoveBtn").addEventListener("click", () => showMainlinePosition(currentPly + 1));
+document.getElementById("lastMoveBtn").addEventListener("click", () => showMainlinePosition(getMainlinePath().length));
 let pieceLoadNumber = 0;
 async function switchPieceSet(nextSet) {
   if (!allowedPieceSets.has(nextSet)) return;
