@@ -53,6 +53,10 @@ let chess = new Chess();
 let board;
 let positions = [chess.fen()];
 let startFen = chess.fen();
+let variationRoot = { id: 0, move: null, fen: startFen, parent: null, children: [] };
+let activeNode = variationRoot;
+let nextVariationNodeId = 1;
+let activePathNodes = [];
 let pendingHumanMove = null;
 let boardMoveInProgress = false;
 let boardResizePending = false;
@@ -109,36 +113,91 @@ function buildBoard() {
 function rebuildPositions() {
   const replay = new Chess();
   startFen = replay.fen();
-  positions = [replay.fen()];
-  moves = chess.history({ verbose: true });
-  for (const move of moves) {
+  variationRoot = { id: 0, move: null, fen: startFen, parent: null, children: [] };
+  activeNode = variationRoot;
+  nextVariationNodeId = 1;
+  let parent = variationRoot;
+  const history = chess.history({ verbose: true });
+  for (const move of history) {
     replay.move({ from: move.from, to: move.to, ...(move.promotion ? { promotion: move.promotion } : {}) });
-    positions.push(replay.fen());
+    const node = {
+      id: nextVariationNodeId++,
+      move,
+      fen: replay.fen(),
+      parent,
+      children: []
+    };
+    parent.children.push(node);
+    parent = node;
   }
-  currentPly = positions.length - 1;
+  selectVariationNode(parent, false);
+}
+
+function selectVariationNode(node, withSound = true) {
+  const path = [];
+  for (let current = node; current && current !== variationRoot; current = current.parent) path.unshift(current);
+  activePathNodes = path;
+  activeNode = node;
+  moves = path.map(item => item.move);
+  positions = [variationRoot.fen, ...path.map(item => item.fen)];
+  currentPly = path.length;
   renderMoveList();
-  showPosition(currentPly);
+  showPosition(currentPly, withSound);
 }
 
 function renderMoveList() {
   moveListElement.replaceChildren();
-  if (!moves.length) {
+  if (!variationRoot.children.length) {
     const empty = document.createElement("li");
     empty.className = "empty-moves";
     empty.textContent = "Nog geen zetten geladen.";
     moveListElement.append(empty);
   } else {
-    for (let i = 0; i < moves.length; i += 2) {
-      const row = document.createElement("li");
-      const white = moves[i];
-      const black = moves[i + 1];
-      row.textContent = `${Math.floor(i / 2) + 1}. ${white.san}${black ? "   " + black.san : ""}`;
-      row.dataset.ply = String(i + (black ? 2 : 1));
-      row.addEventListener("click", () => showPosition(Number(row.dataset.ply), true));
-      moveListElement.append(row);
-    }
+    const appendLine = (parent, list, startingPly) => {
+      let current = parent;
+      let ply = startingPly;
+      while (current.children.length) {
+        if (current.children.length > 1) {
+          for (const branch of current.children) {
+            const branchRow = document.createElement("li");
+            branchRow.className = "analysis-variation-branch";
+            const branchButton = document.createElement("button");
+            branchButton.type = "button";
+            branchButton.className = "analysis-move-button";
+            branchButton.textContent = moveLabel(branch.move, ply);
+            branchButton.classList.toggle("active", activeNode === branch || activePathNodes.includes(branch));
+            branchButton.addEventListener("click", () => selectVariationNode(branch));
+            branchRow.append(branchButton);
+            const branchList = document.createElement("ol");
+            branchList.className = "analysis-variation-line";
+            branchRow.append(branchList);
+            appendLine(branch, branchList, ply + 1);
+            list.append(branchRow);
+          }
+          return;
+        }
+        const next = current.children[0];
+        const row = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "analysis-move-button";
+        button.textContent = moveLabel(next.move, ply);
+        button.classList.toggle("active", activePathNodes.includes(next));
+        button.addEventListener("click", () => selectVariationNode(next));
+        row.append(button);
+        list.append(row);
+        current = next;
+        ply += 1;
+      }
+    };
+    appendLine(variationRoot, moveListElement, 0);
   }
   moveCountLabelElement.textContent = `${moves.length} ${moves.length === 1 ? "zet" : "zetten"}`;
+}
+
+function moveLabel(move, ply) {
+  const moveNumber = Math.floor(ply / 2) + 1;
+  return ply % 2 === 0 ? `${moveNumber}. ${move.san}` : `${moveNumber}... ${move.san}`;
 }
 
 function showPosition(ply, withSound = false) {
@@ -188,17 +247,28 @@ function applyUserMove(moveData) {
 
   playMoveSound(move, position);
 
-  // Totdat de volledige variantenboom in de volgende fase wordt gebouwd,
-  // speelt een afwijkende zet een nieuwe voortzetting vanaf de gekozen zet.
-  positions = positions.slice(0, currentPly + 1);
-  moves = moves.slice(0, currentPly);
-  positions.push(position.fen());
-  moves.push(move);
+  // Voeg de zet toe als voortzetting van de geselecteerde positie.
+  // Bestaande hoofdzetten en andere varianten blijven onaangeroerd.
+  const existing = activeNode.children.find(child =>
+    child.move.from === move.from &&
+    child.move.to === move.to &&
+    child.move.promotion === move.promotion
+  );
+  if (existing) {
+    selectVariationNode(existing, false);
+  } else {
+    const node = {
+      id: nextVariationNodeId++,
+      move,
+      fen: position.fen(),
+      parent: activeNode,
+      children: []
+    };
+    activeNode.children.push(node);
+    selectVariationNode(node, false);
+  }
   chess = position;
-  currentPly = positions.length - 1;
-  renderMoveList();
-  showPosition(currentPly);
-  setStatus(`Zet uitgevoerd: ${move.san}. De engine analyseert de nieuwe stelling.`);
+  setStatus(`Zet ${move.san} toegevoegd als ${activeNode.parent.children.length > 1 ? "variant" : "voortzetting"}. De oorspronkelijke zetten zijn behouden.`);
   return true;
 }
 
