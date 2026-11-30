@@ -454,3 +454,31 @@
   .analysis-app .evaluation-labels.orientation-black .evaluation-bar-black{bottom:-19px}
   .analysis-app .evaluation-labels.orientation-black .evaluation-bar-white-label{top:-19px}
 }
+
+
+/* v0.2.10 – maak PGN-upload herkenbaar als secundaire actie */
+.analysis-app .analysis-actions .file-button{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  box-sizing:border-box;
+  padding:8px 12px!important;
+  margin:0!important;
+  border:1px solid rgba(164,190,216,.34)!important;
+  border-radius:8px!important;
+  background:linear-gradient(145deg,rgba(35,54,75,.9),rgba(17,31,47,.96))!important;
+  color:#d5e0eb!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.1px;
+  line-height:1.2;
+  cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.analysis-app .analysis-actions .file-button:hover{
+  border-color:rgba(229,189,117,.72)!important;
+  background:linear-gradient(145deg,rgba(47,68,91,.98),rgba(22,39,58,.98))!important;
+  color:#fff!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.18);
+}
