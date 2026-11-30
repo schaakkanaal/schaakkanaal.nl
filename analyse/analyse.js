@@ -325,6 +325,59 @@ function loadPgn(pgn, source = "PGN") {
   }
 }
 
+function resetAnalysis() {
+  // Start opnieuw met een leeg, vrij analysebord. Bewaar alleen weergave- en geluidsvoorkeuren.
+  chess = new Chess();
+  startFen = chess.fen();
+  positions = [startFen];
+  moves = [];
+  variationRoot = { id: 0, move: null, fen: startFen, parent: null, children: [] };
+  activeNode = variationRoot;
+  activePathNodes = [];
+  nextVariationNodeId = 1;
+  pendingHumanMove = null;
+  currentPly = 0;
+
+  document.getElementById("pgnInput").value = "";
+  document.getElementById("pgnFile").value = "";
+  document.getElementById("fenInput").value = "";
+
+  // Een nieuw bordobject verwijdert ook pijlen en andere tijdelijke markeringen.
+  buildBoard();
+  renderMoveList();
+  showPosition(0);
+  setStatus("Nieuwe analyse gestart. Het bord is leeg en klaar voor gebruik.");
+}
+
+const resetDialog = document.getElementById("resetConfirmDialog");
+const resetButton = document.getElementById("resetAnalysisBtn");
+const cancelResetButton = document.getElementById("cancelResetBtn");
+const confirmResetButton = document.getElementById("confirmResetBtn");
+
+function closeResetDialog() {
+  resetDialog.hidden = true;
+  resetButton.focus();
+}
+
+resetButton.addEventListener("click", () => {
+  resetDialog.hidden = false;
+  cancelResetButton.focus();
+});
+cancelResetButton.addEventListener("click", closeResetDialog);
+confirmResetButton.addEventListener("click", () => {
+  closeResetDialog();
+  resetAnalysis();
+});
+resetDialog.addEventListener("click", event => {
+  if (event.target === resetDialog) closeResetDialog();
+});
+resetDialog.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeResetDialog();
+  }
+});
+
 document.getElementById("loadPgnBtn").addEventListener("click", () => {
   const pgn = document.getElementById("pgnInput").value.trim();
   if (!pgn) return setStatus("Plak eerst een PGN-partij in het tekstveld.", true);
