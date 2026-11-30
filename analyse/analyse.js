@@ -285,19 +285,6 @@ function handleBoardInput(event) {
     const position = new Chess(positions[currentPly]);
     return position.moves({ square: event.squareFrom, verbose: true }).length > 0;
   }
-  if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
-    boardMoveInProgress = false;
-    if (boardResizePending) {
-      boardResizePending = false;
-      requestAnimationFrame(() => board?.resize());
-    }
-    const moveData = pendingHumanMove;
-    pendingHumanMove = null;
-    // validateMoveInput is the legality gate; some board events do not expose
-    // legalMove consistently, so use the accepted pending move as authority.
-    if (moveData) applyUserMove(moveData);
-    return false;
-  }
   if (event.type === INPUT_EVENT_TYPE.movingOverSquare) return;
   if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
     const position = new Chess(positions[currentPly]);
@@ -307,6 +294,18 @@ function handleBoardInput(event) {
     if (candidates.some(move => move.promotion)) return handlePromotion(event);
     pendingHumanMove = { from: event.squareFrom, to: event.squareTo };
     return true;
+  }
+  if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
+    boardMoveInProgress = false;
+    if (boardResizePending) {
+      boardResizePending = false;
+      requestAnimationFrame(() => board?.resize());
+    }
+    const moveData = pendingHumanMove;
+    pendingHumanMove = null;
+    // Only commit a move that the board reports as legal.
+    if (event.legalMove && moveData) applyUserMove(moveData);
+    return false;
   }
   return false;
 }
@@ -373,9 +372,16 @@ function getMainlinePath() {
 }
 
 function showMainlinePosition(ply, withSound = true) {
+  // Houd de volledige oorspronkelijke partij als navigatiepad beschikbaar.
+  // Alleen currentPly verandert; teruggaan mag de resterende zetten niet afsnijden.
   const path = getMainlinePath();
-  const targetPly = Math.max(0, Math.min(ply, path.length));
-  selectVariationNode(targetPly === 0 ? variationRoot : path[targetPly - 1], withSound);
+  activePathNodes = path;
+  moves = path.map(node => node.move);
+  positions = [variationRoot.fen, ...path.map(node => node.fen)];
+  currentPly = Math.max(0, Math.min(ply, path.length));
+  activeNode = currentPly === 0 ? variationRoot : path[currentPly - 1];
+  renderMoveList();
+  showPosition(currentPly, withSound);
 }
 
 document.getElementById("firstMoveBtn").addEventListener("click", () => showMainlinePosition(0));
