@@ -34,8 +34,8 @@ function playSound(audio) {
   }
 }
 
-function playMoveSound(move) {
-  if (chess.isCheck()) playSound(checkSound);
+function playMoveSound(move, resultingPosition) {
+  if (resultingPosition.isCheck()) playSound(checkSound);
   else if (move?.flags?.includes("k") || move?.flags?.includes("q")) playSound(castleSound);
   else if (move?.captured) playSound(captureSound);
   else playSound(moveSound);
@@ -171,7 +171,7 @@ function applyUserMove(moveData) {
   try { move = position.move(moveData); } catch (_) { move = null; }
   if (!move) return false;
 
-  playMoveSound(move);
+  playMoveSound(move, position);
 
   // Totdat de volledige variantenboom in de volgende fase wordt gebouwd,
   // speelt een afwijkende zet een nieuwe voortzetting vanaf de gekozen zet.
