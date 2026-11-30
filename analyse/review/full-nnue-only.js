@@ -9,7 +9,7 @@ function status(s){$("status").textContent=s}
 function stop(){if(worker)worker.terminate();worker=null;ready=false;active=null}
 function boot(){
  return new Promise((resolve,reject)=>{
-  worker=new Worker(new URL("./full-nnue-uci-worker.js?v=0.3.1",import.meta.url),{type:"classic",name:"Schaakkanaal-Stockfish18-Full"});
+  worker=new Worker(new URL("./full-nnue-uci-worker.js?v=0.3.2",import.meta.url),{type:"classic",name:"Schaakkanaal-Stockfish18-Full"});
   const timer=setTimeout(()=>reject(new Error("Stockfish reageert niet binnen 3 minuten. Vernieuw de pagina en probeer opnieuw.")),180000);
   worker.onerror=e=>{clearTimeout(timer);reject(new Error(e.message||"Fout bij het laden van de engine-worker."))};
   worker.onmessage=e=>{
