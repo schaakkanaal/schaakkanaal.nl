@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.18">
+  <link rel="stylesheet" href="analyse.css?v=0.2.19">
 </head>
 <body>
 <main class="app analysis-app">
@@ -69,6 +69,12 @@
         </div>
       </div>
       <span class="analysis-mode-label" id="positionLabel">Startpositie</span>
+      <section class="opening-recognition" aria-label="Huidige opening">
+        <span class="opening-caption">OPENING</span>
+        <strong id="openingLabel" aria-live="polite">Openingsherkenning laden…</strong>
+        <span id="openingEco" class="opening-eco">—</span>
+        <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noopener noreferrer">Openingsdata: Lichess · CC0</a>
+      </section>
       <div class="analysis-navigation" aria-label="Zetnavigatie">
         <button id="firstMoveBtn" class="secondary" type="button" title="Begin">|◀</button>
         <button id="previousMoveBtn" class="secondary" type="button" title="Vorige zet">◀</button>
@@ -144,9 +150,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.18</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.19</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.18"></script>
+<script type="module" src="analyse.js?v=0.2.19"></script>
 </body>
 </html>
