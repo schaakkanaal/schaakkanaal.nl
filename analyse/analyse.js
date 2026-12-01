@@ -137,17 +137,36 @@ const viewReviewResultButton = document.getElementById("viewReviewResultBtn");
 const backToPgnButton = document.getElementById("backToPgnBtn");
 let reviewHasResult = false;
 
+const reviewViewToggleButton = document.getElementById("reviewViewToggleBtn");
+
+function updateReviewViewToggle() {
+  if (!reviewViewToggleButton) return;
+  const showingResult = !reviewResultsElement.hidden;
+  reviewViewToggleButton.hidden = !reviewControllerHasStarted && !reviewHasResult;
+  const showEditorAction = showingResult;
+  reviewViewToggleButton.innerHTML = showEditorAction
+    ? '<span aria-hidden="true">←</span>'
+    : '<span aria-hidden="true">→</span>';
+  reviewViewToggleButton.setAttribute("aria-label", showEditorAction ? "Terug naar PGN-invoer" : "Bekijk analyseresultaat");
+  reviewViewToggleButton.title = showEditorAction ? "Terug naar PGN-invoer" : "Bekijk analyseresultaat";
+}
+
+let reviewControllerHasStarted = false;
+
 function showReviewResult() {
   if (!reviewHasResult) return;
   reviewResultsElement.hidden = false;
+  reviewImportCard.classList.remove("is-reviewing");
   reviewImportCard.classList.add("is-result-view");
   viewReviewResultButton.hidden = true;
+  updateReviewViewToggle();
 }
 
 function showPgnEditor() {
   reviewResultsElement.hidden = true;
-  reviewImportCard.classList.remove("is-result-view");
-  viewReviewResultButton.hidden = !reviewHasResult;
+  reviewImportCard.classList.remove("is-reviewing", "is-result-view");
+  viewReviewResultButton.hidden = true;
+  updateReviewViewToggle();
 }
 const reviewController = createPartyReviewController(({ message, progress }) => {
   reviewStatusElement.textContent = message;
@@ -163,7 +182,8 @@ function renderPartyReview(report) {
   reviewSummaryElement.hidden = false;
   reviewResultsElement.classList.add("is-complete");
   reviewHasResult = true;
-  backToPgnButton.hidden = false;
+  backToPgnButton.hidden = true;
+  updateReviewViewToggle();
 }
 
 async function startPartyReview() {
@@ -179,10 +199,14 @@ async function startPartyReview() {
   if (resumeLiveEngine) stopEngine();
 
   reviewButton.disabled = true;
+  reviewControllerHasStarted = true;
   reviewHasResult = false;
+  reviewControllerHasStarted = false;
+  reviewViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
   reviewImportCard.classList.remove("is-result-view");
   backToPgnButton.hidden = true;
+  reviewViewToggleButton.hidden = false;
   reviewResultsElement.hidden = false;
   reviewResultsElement.classList.remove("is-complete");
   reviewSummaryElement.hidden = true;
@@ -191,6 +215,7 @@ async function startPartyReview() {
   reviewStatusElement.textContent = "PGN wordt gecontroleerd…";
   reviewImportCard.classList.add("is-reviewing");
   reviewHeadingElement.classList.add("review-heading-hidden");
+  updateReviewViewToggle();
   let reviewCompleted = false;
 
   try {
@@ -198,10 +223,16 @@ async function startPartyReview() {
       throw new Error("Controleer de PGN-notatie en probeer het opnieuw.");
     }
     const report = await reviewController.review(pgn, 16);
+    const resultViewWasOpen = !reviewResultsElement.hidden;
     renderPartyReview(report);
     reviewImportCard.classList.remove("is-reviewing");
-    reviewImportCard.classList.add("is-result-view");
     reviewCompleted = true;
+    if (resultViewWasOpen) showReviewResult();
+    else {
+      reviewImportCard.classList.remove("is-result-view");
+      reviewResultsElement.hidden = true;
+      updateReviewViewToggle();
+    }
     reviewStatusElement.textContent =
       "Review voltooid · " + report.moveCount + " zetten geanalyseerd met Stockfish 18 Full NNUE op diepte 16.";
     setStatus("Partijreview voltooid. Alle Full NNUE-berekeningen zijn lokaal op jouw computer uitgevoerd.");
@@ -214,6 +245,8 @@ async function startPartyReview() {
     if (!reviewCompleted) {
       reviewImportCard.classList.remove("is-reviewing", "is-result-view");
       reviewHeadingElement.classList.remove("review-heading-hidden");
+      reviewViewToggleButton.hidden = true;
+      reviewControllerHasStarted = false;
     }
     if (resumeLiveEngine) startEngine();
   }
@@ -529,6 +562,10 @@ resetDialog.addEventListener("keydown", event => {
 document.getElementById("loadPgnBtn").addEventListener("click", startPartyReview);
 viewReviewResultButton.addEventListener("click", showReviewResult);
 backToPgnButton.addEventListener("click", showPgnEditor);
+reviewViewToggleButton.addEventListener("click", () => {
+  if (!reviewResultsElement.hidden) showPgnEditor();
+  else if (reviewHasResult) showReviewResult();
+});
 document.getElementById("pgnInput").addEventListener("input", () => {
   if (!reviewHasResult) return;
   reviewHasResult = false;
