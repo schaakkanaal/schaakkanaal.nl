@@ -512,6 +512,7 @@ function resetAnalysis() {
   reviewResultsElement.hidden = true;
   reviewSummaryElement.hidden = true;
   reviewHasResult = false;
+  reviewViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
   backToPgnButton.hidden = true;
   reviewImportCard.classList.remove("is-reviewing", "is-result-view");
