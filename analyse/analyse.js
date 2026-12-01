@@ -60,6 +60,15 @@ const SOUND_SETTING_KEY = "schaakkanaal-sound-enabled";
 let soundEnabled = localStorage.getItem(SOUND_SETTING_KEY) !== "false";
 const soundToggle = document.getElementById("soundToggle");
 soundToggle.checked = soundEnabled;
+const REVIEW_MARKERS_SETTING_KEY = "schaakkanaal-review-markers-enabled";
+const reviewMarkersToggle = document.getElementById("reviewMarkersToggle");
+let reviewMarkersEnabled = localStorage.getItem(REVIEW_MARKERS_SETTING_KEY) !== "false";
+reviewMarkersToggle.checked = reviewMarkersEnabled;
+reviewMarkersToggle.addEventListener("change", () => {
+  reviewMarkersEnabled = reviewMarkersToggle.checked;
+  localStorage.setItem(REVIEW_MARKERS_SETTING_KEY, String(reviewMarkersEnabled));
+  renderReviewBoardMarker();
+});
 soundToggle.addEventListener("change", () => {
   soundEnabled = soundToggle.checked;
   localStorage.setItem(SOUND_SETTING_KEY, String(soundEnabled));
@@ -422,6 +431,54 @@ function moveLabel(move, ply) {
   return ply % 2 === 0 ? `${moveNumber}. ${move.san}` : `${moveNumber}... ${move.san}`;
 }
 
+const REVIEW_MARKER_STYLES = {
+  best: { symbol: "★", color: "#78bd43" },
+  excellent: { symbol: "+", color: "#45b96b" },
+  good: { symbol: "✓", color: "#91bd70" },
+  inaccuracy: { symbol: "!", color: "#e9b91d" },
+  mistake: { symbol: "?", color: "#f18a3d" },
+  blunder: { symbol: "×", color: "#ed5b5b" }
+};
+
+function renderReviewBoardMarker() {
+  const layer = board?.view?.markersTopLayer;
+  if (!layer) return;
+  layer.querySelector(".review-move-classification-marker")?.remove();
+  if (!reviewMarkersEnabled || !activeNode || activeNode === variationRoot || !activeNode.reviewClassification) return;
+  const style = REVIEW_MARKER_STYLES[activeNode.reviewClassification];
+  const square = activeNode.move?.to;
+  if (!style || !square) return;
+
+  const view = board.view;
+  const point = view.squareToPoint(square);
+  const size = Math.max(14, view.squareWidth * 0.29);
+  const radius = size / 2;
+  const x = point.x + view.squareWidth - radius * 0.18;
+  const y = point.y + radius * 0.18;
+  const ns = "http://www.w3.org/2000/svg";
+  const group = document.createElementNS(ns, "g");
+  group.setAttribute("class", "review-move-classification-marker");
+  group.setAttribute("pointer-events", "none");
+  const circle = document.createElementNS(ns, "circle");
+  circle.setAttribute("cx", String(x));
+  circle.setAttribute("cy", String(y));
+  circle.setAttribute("r", String(radius));
+  circle.setAttribute("fill", style.color);
+  circle.setAttribute("stroke", "rgba(255,255,255,.9)");
+  circle.setAttribute("stroke-width", String(Math.max(1, size * 0.055)));
+  const text = document.createElementNS(ns, "text");
+  text.setAttribute("x", String(x));
+  text.setAttribute("y", String(y + size * 0.34));
+  text.setAttribute("text-anchor", "middle");
+  text.setAttribute("font-family", "Arial, sans-serif");
+  text.setAttribute("font-size", String(size * (style.symbol === "★" ? 0.82 : 0.9)));
+  text.setAttribute("font-weight", "800");
+  text.setAttribute("fill", "#fff");
+  text.textContent = style.symbol;
+  group.append(circle, text);
+  layer.appendChild(group);
+}
+
 function showPosition(ply, withSound = false) {
   const previousPly = currentPly;
   currentPly = Math.max(0, Math.min(ply, positions.length - 1));
@@ -434,6 +491,7 @@ function showPosition(ply, withSound = false) {
   const fen = positions[currentPly];
   chess = new Chess(fen);
   board.setPosition(fen, true);
+  renderReviewBoardMarker();
   moveCounterElement.textContent = `${currentPly} / ${positions.length - 1}`;
   positionLabelElement.textContent = currentPly === 0 ? "Startpositie" : `Na ${currentPly} ${currentPly === 1 ? "zet" : "zetten"}`;
   updateOpeningDisplay();
@@ -761,7 +819,7 @@ document.getElementById("coordinateMode").addEventListener("change", event => {
 
 document.getElementById("flipBtn").addEventListener("click", () => {
   orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
-  board.setOrientation(orientation);
+  board.setOrientation(orientation).then(() => renderReviewBoardMarker());
   updateEvaluationBar(engineLinesData.get(1)?.score || "0.00");
 });
 
@@ -989,7 +1047,10 @@ function syncBoardLayout() {
     wrap.style.setProperty("width",`${manuallyResizedBoardWidth}px`,"important");
   }
   if (boardMoveInProgress) boardResizePending = true;
-  else board?.resize();
+  else {
+    board?.resize();
+    renderReviewBoardMarker();
+  }
 }
 const boardResizeObserver = new ResizeObserver(() => requestAnimationFrame(syncBoardLayout));
 boardResizeObserver.observe(boardStage);

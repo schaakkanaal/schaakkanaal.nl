@@ -1211,3 +1211,13 @@
     padding-right:12px;
   }
 }
+
+
+/* v0.2.44 – Zetkwalificatiebadge op het bestemmingsveld */
+.analysis-app .review-move-classification-marker{filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+
+
+/* v0.2.45 – Witte nauwkeurigheidskaart een fractie naar links */
+.analysis-app .review-results.is-complete .review-metric:first-child{
+  transform:translateX(-4px);
+}
