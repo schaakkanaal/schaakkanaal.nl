@@ -4,7 +4,7 @@ import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import { createOpeningRecognizer } from "./openings/opening-recognizer.js?v=0.1.0";
-import { createPartyReviewController } from "./review/party-review.js?v=0.1.1";
+import { createPartyReviewController } from "./review/party-review.js?v=0.1.2";
 
 const boardElement = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
@@ -185,32 +185,41 @@ function renderPartyReview(report) {
     report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
 
   const categories = [
-    ["best", "Beste zet"],
-    ["excellent", "Uitstekend"],
-    ["good", "Goed"],
-    ["inaccuracy", "Onnauwkeurig"],
-    ["mistake", "Fout"],
-    ["blunder", "Blunder"]
+    ["best", "Beste zet", "★"],
+    ["excellent", "Uitstekend", "✚"],
+    ["good", "Goed", "✓"],
+    ["inaccuracy", "Onnauwkeurig", "!"],
+    ["mistake", "Fout", "?"],
+    ["blunder", "Blunder", "✕"]
   ];
-  for (const color of ["w", "b"]) {
-    const counts = Object.fromEntries(categories.map(([key]) => [key, 0]));
-    for (const row of report.rows) {
-      if (row.color === color && Object.hasOwn(counts, row.classification)) {
-        counts[row.classification] += 1;
-      }
+  const counts = Object.fromEntries(["w", "b"].map(color => [
+    color, Object.fromEntries(categories.map(([key]) => [key, 0]))
+  ]));
+  for (const row of report.rows) {
+    if (counts[row.color] && Object.prototype.hasOwnProperty.call(counts[row.color], row.classification)) {
+      counts[row.color][row.classification] += 1;
     }
-    const target = document.getElementById(color === "w" ? "reviewWhiteClassifications" : "reviewBlackClassifications");
-    target.replaceChildren();
-    for (const [key, label] of categories) {
-      const item = document.createElement("div");
-      item.className = "review-classification-count " + key;
-      const name = document.createElement("span");
-      name.textContent = label;
-      const count = document.createElement("strong");
-      count.textContent = String(counts[key]);
-      item.append(name, count);
-      target.append(item);
-    }
+  }
+  const target = document.getElementById("reviewClassificationRows");
+  target.replaceChildren();
+  for (const [key, label, symbol] of categories) {
+    const item = document.createElement("div");
+    item.className = "review-classification-row " + key;
+    const name = document.createElement("span");
+    name.className = "review-classification-name";
+    name.textContent = label;
+    const white = document.createElement("strong");
+    white.className = "review-classification-value";
+    white.textContent = String(counts.w[key]);
+    const icon = document.createElement("span");
+    icon.className = "review-classification-symbol";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = symbol;
+    const black = document.createElement("strong");
+    black.className = "review-classification-value";
+    black.textContent = String(counts.b[key]);
+    item.append(name, white, icon, black);
+    target.append(item);
   }
 
   reviewSummaryElement.hidden = false;
