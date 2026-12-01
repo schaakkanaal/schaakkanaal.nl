@@ -554,22 +554,17 @@
 .analysis-confirm-actions button{min-width:72px}
 
 
-/* SchaakAnalyse v0.2.20 – navigatie en engine-instellingen */
-.analysis-app .opening-recognition{
-  display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;
-  width:min(100%,720px);margin:12px auto 0;padding:12px 15px;
-  background:linear-gradient(145deg,rgba(23,38,55,.94),rgba(9,18,29,.97));
-  border:1px solid rgba(161,185,209,.2);border-radius:11px;
-  box-shadow:0 8px 22px rgba(0,0,0,.2);color:#edf2f6
+/* SchaakAnalyse v0.2.21 – compacte opening boven de enginesuggesties */
+.analysis-app .engine-card .opening-recognition{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-width:0;margin:0 0 12px;padding:0 0 10px;
+  border-bottom:1px solid rgba(161,185,209,.16);color:#edf2f6
 }
-.analysis-app .opening-caption{grid-column:1/-1;color:#e0b15f;font-size:9px;font-weight:800;letter-spacing:1.8px}
-.analysis-app #openingLabel{min-width:0;font-size:13px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
-.analysis-app .opening-eco{font-size:11px;font-weight:700;color:#e0b15f;font-variant-numeric:tabular-nums}
-.analysis-app .opening-recognition a{grid-column:1/-1;width:max-content;max-width:100%;font-size:9px;color:#aabaca;text-decoration:none}
-.analysis-app .opening-recognition a:hover{color:#f3c878;text-decoration:underline}
+.analysis-app #openingLabel{min-width:0;font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.analysis-app .opening-eco{flex:0 0 auto;font-size:10px;font-weight:700;color:#d0a15a;font-variant-numeric:tabular-nums}
 
 
-/* SchaakAnalyse v0.2.20 – engine-instellingen in het bestaande bordmenu */
+/* SchaakAnalyse v0.2.21 – engine-instellingen in het bestaande bordmenu */
 .analysis-app .settings-divider{
   height:1px;margin:14px 0 12px;background:rgba(170,193,215,.18)
 }
