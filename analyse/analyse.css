@@ -687,3 +687,71 @@
   .analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing>.review-results{inset:8px}
   .analysis-app .review-results .review-disclaimer{font-size:8px}
 }
+
+
+/* v0.2.27 – Compact centered accuracy result */
+.analysis-app .review-results.is-complete{
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:0;
+  padding:18px 14px
+}
+.analysis-app .review-results.is-complete .card-heading-row{
+  justify-content:center;
+  margin:0 0 14px
+}
+.analysis-app .review-results.is-complete .card-heading-row h2,
+.analysis-app .review-results.is-complete .review-progress,
+.analysis-app .review-results.is-complete .review-status,
+.analysis-app .review-results.is-complete .review-disclaimer{
+  display:none!important
+}
+.analysis-app .review-results.is-complete .review-engine-tag{
+  font-size:10px;
+  padding:5px 9px
+}
+.analysis-app .review-results.is-complete .review-summary{
+  width:100%;
+  margin:0
+}
+.analysis-app .review-results.is-complete .review-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin:0
+}
+.analysis-app .review-results.is-complete .review-metric{
+  display:flex;
+  min-height:116px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:16px 10px;
+  border:1px solid rgba(229,189,117,.25);
+  border-radius:10px;
+  background:linear-gradient(155deg,rgba(31,48,66,.78),rgba(8,20,33,.66))
+}
+.analysis-app .review-results.is-complete .review-metric span{
+  color:#d5dfeb;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.02em
+}
+.analysis-app .review-results.is-complete .review-metric strong{
+  margin-top:9px;
+  color:#f1d08e;
+  font-size:27px;
+  line-height:1;
+  font-weight:800;
+  font-variant-numeric:tabular-nums
+}
+@media(max-width:520px){
+  .analysis-app .review-results.is-complete{padding:14px 10px}
+  .analysis-app .review-results.is-complete .review-metrics{gap:8px}
+  .analysis-app .review-results.is-complete .review-metric{min-height:100px;padding:12px 6px}
+  .analysis-app .review-results.is-complete .review-metric strong{font-size:23px}
+}
