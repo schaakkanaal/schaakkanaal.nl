@@ -180,9 +180,9 @@ const reviewController = createPartyReviewController(({ message, progress }) => 
 
 function renderPartyReview(report) {
   document.getElementById("reviewWhiteAccuracy").textContent =
-    report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1) + "%";
+    report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1);
   document.getElementById("reviewBlackAccuracy").textContent =
-    report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
+    report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1);
 
   const categories = [
     ["best", "Beste zet", "★"],
@@ -674,13 +674,14 @@ function getMainlinePath() {
 
 function showMainlinePosition(ply, withSound = true) {
   const path = getMainlinePath();
+  const targetPly = Math.max(0, Math.min(ply, path.length));
+  // Laat showPosition de oude currentPly zien, zodat het verschil bekend is
+  // en het juiste zetgeluid bij navigeren kan worden afgespeeld.
   activePathNodes = path;
   moves = path.map(node => node.move);
   positions = [variationRoot.fen, ...path.map(node => node.fen)];
-  currentPly = Math.max(0, Math.min(ply, path.length));
-  activeNode = currentPly === 0 ? variationRoot : path[currentPly - 1];
   renderMoveList();
-  showPosition(currentPly, withSound);
+  showPosition(targetPly, withSound);
 }
 
 document.getElementById("firstMoveBtn").addEventListener("click", () => showMainlinePosition(0));
