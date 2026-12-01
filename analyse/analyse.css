@@ -872,3 +872,52 @@
     padding:14px 10px;
   }
 }
+
+
+/* v0.2.30 – Kleine terug-/vooruitbediening op vaste plek in het reviewvenster */
+.analysis-app .analysis-card[aria-label="Partij importeren"]{position:relative}
+.analysis-app .review-view-toggle[hidden]{display:none!important}
+.analysis-app .review-view-toggle{
+  position:absolute;
+  z-index:5;
+  top:12px;
+  left:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:27px;
+  height:27px;
+  padding:0;
+  border:1px solid rgba(229,189,117,.34);
+  border-radius:7px;
+  background:rgba(9,21,34,.48);
+  color:#e7c27d;
+  font-size:17px;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.analysis-app .review-view-toggle:hover{
+  border-color:rgba(229,189,117,.75);
+  background:rgba(9,21,34,.86);
+  color:#ffe0a0;
+  transform:translateX(-1px);
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing>:not(#reviewResults):not(#reviewViewToggleBtn){
+  filter:blur(2.5px);
+  opacity:.34;
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-result-view>:not(#reviewResults):not(#reviewViewToggleBtn){
+  display:none!important;
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-result-view>.review-view-toggle{
+  display:flex!important;
+}
+.analysis-app .review-results.is-complete .review-engine-tag{
+  top:0;
+  right:0;
+}
+@media(max-width:520px){
+  .analysis-app .review-view-toggle{top:9px;left:9px;width:25px;height:25px}
+}
