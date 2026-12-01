@@ -138,6 +138,7 @@ const backToPgnButton = document.getElementById("backToPgnBtn");
 let reviewHasResult = false;
 
 const reviewViewToggleButton = document.getElementById("reviewViewToggleBtn");
+const pgnViewToggleButton = document.getElementById("pgnViewToggleBtn");
 
 function updateReviewViewToggle() {
   if (!reviewViewToggleButton) return;
@@ -149,6 +150,9 @@ function updateReviewViewToggle() {
     : '<span aria-hidden="true">→</span>';
   reviewViewToggleButton.setAttribute("aria-label", showEditorAction ? "Terug naar PGN-invoer" : "Bekijk analyseresultaat");
   reviewViewToggleButton.title = showEditorAction ? "Terug naar PGN-invoer" : "Bekijk analyseresultaat";
+  if (pgnViewToggleButton) {
+    pgnViewToggleButton.hidden = !reviewHasResult || !reviewResultsElement.hidden;
+  }
 }
 
 function showReviewResult() {
@@ -157,6 +161,7 @@ function showReviewResult() {
   reviewImportCard.classList.remove("is-reviewing");
   reviewImportCard.classList.add("is-result-view");
   viewReviewResultButton.hidden = true;
+  if (pgnViewToggleButton) pgnViewToggleButton.hidden = true;
   updateReviewViewToggle();
 }
 
@@ -202,6 +207,7 @@ async function startPartyReview() {
   reviewImportCard.classList.remove("is-result-view");
   backToPgnButton.hidden = true;
   reviewViewToggleButton.hidden = false;
+  if (pgnViewToggleButton) pgnViewToggleButton.hidden = true;
   reviewResultsElement.hidden = false;
   reviewResultsElement.classList.remove("is-complete");
   reviewSummaryElement.hidden = true;
@@ -511,6 +517,7 @@ function resetAnalysis() {
   reviewSummaryElement.hidden = true;
   reviewHasResult = false;
   reviewViewToggleButton.hidden = true;
+  if (pgnViewToggleButton) pgnViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
   backToPgnButton.hidden = true;
   reviewImportCard.classList.remove("is-reviewing", "is-result-view");
@@ -557,6 +564,7 @@ resetDialog.addEventListener("keydown", event => {
 document.getElementById("loadPgnBtn").addEventListener("click", startPartyReview);
 viewReviewResultButton.addEventListener("click", showReviewResult);
 backToPgnButton.addEventListener("click", showPgnEditor);
+pgnViewToggleButton.addEventListener("click", showReviewResult);
 reviewViewToggleButton.addEventListener("click", () => {
   if (!reviewResultsElement.hidden) showPgnEditor();
   else if (reviewHasResult) showReviewResult();
@@ -565,6 +573,7 @@ document.getElementById("pgnInput").addEventListener("input", () => {
   if (!reviewHasResult) return;
   reviewHasResult = false;
   reviewViewToggleButton.hidden = true;
+  if (pgnViewToggleButton) pgnViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
 });
 
