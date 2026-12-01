@@ -142,7 +142,7 @@ const reviewViewToggleButton = document.getElementById("reviewViewToggleBtn");
 function updateReviewViewToggle() {
   if (!reviewViewToggleButton) return;
   const showingResult = !reviewResultsElement.hidden;
-  reviewViewToggleButton.hidden = !reviewControllerHasStarted && !reviewHasResult;
+  reviewViewToggleButton.hidden = !reviewHasResult && reviewResultsElement.hidden;
   const showEditorAction = showingResult;
   reviewViewToggleButton.innerHTML = showEditorAction
     ? '<span aria-hidden="true">←</span>'
