@@ -150,7 +150,11 @@ function buildBoard() {
 }
 
 function rebuildPositions() {
-  const replay = new Chess();
+  // PGNs may describe a custom starting position with a [FEN] header.
+  // Rebuild the move tree from that position instead of silently resetting to the standard start.
+  const headers = chess.getHeaders();
+  const fenHeader = Object.entries(headers).find(([key]) => key.toLowerCase() === "fen")?.[1];
+  const replay = fenHeader ? new Chess(fenHeader) : new Chess();
   startFen = replay.fen();
   variationRoot = { id: 0, move: null, fen: startFen, parent: null, children: [] };
   activeNode = variationRoot;
