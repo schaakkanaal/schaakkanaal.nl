@@ -1321,3 +1321,45 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .sound-switch input:checked+.sound-slider{background:#c99a3b}
 .sound-switch input:checked+.sound-slider:before{transform:translateX(18px)}
 .sound-switch input:focus-visible+.sound-slider{outline:2px solid #d6ad61;outline-offset:3px}
+
+
+/* CommunityBots v2.3.22 – vaste snelkoppeling naar SchaakAnalyse */
+.side-panel{
+    display:flex;
+    flex-direction:column;
+}
+.new-analysis-button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    box-sizing:border-box;
+    margin-top:auto;
+    padding:13px 18px;
+    border:1px solid rgba(246,205,126,.72);
+    border-radius:12px;
+    background:linear-gradient(135deg,#e7b65f,#c88732);
+    color:#142131;
+    font:700 14px/1.2 Arial,Helvetica,sans-serif;
+    text-decoration:none;
+    letter-spacing:.15px;
+    box-shadow:0 7px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.35);
+    transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.new-analysis-button span{
+    font-size:17px;
+    line-height:1;
+}
+.new-analysis-button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+    box-shadow:0 10px 24px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.4);
+}
+.new-analysis-button:focus-visible{
+    outline:2px solid #f5d28f;
+    outline-offset:3px;
+}
+@media(max-width:820px){
+    .new-analysis-button{margin-top:22px}
+}
