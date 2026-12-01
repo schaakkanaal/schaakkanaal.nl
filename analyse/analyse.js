@@ -819,7 +819,7 @@ document.getElementById("coordinateMode").addEventListener("change", event => {
 
 document.getElementById("flipBtn").addEventListener("click", () => {
   orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
-  board.setOrientation(orientation);
+  board.setOrientation(orientation).then(() => renderReviewBoardMarker());
   updateEvaluationBar(engineLinesData.get(1)?.score || "0.00");
 });
 
@@ -1047,7 +1047,10 @@ function syncBoardLayout() {
     wrap.style.setProperty("width",`${manuallyResizedBoardWidth}px`,"important");
   }
   if (boardMoveInProgress) boardResizePending = true;
-  else board?.resize();
+  else {
+    board?.resize();
+    renderReviewBoardMarker();
+  }
 }
 const boardResizeObserver = new ResizeObserver(() => requestAnimationFrame(syncBoardLayout));
 boardResizeObserver.observe(boardStage);
