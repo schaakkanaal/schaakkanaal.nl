@@ -577,3 +577,57 @@
   color:#f2d18c;font-size:12px;font-variant-numeric:tabular-nums
 }
 .analysis-app .engine-card .engine-state[hidden]{display:none!important}
+
+
+/* SchaakAnalyse v0.2.23 – Full NNUE partijreview */
+.analysis-app .review-results[hidden],
+.analysis-app .review-summary[hidden]{display:none!important}
+.analysis-app .review-engine-tag{
+  flex:0 0 auto;padding:5px 8px;border-radius:7px;
+  background:rgba(95,164,119,.16);color:#a7d7b4;
+  font-size:10px;font-weight:800;white-space:nowrap
+}
+.analysis-app .review-progress{
+  height:6px;margin:12px 0 8px;overflow:hidden;border-radius:8px;
+  background:rgba(4,13,22,.55);border:1px solid rgba(161,185,209,.13)
+}
+.analysis-app #reviewProgressBar{
+  width:0;height:100%;border-radius:8px;
+  background:linear-gradient(90deg,#bd8d43,#f0ca78);
+  transition:width .2s ease
+}
+.analysis-app .review-status{margin:0 0 12px;color:#b9c7d4;font-size:11px;line-height:1.5}
+.analysis-app .review-metrics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0
+}
+.analysis-app .review-metric{
+  min-width:0;padding:10px;border:1px solid rgba(161,185,209,.13);
+  border-radius:8px;background:rgba(4,13,22,.3)
+}
+.analysis-app .review-metric span{display:block;color:#aabaca;font-size:10px}
+.analysis-app .review-metric strong{
+  display:block;margin-top:3px;color:#f1d08e;font-size:19px;
+  font-variant-numeric:tabular-nums
+}
+.analysis-app .review-table-wrap{max-width:100%;overflow-x:auto;margin-top:12px}
+.analysis-app .review-table{width:100%;border-collapse:collapse;font-size:10px}
+.analysis-app .review-table th,.analysis-app .review-table td{
+  padding:7px 6px;border-bottom:1px solid rgba(161,185,209,.13);
+  text-align:left;white-space:nowrap
+}
+.analysis-app .review-table th{color:#aabaca;font-weight:700}
+.analysis-app .review-table td{color:#e1e8ef;font-variant-numeric:tabular-nums}
+.analysis-app .review-table .review-classification{font-weight:700}
+.analysis-app .review-table .best{color:#8fce68}
+.analysis-app .review-table .excellent{color:#72d7a1}
+.analysis-app .review-table .good{color:#b4d987}
+.analysis-app .review-table .inaccuracy{color:#f3cf68}
+.analysis-app .review-table .mistake{color:#f3a05d}
+.analysis-app .review-table .blunder{color:#ff776e}
+.analysis-app .review-disclaimer{
+  margin:12px 0 0;color:#91a2b3;font-size:9px;line-height:1.55
+}
+@media(max-width:520px){
+  .analysis-app .review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analysis-app .review-metric strong{font-size:17px}
+}
