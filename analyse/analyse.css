@@ -928,3 +928,78 @@
   pointer-events:auto!important;
   user-select:auto!important;
 }
+
+
+/* v0.2.31 – Enginebadge rechtsboven en vaste toggle binnen reviewvenster */
+.analysis-app .review-results{
+  position:relative;
+}
+.analysis-app .review-results .card-heading-row{
+  position:static!important;
+  display:flex;
+  width:100%;
+  min-height:38px;
+  align-items:center;
+  justify-content:center!important;
+  padding:18px 0 0;
+  margin:0 0 2px!important;
+}
+.analysis-app .review-results .card-heading-row h2{
+  display:block!important;
+  width:100%;
+  margin:0;
+  text-align:center;
+}
+.analysis-app .review-results .review-engine-tag{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  z-index:2;
+  margin:0!important;
+  font-size:9px;
+  padding:4px 7px;
+}
+.analysis-app .review-results.is-complete .card-heading-row{
+  min-height:28px;
+  padding:0;
+  justify-content:flex-start!important;
+  margin:0 0 14px!important;
+}
+.analysis-app .review-results.is-complete .card-heading-row h2{
+  display:none!important;
+}
+.analysis-app .review-results.is-complete .review-engine-tag{
+  top:12px!important;
+  right:12px!important;
+}
+.analysis-app .review-results .review-view-toggle[hidden]{display:none!important}
+.analysis-app .review-results .review-view-toggle{
+  position:absolute;
+  z-index:6;
+  top:12px;
+  left:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:27px;
+  height:27px;
+  padding:0;
+  border:1px solid rgba(229,189,117,.34);
+  border-radius:7px;
+  background:rgba(9,21,34,.58);
+  color:#e7c27d;
+  font-size:17px;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+}
+.analysis-app .review-results .review-view-toggle:hover{
+  border-color:rgba(229,189,117,.75);
+  background:rgba(9,21,34,.9);
+  color:#ffe0a0;
+}
+@media(max-width:520px){
+  .analysis-app .review-results .review-engine-tag{top:10px!important;right:10px!important;font-size:8px}
+  .analysis-app .review-results .review-view-toggle{top:9px;left:9px;width:25px;height:25px}
+  .analysis-app .review-results .card-heading-row{padding-top:20px}
+}
