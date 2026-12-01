@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.31">
+  <link rel="stylesheet" href="analyse.css?v=0.2.32">
 </head>
 <body>
 <main class="app analysis-app">
@@ -122,6 +122,7 @@
 
       <section class="analysis-card" aria-label="Partij importeren">
         <h2>Partij openen</h2>
+        <button id="pgnViewToggleBtn" class="review-view-toggle pgn-view-toggle" type="button" aria-label="Bekijk analyseresultaat" title="Bekijk analyseresultaat" hidden><span aria-hidden="true">→</span></button>
         <label for="pgnInput">PGN-notatie</label>
         <textarea id="pgnInput" rows="7" placeholder='Plak hier een PGN-partij, bijvoorbeeld:&#10;1. e4 e5 2. Nf3 Nc6'></textarea>
         <div class="analysis-actions">
@@ -176,9 +177,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.31</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.32</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.31"></script>
+<script type="module" src="analyse.js?v=0.2.32"></script>
 </body>
 </html>
