@@ -453,15 +453,17 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
 });
 
 function getActiveLinePath() {
-  // Begin met het volledige pad naar de geselecteerde zet of variant.
-  const path = [];
-  for (let node = activeNode; node && node !== variationRoot; node = node.parent) {
-    path.unshift(node);
+  // Behoud de volledige geselecteerde lijn, ook als de gebruiker helemaal
+  // teruggaat naar de beginstelling. Een klik op een andere zet bouwt dit pad opnieuw op.
+  const path = activePathNodes.length ? activePathNodes.slice() : [];
+  if (!path.length) {
+    for (let node = activeNode; node && node !== variationRoot; node = node.parent) {
+      path.unshift(node);
+    }
   }
 
-  // Ga daarna verder via de bestaande hoofdvoortzetting (of de eerste variant).
-  // Zo blijven zowel PGN-partijen als vrij op het bord gespeelde zetten navigeerbaar.
-  let node = activeNode;
+  // Vul de lijn aan met de bestaande voortzetting (hoofdvariant of eerste variant).
+  let node = path.length ? path[path.length - 1] : variationRoot;
   while (node?.children.length) {
     const next = node.children.find(child => child.isMainline) || node.children[0];
     path.push(next);
