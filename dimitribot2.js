@@ -415,7 +415,11 @@ function sendPgnToAnalysis() {
     try {
         // Same-tab navigation preserves sessionStorage for the analysis page.
         sessionStorage.setItem("schaakkanaal-analysis-pgn", pgn + "\n");
-        window.location.assign("/analyse/?review=1");
+        if (window.SchaakMusicPlayer?.navigate) {
+            window.SchaakMusicPlayer.navigate("/analyse/?review=1");
+        } else {
+            window.location.assign("/analyse/?review=1");
+        }
     } catch (error) {
         console.error("PGN-overdracht naar SchaakAnalyse mislukt:", error);
         status.textContent = "De partij kon niet automatisch worden doorgestuurd. Download het PGN-bestand en upload het op de analysepagina.";
