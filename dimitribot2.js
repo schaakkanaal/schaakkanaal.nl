@@ -317,9 +317,10 @@ function refreshGamePanel() {
     document.getElementById("pgn-display").textContent = pgn || "De zetten verschijnen hier automatisch…";
     document.getElementById("pgn-move-count").textContent = `${moves.length} ${moves.length === 1 ? "zet" : "zetten"}`;
     document.getElementById("downloadPgnBtn").disabled = !finished;
+    document.getElementById("analyzePgnBtn").disabled = !isReviewAvailable;
     document.getElementById("pgn-help").textContent = finished
-        ? "Je kunt de volledige partij nu downloaden als PGN-bestand."
-        : "De notatie wordt automatisch bijgewerkt. Downloaden kan na afloop.";
+        ? "Analyseer de partij direct op Schaakkanaal of download het PGN-bestand."
+        : "De notatie wordt automatisch bijgewerkt. Analyseren en downloaden kan na afloop.";
 }
 
 function getReviewPositions() {
@@ -389,6 +390,25 @@ function resignGame() {
 function restartGame() {
     if (!gameStarted) return;
     startGame();
+}
+
+function sendPgnToAnalysis() {
+    if (!gameStarted || !(gameFinished || chess.isGameOver())) return;
+    if (!chess.history().length) return;
+
+    const result = getPgnResult();
+    chess.header("Result", result);
+    const pgn = chess.pgn({ maxWidth: 80, newline: "\\n" });
+    if (!pgn.trim()) return;
+
+    try {
+        // Same-tab navigation preserves sessionStorage for the analysis page.
+        sessionStorage.setItem("schaakkanaal-analysis-pgn", pgn + "\\n");
+        window.location.assign("/analyse/");
+    } catch (error) {
+        console.error("PGN-overdracht naar SchaakAnalyse mislukt:", error);
+        status.textContent = "De partij kon niet automatisch worden doorgestuurd. Download het PGN-bestand en upload het op de analysepagina.";
+    }
 }
 
 function downloadPgn() {
@@ -768,6 +788,7 @@ document.getElementById("startGameBtn").addEventListener("click", startGame);
 document.getElementById("resignBtn").addEventListener("click", resignGame);
 document.getElementById("restartBtn").addEventListener("click", restartGame);
 document.getElementById("downloadPgnBtn").addEventListener("click", downloadPgn);
+document.getElementById("analyzePgnBtn").addEventListener("click", sendPgnToAnalysis);
 document.getElementById("flipBtn").addEventListener("click", () => {
     orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
     board.setOrientation(orientation);
