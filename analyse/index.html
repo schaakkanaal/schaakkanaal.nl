@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.19">
+  <link rel="stylesheet" href="analyse.css?v=0.2.20">
 </head>
 <body>
 <main class="app analysis-app">
@@ -62,6 +62,17 @@
               </select>
               <label for="coordinateMode">Coördinaten</label>
               <select id="coordinateMode"><option value="outside" selected>Aan (in het kader)</option><option value="off">Uit</option></select>
+              <div class="settings-divider"></div>
+              <div class="eyebrow">ENGINE</div>
+              <label for="engineSearchDepth">Zoekdiepte</label>
+              <select id="engineSearchDepth">
+                <option value="10">10 · snel</option>
+                <option value="12">12</option>
+                <option value="14" selected>14 · standaard</option>
+                <option value="16">16 · grondiger</option>
+                <option value="18">18 · langzaam</option>
+              </select>
+              <div class="engine-depth-setting"><span>Huidige diepte</span><strong id="engineDepth">—</strong></div>
             </div>
             <button id="flipBtn" class="icon-button flip-button" type="button" aria-label="Draai bord" title="Draai bord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h11l-2.8-2.8M18 7l-2.8 2.8M17 17H6l2.8 2.8M6 17l2.8-2.8"/></svg></button>
           </div>
@@ -96,14 +107,13 @@
             </label>
           </div>
         </div>
-        <p id="engineState" class="engine-state" role="status" aria-live="polite">Stockfish wordt gestart…</p>
-        <div class="engine-depth-row"><span>Zoekdiepte</span><strong id="engineDepth">—</strong></div>
+        <p id="engineState" class="engine-state" role="status" aria-live="polite" hidden>Stockfish wordt gestart…</p>
         <div class="engine-variations" aria-label="Drie beste enginevarianten">
           <div class="engine-variation"><span class="engine-variation-number">1</span><strong id="engineScore1">—</strong><p id="enginePv1">Analyseren…</p></div>
           <div class="engine-variation"><span class="engine-variation-number">2</span><strong id="engineScore2">—</strong><p id="enginePv2">—</p></div>
           <div class="engine-variation"><span class="engine-variation-number">3</span><strong id="engineScore3">—</strong><p id="enginePv3">—</p></div>
         </div>
-        <p class="engine-note">De analyse draait op je eigen apparaat. Er wordt geen engineberekening naar de Schaakkanaal-server gestuurd.</p>
+        
       </section>
 
       <div class="analysis-heading">
@@ -150,9 +160,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.19</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.20</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.19"></script>
+<script type="module" src="analyse.js?v=0.2.20"></script>
 </body>
 </html>
