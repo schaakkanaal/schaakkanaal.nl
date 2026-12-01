@@ -102,6 +102,7 @@ let boardMoveInProgress = false;
 let boardResizePending = false;
 let moves = [];
 let currentPly = 0;
+let hasImportedPgn = false;
 let orientation = COLOR.white;
 let engineWorker = null;
 let engineReady = false;
@@ -486,6 +487,7 @@ function loadPgn(pgn, source = "PGN") {
   try {
     const candidate = new Chess();
     candidate.loadPgn(pgn);
+    hasImportedPgn = true;
     chess = candidate;
     rebuildPositions();
     document.getElementById("pgnInput").value = pgn;
@@ -500,6 +502,7 @@ function loadPgn(pgn, source = "PGN") {
 function resetAnalysis() {
   // Start opnieuw met een leeg, vrij analysebord. Bewaar alleen weergave- en geluidsvoorkeuren.
   chess = new Chess();
+  hasImportedPgn = false;
   startFen = chess.fen();
   positions = [startFen];
   moves = [];
@@ -588,6 +591,7 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
   const fen = document.getElementById("fenInput").value.trim();
   try {
     const candidate = new Chess(fen);
+    hasImportedPgn = false;
     chess = candidate;
     startFen = candidate.fen();
     positions = [candidate.fen()];
@@ -605,28 +609,32 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
   }
 });
 
-function getActiveLinePath() {
-  // Behoud de volledige geselecteerde lijn, ook als de gebruiker helemaal
-  // teruggaat naar de beginstelling. Een klik op een andere zet bouwt dit pad opnieuw op.
-  const path = activePathNodes.length ? activePathNodes.slice() : [];
-  if (!path.length) {
-    for (let node = activeNode; node && node !== variationRoot; node = node.parent) {
-      path.unshift(node);
-    }
-  }
+function getMainlinePath() {
+  // Bouw de hoofdpartij altijd vanaf de PGN-root op. De huidige selectie
+  // (ook een variant) mag nooit bepalen welke lijn de navigatiepijlen volgen.
+  const path = [];
+  let node = variationRoot;
 
-  // Vul de lijn aan met de bestaande voortzetting (hoofdvariant of eerste variant).
-  let node = path.length ? path[path.length - 1] : variationRoot;
   while (node?.children.length) {
-    const next = node.children.find(child => child.isMainline) || node.children[0];
+    let next = node.children.find(child => child.isMainline);
+
+    // Bij een vrije analyse zonder geïmporteerde PGN is de enige gespeelde
+    // voortzetting de hoofdlijn. Na PGN-import volgen we uitsluitend de
+    // expliciet gemarkeerde oorspronkelijke zetten.
+    if (!next && !hasImportedPgn && node.children.length === 1) {
+      next = node.children[0];
+    }
+
+    if (!next) break;
     path.push(next);
     node = next;
   }
+
   return path;
 }
 
-function showActiveLinePosition(ply, withSound = true) {
-  const path = getActiveLinePath();
+function showMainlinePosition(ply, withSound = true) {
+  const path = getMainlinePath();
   activePathNodes = path;
   moves = path.map(node => node.move);
   positions = [variationRoot.fen, ...path.map(node => node.fen)];
@@ -636,10 +644,10 @@ function showActiveLinePosition(ply, withSound = true) {
   showPosition(currentPly, withSound);
 }
 
-document.getElementById("firstMoveBtn").addEventListener("click", () => showActiveLinePosition(0));
-document.getElementById("previousMoveBtn").addEventListener("click", () => showActiveLinePosition(currentPly - 1));
-document.getElementById("nextMoveBtn").addEventListener("click", () => showActiveLinePosition(currentPly + 1));
-document.getElementById("lastMoveBtn").addEventListener("click", () => showActiveLinePosition(getActiveLinePath().length));
+document.getElementById("firstMoveBtn").addEventListener("click", () => showMainlinePosition(0));
+document.getElementById("previousMoveBtn").addEventListener("click", () => showMainlinePosition(currentPly - 1));
+document.getElementById("nextMoveBtn").addEventListener("click", () => showMainlinePosition(currentPly + 1));
+document.getElementById("lastMoveBtn").addEventListener("click", () => showMainlinePosition(getMainlinePath().length));
 let pieceLoadNumber = 0;
 async function switchPieceSet(nextSet) {
   if (!allowedPieceSets.has(nextSet)) return;
