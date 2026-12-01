@@ -725,6 +725,7 @@ function startGame() {
     botMateAnimationPlayed = false;
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
     gameStarted = true;
+    window.SchaakkanaalStats?.track("bot_game_started");
     chess.reset();
     setGameHeaders();
     document.getElementById("bot-gallery").hidden = true;
