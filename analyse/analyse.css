@@ -1011,3 +1011,10 @@
   left:12px;
 }
 .analysis-app .analysis-card[aria-label="Partij importeren"]:not(.is-reviewing):not(.is-result-view)>.pgn-view-toggle[hidden]{display:none!important}
+
+
+/* v0.2.33 – houd het resterende deel van de evaluatiebalk zwart,
+   ook wanneer de bordoriëntatie wordt omgedraaid. */
+.analysis-app .evaluation-bar {
+  background: #111a26 !important;
+}
