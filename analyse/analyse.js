@@ -200,6 +200,14 @@ function renderPartyReview(report) {
       counts[row.color][row.classification] += 1;
     }
   }
+  // Koppel de classificaties uit de review aan de overeenkomstige zetten
+  // in de hoofdvariant, zodat de zettenlijst dezelfde kleurcodering gebruikt.
+  const reviewedMainline = getMainlinePath();
+  reviewedMainline.forEach((node, index) => {
+    node.reviewClassification = report.rows[index]?.classification || null;
+  });
+  renderMoveList();
+
   const target = document.getElementById("reviewClassificationRows");
   target.replaceChildren();
   for (const [key, label, symbol] of categories) {
@@ -375,7 +383,7 @@ function renderMoveList() {
             branchRow.className = "analysis-variation-branch";
             const branchButton = document.createElement("button");
             branchButton.type = "button";
-            branchButton.className = "analysis-move-button";
+            branchButton.className = "analysis-move-button" + (branch.reviewClassification ? " class-" + branch.reviewClassification : "");
             branchButton.textContent = moveLabel(branch.move, ply);
             branchButton.dataset.nodeId = String(branch.id);
             branchButton.classList.toggle("active", activeNode === branch);
@@ -393,7 +401,7 @@ function renderMoveList() {
         const row = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "analysis-move-button";
+        button.className = "analysis-move-button" + (next.reviewClassification ? " class-" + next.reviewClassification : "");
         button.textContent = moveLabel(next.move, ply);
         button.dataset.nodeId = String(next.id);
         button.classList.toggle("active", activeNode === next);
