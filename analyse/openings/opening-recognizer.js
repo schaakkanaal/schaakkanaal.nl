@@ -38,12 +38,14 @@ export async function createOpeningRecognizer(dataUrl = "./openings/lichess-open
           to: move.to,
           ...(move.promotion ? { promotion: move.promotion } : {})
         });
-        const key = positionKey(replay.fen());
+      }
 
-        // Bij identieke stellingen behouden we de eerste officiële databasevermelding.
-        if (!positions.has(key)) {
-          positions.set(key, { eco, name });
-        }
+      // Alleen de benoemde eindstelling indexeren. Tussenliggende zetten zijn
+      // nog geen opening op zichzelf (bijv. 1.e4 e5 is nog geen Italian Game).
+      const key = positionKey(replay.fen());
+      if (!positions.has(key)) {
+        // Bij identieke eindstellingen behouden we de eerste officiële vermelding.
+        positions.set(key, { eco, name });
       }
       imported++;
     } catch (error) {
