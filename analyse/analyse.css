@@ -1175,3 +1175,23 @@
   border-radius:8px;
   background:rgba(4,13,22,.22);
 }
+
+
+/* v0.2.42 – Kleurcodering van reviewclassificaties in de zettenlijst */
+.analysis-app .analysis-move-list .analysis-move-button.class-inaccuracy,
+.analysis-app .analysis-move-list .analysis-move-button.class-inaccuracy:hover{color:#f3cf68!important}
+.analysis-app .analysis-move-list .analysis-move-button.class-mistake,
+.analysis-app .analysis-move-list .analysis-move-button.class-mistake:hover{color:#f3a05d!important}
+.analysis-app .analysis-move-list .analysis-move-button.class-blunder,
+.analysis-app .analysis-move-list .analysis-move-button.class-blunder:hover{color:#ff776e!important}
+.analysis-app .analysis-move-list .analysis-move-button.active.class-inaccuracy{background:rgba(243,207,104,.14)!important}
+.analysis-app .analysis-move-list .analysis-move-button.active.class-mistake{background:rgba(243,160,93,.14)!important}
+.analysis-app .analysis-move-list .analysis-move-button.active.class-blunder{background:rgba(255,119,110,.14)!important}
+
+/* Zorg dat de nauwkeurigheidskaarten hun kader behouden. */
+.analysis-app .review-results.is-complete .review-metric{
+  padding:7px 10px!important;
+  border:1px solid rgba(161,185,209,.22)!important;
+  border-radius:8px!important;
+  background:rgba(4,13,22,.22)!important;
+}
