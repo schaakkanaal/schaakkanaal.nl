@@ -19,12 +19,21 @@
 
   const visitorId = getVisitorId();
 
-  function track(eventName) {
+  function track(eventName, extra = {}) {
     const payload = {
       event: eventName,
       visitor_id: visitorId,
       page: window.location.pathname
     };
+
+    if (
+      eventName === "music_listen_time" &&
+      Number.isInteger(extra.duration_seconds) &&
+      extra.duration_seconds >= 1 &&
+      extra.duration_seconds <= 300
+    ) {
+      payload.duration_seconds = extra.duration_seconds;
+    }
 
     fetch(API_URL, {
       method: "POST",
