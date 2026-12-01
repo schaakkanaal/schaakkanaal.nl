@@ -1195,3 +1195,19 @@
   border-radius:8px!important;
   background:rgba(4,13,22,.22)!important;
 }
+
+
+/* v0.2.43 – Optisch centreren van het scoregedeelte in de reviewkaart */
+.analysis-app .review-results.is-complete .review-classification-head,
+.analysis-app .review-results.is-complete .review-metrics,
+.analysis-app .review-results.is-complete .review-classification-row{
+  padding-right:22px;
+  box-sizing:border-box;
+}
+@media(max-width:520px){
+  .analysis-app .review-results.is-complete .review-classification-head,
+  .analysis-app .review-results.is-complete .review-metrics,
+  .analysis-app .review-results.is-complete .review-classification-row{
+    padding-right:12px;
+  }
+}
