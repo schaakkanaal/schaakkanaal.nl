@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.35">
+  <link rel="stylesheet" href="analyse.css?v=0.2.36">
 </head>
 <body>
 <main class="app analysis-app">
@@ -151,6 +151,16 @@
               <div class="review-metric"><span>Wit</span><strong id="reviewWhiteAccuracy">—</strong></div>
               <div class="review-metric"><span>Zwart</span><strong id="reviewBlackAccuracy">—</strong></div>
             </div>
+            <div class="review-classifications" aria-label="Zetkwalificaties per kleur">
+              <section class="review-classification-column" aria-label="Zetkwalificaties wit">
+                <h3>Wit · zetkwalificaties</h3>
+                <div id="reviewWhiteClassifications" class="review-classification-list"></div>
+              </section>
+              <section class="review-classification-column" aria-label="Zetkwalificaties zwart">
+                <h3>Zwart · zetkwalificaties</h3>
+                <div id="reviewBlackClassifications" class="review-classification-list"></div>
+              </section>
+            </div>
           </div>
           <button id="backToPgnBtn" class="secondary full-button review-back-button" type="button" hidden>Terug naar partij</button>
           <p class="review-disclaimer">Schaakkanaal gebruikt dezelfde nauwkeurigheidsformule als Lichess. De uiteindelijke percentages kunnen desondanks afwijken doordat verschillende schaakengines, engineversies, zoekinstellingen en beschikbare rekenkracht tot andere stellingsevaluaties kunnen leiden.</p>
@@ -177,9 +187,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.35</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.36</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.35"></script>
+<script type="module" src="analyse.js?v=0.2.36"></script>
 </body>
 </html>
