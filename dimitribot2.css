@@ -1363,3 +1363,7 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 @media(max-width:820px){
     .new-analysis-button{margin-top:22px}
 }
+
+
+/* v2.3.23 – Respecteer de verborgen status van de analyseknop */
+.new-analysis-button[hidden]{display:none!important}
