@@ -97,7 +97,7 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html"]);
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html"]);
   function navigate(url,push=true){
     const target=new URL(url,location.href);
     if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
