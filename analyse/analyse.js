@@ -452,22 +452,26 @@ document.getElementById("loadFenBtn").addEventListener("click", () => {
   }
 });
 
-function getMainlinePath() {
+function getActiveLinePath() {
+  // Begin met het volledige pad naar de geselecteerde zet of variant.
   const path = [];
-  let node = variationRoot;
-  while (true) {
-    const next = node.children.find(child => child.isMainline);
-    if (!next) break;
+  for (let node = activeNode; node && node !== variationRoot; node = node.parent) {
+    path.unshift(node);
+  }
+
+  // Ga daarna verder via de bestaande hoofdvoortzetting (of de eerste variant).
+  // Zo blijven zowel PGN-partijen als vrij op het bord gespeelde zetten navigeerbaar.
+  let node = activeNode;
+  while (node?.children.length) {
+    const next = node.children.find(child => child.isMainline) || node.children[0];
     path.push(next);
     node = next;
   }
   return path;
 }
 
-function showMainlinePosition(ply, withSound = true) {
-  // Houd de volledige oorspronkelijke partij als navigatiepad beschikbaar.
-  // Alleen currentPly verandert; teruggaan mag de resterende zetten niet afsnijden.
-  const path = getMainlinePath();
+function showActiveLinePosition(ply, withSound = true) {
+  const path = getActiveLinePath();
   activePathNodes = path;
   moves = path.map(node => node.move);
   positions = [variationRoot.fen, ...path.map(node => node.fen)];
@@ -477,10 +481,10 @@ function showMainlinePosition(ply, withSound = true) {
   showPosition(currentPly, withSound);
 }
 
-document.getElementById("firstMoveBtn").addEventListener("click", () => showMainlinePosition(0));
-document.getElementById("previousMoveBtn").addEventListener("click", () => showMainlinePosition(currentPly - 1));
-document.getElementById("nextMoveBtn").addEventListener("click", () => showMainlinePosition(currentPly + 1));
-document.getElementById("lastMoveBtn").addEventListener("click", () => showMainlinePosition(getMainlinePath().length));
+document.getElementById("firstMoveBtn").addEventListener("click", () => showActiveLinePosition(0));
+document.getElementById("previousMoveBtn").addEventListener("click", () => showActiveLinePosition(currentPly - 1));
+document.getElementById("nextMoveBtn").addEventListener("click", () => showActiveLinePosition(currentPly + 1));
+document.getElementById("lastMoveBtn").addEventListener("click", () => showActiveLinePosition(getActiveLinePath().length));
 let pieceLoadNumber = 0;
 async function switchPieceSet(nextSet) {
   if (!allowedPieceSets.has(nextSet)) return;
@@ -555,6 +559,19 @@ document.getElementById("flipBtn").addEventListener("click", () => {
 const engineToggle = document.getElementById("engineToggle");
 const engineState = document.getElementById("engineState");
 const engineDepth = document.getElementById("engineDepth");
+const engineSearchDepthSelect = document.getElementById("engineSearchDepth");
+const ENGINE_DEPTH_KEY = "schaakkanaal-engine-search-depth";
+const allowedEngineDepths = new Set([10, 12, 14, 16, 18]);
+let engineSearchDepth = Number(localStorage.getItem(ENGINE_DEPTH_KEY) || 14);
+if (!allowedEngineDepths.has(engineSearchDepth)) engineSearchDepth = 14;
+engineSearchDepthSelect.value = String(engineSearchDepth);
+engineSearchDepthSelect.addEventListener("change", event => {
+  const nextDepth = Number(event.target.value);
+  if (!allowedEngineDepths.has(nextDepth)) return;
+  engineSearchDepth = nextDepth;
+  localStorage.setItem(ENGINE_DEPTH_KEY, String(engineSearchDepth));
+  if (engineEnabled) requestEngineAnalysis(positions[currentPly]);
+});
 const engineLines = [1,2,3].map(n => ({
   score: document.getElementById(`engineScore${n}`),
   pv: document.getElementById(`enginePv${n}`)
@@ -697,7 +714,7 @@ function startQueuedEngineSearch(fen) {
   renderEngineLines();
   engineDepth.textContent = "…";
   engineWorker.postMessage(`position fen ${fen}`);
-  engineWorker.postMessage("go depth 14");
+  engineWorker.postMessage(`go depth ${engineSearchDepth}`);
 }
 
 function requestEngineAnalysis(fen) {
