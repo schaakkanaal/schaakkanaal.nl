@@ -145,6 +145,7 @@ function renderPartyReview(report) {
   document.getElementById("reviewBlackAccuracy").textContent =
     report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
   reviewSummaryElement.hidden = false;
+  reviewResultsElement.classList.add("is-complete");
 }
 
 async function startPartyReview() {
@@ -161,6 +162,7 @@ async function startPartyReview() {
 
   reviewButton.disabled = true;
   reviewResultsElement.hidden = false;
+  reviewResultsElement.classList.remove("is-complete");
   reviewSummaryElement.hidden = true;
   reviewProgressBar.style.width = "0%";
   reviewProgressElement.setAttribute("aria-valuenow", "0");
