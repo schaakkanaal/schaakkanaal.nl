@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.30">
+  <link rel="stylesheet" href="analyse.css?v=0.2.31">
 </head>
 <body>
 <main class="app analysis-app">
@@ -121,7 +121,6 @@
       </div>
 
       <section class="analysis-card" aria-label="Partij importeren">
-        <button id="reviewViewToggleBtn" class="review-view-toggle" type="button" aria-label="Bekijk analyseresultaat" title="Bekijk analyseresultaat" hidden><span aria-hidden="true">→</span></button>
         <h2>Partij openen</h2>
         <label for="pgnInput">PGN-notatie</label>
         <textarea id="pgnInput" rows="7" placeholder='Plak hier een PGN-partij, bijvoorbeeld:&#10;1. e4 e5 2. Nf3 Nc6'></textarea>
@@ -137,6 +136,7 @@
         <button id="loadFenBtn" class="secondary full-button" type="button">Laad FEN-stelling</button>
         <p id="analysisStatus" class="analysis-status" role="status" aria-live="polite">Klaar om een partij of stelling te openen.</p>
         <section id="reviewResults" class="review-results" aria-label="Partijreview" hidden>
+          <button id="reviewViewToggleBtn" class="review-view-toggle" type="button" aria-label="Bekijk analyseresultaat" title="Bekijk analyseresultaat" hidden><span aria-hidden="true">→</span></button>
           <div class="card-heading-row">
             <h2>Partij analyseren...</h2>
             <span class="review-engine-tag">Stockfish 18 · diepte 16</span>
@@ -176,9 +176,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.30</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.31</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.30"></script>
+<script type="module" src="analyse.js?v=0.2.31"></script>
 </body>
 </html>
