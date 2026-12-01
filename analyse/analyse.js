@@ -566,6 +566,7 @@ reviewViewToggleButton.addEventListener("click", () => {
 document.getElementById("pgnInput").addEventListener("input", () => {
   if (!reviewHasResult) return;
   reviewHasResult = false;
+  reviewViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
 });
 
