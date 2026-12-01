@@ -151,8 +151,6 @@ function updateReviewViewToggle() {
   reviewViewToggleButton.title = showEditorAction ? "Terug naar PGN-invoer" : "Bekijk analyseresultaat";
 }
 
-let reviewControllerHasStarted = false;
-
 function showReviewResult() {
   if (!reviewHasResult) return;
   reviewResultsElement.hidden = false;
@@ -199,9 +197,7 @@ async function startPartyReview() {
   if (resumeLiveEngine) stopEngine();
 
   reviewButton.disabled = true;
-  reviewControllerHasStarted = true;
   reviewHasResult = false;
-  reviewControllerHasStarted = false;
   reviewViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
   reviewImportCard.classList.remove("is-result-view");
