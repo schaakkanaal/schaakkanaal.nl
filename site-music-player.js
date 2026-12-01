@@ -9,6 +9,52 @@
   audio.preload = "metadata";
   audio.volume = 0.8;
   const state = { library: [], queue: [], currentId: null, shuffle: false, repeat: false, expanded: false };
+
+  // Count actual playback time and send it in small, reliable batches.
+  let musicStartedAt = null;
+  let musicAccumulatedMs = 0;
+  let musicFlushTimer = null;
+
+  function sendAccumulatedMusicTime() {
+    const stats = window.SchaakkanaalStats;
+    if (!stats || typeof stats.track !== "function") return;
+
+    while (musicAccumulatedMs >= 1000) {
+      const seconds = Math.min(300, Math.floor(musicAccumulatedMs / 1000));
+      musicAccumulatedMs -= seconds * 1000;
+      stats.track("music_listen_time", { duration_seconds: seconds });
+    }
+  }
+
+  function flushMusicTime() {
+    if (musicStartedAt !== null) {
+      const now = Date.now();
+      musicAccumulatedMs += Math.max(0, now - musicStartedAt);
+      musicStartedAt = now;
+    }
+    sendAccumulatedMusicTime();
+  }
+
+  function startMusicTimer() {
+    if (musicStartedAt !== null) return;
+    musicStartedAt = Date.now();
+    if (musicFlushTimer === null) {
+      musicFlushTimer = setInterval(flushMusicTime, 30000);
+    }
+  }
+
+  function stopMusicTimer() {
+    if (musicStartedAt !== null) {
+      musicAccumulatedMs += Math.max(0, Date.now() - musicStartedAt);
+      musicStartedAt = null;
+    }
+    if (musicFlushTimer !== null) {
+      clearInterval(musicFlushTimer);
+      musicFlushTimer = null;
+    }
+    sendAccumulatedMusicTime();
+  }
+
   const $ = (selector) => document.querySelector(selector);
   const fmt = (n) => Number.isFinite(n) ? Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2,"0") : "0:00";
   const song = (id) => state.library.find(item => String(item.id) === String(id));
@@ -137,8 +183,13 @@
   });
   document.addEventListener("input",e=>{if(e.target.matches("#schaakGlobalPlayer .sgp-seek")&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;});
   window.addEventListener("popstate",()=>navigate(location.href,false));
-  audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);}});
-  audio.addEventListener("ended",next);
+  audio.addEventListener("play",render);audio.addEventListener("pause",()=>{stopMusicTimer();render();});audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);}});
+  audio.addEventListener("playing",startMusicTimer);
+  audio.addEventListener("waiting",stopMusicTimer);
+  audio.addEventListener("ended",()=>{stopMusicTimer();next();});
+  audio.addEventListener("error",stopMusicTimer);
+  window.addEventListener("pagehide",stopMusicTimer);
+  window.addEventListener("pageshow",()=>{if(!audio.paused&&!audio.ended)startMusicTimer();});
   restore();
 
   // Load the saved Community Muziek playlist on page startup.
