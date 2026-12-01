@@ -921,3 +921,10 @@
 @media(max-width:520px){
   .analysis-app .review-view-toggle{top:9px;left:9px;width:25px;height:25px}
 }
+
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing>#reviewViewToggleBtn{
+  filter:none!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  user-select:auto!important;
+}
