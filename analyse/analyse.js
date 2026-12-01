@@ -198,7 +198,6 @@ async function startPartyReview() {
 
   reviewButton.disabled = true;
   reviewHasResult = false;
-  reviewViewToggleButton.hidden = true;
   viewReviewResultButton.hidden = true;
   reviewImportCard.classList.remove("is-result-view");
   backToPgnButton.hidden = true;
@@ -242,7 +241,6 @@ async function startPartyReview() {
       reviewImportCard.classList.remove("is-reviewing", "is-result-view");
       reviewHeadingElement.classList.remove("review-heading-hidden");
       reviewViewToggleButton.hidden = true;
-      reviewControllerHasStarted = false;
     }
     if (resumeLiveEngine) startEngine();
   }
