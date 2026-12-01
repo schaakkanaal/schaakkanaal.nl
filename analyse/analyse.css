@@ -1113,3 +1113,45 @@
  .analysis-app .review-classification-row{font-size:11px;min-height:24px}
  .analysis-app .review-classification-head,.analysis-app .review-classification-row{grid-template-columns:minmax(0,1fr) 29px 30px 29px;column-gap:6px}
 }
+
+
+/* v0.2.38 – Scores en kwalificaties op één uitgelijnde wit/zwart-indeling */
+.analysis-app .review-results.is-complete{min-height:320px!important;padding:20px 14px!important}
+.analysis-app .review-results.is-complete .review-summary{width:100%;max-width:390px;margin:0 auto}
+.analysis-app .review-results.is-complete .review-classification-head,
+.analysis-app .review-results.is-complete .review-metrics,
+.analysis-app .review-results.is-complete .review-classification-row{
+  display:grid;grid-template-columns:minmax(0,1fr) 34px 34px 34px;align-items:center;column-gap:8px;
+}
+.analysis-app .review-results.is-complete .review-classification-head{
+  margin:2px 0 0;color:#91a2b3;font-size:10px;font-weight:700;text-align:center;
+}
+.analysis-app .review-results.is-complete .review-metrics{
+  justify-content:initial;gap:0;margin:0 0 8px;padding:0;
+}
+.analysis-app .review-results.is-complete .review-metric{
+  min-height:0;padding:0;border:0;border-radius:0;background:none;text-align:center;
+}
+.analysis-app .review-results.is-complete .review-metric:first-child{grid-column:2}
+.analysis-app .review-results.is-complete .review-metric:last-child{grid-column:4}
+.analysis-app .review-results.is-complete .review-metric span{display:none!important}
+.analysis-app .review-results.is-complete .review-metric strong{
+  margin:0;color:#e3ebf2;font-size:20px;line-height:1.2;font-weight:800;
+}
+.analysis-app .review-results.is-complete .review-classifications{width:100%;margin:0 auto}
+.analysis-app .review-results.is-complete .review-classification-list{gap:4px}
+.analysis-app .review-results.is-complete .review-classification-row{min-height:26px}
+.analysis-app .review-results.is-complete .review-classification-row .review-classification-name{text-align:left}
+.analysis-app .review-results.is-complete .review-classification-row .review-classification-value{text-align:center}
+.analysis-app .review-results.is-complete .review-classification-row .review-classification-symbol{justify-self:center}
+.analysis-app .analysis-card.moves-card .analysis-move-list{max-height:190px}
+@media(max-width:520px){
+  .analysis-app .review-results.is-complete{min-height:325px!important;padding:18px 10px!important}
+  .analysis-app .review-results.is-complete .review-classification-head,
+  .analysis-app .review-results.is-complete .review-metrics,
+  .analysis-app .review-results.is-complete .review-classification-row{
+    grid-template-columns:minmax(0,1fr) 29px 30px 29px;column-gap:6px;
+  }
+  .analysis-app .review-results.is-complete .review-metric strong{font-size:19px}
+  .analysis-app .analysis-card.moves-card .analysis-move-list{max-height:175px}
+}
