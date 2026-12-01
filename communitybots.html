@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/arrows.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css">
-    <link rel="stylesheet" href="dimitribot2.css?v=2.3.18-test">
+    <link rel="stylesheet" href="dimitribot2.css?v=2.3.19">
     <link rel="stylesheet" href="site-music-player.css">
     <style>
         .brand-heading .home-logo-link {
@@ -141,7 +141,8 @@
                 </div>
                 <div class="pgn-heading"><div class="eyebrow">PARTIJNOTATIE</div><span id="pgn-move-count">0 zetten</span></div>
                 <pre id="pgn-display" class="pgn-display" aria-live="polite">De zetten verschijnen hier automatisch…</pre>
-                <button type="button" id="downloadPgnBtn" class="primary download-pgn-button" disabled>↓&nbsp; DOWNLOAD PGN</button>
+                <button type="button" id="analyzePgnBtn" class="primary analyze-pgn-button" disabled>♟&nbsp; ANALYSEER PARTIJ</button>
+                <button type="button" id="downloadPgnBtn" class="secondary download-pgn-button" disabled>↓&nbsp; DOWNLOAD PGN</button>
                 <p id="pgn-help" class="pgn-help">Na afloop kun je de volledige partij downloaden.</p>
                 <div id="move-navigation" class="move-navigation" hidden aria-label="Zetnavigatie">
                     <button type="button" id="previousMoveBtn" class="secondary move-nav-button" aria-label="Vorige zet" title="Vorige zet">←</button>
@@ -152,9 +153,9 @@
             <div class="status" hidden><div class="eyebrow">STATUS</div><strong id="status">Kies een tegenstander en start een partij</strong></div>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.18-test</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.19</span></footer>
 </main>
 <script src="site-music-player.js?v=20261130-spa-restore-2"></script>
-<script type="module" src="dimitribot2.js?v=2.3.17-test"></script>
+<script type="module" src="dimitribot2.js?v=2.3.19"></script>
 </body>
 </html>
