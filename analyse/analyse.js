@@ -4,6 +4,7 @@ import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import { createOpeningRecognizer } from "./openings/opening-recognizer.js?v=0.1.0";
+import { createPartyReviewController } from "./review/party-review.js?v=0.1.0";
 
 const boardElement = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
@@ -124,6 +125,93 @@ function setStatus(message, isError = false) {
   statusElement.textContent = message;
   statusElement.classList.toggle("error", isError);
 }
+
+const reviewResultsElement = document.getElementById("reviewResults");
+const reviewProgressElement = reviewResultsElement.querySelector(".review-progress");
+const reviewProgressBar = document.getElementById("reviewProgressBar");
+const reviewStatusElement = document.getElementById("reviewStatus");
+const reviewSummaryElement = document.getElementById("reviewSummary");
+const reviewRowsElement = document.getElementById("reviewRows");
+const reviewController = createPartyReviewController(({ message, progress }) => {
+  reviewStatusElement.textContent = message;
+  reviewProgressBar.style.width = Math.max(0, Math.min(100, progress)) + "%";
+  reviewProgressElement.setAttribute("aria-valuenow", String(Math.round(progress)));
+});
+
+function renderPartyReview(report) {
+  document.getElementById("reviewWhiteAccuracy").textContent =
+    report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1) + "%";
+  document.getElementById("reviewBlackAccuracy").textContent =
+    report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
+  document.getElementById("reviewDuration").textContent = report.formatTime(report.analysis);
+  document.getElementById("reviewAverage").textContent = report.formatTime(report.average);
+
+  const fragment = document.createDocumentFragment();
+  report.rows.forEach((row, index) => {
+    const tr = document.createElement("tr");
+    const values = [
+      row.move,
+      row.color === "w" ? "Wit" : "Zwart",
+      (row.whiteCp > 0 ? "+" : "") + row.whiteCp,
+      Math.round(row.centipawnLoss),
+      report.accuracy.moveAccuracies[index].toFixed(1) + "%",
+      report.labels[row.classification] || row.classification,
+      row.depth || "—",
+      report.formatTime(row.engineTime)
+    ];
+    values.forEach((value, cellIndex) => {
+      const td = document.createElement("td");
+      td.textContent = String(value);
+      if (cellIndex === 5) {
+        td.classList.add("review-classification", row.classification);
+      }
+      tr.append(td);
+    });
+    fragment.append(tr);
+  });
+  reviewRowsElement.replaceChildren(fragment);
+  reviewSummaryElement.hidden = false;
+}
+
+async function startPartyReview() {
+  const pgn = document.getElementById("pgnInput").value.trim();
+  if (!pgn) {
+    setStatus("Plak eerst een PGN-partij of upload een PGN-bestand.", true);
+    return;
+  }
+  if (reviewController.running) return;
+
+  const reviewButton = document.getElementById("loadPgnBtn");
+  const resumeLiveEngine = engineEnabled;
+  if (resumeLiveEngine) stopEngine();
+
+  reviewButton.disabled = true;
+  reviewResultsElement.hidden = false;
+  reviewSummaryElement.hidden = true;
+  reviewRowsElement.replaceChildren();
+  reviewProgressBar.style.width = "0%";
+  reviewProgressElement.setAttribute("aria-valuenow", "0");
+  reviewStatusElement.textContent = "PGN wordt gecontroleerd…";
+
+  try {
+    if (!loadPgn(pgn, "PGN voor partijreview")) {
+      throw new Error("Controleer de PGN-notatie en probeer het opnieuw.");
+    }
+    const report = await reviewController.review(pgn, 16);
+    renderPartyReview(report);
+    reviewStatusElement.textContent =
+      "Review voltooid · " + report.moveCount + " zetten geanalyseerd met Stockfish 18 Full NNUE op diepte 16.";
+    setStatus("Partijreview voltooid. Alle Full NNUE-berekeningen zijn lokaal op jouw computer uitgevoerd.");
+  } catch (error) {
+    console.error("Schaakkanaal Full NNUE partijreview:", error);
+    reviewStatusElement.textContent = "Review niet voltooid: " + error.message;
+    setStatus("Partijreview mislukt: " + error.message, true);
+  } finally {
+    reviewButton.disabled = false;
+    if (resumeLiveEngine) startEngine();
+  }
+}
+
 
 function buildBoard() {
   if (board) board.destroy();
@@ -385,6 +473,11 @@ function resetAnalysis() {
   document.getElementById("pgnInput").value = "";
   document.getElementById("pgnFile").value = "";
   document.getElementById("fenInput").value = "";
+  reviewResultsElement.hidden = true;
+  reviewSummaryElement.hidden = true;
+  reviewRowsElement.replaceChildren();
+  reviewProgressBar.style.width = "0%";
+  reviewStatusElement.textContent = "Klaar om de partij te analyseren.";
 
   // Een nieuw bordobject verwijdert ook pijlen en andere tijdelijke markeringen.
   buildBoard();
@@ -422,11 +515,7 @@ resetDialog.addEventListener("keydown", event => {
   }
 });
 
-document.getElementById("loadPgnBtn").addEventListener("click", () => {
-  const pgn = document.getElementById("pgnInput").value.trim();
-  if (!pgn) return setStatus("Plak eerst een PGN-partij in het tekstveld.", true);
-  loadPgn(pgn);
-});
+document.getElementById("loadPgnBtn").addEventListener("click", startPartyReview);
 
 document.getElementById("pgnFile").addEventListener("change", async (event) => {
   const file = event.target.files?.[0];
