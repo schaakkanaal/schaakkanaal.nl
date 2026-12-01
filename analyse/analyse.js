@@ -1080,15 +1080,20 @@ if (resizeHandle) {
   resizeHandle.addEventListener("pointercancel",finishResize);
 }
 
-// Ontvangt later automatisch de partij die vanuit Community Bots wordt doorgestuurd.
+// Ontvangt automatisch de partij vanuit Community Bots en start desgewenst direct de review.
+let transferredPgnLoaded = false;
 try {
   const transferredPgn = sessionStorage.getItem(TRANSFER_KEY);
   if (transferredPgn) {
     sessionStorage.removeItem(TRANSFER_KEY);
-    loadPgn(transferredPgn, "Partij uit Community Bots");
+    transferredPgnLoaded = loadPgn(transferredPgn, "Partij uit Community Bots");
   }
 } catch (error) {
   console.warn("Partijoverdracht niet beschikbaar:", error);
+}
+const autoReviewRequested = new URLSearchParams(window.location.search).get("review") === "1";
+if (transferredPgnLoaded && autoReviewRequested) {
+  startPartyReview();
 }
 
 
