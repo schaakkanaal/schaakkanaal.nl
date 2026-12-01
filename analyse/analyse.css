@@ -552,3 +552,18 @@
 .analysis-confirm-dialog p{margin:0;color:#bdc9d5;font-size:12px;line-height:1.6}
 .analysis-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
 .analysis-confirm-actions button{min-width:72px}
+
+
+/* SchaakAnalyse v0.2.19 – openingsherkenning */
+.analysis-app .opening-recognition{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;
+  width:min(100%,720px);margin:12px auto 0;padding:12px 15px;
+  background:linear-gradient(145deg,rgba(23,38,55,.94),rgba(9,18,29,.97));
+  border:1px solid rgba(161,185,209,.2);border-radius:11px;
+  box-shadow:0 8px 22px rgba(0,0,0,.2);color:#edf2f6
+}
+.analysis-app .opening-caption{grid-column:1/-1;color:#e0b15f;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.analysis-app #openingLabel{min-width:0;font-size:13px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.analysis-app .opening-eco{font-size:11px;font-weight:700;color:#e0b15f;font-variant-numeric:tabular-nums}
+.analysis-app .opening-recognition a{grid-column:1/-1;width:max-content;max-width:100%;font-size:9px;color:#aabaca;text-decoration:none}
+.analysis-app .opening-recognition a:hover{color:#f3c878;text-decoration:underline}
