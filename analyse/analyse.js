@@ -16,6 +16,7 @@ const positionLabelElement = document.getElementById("positionLabel");
 const moveCountLabelElement = document.getElementById("moveCountLabel");
 
 const openingLabelElement = document.getElementById("openingLabel");
+const openingEcoElement = document.getElementById("openingEco");
 let openingRecognizer = null;
 let openingDatabaseReady = false;
 
@@ -30,10 +31,12 @@ function updateOpeningDisplay() {
   if (!opening) {
     openingLabelElement.textContent = currentPly === 0 ? "Nog geen opening · speel een zet" : "Opening nog niet herkend";
     openingLabelElement.removeAttribute("title");
+    if (openingEcoElement) openingEcoElement.textContent = "—";
     return;
   }
 
   openingLabelElement.textContent = opening.name;
+  if (openingEcoElement) openingEcoElement.textContent = opening.eco;
   openingLabelElement.title = `ECO ${opening.eco} · herkend na ${opening.ply} halve zetten`;
 }
 
