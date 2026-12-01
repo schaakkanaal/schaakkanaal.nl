@@ -161,8 +161,9 @@ button.bot-card:hover {
 .pgn-heading .eyebrow { margin:0; }
 #pgn-move-count { color:#858980; font-size:10px; }
 .pgn-display { min-height:160px; max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:13px; border:1px solid #e2e3dd; border-radius:10px; background:#fff; color:#3a3d36; font:12px/1.7 Arial,Helvetica,sans-serif; }
-.download-pgn-button { width:100%; margin-top:12px; padding:13px; font-size:11px; letter-spacing:.7px; }
-.download-pgn-button:disabled { opacity:.45; cursor:not-allowed; }
+.download-pgn-button,.analyze-pgn-button { width:100%; margin-top:12px; padding:13px; font-size:11px; letter-spacing:.7px; }
+.download-pgn-button:disabled,.analyze-pgn-button:disabled { opacity:.45; cursor:not-allowed; }
+.analyze-pgn-button { margin-top:12px; }
 .pgn-help { margin:8px 0 0; color:#858980; font-size:10px; line-height:1.5; }
 @media(max-width:760px) { .pgn-display { min-height:120px; max-height:220px; } }
 
