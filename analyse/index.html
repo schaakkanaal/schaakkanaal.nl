@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.22">
+  <link rel="stylesheet" href="analyse.css?v=0.2.23">
 </head>
 <body>
 <main class="app analysis-app">
@@ -125,7 +125,7 @@
         <label for="pgnInput">PGN-notatie</label>
         <textarea id="pgnInput" rows="7" placeholder='Plak hier een PGN-partij, bijvoorbeeld:&#10;1. e4 e5 2. Nf3 Nc6'></textarea>
         <div class="analysis-actions">
-          <button id="loadPgnBtn" class="primary" type="button">Laad PGN</button>
+          <button id="loadPgnBtn" class="primary" type="button">Review partij</button>
           <label class="secondary file-button" for="pgnFile" title="Kies een PGN-bestand van je apparaat">PGN uploaden</label>
           <input id="pgnFile" type="file" accept=".pgn,text/plain">
           <button id="resetAnalysisBtn" class="secondary reset-analysis-button" type="button">Reset</button>
@@ -137,6 +137,32 @@
       </section>
 
 
+
+      <section id="reviewResults" class="analysis-card review-results" aria-label="Partijreview" hidden>
+        <div class="card-heading-row">
+          <h2>Full NNUE partijreview</h2>
+          <span class="review-engine-tag">Stockfish 18 · diepte 16</span>
+        </div>
+        <div class="review-progress" role="progressbar" aria-label="Voortgang partijreview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="reviewProgressBar"></div>
+        </div>
+        <p id="reviewStatus" class="review-status" role="status" aria-live="polite">Klaar om de partij te analyseren.</p>
+        <div id="reviewSummary" class="review-summary" hidden>
+          <div class="review-metrics">
+            <div class="review-metric"><span>Wit · nauwkeurigheid</span><strong id="reviewWhiteAccuracy">—</strong></div>
+            <div class="review-metric"><span>Zwart · nauwkeurigheid</span><strong id="reviewBlackAccuracy">—</strong></div>
+            <div class="review-metric"><span>Analysetijd</span><strong id="reviewDuration">—</strong></div>
+            <div class="review-metric"><span>Gemiddeld per stelling</span><strong id="reviewAverage">—</strong></div>
+          </div>
+          <div class="review-table-wrap">
+            <table class="review-table">
+              <thead><tr><th>Zet</th><th>Kleur</th><th>Evaluatie (cp)</th><th>Verlies (cp)</th><th>Zetnauwkeurigheid</th><th>Beoordeling</th><th>Diepte</th><th>Engine-tijd</th></tr></thead>
+              <tbody id="reviewRows"></tbody>
+            </table>
+          </div>
+          <p class="review-disclaimer">Schaakkanaal gebruikt dezelfde nauwkeurigheidsformule als Lichess. De uiteindelijke percentages kunnen desondanks afwijken doordat verschillende schaakengines, engineversies, zoekinstellingen en beschikbare rekenkracht tot andere stellingsevaluaties kunnen leiden.</p>
+        </div>
+      </section>
 
       <div id="resetConfirmDialog" class="analysis-confirm-backdrop" hidden>
         <section class="analysis-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle" aria-describedby="resetConfirmMessage">
@@ -158,9 +184,9 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.22</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.23</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261130-full-nav-2"></script>
-<script type="module" src="analyse.js?v=0.2.22"></script>
+<script type="module" src="analyse.js?v=0.2.23"></script>
 </body>
 </html>
