@@ -64,7 +64,16 @@ async function run(){
  const searchCommand=setting==="nodes"?"go nodes 1000000":"go depth "+Number(setting);
  const settingLabel=setting==="nodes"?"1.000.000 nodes per stelling":"diepte "+setting;
  let history;
- try{const game=new Chess();game.loadPgn(pgn);history=game.history({verbose:true});if(!history.length)throw new Error("De PGN bevat geen zetten.")}
+ let initialFen;
+ try{
+  const game=new Chess();
+  game.loadPgn(pgn);
+  history=game.history({verbose:true});
+  if(!history.length)throw new Error("De PGN bevat geen zetten.");
+  const headers=game.getHeaders();
+  const fenHeader=Object.entries(headers).find(([key])=>key.toLowerCase()==="fen")?.[1];
+  initialFen=fenHeader?new Chess(fenHeader).fen():new Chess().fen();
+ }
  catch(e){status("PGN niet gelezen: "+e.message);return}
  $("start").disabled=true;$("copy").disabled=true;$("bar").style.width="0%";
  $("rows").innerHTML="";for(const id of ["startup","analysis","average","white","black"])$(id).textContent="…";
@@ -72,7 +81,7 @@ async function run(){
  try{
   status("Stockfish 18 Full NNUE wordt geladen en geïnitialiseerd…");
   await boot();startup=performance.now()-bootStart;$("startup").textContent=timeFmt(startup);
-  const replay=new Chess(),rows=[],whiteCps=[];
+  const replay=new Chess(initialFen),rows=[],whiteCps=[];
   status("Analyseert de beginstelling…");
   const initial=await evaluate(replay.fen(),searchCommand);
   let whiteCp=replay.turn()==="w"?initial.score:-initial.score;
@@ -92,7 +101,7 @@ async function run(){
    $("bar").style.width=((i+1)/history.length*100)+"%";
   }
   const analysis=performance.now()-analysisStart;
-  const accuracy=calculateGameAccuracy({whiteCentipawnsAfterMoves:whiteCps.slice(1),startColor:history[0].color});
+  const accuracy=calculateGameAccuracy({whiteCentipawnsAfterMoves:whiteCps.slice(1),startColor:new Chess(initialFen).turn()});
   $("analysis").textContent=timeFmt(analysis);$("average").textContent=timeFmt(analysis/(history.length+1));
   render(rows,accuracy);lastReport=makeReport(rows,accuracy,settingLabel,startup,analysis);$("copy").disabled=false;
   status("Klaar: "+history.length+" zetten plus de beginstelling geanalyseerd. Alle berekeningen gebeurden lokaal op jouw computer.");
