@@ -1221,3 +1221,14 @@
 .analysis-app .review-results.is-complete .review-metric:first-child{
   transform:translateX(-4px);
 }
+
+
+/* v0.2.46 – Eén gedeelde, symmetrische uitlijning voor scores en kwalificaties */
+.analysis-app .review-results.is-complete .review-classification-head,
+.analysis-app .review-results.is-complete .review-metrics,
+.analysis-app .review-results.is-complete .review-classification-row{
+  padding-right:0!important;
+}
+.analysis-app .review-results.is-complete .review-metric:first-child{
+  transform:none!important;
+}
