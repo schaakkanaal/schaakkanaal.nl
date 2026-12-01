@@ -820,3 +820,55 @@
     line-height:1.5;
   }
 }
+
+
+/* v0.2.29 – Review result/editor toggle and top-aligned report */
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-result-view>:not(#reviewResults){
+  display:none!important;
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-result-view>.review-results{
+  display:flex;
+  min-height:310px;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:12px;
+  padding:18px 14px;
+  background:linear-gradient(150deg,rgba(31,48,66,.78),rgba(13,25,39,.84));
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.analysis-app .review-results.is-complete .card-heading-row{
+  position:relative;
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-start;
+  min-height:20px;
+  margin:0;
+}
+.analysis-app .review-results.is-complete .card-heading-row h2{
+  display:none!important;
+}
+.analysis-app .review-results.is-complete .review-engine-tag{
+  position:absolute;
+  top:0;
+  right:0;
+  margin:0;
+}
+.analysis-app .review-results.is-complete .review-summary{
+  margin-top:0;
+}
+.analysis-app .review-results.is-complete .review-metrics{
+  align-items:start;
+}
+.analysis-app .review-results.is-complete .review-metric{
+  min-height:100px;
+}
+.analysis-app .review-results.is-complete .review-back-button{
+  margin-top:6px;
+}
+@media(max-width:520px){
+  .analysis-app .analysis-card[aria-label="Partij importeren"].is-result-view>.review-results{
+    min-height:290px;
+    padding:14px 10px;
+  }
+}
