@@ -1018,3 +1018,56 @@
 .analysis-app .evaluation-bar {
   background: #111a26 !important;
 }
+
+
+/* v0.2.36 – Zetkwalificaties onder de nauwkeurigheid per kleur */
+.analysis-app .review-classifications{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin-top:14px;
+}
+.analysis-app .review-classification-column{
+  min-width:0;
+  padding:10px 11px;
+  border:1px solid rgba(161,185,209,.15);
+  border-radius:9px;
+  background:rgba(4,13,22,.24);
+}
+.analysis-app .review-classification-column h3{
+  margin:0 0 8px;
+  color:#d5dfeb;
+  font-size:11px;
+  font-weight:700;
+}
+.analysis-app .review-classification-list{
+  display:grid;
+  gap:5px;
+}
+.analysis-app .review-classification-count{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  color:#b9c7d4;
+  font-size:10px;
+  line-height:1.35;
+}
+.analysis-app .review-classification-count strong{
+  color:#edf2f6;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+.analysis-app .review-classification-count.best strong{color:#8fce68}
+.analysis-app .review-classification-count.excellent strong{color:#72d7a1}
+.analysis-app .review-classification-count.good strong{color:#b4d987}
+.analysis-app .review-classification-count.inaccuracy strong{color:#f3cf68}
+.analysis-app .review-classification-count.mistake strong{color:#f3a05d}
+.analysis-app .review-classification-count.blunder strong{color:#ff776e}
+@media(max-width:520px){
+  .analysis-app .review-classifications{gap:7px;margin-top:10px}
+  .analysis-app .review-classification-column{padding:8px 7px}
+  .analysis-app .review-classification-column h3{font-size:10px}
+  .analysis-app .review-classification-count{font-size:9px}
+}
