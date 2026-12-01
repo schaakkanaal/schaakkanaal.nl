@@ -398,12 +398,12 @@ function sendPgnToAnalysis() {
 
     const result = getPgnResult();
     chess.header("Result", result);
-    const pgn = chess.pgn({ maxWidth: 80, newline: "\\n" });
+    const pgn = chess.pgn({ maxWidth: 80, newline: "\n" });
     if (!pgn.trim()) return;
 
     try {
         // Same-tab navigation preserves sessionStorage for the analysis page.
-        sessionStorage.setItem("schaakkanaal-analysis-pgn", pgn + "\\n");
+        sessionStorage.setItem("schaakkanaal-analysis-pgn", pgn + "\n");
         window.location.assign("/analyse/");
     } catch (error) {
         console.error("PGN-overdracht naar SchaakAnalyse mislukt:", error);
