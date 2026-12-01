@@ -1003,3 +1003,11 @@
   .analysis-app .review-results .review-view-toggle{top:9px;left:9px;width:25px;height:25px}
   .analysis-app .review-results .card-heading-row{padding-top:20px}
 }
+
+
+/* v0.2.32 – Vooruitknop in PGN-invoerscherm na voltooide review */
+.analysis-app .analysis-card[aria-label="Partij importeren"]>.pgn-view-toggle{
+  top:12px;
+  left:12px;
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"]:not(.is-reviewing):not(.is-result-view)>.pgn-view-toggle[hidden]{display:none!important}
