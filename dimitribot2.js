@@ -286,12 +286,23 @@ function refreshGamePanel() {
     const panel = document.getElementById("game-panel");
     if (!panel) return;
     const active = gameStarted;
+    const analysisButton = document.getElementById("newAnalysisButton");
     panel.hidden = !active;
     document.getElementById("bot-gallery").hidden = active || !document.getElementById("bot-options").hidden;
     document.getElementById("bot-options").hidden = active || document.getElementById("bot-options").hidden;
-    if (!active) return;
+    if (!active) {
+        analysisButton.hidden = false;
+        analysisButton.href = "/analyse/";
+        analysisButton.innerHTML = '<span aria-hidden="true">♟</span> Nieuwe analyse';
+        return;
+    }
 
     const finished = gameFinished || chess.isGameOver();
+    analysisButton.hidden = !finished;
+    if (finished) {
+        analysisButton.href = "#";
+        analysisButton.innerHTML = '<span aria-hidden="true">♟</span> Analyseer';
+    }
     const state = document.getElementById("game-state");
     state.textContent = finished ? "Partij beëindigd" : (botThinking ? `${activeBot.name} denkt na…` : "Partij bezig");
     state.classList.toggle("finished", finished);
@@ -404,7 +415,7 @@ function sendPgnToAnalysis() {
     try {
         // Same-tab navigation preserves sessionStorage for the analysis page.
         sessionStorage.setItem("schaakkanaal-analysis-pgn", pgn + "\n");
-        window.location.assign("/analyse/");
+        window.location.assign("/analyse/?review=1");
     } catch (error) {
         console.error("PGN-overdracht naar SchaakAnalyse mislukt:", error);
         status.textContent = "De partij kon niet automatisch worden doorgestuurd. Download het PGN-bestand en upload het op de analysepagina.";
@@ -720,6 +731,7 @@ function startGame() {
     document.getElementById("bot-options").hidden = true;
     document.getElementById("game-panel").hidden = false;
     build();
+    refreshGamePanel();
     playSound(startSound);
     if (playerColor === "b") requestBotMove();
 }
@@ -789,6 +801,12 @@ document.getElementById("resignBtn").addEventListener("click", resignGame);
 document.getElementById("restartBtn").addEventListener("click", restartGame);
 document.getElementById("downloadPgnBtn").addEventListener("click", downloadPgn);
 document.getElementById("analyzePgnBtn").addEventListener("click", sendPgnToAnalysis);
+document.getElementById("newAnalysisButton").addEventListener("click", event => {
+    if (!gameStarted) return;
+    if (!(gameFinished || chess.isGameOver())) { event.preventDefault(); return; }
+    event.preventDefault();
+    sendPgnToAnalysis();
+});
 document.getElementById("flipBtn").addEventListener("click", () => {
     orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
     board.setOrientation(orientation);
