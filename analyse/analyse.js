@@ -133,6 +133,22 @@ const reviewProgressElement = reviewResultsElement.querySelector(".review-progre
 const reviewProgressBar = document.getElementById("reviewProgressBar");
 const reviewStatusElement = document.getElementById("reviewStatus");
 const reviewSummaryElement = document.getElementById("reviewSummary");
+const viewReviewResultButton = document.getElementById("viewReviewResultBtn");
+const backToPgnButton = document.getElementById("backToPgnBtn");
+let reviewHasResult = false;
+
+function showReviewResult() {
+  if (!reviewHasResult) return;
+  reviewResultsElement.hidden = false;
+  reviewImportCard.classList.add("is-result-view");
+  viewReviewResultButton.hidden = true;
+}
+
+function showPgnEditor() {
+  reviewResultsElement.hidden = true;
+  reviewImportCard.classList.remove("is-result-view");
+  viewReviewResultButton.hidden = !reviewHasResult;
+}
 const reviewController = createPartyReviewController(({ message, progress }) => {
   reviewStatusElement.textContent = message;
   reviewProgressBar.style.width = Math.max(0, Math.min(100, progress)) + "%";
@@ -146,6 +162,8 @@ function renderPartyReview(report) {
     report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
   reviewSummaryElement.hidden = false;
   reviewResultsElement.classList.add("is-complete");
+  reviewHasResult = true;
+  backToPgnButton.hidden = false;
 }
 
 async function startPartyReview() {
@@ -161,6 +179,10 @@ async function startPartyReview() {
   if (resumeLiveEngine) stopEngine();
 
   reviewButton.disabled = true;
+  reviewHasResult = false;
+  viewReviewResultButton.hidden = true;
+  reviewImportCard.classList.remove("is-result-view");
+  backToPgnButton.hidden = true;
   reviewResultsElement.hidden = false;
   reviewResultsElement.classList.remove("is-complete");
   reviewSummaryElement.hidden = true;
@@ -177,6 +199,8 @@ async function startPartyReview() {
     }
     const report = await reviewController.review(pgn, 16);
     renderPartyReview(report);
+    reviewImportCard.classList.remove("is-reviewing");
+    reviewImportCard.classList.add("is-result-view");
     reviewCompleted = true;
     reviewStatusElement.textContent =
       "Review voltooid · " + report.moveCount + " zetten geanalyseerd met Stockfish 18 Full NNUE op diepte 16.";
@@ -188,7 +212,7 @@ async function startPartyReview() {
   } finally {
     reviewButton.disabled = false;
     if (!reviewCompleted) {
-      reviewImportCard.classList.remove("is-reviewing");
+      reviewImportCard.classList.remove("is-reviewing", "is-result-view");
       reviewHeadingElement.classList.remove("review-heading-hidden");
     }
     if (resumeLiveEngine) startEngine();
@@ -458,7 +482,10 @@ function resetAnalysis() {
   document.getElementById("fenInput").value = "";
   reviewResultsElement.hidden = true;
   reviewSummaryElement.hidden = true;
-  reviewImportCard.classList.remove("is-reviewing");
+  reviewHasResult = false;
+  viewReviewResultButton.hidden = true;
+  backToPgnButton.hidden = true;
+  reviewImportCard.classList.remove("is-reviewing", "is-result-view");
   reviewHeadingElement.classList.remove("review-heading-hidden");
   reviewProgressBar.style.width = "0%";
   reviewStatusElement.textContent = "Klaar om de partij te analyseren.";
@@ -500,6 +527,13 @@ resetDialog.addEventListener("keydown", event => {
 });
 
 document.getElementById("loadPgnBtn").addEventListener("click", startPartyReview);
+viewReviewResultButton.addEventListener("click", showReviewResult);
+backToPgnButton.addEventListener("click", showPgnEditor);
+document.getElementById("pgnInput").addEventListener("input", () => {
+  if (!reviewHasResult) return;
+  reviewHasResult = false;
+  viewReviewResultButton.hidden = true;
+});
 
 document.getElementById("pgnFile").addEventListener("change", async (event) => {
   const file = event.target.files?.[0];
