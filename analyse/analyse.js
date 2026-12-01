@@ -285,6 +285,7 @@ async function startPartyReview() {
     renderPartyReview(report);
     reviewImportCard.classList.remove("is-reviewing");
     reviewCompleted = true;
+    window.SchaakkanaalStats?.track("analysis_completed");
     if (resultViewWasOpen) showReviewResult();
     else {
       reviewImportCard.classList.remove("is-result-view");
