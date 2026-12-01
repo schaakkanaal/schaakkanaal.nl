@@ -1,5 +1,5 @@
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
-import { reviewMove, calculateGameAccuracy } from "./accuracy.js?v=4";
+import { reviewMove, calculateGameAccuracy } from "./accuracy.js?v=5";
 
 const labels = Object.freeze({best:"Beste zet",excellent:"Uitstekend",good:"Goed",inaccuracy:"Onnauwkeurig",mistake:"Fout",blunder:"Blunder"});
 const formatTime = ms => ms < 1000 ? Math.round(ms)+" ms" : (ms/1000).toFixed(2)+" s";
@@ -47,7 +47,7 @@ export function createPartyReviewController(onProgress = () => {}) {
       const replay=new Chess(initialFen),rows=[],whiteCentipawnsAfterMoves=[];
       progress("De beginstelling wordt geanalyseerd…",0);
       const initial=await evaluate(replay.fen(),depth);
-      let whiteCp=replay.turn()==="w"?initial.score:-initial.score;whiteCentipawnsAfterMoves.push(whiteCp);
+      let whiteCp=replay.turn()==="w"?initial.score:-initial.score; // The initial position is represented by Lichess Cp.initial inside calculateGameAccuracy; this array must contain post-move evaluations only.
       const analysisStarted=performance.now();
       for(let i=0;i<history.length;i++){
         const move=history[i];replay.move({from:move.from,to:move.to,...(move.promotion?{promotion:move.promotion}:{})});
