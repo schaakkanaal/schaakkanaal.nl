@@ -1162,3 +1162,7 @@
 
 
 /* v0.2.39 – Geef de percentagekolommen voldoende breedte */
+
+
+/* v0.2.40 – Iets beter leesbare engine-zetsuggesties */
+.analysis-app .engine-variation p{font-size:11.5px;line-height:1.5}
