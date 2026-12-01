@@ -631,3 +631,59 @@
   .analysis-app .review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .analysis-app .review-metric strong{font-size:17px}
 }
+
+
+/* v0.2.25 – Focused Full NNUE review mode */
+.analysis-app .review-heading-hidden{display:none!important}
+.analysis-app .analysis-card[aria-label="Partij importeren"]{position:relative}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing{
+  min-height:230px;
+  background:linear-gradient(145deg,rgba(31,48,66,.94),rgba(12,24,38,.97));
+  border-color:rgba(229,189,117,.32);
+  box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing>:not(#reviewResults){
+  filter:blur(3px);
+  opacity:.13;
+  pointer-events:none;
+  user-select:none;
+  transition:filter .25s ease,opacity .25s ease
+}
+.analysis-app .review-results[hidden]{display:none!important}
+.analysis-app .analysis-card[aria-label="Partij importeren"]>.review-results{
+  margin:0;
+  padding:12px 13px;
+  border:1px solid rgba(229,189,117,.19);
+  border-radius:9px;
+  background:linear-gradient(150deg,rgba(31,48,66,.96),rgba(13,25,39,.98));
+  box-shadow:0 8px 24px rgba(0,0,0,.22)
+}
+.analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing>.review-results{
+  position:absolute;
+  z-index:2;
+  inset:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px
+}
+.analysis-app .review-results .card-heading-row{margin-bottom:2px}
+.analysis-app .review-results .card-heading-row h2{margin:0;font-size:12px}
+.analysis-app .review-results .review-progress{margin:5px 0 2px;height:8px}
+.analysis-app .review-results .review-status{margin:0;font-size:10px}
+.analysis-app .review-results .review-disclaimer{
+  margin:2px 0 0;
+  padding-top:7px;
+  border-top:1px solid rgba(161,185,209,.12);
+  color:#91a2b3;
+  font-size:9px;
+  line-height:1.45
+}
+.analysis-app .review-results .review-metrics{margin:5px 0 0;gap:7px}
+.analysis-app .review-results .review-metric{padding:8px 9px}
+.analysis-app .review-results .review-metric strong{font-size:18px}
+@media(max-width:520px){
+  .analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing{min-height:245px}
+  .analysis-app .analysis-card[aria-label="Partij importeren"].is-reviewing>.review-results{inset:8px}
+  .analysis-app .review-results .review-disclaimer{font-size:8px}
+}
