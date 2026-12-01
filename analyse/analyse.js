@@ -127,6 +127,8 @@ function setStatus(message, isError = false) {
 }
 
 const reviewResultsElement = document.getElementById("reviewResults");
+const reviewImportCard = document.querySelector('.analysis-card[aria-label="Partij importeren"]');
+const reviewHeadingElement = document.querySelector(".analysis-heading");
 const reviewProgressElement = reviewResultsElement.querySelector(".review-progress");
 const reviewProgressBar = document.getElementById("reviewProgressBar");
 const reviewStatusElement = document.getElementById("reviewStatus");
@@ -163,6 +165,9 @@ async function startPartyReview() {
   reviewProgressBar.style.width = "0%";
   reviewProgressElement.setAttribute("aria-valuenow", "0");
   reviewStatusElement.textContent = "PGN wordt gecontroleerd…";
+  reviewImportCard.classList.add("is-reviewing");
+  reviewHeadingElement.classList.add("review-heading-hidden");
+  let reviewCompleted = false;
 
   try {
     if (!loadPgn(pgn, "PGN voor partijreview")) {
@@ -170,6 +175,7 @@ async function startPartyReview() {
     }
     const report = await reviewController.review(pgn, 16);
     renderPartyReview(report);
+    reviewCompleted = true;
     reviewStatusElement.textContent =
       "Review voltooid · " + report.moveCount + " zetten geanalyseerd met Stockfish 18 Full NNUE op diepte 16.";
     setStatus("Partijreview voltooid. Alle Full NNUE-berekeningen zijn lokaal op jouw computer uitgevoerd.");
@@ -179,6 +185,10 @@ async function startPartyReview() {
     setStatus("Partijreview mislukt: " + error.message, true);
   } finally {
     reviewButton.disabled = false;
+    if (!reviewCompleted) {
+      reviewImportCard.classList.remove("is-reviewing");
+      reviewHeadingElement.classList.remove("review-heading-hidden");
+    }
     if (resumeLiveEngine) startEngine();
   }
 }
@@ -446,6 +456,8 @@ function resetAnalysis() {
   document.getElementById("fenInput").value = "";
   reviewResultsElement.hidden = true;
   reviewSummaryElement.hidden = true;
+  reviewImportCard.classList.remove("is-reviewing");
+  reviewHeadingElement.classList.remove("review-heading-hidden");
   reviewProgressBar.style.width = "0%";
   reviewStatusElement.textContent = "Klaar om de partij te analyseren.";
 
