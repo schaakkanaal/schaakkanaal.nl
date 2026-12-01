@@ -1095,7 +1095,7 @@
 .analysis-app .review-classification-row{min-height:25px;font-size:12px;line-height:1.2}
 .analysis-app .review-classification-name{color:#e0e7ef;font-weight:650}
 .analysis-app .review-classification-value{text-align:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#dce5ed}
-.analysis-app .review-classification-symbol{display:flex;width:19px;height:19px;align-items:center;justify-content:center;justify-self:center;border-radius:50%;background:currentColor;color:#fff;font-size:12px;font-weight:900;line-height:1}
+.analysis-app .review-classification-symbol{display:flex;width:19px;height:19px;align-items:center;justify-content:center;justify-self:center;border-radius:50%;background:#75bd45;color:#fff;font-size:12px;font-weight:900;line-height:1}
 .analysis-app .review-classification-row.best .review-classification-symbol{background:#75bd45}
 .analysis-app .review-classification-row.excellent .review-classification-symbol{background:#68b86c}
 .analysis-app .review-classification-row.good .review-classification-symbol{background:#91bd70}
