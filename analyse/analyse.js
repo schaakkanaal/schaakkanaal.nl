@@ -446,7 +446,6 @@ function resetAnalysis() {
   document.getElementById("fenInput").value = "";
   reviewResultsElement.hidden = true;
   reviewSummaryElement.hidden = true;
-  reviewRowsElement.replaceChildren();
   reviewProgressBar.style.width = "0%";
   reviewStatusElement.textContent = "Klaar om de partij te analyseren.";
 
