@@ -1232,3 +1232,14 @@
 .analysis-app .review-results.is-complete .review-metric:first-child{
   transform:none!important;
 }
+
+
+/* v0.2.51 – Lijn de witte nauwkeurigheid exact uit boven de witte zetkolom */
+.analysis-app .review-results.is-complete .review-metric:first-child{
+  transform:translateX(-13px)!important;
+}
+@media(max-width:520px){
+  .analysis-app .review-results.is-complete .review-metric:first-child{
+    transform:translateX(-13px)!important;
+  }
+}
