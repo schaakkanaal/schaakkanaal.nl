@@ -82,7 +82,7 @@
     state.currentId=String(item.id);
     if(Array.isArray(opts.queue))state.queue=opts.queue.map(String);
     if(opts.addToQueue&&!state.queue.includes(state.currentId))state.queue.push(state.currentId);
-    const src=new URL("muziek/"+encodeURIComponent(item.filename),location.href).href;
+    const src=new URL("/muziek/"+encodeURIComponent(item.filename),location.origin).href;
     if(audio.src!==src){audio.src=src;audio.load();}
     persist();render();
     try{await audio.play();}catch(e){console.warn("Afspelen mislukt",e);}
