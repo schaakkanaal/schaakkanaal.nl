@@ -3,6 +3,7 @@ import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@
 import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
+import { createOpeningRecognizer } from "./openings/opening-recognizer.js?v=0.1.0";
 
 const boardElement = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
@@ -13,6 +14,41 @@ const moveListElement = document.getElementById("moveList");
 const moveCounterElement = document.getElementById("moveCounter");
 const positionLabelElement = document.getElementById("positionLabel");
 const moveCountLabelElement = document.getElementById("moveCountLabel");
+
+const openingLabelElement = document.getElementById("openingLabel");
+let openingRecognizer = null;
+let openingDatabaseReady = false;
+
+function updateOpeningDisplay() {
+  if (!openingLabelElement) return;
+  if (!openingDatabaseReady) {
+    openingLabelElement.textContent = "Openingsherkenning laden…";
+    return;
+  }
+
+  const opening = openingRecognizer?.recognize(moves.slice(0, currentPly), variationRoot.fen);
+  if (!opening) {
+    openingLabelElement.textContent = currentPly === 0 ? "Nog geen opening · speel een zet" : "Opening nog niet herkend";
+    openingLabelElement.removeAttribute("title");
+    return;
+  }
+
+  openingLabelElement.textContent = opening.name;
+  openingLabelElement.title = `ECO ${opening.eco} · herkend na ${opening.ply} halve zetten`;
+}
+
+createOpeningRecognizer()
+  .then(recognizer => {
+    openingRecognizer = recognizer;
+    openingDatabaseReady = true;
+    updateOpeningDisplay();
+    console.info(`Schaakkanaal openingsherkenning geladen: ${recognizer.entryCount} openingen, ${recognizer.positionCount} stellingen.`);
+  })
+  .catch(error => {
+    openingDatabaseReady = true;
+    console.error("Openingsherkenning kon niet worden geladen:", error);
+    if (openingLabelElement) openingLabelElement.textContent = "Openingsherkenning niet beschikbaar";
+  });
 
 const TRANSFER_KEY = "schaakkanaal-analysis-pgn";
 const assetsUrl = "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/";
@@ -217,6 +253,7 @@ function showPosition(ply, withSound = false) {
   board.setPosition(fen, true);
   moveCounterElement.textContent = `${currentPly} / ${positions.length - 1}`;
   positionLabelElement.textContent = currentPly === 0 ? "Startpositie" : `Na ${currentPly} ${currentPly === 1 ? "zet" : "zetten"}`;
+  updateOpeningDisplay();
   document.getElementById("firstMoveBtn").disabled = currentPly === 0;
   document.getElementById("previousMoveBtn").disabled = currentPly === 0;
   document.getElementById("nextMoveBtn").disabled = currentPly >= positions.length - 1;
