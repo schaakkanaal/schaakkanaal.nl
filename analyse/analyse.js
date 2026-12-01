@@ -4,7 +4,7 @@ import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import { createOpeningRecognizer } from "./openings/opening-recognizer.js?v=0.1.0";
-import { createPartyReviewController } from "./review/party-review.js?v=0.1.0";
+import { createPartyReviewController } from "./review/party-review.js?v=0.1.1";
 
 const boardElement = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
@@ -183,6 +183,36 @@ function renderPartyReview(report) {
     report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1) + "%";
   document.getElementById("reviewBlackAccuracy").textContent =
     report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
+
+  const categories = [
+    ["best", "Beste zet"],
+    ["excellent", "Uitstekend"],
+    ["good", "Goed"],
+    ["inaccuracy", "Onnauwkeurig"],
+    ["mistake", "Fout"],
+    ["blunder", "Blunder"]
+  ];
+  for (const color of ["w", "b"]) {
+    const counts = Object.fromEntries(categories.map(([key]) => [key, 0]));
+    for (const row of report.rows) {
+      if (row.color === color && Object.hasOwn(counts, row.classification)) {
+        counts[row.classification] += 1;
+      }
+    }
+    const target = document.getElementById(color === "w" ? "reviewWhiteClassifications" : "reviewBlackClassifications");
+    target.replaceChildren();
+    for (const [key, label] of categories) {
+      const item = document.createElement("div");
+      item.className = "review-classification-count " + key;
+      const name = document.createElement("span");
+      name.textContent = label;
+      const count = document.createElement("strong");
+      count.textContent = String(counts[key]);
+      item.append(name, count);
+      target.append(item);
+    }
+  }
+
   reviewSummaryElement.hidden = false;
   reviewResultsElement.classList.add("is-complete");
   reviewHasResult = true;
