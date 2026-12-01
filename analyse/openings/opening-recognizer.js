@@ -42,7 +42,7 @@ export async function createOpeningRecognizer(dataUrl = "./openings/lichess-open
 
         // Bij identieke stellingen behouden we de eerste officiële databasevermelding.
         if (!positions.has(key)) {
-          positions.set(key, { eco, name, ply: history.length });
+          positions.set(key, { eco, name });
         }
       }
       imported++;
@@ -63,6 +63,7 @@ export async function createOpeningRecognizer(dataUrl = "./openings/lichess-open
       const replay = new Chess();
       let match = null;
 
+      let ply = 0;
       for (const move of moves) {
         const played = replay.move({
           from: move.from,
@@ -70,9 +71,10 @@ export async function createOpeningRecognizer(dataUrl = "./openings/lichess-open
           ...(move.promotion ? { promotion: move.promotion } : {})
         });
         if (!played) break;
+        ply++;
 
         const found = positions.get(positionKey(replay.fen()));
-        if (found) match = found;
+        if (found) match = { ...found, ply };
       }
 
       return match;
