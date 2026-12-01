@@ -131,7 +131,6 @@ const reviewProgressElement = reviewResultsElement.querySelector(".review-progre
 const reviewProgressBar = document.getElementById("reviewProgressBar");
 const reviewStatusElement = document.getElementById("reviewStatus");
 const reviewSummaryElement = document.getElementById("reviewSummary");
-const reviewRowsElement = document.getElementById("reviewRows");
 const reviewController = createPartyReviewController(({ message, progress }) => {
   reviewStatusElement.textContent = message;
   reviewProgressBar.style.width = Math.max(0, Math.min(100, progress)) + "%";
@@ -143,33 +142,6 @@ function renderPartyReview(report) {
     report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1) + "%";
   document.getElementById("reviewBlackAccuracy").textContent =
     report.accuracy.byColor.b === null ? "—" : report.accuracy.byColor.b.toFixed(1) + "%";
-  document.getElementById("reviewDuration").textContent = report.formatTime(report.analysis);
-  document.getElementById("reviewAverage").textContent = report.formatTime(report.average);
-
-  const fragment = document.createDocumentFragment();
-  report.rows.forEach((row, index) => {
-    const tr = document.createElement("tr");
-    const values = [
-      row.move,
-      row.color === "w" ? "Wit" : "Zwart",
-      (row.whiteCp > 0 ? "+" : "") + row.whiteCp,
-      Math.round(row.centipawnLoss),
-      report.accuracy.moveAccuracies[index].toFixed(1) + "%",
-      report.labels[row.classification] || row.classification,
-      row.depth || "—",
-      report.formatTime(row.engineTime)
-    ];
-    values.forEach((value, cellIndex) => {
-      const td = document.createElement("td");
-      td.textContent = String(value);
-      if (cellIndex === 5) {
-        td.classList.add("review-classification", row.classification);
-      }
-      tr.append(td);
-    });
-    fragment.append(tr);
-  });
-  reviewRowsElement.replaceChildren(fragment);
   reviewSummaryElement.hidden = false;
 }
 
@@ -188,7 +160,6 @@ async function startPartyReview() {
   reviewButton.disabled = true;
   reviewResultsElement.hidden = false;
   reviewSummaryElement.hidden = true;
-  reviewRowsElement.replaceChildren();
   reviewProgressBar.style.width = "0%";
   reviewProgressElement.setAttribute("aria-valuenow", "0");
   reviewStatusElement.textContent = "PGN wordt gecontroleerd…";
