@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Check out isolated ACAS Mario experiment
         uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check experiments/acas-mario/acas-mario.js
       - name: Assemble static preview
         run: |
           mkdir -p /tmp/acas-preview
