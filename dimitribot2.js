@@ -263,6 +263,9 @@ function showGameResultModal() {
     if (chess.isCheckmate() && chess.turn() !== playerColor) {
         title.textContent = "U heeft gewonnen!";
         message.textContent = "U heeft gewonnen door schaakmat.";
+    } else if (chess.isCheckmate() && chess.turn() === playerColor) {
+        title.textContent = "U heeft verloren.";
+        message.textContent = "U heeft verloren door schaakmat.";
     } else if (chess.isThreefoldRepetition()) {
         title.textContent = "Remise!";
         message.textContent = "Remise door herhaling.";
@@ -288,6 +291,12 @@ function hideGameResultModal() {
     if (modal) modal.hidden = true;
 }
 
+document.getElementById("gameResultCloseBtn").addEventListener("click", hideGameResultModal);
+document.addEventListener("keydown", (event) => {
+    const modal = document.getElementById("gameResultModal");
+    if (event.key === "Escape" && modal && !modal.hidden) hideGameResultModal();
+});
+
 function updateGameStatus() {
     refreshGamePanel();
     if (!gameStarted) {
@@ -299,7 +308,7 @@ function updateGameStatus() {
         if (!endSoundPlayed) { playSound(endSound); endSoundPlayed = true; }
         if (activeBot.id==="dimitri" && chess.isCheckmate() && chess.turn() !== playerColor) {
             showBotMateAnimation();
-        } else if (chess.isGameOver() && (chess.isDraw() || (chess.isCheckmate() && chess.turn() !== playerColor))) {
+        } else if (chess.isGameOver() && (chess.isDraw() || chess.isCheckmate())) {
             showGameResultModal();
         }
         updateStatus();
