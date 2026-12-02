@@ -51,7 +51,7 @@ function queueEngineCommand(command) {
 }
 
 function positionKeyFromUci(command) {
-  const parts = command.trim().split(/\\s+/);
+  const parts = command.trim().split(/\s+/);
   if (parts[1] === "startpos") return START_FEN_KEY;
   if (parts[1] !== "fen") return null;
   // UCI position fen contains six FEN fields, optionally followed by "moves".
