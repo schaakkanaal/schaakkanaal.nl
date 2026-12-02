@@ -59,10 +59,14 @@ def headers_for(game: str) -> dict[str, str]:
 
 
 def dedupe_key(headers: dict[str, str], game: str) -> tuple[str, ...]:
-    site = headers.get("Site", "")
-    if site:
-        return (site,)
-    return tuple(headers.get(k, "") for k in ("Date", "Round", "White", "Black", "Result")) + (game,)
+    # Chess.com sets Site to the same generic value ("Chess.com") for every game.
+    # Link, by contrast, contains the unique game URL/ID.
+    link = headers.get("Link", "").strip()
+    if link:
+        return ("link", link)
+    # Fallback for PGNs without a Link tag: include the moves, not just metadata.
+    moves = game.split("\\n\\n", 1)[-1].strip()
+    return tuple(headers.get(k, "") for k in ("Date", "Round", "White", "Black", "Result")) + (moves,)
 
 
 def main() -> int:
