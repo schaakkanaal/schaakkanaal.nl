@@ -102,6 +102,7 @@ jobs:
           cp experiments/rodent-v-browser/index.html rodent-browser-bundle/
           cp experiments/rodent-v-browser/play.html rodent-browser-bundle/
           cp experiments/rodent-v-browser/strength-test.html rodent-browser-bundle/
+          cp experiments/rodent-v-browser/strength-game.html rodent-browser-bundle/
           cp mario-book-data/mario-opening-book.json rodent-browser-bundle/
           cp experiments/rodent-v-browser/mario-personality.txt rodent-browser-bundle/
 
@@ -116,7 +117,7 @@ jobs:
           git switch --orphan rodent-v-browser-preview
           git rm -rf . >/dev/null 2>&1 || true
           cp -R /tmp/rodent-preview/. .
-          git add index.html rodent-worker.js rodent.wasm wasm_exec.js mario-opening-book.json mario-personality.txt play.html strength-test.html
+          git add index.html rodent-worker.js rodent.wasm wasm_exec.js mario-opening-book.json mario-personality.txt play.html strength-test.html strength-game.html
           git commit -m "Publish isolated Rodent V browser preview"
           git push --force origin rodent-v-browser-preview
 
