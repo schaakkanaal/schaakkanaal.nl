@@ -90,18 +90,28 @@
 
     worker = new Worker("./rodent-worker.js");
     worker.onmessage = ({ data }) => {
-      if (data.type === "book-ready") {
+      if (data.type === "book-loading") {
+        log("[BOEK] Download gestart: " + data.url);
+      } else if (data.type === "book-downloaded") {
+        log("[BOEK] Bestand ontvangen: " + Number(data.bytes).toLocaleString("nl-NL") + " tekens; JSON wordt gecontroleerd.");
+      } else if (data.type === "book-error") {
+        bookReady = false;
+        bookStatusEl.textContent = "fout";
+        log("[BOEKFOUT] " + data.message);
+      } else if (data.type === "book-ready") {
         bookReady = true;
         bookStatusEl.textContent = "geladen";
         document.getElementById("bookPositions").textContent = Number(data.positions).toLocaleString("nl-NL");
         document.getElementById("bookDepth").textContent = data.plies;
-        log("[BOEK] Mario's openingsboek geladen: " + data.positions + " stellingen.");
+        log("[BOEK] Mario's openingsboek geladen: " + data.positions + " stellingen; beginstelling bevat " + data.startMoves + " zetten uit " + data.startTotal + " partijen.");
       } else if (data.type === "ready") {
         engineReady = true;
         setStatus("ready", bookReady ? "Rodent en Mario's openingsboek zijn klaar" : "Rodent klaar; openingsboek ontbreekt");
         bookButton.disabled = !bookReady;
         engineButton.disabled = false;
         log("[WORKER] Rodent V is gestart.");
+      } else if (data.type === "book-move") {
+        log("[MARIO] Gekozen " + data.san + " (" + data.count + "/" + data.total + "); positie: " + data.fen);
       } else if (data.type === "stdout") {
         const line = data.line.trim();
         if (!line) return;
