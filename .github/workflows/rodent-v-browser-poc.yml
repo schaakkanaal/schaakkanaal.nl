@@ -1,0 +1,72 @@
+name: Rodent V browser WASM proof of concept
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - communitybots-mario-rodent-v1
+    paths:
+      - "experiments/rodent-v-browser/**"
+      - ".github/workflows/rodent-v-browser-poc.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Schaakkanaal proof-of-concept adapter
+        uses: actions/checkout@v4
+
+      - name: Check out upstream Rodent V source
+        uses: actions/checkout@v4
+        with:
+          repository: nescitus/Rodent-V
+          ref: main
+          path: rodent-src
+
+      - name: Set up Go 1.25
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.0"
+          cache-dependency-path: rodent-src/go.sum
+
+      - name: Install browser adapter
+        shell: bash
+        run: |
+          cp experiments/rodent-v-browser/browser_input_js.go rodent-src/
+          cp experiments/rodent-v-browser/browser_input_native.go rodent-src/
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("rodent-src/uci.go")
+          source = path.read_text()
+          old = "scanner := bufio.NewScanner(os.Stdin)"
+          new = "scanner := bufio.NewScanner(newUCIInput())"
+          if source.count(old) != 1:
+              raise SystemExit("Expected exactly one UCI stdin scanner; upstream source changed.")
+          path.write_text(source.replace(old, new))
+          PY
+
+      - name: Compile Rodent V for browser WebAssembly
+        working-directory: rodent-src
+        env:
+          GOOS: js
+          GOARCH: wasm
+        run: go build -trimpath -o rodent.wasm .
+
+      - name: Assemble browser test bundle
+        shell: bash
+        run: |
+          mkdir -p rodent-browser-bundle
+          cp rodent-src/rodent.wasm rodent-browser-bundle/
+          cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" rodent-browser-bundle/
+          cp experiments/rodent-v-browser/rodent-worker.js rodent-browser-bundle/
+
+      - name: Upload isolated WASM proof bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: rodent-v-browser-poc
+          path: rodent-browser-bundle/
+          if-no-files-found: error
+          retention-days: 7
