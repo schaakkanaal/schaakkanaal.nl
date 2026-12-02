@@ -1367,3 +1367,18 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 
 /* v2.3.23 – Respecteer de verborgen status van de analyseknop */
 .new-analysis-button[hidden]{display:none!important}
+
+
+/* v2.3.24 – compact eindscherm voor winst en remise tegen Community Bots. */
+.game-result-backdrop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(2,8,15,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.game-result-backdrop[hidden]{display:none!important}
+.game-result-dialog{width:min(100%,390px);box-sizing:border-box;padding:27px 25px 23px;text-align:center;border:1px solid rgba(217,166,78,.42);border-radius:19px;background:linear-gradient(150deg,#1b2b3d 0%,#101d2b 58%,#0b1521 100%);box-shadow:0 24px 75px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.07);animation:game-result-enter .22s ease-out}
+.game-result-icon{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid rgba(217,166,78,.42);border-radius:15px;background:rgba(217,166,78,.11);color:#f0cc86;font:31px/1 Georgia,serif}
+.game-result-eyebrow{margin-bottom:7px;color:#d9b36b;font:700 9px/1.2 Arial,sans-serif;letter-spacing:2px}
+.game-result-dialog h2{margin:0;color:#f5f6f8;font:750 clamp(21px,5vw,25px)/1.2 Arial,sans-serif;letter-spacing:-.5px}
+.game-result-dialog p{margin:10px 0 21px;color:#b9c5d1;font:400 13px/1.5 Arial,sans-serif}
+.game-result-analyze{width:100%;min-height:47px;border-radius:11px!important;font-size:13px!important;letter-spacing:.25px}
+.game-result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.game-result-actions button{min-height:43px;border-radius:10px;font:700 12px Arial,sans-serif}
+@keyframes game-result-enter{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.game-result-dialog{animation:none}}
