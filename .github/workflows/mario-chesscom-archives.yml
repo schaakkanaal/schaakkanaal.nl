@@ -1,4 +1,4 @@
-name: Mario Chess.com PGN archive
+name: Mario Chess.com PGN archive and opening book
 
 on:
   workflow_dispatch:
@@ -12,13 +12,14 @@ on:
       - communitybots-mario-rodent-v1
     paths:
       - tools/mario-chesscom/download_archives.py
+      - tools/mario-chesscom/build_opening_book.py
       - .github/workflows/mario-chesscom-archives.yml
 
 permissions:
   contents: read
 
 jobs:
-  download:
+  download-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,14 +28,25 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install PGN parser
+        run: python -m pip install --disable-pip-version-check python-chess
       - name: Download public Chess.com archives
         env:
           CHESSCOM_USERNAME: ${{ github.event.inputs.username || 'mariocheckmate40' }}
         run: python tools/mario-chesscom/download_archives.py --username "$CHESSCOM_USERNAME" --output-dir mario-chesscom-output
-      - name: Upload PGN archive and report
+      - name: Build Mario weighted opening book
+        env:
+          CHESSCOM_USERNAME: ${{ github.event.inputs.username || 'mariocheckmate40' }}
+        run: >-
+          python tools/mario-chesscom/build_opening_book.py
+          --pgn "mario-chesscom-output/$CHESSCOM_USERNAME-standard-chess.pgn"
+          --username "$CHESSCOM_USERNAME"
+          --max-plies 12
+          --output-dir mario-chesscom-output
+      - name: Upload PGN archive, opening book and reports
         uses: actions/upload-artifact@v4
         with:
-          name: mario-chesscom-pgn-archive
+          name: mario-chesscom-pgn-and-opening-book
           path: mario-chesscom-output/
           if-no-files-found: error
           retention-days: 14
