@@ -114,7 +114,7 @@ jobs:
           git switch --orphan rodent-v-browser-preview
           git rm -rf . >/dev/null 2>&1 || true
           cp -R /tmp/rodent-preview/. .
-          git add index.html rodent-worker.js rodent.wasm wasm_exec.js mario-opening-book.json
+          git add index.html rodent-worker.js rodent.wasm wasm_exec.js mario-opening-book.json mario-personality.txt
           git commit -m "Publish isolated Rodent V browser preview"
           git push --force origin rodent-v-browser-preview
 
