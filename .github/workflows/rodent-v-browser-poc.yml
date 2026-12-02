@@ -10,7 +10,7 @@ on:
       - ".github/workflows/rodent-v-browser-poc.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-wasm:
@@ -94,6 +94,21 @@ jobs:
           cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" rodent-browser-bundle/
           cp experiments/rodent-v-browser/rodent-worker.js rodent-browser-bundle/
           cp experiments/rodent-v-browser/index.html rodent-browser-bundle/
+
+
+      - name: Publish temporary browser preview branch
+        shell: bash
+        run: |
+          mkdir -p /tmp/rodent-preview
+          cp -R rodent-browser-bundle/. /tmp/rodent-preview/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan rodent-v-browser-preview
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -R /tmp/rodent-preview/. .
+          git add index.html rodent-worker.js rodent.wasm wasm_exec.js
+          git commit -m "Publish isolated Rodent V browser preview"
+          git push --force origin rodent-v-browser-preview
 
       - name: Upload isolated WASM proof bundle
         uses: actions/upload-artifact@v4
