@@ -26,13 +26,14 @@
 </head>
 <body>
   <h1>Mario + Rodent V – browserproef</h1>
-  <p class="muted">Geïsoleerde test van Mario's gewogen openingsboek met Rodent V als terugvalmotor. De live Schaakkanaal-site en analysepagina worden niet gewijzigd.</p>
+  <p class="muted">Geïsoleerde test van Mario's gewogen openingsboek en zijn eerste agressieve Rodent-persoonlijkheid. De live Schaakkanaal-site en analysepagina worden niet gewijzigd.</p>
   <div id="status" class="status"><span class="dot"></span><span id="statusText">Engine en openingsboek worden geladen…</span></div>
 
   <section class="panel">
     <h2>Gecombineerde test</h2>
     <p class="muted">Test 1 vraagt de beginstelling op. Mario kiest dan een zet uit zijn eigen repertoire, gewogen op basis van zijn partijgeschiedenis. Test 2 gebruikt een stelling buiten het openingsboek; Rodent moet dan zelf rekenen.</p>
     <div class="facts">
+      <div class="fact">Profiel: <strong id="personalityStatus">laden…</strong></div>
       <div class="fact">Boek: <strong id="bookStatus">laden…</strong></div>
       <div class="fact">Stellingen: <strong id="bookPositions">—</strong></div>
       <div class="fact">Diepte: <strong id="bookDepth">—</strong> halve zetten</div>
@@ -42,6 +43,7 @@
     <button id="stop" disabled>Stop zoeken</button>
     <p id="result" class="result">Nog geen zet gekozen.</p>
     <p class="muted">Zoekdiepte Rodent: <span id="depth">—</span> · Nodes: <span id="nodes">—</span></p>
+    <p class="muted"><strong>Mario-profiel:</strong> koningsjacht, open stellingen, voorwaartse stukken, extra aanvalsdreiging en iets meer offerbereidheid.</p>
   </section>
 
   <section class="panel">
@@ -63,6 +65,7 @@
     let worker;
     let engineReady = false;
     let bookReady = false;
+    let personalityReady = false;
     let testStage = "idle";
     let searchActive = false;
     let testKind = "book";
@@ -90,7 +93,14 @@
 
     worker = new Worker("./rodent-worker.js");
     worker.onmessage = ({ data }) => {
-      if (data.type === "book-loading") {
+      if (data.type === "personality-ready") {
+        personalityReady = true;
+        document.getElementById("personalityStatus").textContent = "actief (" + data.count + " instellingen)";
+        log("[MARIO] Agressief profiel geladen: " + data.count + " UCI-instellingen.");
+      } else if (data.type === "personality-error") {
+        document.getElementById("personalityStatus").textContent = "fout";
+        fail("Mario-profiel kon niet worden geladen: " + data.message);
+      } else if (data.type === "book-loading") {
         log("[BOEK] Download gestart: " + data.url);
       } else if (data.type === "book-downloaded") {
         log("[BOEK] Bestand ontvangen: " + Number(data.bytes).toLocaleString("nl-NL") + " tekens; JSON wordt gecontroleerd.");
