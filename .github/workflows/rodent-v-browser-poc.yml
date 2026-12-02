@@ -51,6 +51,36 @@ jobs:
               raise SystemExit("Expected the os import in uci.go; upstream source changed.")
           source = source.replace('\t"os"\n', "", 1)
           path.write_text(source)
+
+          # Rodent's AVX2 assembly declarations are amd64-only. The WASM
+          # target always selects the scalar kernels, but Go still needs the
+          # symbols to exist at compile time. Generate unreachable panic stubs
+          # for those AVX2 entry points in this js/wasm-only build.
+          avx = Path("rodent-src/nnue_avx2_amd64.go").read_text().splitlines()
+          funcs = []
+          i = 0
+          while i < len(avx):
+              line = avx[i]
+              if line.startswith("func "):
+                  signature = [line]
+                  depth = line.count("(") - line.count(")")
+                  i += 1
+                  while depth > 0 and i < len(avx):
+                      signature.append(avx[i])
+                      depth += avx[i].count("(") - avx[i].count(")")
+                      i += 1
+                  if depth != 0:
+                      raise SystemExit("Could not parse an AVX2 function signature.")
+                  funcs.append("\\n".join(signature))
+                  continue
+              i += 1
+          if not funcs:
+              raise SystemExit("No AVX2 functions found; upstream source changed.")
+          stubs = "//go:build js && wasm\\n\\npackage main\\n\\n"
+          for signature in funcs:
+              stubs += signature + " {\\n\\tpanic(\\\"AVX2 kernel is unavailable in the WASM scalar build\\\")\\n}\\n\\n"
+          Path("rodent-src/nnue_avx2_wasm.go").write_text(stubs)
+          print(f"Generated {len(funcs)} WASM-only AVX2 fallback stubs.")
           PY
 
       - name: Compile Rodent V for browser WebAssembly
