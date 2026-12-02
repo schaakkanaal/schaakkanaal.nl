@@ -1,4 +1,4 @@
-/* Dedicated Worker: Mario's weighted opening book in front of isolated Rodent V WASM.\n// The book is published separately on mario-opening-book-data. */
+/* Dedicated Worker: Mario's weighted opening book in front of isolated Rodent V WASM. */
 let pendingCommands = [];
 let engineReady = false;
 let bookReady = false;
@@ -6,6 +6,7 @@ let book = null;
 let currentFenKey = null;
 
 const START_FEN_KEY = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
+const BOOK_URL = "./mario-opening-book.json?v=20261202-2";
 
 console.log = (...args) => self.postMessage({ type: "stdout", line: args.map(String).join(" ") });
 console.warn = (...args) => self.postMessage({ type: "warning", line: args.map(String).join(" ") });
@@ -19,8 +20,6 @@ function sendCommand(command) {
   const trimmed = command.trim();
   if (!trimmed) return;
 
-  // Keep Rodent's internal board synchronized, but remember the same position
-  // separately so we can consult Mario's book before every search.
   if (trimmed.startsWith("position ")) {
     currentFenKey = positionKeyFromUci(trimmed);
     queueEngineCommand(trimmed);
@@ -31,12 +30,13 @@ function sendCommand(command) {
     const entry = bookReady && currentFenKey ? book?.positions?.[currentFenKey] : null;
     const selected = entry ? chooseWeightedMove(entry.moves) : null;
     if (selected) {
-      self.postMessage({
-        type: "stdout",
-        line: "info string Mario openingsboek: " + selected.san + " (" + selected.count + "/" + entry.total + ")"
-      });
+      self.postMessage({ type: "book-move", uci: selected.uci, san: selected.san, count: selected.count, total: entry.total, fen: currentFenKey });
+      self.postMessage({ type: "stdout", line: "info string Mario openingsboek: " + selected.san + " (" + selected.count + "/" + entry.total + ")" });
       self.postMessage({ type: "stdout", line: "bestmove " + selected.uci });
       return;
+    }
+    if (bookReady && currentFenKey) {
+      self.postMessage({ type: "stdout", line: "info string Geen Mario-boekzet voor deze stelling; Rodent neemt over." });
     }
     queueEngineCommand(trimmed);
     return;
@@ -54,7 +54,6 @@ function positionKeyFromUci(command) {
   const parts = command.trim().split(/\s+/);
   if (parts[1] === "startpos") return START_FEN_KEY;
   if (parts[1] !== "fen") return null;
-  // UCI position fen contains six FEN fields, optionally followed by "moves".
   const fenFields = parts.slice(2, 8);
   if (fenFields.length !== 6) return null;
   return fenFields.slice(0, 4).join(" ");
@@ -72,25 +71,38 @@ function chooseWeightedMove(moves) {
   return moves[moves.length - 1];
 }
 
+async function loadOpeningBook() {
+  try {
+    self.postMessage({ type: "book-loading", url: BOOK_URL });
+    const response = await fetch(BOOK_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status + " " + response.statusText);
+    const raw = await response.text();
+    self.postMessage({ type: "book-downloaded", bytes: raw.length });
+    const parsed = JSON.parse(raw);
+    if (parsed.format !== "schaakkanaal-mario-opening-book" || !parsed.positions || typeof parsed.positions !== "object") {
+      throw new Error("JSON is bereikbaar, maar het bestandsformaat of de positions-index ontbreekt.");
+    }
+    book = parsed;
+    bookReady = true;
+    const startEntry = book.positions[START_FEN_KEY];
+    self.postMessage({
+      type: "book-ready",
+      positions: Object.keys(book.positions).length,
+      plies: book.max_plies,
+      startMoves: startEntry ? startEntry.moves.length : 0,
+      startTotal: startEntry ? startEntry.total : 0
+    });
+  } catch (error) {
+    bookReady = false;
+    book = null;
+    self.postMessage({ type: "book-error", message: error && error.message ? error.message : String(error) });
+  }
+}
+
 async function startEngine() {
   try {
-    const [bookResponse, wasmResponse] = await Promise.all([
-      fetch("./mario-opening-book.json"),
-      fetch("./rodent.wasm")
-    ]);
-    if (bookResponse.ok) {
-      book = await bookResponse.json();
-      bookReady = !!(book && book.format === "schaakkanaal-mario-opening-book" && book.positions);
-      if (bookReady) {
-        self.postMessage({
-          type: "book-ready",
-          positions: Object.keys(book.positions).length,
-          plies: book.max_plies
-        });
-      }
-    } else {
-      self.postMessage({ type: "warning", line: "Mario openingsboek niet beschikbaar (HTTP " + bookResponse.status + "); Rodent draait zonder boek." });
-    }
+    const bookPromise = loadOpeningBook();
+    const wasmResponse = await fetch("./rodent.wasm", { cache: "no-store" });
     if (!wasmResponse.ok) throw new Error("Could not load rodent.wasm: HTTP " + wasmResponse.status);
 
     importScripts("./wasm_exec.js");
@@ -104,6 +116,7 @@ async function startEngine() {
     self.postMessage({ type: "ready" });
     for (const command of pendingCommands) self.rodentSend(command);
     pendingCommands = [];
+    await bookPromise;
     await runPromise;
     self.postMessage({ type: "exit" });
   } catch (error) {
