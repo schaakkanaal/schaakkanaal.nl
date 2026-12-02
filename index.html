@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mario + Rodent V – browserproef Schaakkanaal</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    body { max-width: 900px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { margin-bottom: 6px; font-size: 1.8rem; }
+    .muted { color: #9ca3af; }
+    .panel { background: #1f2937; border: 1px solid #374151; border-radius: 12px; padding: 18px; margin-top: 18px; }
+    .status { display: inline-flex; gap: 8px; align-items: center; padding: 7px 11px; border-radius: 999px; background: #374151; font-size: .9rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
+    .status.ready .dot { background: #34d399; }
+    .status.error .dot { background: #f87171; }
+    button { border: 0; border-radius: 8px; padding: 10px 15px; margin: 6px 6px 0 0; font-weight: 650; cursor: pointer; background: #d1d5db; color: #111827; }
+    button.primary { background: #fbbf24; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #030712; border-radius: 8px; padding: 14px; min-height: 190px; max-height: 420px; overflow: auto; font: 13px/1.5 ui-monospace, monospace; }
+    .result { font-size: 1.1rem; font-weight: 700; }
+    code { color: #fde68a; }
+    .facts { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .fact { background:#111827; border-radius:8px; padding:9px 12px; }
+  </style>
+</head>
+<body>
+  <h1>Mario + Rodent V – browserproef</h1>
+  <p class="muted">Geïsoleerde test van Mario's gewogen openingsboek en zijn eerste agressieve Rodent-persoonlijkheid. De live Schaakkanaal-site en analysepagina worden niet gewijzigd.</p>
+  <div id="status" class="status"><span class="dot"></span><span id="statusText">Engine en openingsboek worden geladen…</span></div>
+
+  <section class="panel">
+    <h2>Gecombineerde test</h2>
+    <p class="muted">Test 1 vraagt de beginstelling op. Mario kiest dan een zet uit zijn eigen repertoire, gewogen op basis van zijn partijgeschiedenis. Test 2 gebruikt een stelling buiten het openingsboek; Rodent moet dan zelf rekenen.</p>
+    <div class="facts">
+      <div class="fact">Profiel: <strong id="personalityStatus">laden…</strong></div>
+      <div class="fact">Boek: <strong id="bookStatus">laden…</strong></div>
+      <div class="fact">Stellingen: <strong id="bookPositions">—</strong></div>
+      <div class="fact">Diepte: <strong id="bookDepth">—</strong> halve zetten</div>
+    </div>
+    <button id="bookTest" class="primary" disabled>Test Mario-openingszet</button>
+    <button id="engineTest" disabled>Test Rodent-terugval</button>
+    <button id="stop" disabled>Stop zoeken</button>
+    <p id="result" class="result">Nog geen zet gekozen.</p>
+    <p class="muted">Zoekdiepte Rodent: <span id="depth">—</span> · Nodes: <span id="nodes">—</span></p>
+    <p class="muted"><strong>Mario-profiel:</strong> koningsjacht, open stellingen, voorwaartse stukken, extra aanvalsdreiging en iets meer offerbereidheid.</p>
+  </section>
+
+  <section class="panel">
+    <h2>UCI-communicatie</h2>
+    <pre id="log" aria-live="polite">Worker wordt geladen…</pre>
+  </section>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const statusText = document.getElementById("statusText");
+    const bookButton = document.getElementById("bookTest");
+    const engineButton = document.getElementById("engineTest");
+    const stopButton = document.getElementById("stop");
+    const logEl = document.getElementById("log");
+    const resultEl = document.getElementById("result");
+    const depthEl = document.getElementById("depth");
+    const nodesEl = document.getElementById("nodes");
+    const bookStatusEl = document.getElementById("bookStatus");
+    let worker;
+    let engineReady = false;
+    let bookReady = false;
+    let personalityReady = false;
+    let testStage = "idle";
+    let searchActive = false;
+    let testKind = "book";
+
+    function log(message) {
+      logEl.textContent += (logEl.textContent ? "\n" : "") + message;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    function setStatus(state, label) {
+      statusEl.className = "status " + state;
+      statusText.textContent = label;
+    }
+    function send(command) {
+      if (!worker || !engineReady) return;
+      log("> " + command);
+      worker.postMessage({ type: "command", command });
+    }
+    function fail(message) {
+      setStatus("error", "Fout: " + message);
+      log("[FOUT] " + message);
+      bookButton.disabled = true;
+      engineButton.disabled = true;
+      stopButton.disabled = true;
+    }
+
+    worker = new Worker("./rodent-worker.js");
+    worker.onmessage = ({ data }) => {
+      if (data.type === "personality-ready") {
+        personalityReady = true;
+        document.getElementById("personalityStatus").textContent = "actief (" + data.count + " instellingen)";
+        log("[MARIO] Agressief profiel geladen: " + data.count + " UCI-instellingen.");
+      } else if (data.type === "personality-error") {
+        document.getElementById("personalityStatus").textContent = "fout";
+        fail("Mario-profiel kon niet worden geladen: " + data.message);
+      } else if (data.type === "book-loading") {
+        log("[BOEK] Download gestart: " + data.url);
+      } else if (data.type === "book-downloaded") {
+        log("[BOEK] Bestand ontvangen: " + Number(data.bytes).toLocaleString("nl-NL") + " tekens; JSON wordt gecontroleerd.");
+      } else if (data.type === "book-error") {
+        bookReady = false;
+        bookStatusEl.textContent = "fout";
+        log("[BOEKFOUT] " + data.message);
+        if (engineReady) setStatus("ready", "Rodent klaar; openingsboek ontbreekt");
+      } else if (data.type === "book-ready") {
+        bookReady = true;
+        bookStatusEl.textContent = "geladen";
+        document.getElementById("bookPositions").textContent = Number(data.positions).toLocaleString("nl-NL");
+        document.getElementById("bookDepth").textContent = data.plies;
+        log("[BOEK] Mario's openingsboek geladen: " + data.positions + " stellingen; beginstelling bevat " + data.startMoves + " zetten uit " + data.startTotal + " partijen.");
+        if (engineReady) {
+          bookButton.disabled = false;
+          setStatus("ready", "Rodent en Mario's openingsboek zijn klaar");
+        }
+      } else if (data.type === "ready") {
+        engineReady = true;
+        setStatus("ready", bookReady ? "Rodent en Mario's openingsboek zijn klaar" : "Rodent klaar; openingsboek ontbreekt");
+        bookButton.disabled = !bookReady;
+        engineButton.disabled = false;
+        log("[WORKER] Rodent V is gestart.");
+      } else if (data.type === "book-move") {
+        log("[MARIO] Gekozen " + data.san + " (" + data.count + "/" + data.total + "); positie: " + data.fen);
+      } else if (data.type === "stdout") {
+        const line = data.line.trim();
+        if (!line) return;
+        log(line);
+        if (line === "uciok" && testStage === "uci") {
+          testStage = "ready";
+          send("isready");
+        } else if (line === "readyok" && testStage === "ready") {
+          testStage = "search";
+          send("setoption name UCI_LimitStrength value true");
+          send("setoption name UCI_Elo value 1500");
+          send("ucinewgame");
+          if (testKind === "book") {
+            send("position startpos");
+            send("go depth 10");
+          } else {
+            // A legal Sicilian Najdorf-family middlegame position beyond
+            // Mario's 12-ply book horizon, so the engine must take over.
+            send("position fen r1bq1rk1/1p1n1ppp/p2ppn2/2p5/4P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 9");
+            send("go depth 10");
+          }
+          searchActive = true;
+          stopButton.disabled = false;
+          resultEl.textContent = testKind === "book" ? "Mario zoekt in zijn openingsboek…" : "Rodent rekent…";
+        } else if (line.startsWith("info ")) {
+          const depth = line.match(/\bdepth (\d+)/);
+          const nodes = line.match(/\bnodes (\d+)/);
+          if (depth) depthEl.textContent = depth[1];
+          if (nodes) nodesEl.textContent = Number(nodes[1]).toLocaleString("nl-NL");
+        } else if (line.startsWith("bestmove ")) {
+          const move = line.split(/\s+/)[1] || "onbekend";
+          resultEl.textContent = (testKind === "book" ? "Mario's openingszet: " : "Rodent kiest: ") + move;
+          searchActive = false;
+          stopButton.disabled = true;
+          log("[GESLAAGD] " + (testKind === "book" ? "Mario's openingsboek" : "Rodent-terugval") + " heeft een zet teruggegeven.");
+        }
+      } else if (data.type === "warning") {
+        log("[WAARSCHUWING] " + data.line);
+      } else if (data.type === "error") {
+        fail(data.message);
+      } else if (data.type === "exit") {
+        log("[WORKER] Engine-proces beëindigd.");
+      }
+    };
+    worker.onerror = (event) => fail(event.message || "Worker kon niet worden gestart.");
+
+    function startTest(kind) {
+      if (!engineReady || searchActive) return;
+      testKind = kind;
+      testStage = "uci";
+      resultEl.textContent = "UCI-handshake wordt uitgevoerd…";
+      depthEl.textContent = "—";
+      nodesEl.textContent = "—";
+      send("uci");
+    }
+    bookButton.addEventListener("click", () => startTest("book"));
+    engineButton.addEventListener("click", () => startTest("engine"));
+    stopButton.addEventListener("click", () => { if (searchActive) send("stop"); });
+    window.addEventListener("beforeunload", () => { try { worker.terminate(); } catch (_) {} });
+  </script>
+</body>
+</html>

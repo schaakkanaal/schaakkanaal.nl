@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speel vanuit vaste stelling – Rodent V</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101923;color:#edf2f7}*{box-sizing:border-box}
+body{max-width:1120px;margin:0 auto;padding:24px 16px 48px}h1{margin:0 0 6px;font-size:clamp(1.7rem,4vw,2.3rem)}.muted,.small{color:#aab8c5}.small{font-size:.88rem}
+.layout{display:grid;grid-template-columns:minmax(280px,min(62vw,620px)) minmax(250px,1fr);gap:24px;align-items:start}
+.panel{background:#1b2936;border:1px solid #344656;border-radius:14px;padding:18px;margin-top:16px}
+#board{width:100%;max-width:620px;margin:auto}.board-wrap{padding:10px;background:#0d151e;border-radius:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}button,select{border:1px solid #526779;border-radius:8px;padding:10px 13px;background:#26394a;color:#fff;font:inherit}
+button{cursor:pointer;font-weight:650}button.primary{background:#d7a83d;color:#17202a;border-color:#d7a83d}button:disabled{opacity:.45;cursor:not-allowed}
+label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px;border-radius:9px;background:#26394a;margin:12px 0}.good{border-left:4px solid #36bd83}.bad{border-left:4px solid #e16b6b}
+#thinking{min-height:1.5em;color:#e8c66c;font-weight:650}#moveList{max-height:230px;overflow:auto;padding-left:28px;line-height:1.8}
+#log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#0d151e;padding:10px;border-radius:8px;font:12px/1.5 ui-monospace,monospace}
+@media(max-width:760px){.layout{grid-template-columns:1fr}#board{max-width:min(92vw,560px)}}
+</style></head><body>
+<header><h1>Speel vanuit een vaste stelling</h1>
+<p class="muted">Rodent V 1.2.03 Scalar · UCI-sterktetest in een echte partij · Mario-openingsboek uitgeschakeld</p>
+</header>
+<div class="panel">
+<strong>De uitgangspositie</strong>
+<p>Een middenspelstelling met beide koningen veilig, maar met ruimte voor plannen en tactiek. Je kunt met wit of zwart spelen. Iedere nieuwe partij begint exact vanuit dezelfde stelling.</p>
+<p class="small">Vaste FEN: r1bq1rk1/1p1n1ppp/p2ppn2/2p5/4P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 9</p>
+</div>
+<div class="layout"><section>
+<div class="board-wrap"><div id="board"></div></div>
+<div class="controls"><button id="newGame" class="primary" disabled>Start opnieuw vanuit stelling</button><button id="flip" disabled>Draai bord</button></div>
+<p class="small">Promotie gaat automatisch naar een dame. Alle zetten worden gecontroleerd met chess.js.</p>
+</section>
+<aside class="panel">
+<h2>Jouw tegenstander</h2>
+<label>Speel met<select id="humanColor"><option value="w">Wit</option><option value="b">Zwart</option></select></label>
+<label>Rodent-sterkte<select id="elo"><option value="800">800 Elo</option><option value="1200">1200 Elo</option><option value="1600">1600 Elo</option><option value="2000">2000 Elo</option></select></label>
+<div id="status" class="status">Engine wordt geladen…</div><div id="thinking"></div>
+<h3>Partijverloop</h3><ol id="moveList"></ol>
+<h3>Technische status</h3><div class="small">Openingsboek: <strong>uitgeschakeld</strong><br>Persoonlijkheid: <strong id="profile">laden…</strong><br>Engine: <strong id="engine">laden…</strong><br>Ingestelde Elo: <strong id="level">800</strong><br>Nodes laatste zet: <strong id="nodes">—</strong></div>
+<details style="margin-top:16px"><summary>Technisch log</summary><pre id="log"></pre></details>
+</aside></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+<script type="module">
+import {Chess} from "https://esm.sh/chess.js@1.4.0";
+(()=>{
+const $=id=>document.getElementById(id);
+const FEN="r1bq1rk1/1p1n1ppp/p2ppn2/2p5/4P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 9";
+const game=new Chess(FEN);
+let worker,board,ready=false,stage="uci",human="w",elo=800,thinking=false,configured=false;
+const status=(s,k="")=>{$("status").textContent=s;$("status").className="status "+k};
+const log=s=>{$("log").textContent+=($("log").textContent?"\n":"")+s;$("log").scrollTop=$("log").scrollHeight};
+const send=cmd=>{log("> "+cmd);worker.postMessage({type:"command",command:cmd})};
+const render=()=>{board.position(game.fen());$("moveList").innerHTML="";game.history().forEach((m,i)=>{const li=document.createElement("li");li.textContent=(i%2===0?Math.floor(i/2)+1+". ":"")+m;$("moveList").appendChild(li)});};
+const gameOver=()=>{if(!game.isGameOver())return false;thinking=false;$("thinking").textContent="";status(game.isCheckmate()?(game.turn()===human?"Je bent schaakmat gezet. Rodent wint!":"Schaakmat! Jij wint!"):(game.isDraw()?"Remise.":"Partij beëindigd."),"good");return true;};
+const botMove=()=>{if(thinking||game.isGameOver()||game.turn()===human||!configured)return;thinking=true;$("thinking").textContent="Rodent denkt…";status("Rodent is aan zet.");send("position fen "+game.fen());send("go depth 30");};
+const startPosition=()=>{game.load(FEN);render();thinking=false;$("thinking").textContent="";human=$("humanColor").value;elo=Number($("elo").value);$("level").textContent=elo+" Elo";board.orientation(human==="w"?"white":"black");send("setoption name UCI_LimitStrength value true");send("setoption name UCI_Elo value "+elo);send("isready");stage="game-ready";configured=false;status("Sterkte wordt ingesteld…");};
+const start=()=>{try{worker=new Worker("./rodent-worker.js?v=uci-test-2");worker.postMessage({type:"test-mode"});}catch(e){status("Worker kon niet starten: "+e.message,"bad");return;}
+worker.onmessage=({data})=>{
+ if(data.type==="personality-ready"){$("profile").textContent="actief ("+data.count+" instellingen)";log("[PROFIEL] "+data.count+" instellingen geladen");}
+ if(data.type==="personality-error")status("Profiel fout: "+data.message,"bad");
+ if(data.type==="ready"){ready=true;$("engine").textContent="gereed";$("newGame").disabled=false;$("flip").disabled=false;status("Engine geladen; UCI wordt geïnitialiseerd.");send("uci");}
+ if(data.type==="stdout"){const line=(data.line||"").trim();if(!line)return;log(line);
+  if(line.startsWith("id name "))$("engine").textContent=line.slice(8);
+  if(line.startsWith("info ")&&/\bnodes\s+\d+/.test(line)){const m=line.match(/\bnodes\s+(\d+)/);$("nodes").textContent=Number(m[1]).toLocaleString("nl-NL");}
+  if(line==="uciok"&&stage==="uci"){stage="initial-ready";send("isready");}
+  else if(line==="readyok"&&stage==="initial-ready"){stage="initialised";startPosition();}
+  else if(line==="readyok"&&stage==="game-ready"){configured=true;status("Klaar! Jij bent aan zet vanuit de vaste stelling.","good");if(game.turn()!==human)botMove();}
+  else if(line.startsWith("bestmove ")&&thinking){const uci=line.split(/\s+/)[1];if(uci&&uci!=="(none)"&&uci!=="0000"){const move={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.length>4)move.promotion=uci[4];const made=game.move(move);if(made){render();status("Rodent speelde "+made.san+".","good");gameOver();}else status("Engine gaf een ongeldige zet; partij gepauzeerd.","bad");}thinking=false;$("thinking").textContent="";if(!game.isGameOver()&&game.turn()===human)status("Jij bent aan zet.");}
+ }
+ if(data.type==="error"){status("Enginefout: "+data.message,"bad");log(data.message);}
+};
+worker.onerror=e=>status("Workerfout: "+e.message,"bad");
+};
+const humanMove=(from,to)=>{if(!ready||!configured||thinking||game.turn()!==human)return "snapback";const m=game.move({from,to,promotion:"q"});if(!m)return "snapback";render();if(!gameOver())botMove();};
+board=Chessboard("board",{position:FEN,draggable:true,orientation:"white",pieceTheme:"https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",onDrop:humanMove});
+$("newGame").addEventListener("click",startPosition);
+$("flip").addEventListener("click",()=>board.flip());
+$("humanColor").addEventListener("change",()=>{if(ready)startPosition()});
+$("elo").addEventListener("change",()=>{if(ready)startPosition()});
+start();
+})();
+</script></body></html>

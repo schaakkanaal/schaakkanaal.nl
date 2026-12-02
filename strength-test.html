@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rodent V – UCI-sterktetest</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101923;color:#edf2f7}
+*{box-sizing:border-box}body{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.3rem)}.muted{color:#aab8c5}
+.panel{background:#1b2936;border:1px solid #344656;border-radius:14px;padding:18px;margin:18px 0}
+button{border:1px solid #d7a83d;border-radius:8px;padding:11px 16px;background:#d7a83d;color:#17202a;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{padding:10px 12px;border-radius:9px;background:#26394a;margin:12px 0}.good{border-left:4px solid #36bd83}.bad{border-left:4px solid #e16b6b}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #344656;font-variant-numeric:tabular-nums}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;background:#0d151e;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace}
+.small{font-size:.88rem;color:#aab8c5}
+</style>
+</head>
+<body>
+<h1>Rodent V – UCI-sterktetest</h1>
+<p class="muted">Geïsoleerde technische controletest · geen wijzigingen aan de live site of analysefunctie · Mario-openingsboek wordt expliciet overgeslagen.</p>
+<div id="status" class="status">Rodent wordt geladen…</div>
+<section class="panel">
+<h2>Wat wordt getest?</h2>
+<p>Dezelfde middenspelstelling wordt achtereenvolgens op 800, 1200, 1600 en 2000 Elo doorgerekend. We controleren of Rodent de ingestelde node-limiet meldt en of het aantal bezochte nodes en de bereikte zoekdiepte veranderen.</p>
+<p class="small">De ingestelde Elo is een engine-niveau, geen garantie dat dit exact overeenkomt met menselijke FIDE- of Chess.com-Elo.</p>
+<button id="run" disabled>Start UCI-controletest</button>
+<table>
+<thead><tr><th>Elo</th><th>Gemelde node-limiet</th><th>Werkelijke nodes</th><th>Diepte</th><th>Beste zet</th></tr></thead>
+<tbody id="results"><tr><td colspan="5" class="small">Wachten op engine…</td></tr></tbody>
+</table>
+<div class="small">UCI-identificatie: <strong id="engine">—</strong><br>UCI_Elo optie: <strong id="eloOption">nog niet gecontroleerd</strong><br>UCI_LimitStrength optie: <strong id="limitOption">nog niet gecontroleerd</strong><br>Mario-profiel: <strong id="profile">laden…</strong></div>
+</section>
+<section class="panel"><h2>Volledige UCI-communicatie</h2><pre id="log">Worker wordt gestart…</pre></section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let worker=null,ready=false,handshake="waiting",running=false,index=0,rows=[];
+const levels=[800,1200,1600,2000];
+const fen="r1bq1rk1/1p1n1ppp/p2ppn2/2p5/4P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 9";
+const log=line=>{$("log").textContent+=($("log").textContent?"\\n":"")+line;$("log").scrollTop=$("log").scrollHeight};
+const status=(msg,kind="")=>{$("status").textContent=msg;$("status").className="status "+kind};
+const send=command=>{log("> "+command);worker.postMessage({type:"command",command})};
+const draw=()=>{$("results").innerHTML=rows.map(r=>"<tr><td>"+r.elo+"</td><td>"+(r.limit??"—")+"</td><td>"+(r.nodes??"—")+"</td><td>"+(r.depth??"—")+"</td><td>"+(r.bestmove??"—")+"</td></tr>").join("")||'<tr><td colspan="5">Nog geen resultaten</td></tr>'};
+function prepareLevel(){
+ const elo=levels[index];
+ status("Test "+(index+1)+"/"+levels.length+": "+elo+" Elo wordt ingesteld…");
+ send("setoption name UCI_LimitStrength value true");
+ send("setoption name UCI_Elo value "+elo);
+ send("isready");
+ handshake="level-ready";
+}
+function startSearch(){
+ const row={elo:levels[index],limit:null,nodes:0,depth:0,bestmove:null};
+ rows[index]=row;draw();
+ send("ucinewgame");
+ send("position fen "+fen);
+ send("go depth 30");
+ handshake="search";
+}
+function finishLevel(){
+ draw();
+ index++;
+ if(index<levels.length){prepareLevel();}
+ else {running=false;$("run").disabled=false;status("Alle vier tests zijn afgerond. Vergelijk vooral de node-limieten en werkelijk bezochte nodes.","good");log("[KLAAR] UCI-sterktetest voltooid.");}
+}
+try{
+ worker=new Worker("./rodent-worker.js?v=uci-test-1");
+ worker.postMessage({type:"test-mode"});
+ worker.onmessage=({data})=>{
+  if(data.type==="personality-ready"){$("profile").textContent="actief ("+data.count+" instellingen)";log("[PROFIEL] "+data.count+" Mario-instellingen geladen.");}
+  if(data.type==="personality-error"){status("Profielfout: "+data.message,"bad");log("[FOUT] "+data.message);}
+  if(data.type==="ready"){ready=true;$("run").disabled=false;status("Engine gestart. UCI-handshake kan beginnen.","good");log("[WORKER] Engine klaar.");}
+  if(data.type==="stdout"){
+   const line=(data.line||"").trim();if(!line)return;log(line);
+   if(line.startsWith("id name "))$("engine").textContent=line.slice(8);
+   if(line.startsWith("option name UCI_Elo "))$("eloOption").textContent=line;
+   if(line.startsWith("option name UCI_LimitStrength "))$("limitOption").textContent=line;
+   const limit=line.match(/search limited to\s+(\d+)\s+nodes/i);
+   if(limit&&rows[index])rows[index].limit=Number(limit[1]);
+   if(line.startsWith("info ")&&rows[index]){
+    const n=line.match(/\bnodes\s+(\d+)/),d=line.match(/\bdepth\s+(\d+)/);
+    if(n)rows[index].nodes=Math.max(rows[index].nodes,Number(n[1]));
+    if(d)rows[index].depth=Math.max(rows[index].depth,Number(d[1]));
+   }
+   if(line==="uciok"&&handshake==="uci"){handshake="initial-ready";send("isready");}
+   else if(line==="readyok"&&handshake==="initial-ready"){prepareLevel();}
+   else if(line==="readyok"&&handshake==="level-ready"){startSearch();}
+   else if(line.startsWith("bestmove ")&&handshake==="search"){
+    rows[index].bestmove=line.split(/\s+/)[1]||"—";
+    const done=rows[index];log("[RESULTAAT] "+done.elo+" Elo: limiet "+(done.limit??"NIET GEMELD")+" nodes, bezocht "+done.nodes+" nodes, diepte "+done.depth+", zet "+done.bestmove+".");
+    finishLevel();
+   }
+  }
+  if(data.type==="error"){status("Enginefout: "+data.message,"bad");log(data.message);running=false;$("run").disabled=false;}
+  if(data.type==="warning")log("[WAARSCHUWING] "+data.line);
+ };
+ worker.onerror=e=>{status("Workerfout: "+e.message,"bad");log(e.message);};
+ $("run").addEventListener("click",()=>{
+  if(!ready||running)return;
+  running=true;index=0;rows=[];draw();$("run").disabled=true;
+  worker.postMessage({type:"test-mode"});
+  handshake="uci";status("UCI-opties opvragen…");send("uci");
+ });
+}catch(e){status("Worker kon niet starten: "+e.message,"bad");}
+})();
+</script>
+</body></html>
