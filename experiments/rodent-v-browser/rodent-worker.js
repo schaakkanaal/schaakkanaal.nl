@@ -4,6 +4,7 @@ let engineReady = false;
 let bookReady = false;
 let book = null;
 let currentFenKey = null;
+let bypassOpeningBook = false;
 
 const START_FEN_KEY = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
 const BOOK_URL = "./mario-opening-book.json?v=20261202-2";
@@ -15,6 +16,7 @@ console.warn = (...args) => self.postMessage({ type: "warning", line: args.map(S
 
 self.onmessage = (event) => {
   const message = event.data;
+  if (message && message.type === "test-mode") { bypassOpeningBook = true; return; }
   if (message && message.type === "command") sendCommand(String(message.command || ""));
 };
 
@@ -35,7 +37,7 @@ function sendCommand(command) {
   }
 
   if (trimmed.startsWith("go ")) {
-    const entry = bookReady && currentFenKey ? book?.positions?.[currentFenKey] : null;
+    const entry = !bypassOpeningBook && bookReady && currentFenKey ? book?.positions?.[currentFenKey] : null;
     const selected = entry ? chooseWeightedMove(entry.moves) : null;
     if (selected) {
       self.postMessage({ type: "book-move", uci: selected.uci, san: selected.san, count: selected.count, total: entry.total, fen: currentFenKey });
