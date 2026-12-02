@@ -48,8 +48,8 @@ label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js"></script>
-<script>
+<script type="module">
+import { Chess } from "https://esm.sh/chess.js@1.4.0";
 window.addEventListener("error", event => { const el=document.getElementById("status"); if(el){el.textContent="Paginafout: "+(event.message||"onbekende JavaScript-fout");el.className="status bad";} const log=document.getElementById("log");if(log)log.textContent+="\\n[PAGE ERROR] "+(event.message||"onbekend")+" ("+(event.filename||"")+" : "+(event.lineno||"")+")"; });
 window.addEventListener("unhandledrejection", event => { const el=document.getElementById("status");if(el){el.textContent="Laadfout: "+String(event.reason);el.className="status bad";} });
 (() => {
@@ -61,7 +61,7 @@ window.addEventListener("unhandledrejection", event => { const el=document.getEl
  const log=msg=>{$("log").textContent+=($("log").textContent?"\n":"")+msg;$("log").scrollTop=$("log").scrollHeight};
  const send=command=>{if(worker&&engineReady){log("> "+command);worker.postMessage({type:"command",command})}};
  const renderMoves=()=>{$("moveList").innerHTML="";game.history().forEach((m,i)=>{const li=document.createElement("li");li.textContent=(i%2===0?Math.floor(i/2)+1+". ":"")+m;$("moveList").appendChild(li)})};
- const refresh=()=>{board.position(game.fen());renderMoves();if(game.game_over()){thinking=false;$("thinking").textContent="";status(game.in_checkmate()?"Schaakmat! "+(game.turn()==="w"?"Mario":"Jij")+" wint.":game.in_draw()?"Remise.":"Partij beëindigd.","good");return true}return false};
+ const refresh=()=>{board.position(game.fen());renderMoves();if(game.isGameOver()){thinking=false;$("thinking").textContent="";status(game.isCheckmate()?"Schaakmat! "+(game.turn()==="w"?"Mario":"Jij")+" wint.":game.isDraw()?"Remise.":"Partij beëindigd.","good");return true}return false};
  const startEngine=()=>{try { worker=new Worker("./rodent-worker.js"); } catch(error) { status("Worker kon niet worden gestart: "+error.message,"bad"); log("[WORKER ERROR] "+error.stack); return; }worker.onmessage=({data})=>{
    if(data.type==="personality-ready"){$("profileState").textContent="actief ("+data.count+" instellingen)";profileReady=true;log("[MARIO] Profiel actief: "+data.count+" instellingen")}
    if(data.type==="personality-error"){status("Mario-profiel fout: "+data.message,"bad");log("[FOUT] "+data.message)}
