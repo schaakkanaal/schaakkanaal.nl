@@ -26,6 +26,12 @@ jobs:
           ref: main
           path: rodent-src
 
+      - name: Check out generated Mario opening-book data
+        uses: actions/checkout@v4
+        with:
+          ref: mario-opening-book-data
+          path: mario-book-data
+
       - name: Set up Go 1.25
         uses: actions/setup-go@v5
         with:
@@ -94,6 +100,7 @@ jobs:
           cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" rodent-browser-bundle/
           cp experiments/rodent-v-browser/rodent-worker.js rodent-browser-bundle/
           cp experiments/rodent-v-browser/index.html rodent-browser-bundle/
+          cp mario-book-data/mario-opening-book.json rodent-browser-bundle/
 
 
       - name: Publish temporary browser preview branch
@@ -106,7 +113,7 @@ jobs:
           git switch --orphan rodent-v-browser-preview
           git rm -rf . >/dev/null 2>&1 || true
           cp -R /tmp/rodent-preview/. .
-          git add index.html rodent-worker.js rodent.wasm wasm_exec.js
+          git add index.html rodent-worker.js rodent.wasm wasm_exec.js mario-opening-book.json
           git commit -m "Publish isolated Rodent V browser preview"
           git push --force origin rodent-v-browser-preview
 
