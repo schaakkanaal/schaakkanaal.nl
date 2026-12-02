@@ -1369,10 +1369,12 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .new-analysis-button[hidden]{display:none!important}
 
 
-/* v2.3.24 – compact eindscherm voor winst en remise tegen Community Bots. */
-.game-result-backdrop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(2,8,15,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.game-result-backdrop[hidden]{display:none!important}
-.game-result-dialog{width:min(100%,390px);box-sizing:border-box;padding:27px 25px 23px;text-align:center;border:1px solid rgba(217,166,78,.42);border-radius:19px;background:linear-gradient(150deg,#1b2b3d 0%,#101d2b 58%,#0b1521 100%);box-shadow:0 24px 75px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.07);animation:game-result-enter .22s ease-out}
+/* v2.3.25 – subtiele einddialoog, gecentreerd op het schaakbord. */
+#board-wrap .game-result-backdrop{position:absolute;inset:49px 0 0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(3,10,18,.48);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:game-result-fade-in .32s ease both}
+#board-wrap .game-result-backdrop[hidden]{display:none!important}
+.game-result-dialog{position:relative;width:min(100%,390px);box-sizing:border-box;padding:27px 25px 23px;text-align:center;border:1px solid rgba(217,166,78,.42);border-radius:19px;background:linear-gradient(150deg,#1b2b3d 0%,#101d2b 58%,#0b1521 100%);box-shadow:0 24px 75px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.07);animation:game-result-enter .42s cubic-bezier(.2,.8,.2,1) both}
+.game-result-close{position:absolute;top:8px;right:9px;width:30px;height:30px;padding:0!important;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12)!important;border-radius:9px!important;background:rgba(255,255,255,.06)!important;color:#c5ced8!important;font:400 22px/1 Arial,sans-serif!important;cursor:pointer}
+.game-result-close:hover{background:rgba(255,255,255,.13)!important;color:#fff!important}
 .game-result-icon{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid rgba(217,166,78,.42);border-radius:15px;background:rgba(217,166,78,.11);color:#f0cc86;font:31px/1 Georgia,serif}
 .game-result-eyebrow{margin-bottom:7px;color:#d9b36b;font:700 9px/1.2 Arial,sans-serif;letter-spacing:2px}
 .game-result-dialog h2{margin:0;color:#f5f6f8;font:750 clamp(21px,5vw,25px)/1.2 Arial,sans-serif;letter-spacing:-.5px}
@@ -1380,5 +1382,7 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .game-result-analyze{width:100%;min-height:47px;border-radius:11px!important;font-size:13px!important;letter-spacing:.25px}
 .game-result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
 .game-result-actions button{min-height:43px;border-radius:10px;font:700 12px Arial,sans-serif}
-@keyframes game-result-enter{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.game-result-dialog{animation:none}}
+@keyframes game-result-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes game-result-enter{0%{opacity:0;transform:translateY(12px) scale(.975)}65%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.game-result-dialog{padding:25px 18px 18px}.game-result-dialog p{margin-bottom:16px}.game-result-analyze{min-height:44px}.game-result-actions button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#board-wrap .game-result-backdrop,.game-result-dialog{animation:none}}
