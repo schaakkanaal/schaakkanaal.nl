@@ -7,7 +7,7 @@ let currentFenKey = null;
 
 const START_FEN_KEY = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
 const BOOK_URL = "./mario-opening-book.json?v=20261202-2";
-const PERSONALITY_URL = "./mario-personality.txt?v=20261202-3";
+const PERSONALITY_URL = "./mario-personality.txt?v=20261202-6";
 let personalityCommands = [];
 
 console.log = (...args) => self.postMessage({ type: "stdout", line: args.map(String).join(" ") });
@@ -83,11 +83,21 @@ async function loadPersonality() {
   try {
     const response = await fetch(PERSONALITY_URL, { cache: "no-store" });
     if (!response.ok) throw new Error("HTTP " + response.status + " " + response.statusText);
-    const raw = await response.text();
-    const commands = raw.split(/\r?\n/).map(line => line.trim())
-      .filter(line => line && !line.startsWith(";"));
-    if (!commands.length || commands.some(line => !line.startsWith("setoption name "))) {
-      throw new Error("Mario-profiel bevat ongeldige of ontbrekende UCI-instellingen.");
+    const raw = (await response.text()).replace(/^\uFEFF/, "");
+    const allLines = raw.split(/\r\n|\n|\r/).map(line => line.trim());
+    const commands = allLines.filter(line => line.startsWith("setoption name "));
+    const ignored = allLines.filter(line => line && !line.startsWith(";") && !line.startsWith("setoption name "));
+    self.postMessage({
+      type: "personality-debug",
+      chars: raw.length,
+      lines: allLines.length,
+      commands: commands.length,
+      ignored: ignored.slice(0, 3)
+    });
+    if (!commands.length || ignored.length) {
+      throw new Error("Profielcontrole: " + raw.length + " tekens, " + allLines.length +
+        " regels, " + commands.length + " instellingen. Eerste onverwachte regel: " +
+        (ignored[0] ? JSON.stringify(ignored[0].slice(0, 160)) : "geen instellingen gevonden"));
     }
     personalityCommands = commands;
     self.postMessage({ type: "personality-ready", count: commands.length });
