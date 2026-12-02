@@ -1,0 +1,37 @@
+name: ACAS Mario Fusion browser preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - acas-mario-fusion-poc
+    paths:
+      - "experiments/acas-mario/**"
+      - ".github/workflows/acas-mario-fusion-poc.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out isolated ACAS Mario experiment
+        uses: actions/checkout@v4
+      - name: Assemble static preview
+        run: |
+          mkdir -p /tmp/acas-preview
+          cp experiments/acas-mario/acas-mario.html /tmp/acas-preview/acas-mario.html
+          cp experiments/acas-mario/acas-mario.css /tmp/acas-preview/acas-mario.css
+          cp experiments/acas-mario/acas-mario.js /tmp/acas-preview/acas-mario.js
+          cp experiments/acas-mario/THIRD-PARTY-NOTICES.md /tmp/acas-preview/THIRD-PARTY-NOTICES.md
+      - name: Publish isolated preview branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan acas-mario-fusion-preview
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -R /tmp/acas-preview/. .
+          git add acas-mario.html acas-mario.css acas-mario.js THIRD-PARTY-NOTICES.md
+          git commit -m "Publish isolated ACAS Mario Fusion preview"
+          git push --force origin acas-mario-fusion-preview
