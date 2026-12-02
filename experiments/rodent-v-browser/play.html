@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speel tegen Mario – Schaakkanaal</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101923;color:#edf2f7}
 *{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;max-width:1120px;margin-inline:auto}
@@ -49,8 +50,11 @@ label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js"></script>
 <script>
+window.addEventListener("error", event => { const el=document.getElementById("status"); if(el){el.textContent="Paginafout: "+(event.message||"onbekende JavaScript-fout");el.className="status bad";} const log=document.getElementById("log");if(log)log.textContent+="\\n[PAGE ERROR] "+(event.message||"onbekend")+" ("+(event.filename||"")+" : "+(event.lineno||"")+")"; });
+window.addEventListener("unhandledrejection", event => { const el=document.getElementById("status");if(el){el.textContent="Laadfout: "+String(event.reason);el.className="status bad";} });
 (() => {
  const $=id=>document.getElementById(id);
+ $("engineState").textContent="initialiseren";
  const game=new Chess();
  let worker=null,board=null,engineReady=false,uciStage="uci",human="w",thinking=false,started=false,bookReady=false,profileReady=false,elo=1500;
  const status=(msg,kind="")=>{$("status").textContent=msg;$("status").className="status "+kind};
@@ -58,7 +62,7 @@ label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px
  const send=command=>{if(worker&&engineReady){log("> "+command);worker.postMessage({type:"command",command})}};
  const renderMoves=()=>{$("moveList").innerHTML="";game.history().forEach((m,i)=>{const li=document.createElement("li");li.textContent=(i%2===0?Math.floor(i/2)+1+". ":"")+m;$("moveList").appendChild(li)})};
  const refresh=()=>{board.position(game.fen());renderMoves();if(game.game_over()){thinking=false;$("thinking").textContent="";status(game.in_checkmate()?"Schaakmat! "+(game.turn()==="w"?"Mario":"Jij")+" wint.":game.in_draw()?"Remise.":"Partij beëindigd.","good");return true}return false};
- const startEngine=()=>{worker=new Worker("./rodent-worker.js");worker.onmessage=({data})=>{
+ const startEngine=()=>{try { worker=new Worker("./rodent-worker.js"); } catch(error) { status("Worker kon niet worden gestart: "+error.message,"bad"); log("[WORKER ERROR] "+error.stack); return; }worker.onmessage=({data})=>{
    if(data.type==="personality-ready"){$("profileState").textContent="actief ("+data.count+" instellingen)";profileReady=true;log("[MARIO] Profiel actief: "+data.count+" instellingen")}
    if(data.type==="personality-error"){status("Mario-profiel fout: "+data.message,"bad");log("[FOUT] "+data.message)}
    if(data.type==="book-ready"){bookReady=true;$("bookState").textContent=data.positions.toLocaleString("nl-NL")+" stellingen";log("[BOEK] "+data.positions+" stellingen geladen")}
@@ -74,7 +78,7 @@ label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px
  const beginGame=()=>{game.reset();human=$("humanColor").value;elo=Number($("elo").value);board.orientation(human==="w"?"white":"black");refresh();thinking=false;$("thinking").textContent="";send("setoption name UCI_Elo value "+elo);send("ucinewgame");status("Nieuwe partij. "+(human==="w"?"Jij speelt wit.":"Mario speelt wit.") );if(human==="b")botMove()};
  const botMove=()=>{if(thinking||game.game_over()||game.turn()===human||!engineReady)return;thinking=true;$("thinking").textContent="Mario denkt…";status("Mario is aan zet.");send("position fen "+game.fen());send("go depth 12")};
  const onDrop=(source,target)=>{if(!engineReady||thinking||game.turn()!==human)return "snapback";const move=game.move({from:source,to:target,promotion:"q"});if(!move)return "snapback";refresh();if(!game.game_over())botMove()};
- board=Chessboard("board",{position:"start",draggable:true,orientation:"white",pieceTheme:"https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",onDrop});
+ try { board=Chessboard("board",{position:"start",draggable:true,orientation:"white",pieceTheme:"https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",onDrop}); } catch(error) { status("Schaakbord kon niet starten: "+error.message,"bad"); log("[BOARD ERROR] "+error.stack); return; }
  $("newGame").addEventListener("click",beginGame);
  $("flip").addEventListener("click",()=>board.flip());
  $("humanColor").addEventListener("change",()=>{if(engineReady)beginGame()});
