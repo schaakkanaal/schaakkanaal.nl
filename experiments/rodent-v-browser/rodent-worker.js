@@ -7,6 +7,8 @@ let currentFenKey = null;
 
 const START_FEN_KEY = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
 const BOOK_URL = "./mario-opening-book.json?v=20261202-2";
+const PERSONALITY_URL = "./mario-personality.txt?v=20261202-3";
+let personalityCommands = [];
 
 console.log = (...args) => self.postMessage({ type: "stdout", line: args.map(String).join(" ") });
 console.warn = (...args) => self.postMessage({ type: "warning", line: args.map(String).join(" ") });
@@ -19,6 +21,12 @@ self.onmessage = (event) => {
 function sendCommand(command) {
   const trimmed = command.trim();
   if (!trimmed) return;
+
+  if (trimmed === "isready") {
+    for (const setting of personalityCommands) queueEngineCommand(setting);
+    queueEngineCommand(trimmed);
+    return;
+  }
 
   if (trimmed.startsWith("position ")) {
     currentFenKey = positionKeyFromUci(trimmed);
@@ -71,6 +79,24 @@ function chooseWeightedMove(moves) {
   return moves[moves.length - 1];
 }
 
+async function loadPersonality() {
+  try {
+    const response = await fetch(PERSONALITY_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status + " " + response.statusText);
+    const raw = await response.text();
+    const commands = raw.split(/\\r?\\n/).map(line => line.trim())
+      .filter(line => line && !line.startsWith(";"));
+    if (!commands.length || commands.some(line => !line.startsWith("setoption name "))) {
+      throw new Error("Mario-profiel bevat ongeldige of ontbrekende UCI-instellingen.");
+    }
+    personalityCommands = commands;
+    self.postMessage({ type: "personality-ready", count: commands.length });
+  } catch (error) {
+    self.postMessage({ type: "personality-error", message: error && error.message ? error.message : String(error) });
+    throw error;
+  }
+}
+
 async function loadOpeningBook() {
   try {
     self.postMessage({ type: "book-loading", url: BOOK_URL });
@@ -102,11 +128,13 @@ async function loadOpeningBook() {
 async function startEngine() {
   try {
     const bookPromise = loadOpeningBook();
+    const personalityPromise = loadPersonality();
     const wasmResponse = await fetch("./rodent.wasm", { cache: "no-store" });
     if (!wasmResponse.ok) throw new Error("Could not load rodent.wasm: HTTP " + wasmResponse.status);
 
     importScripts("./wasm_exec.js");
     const go = new Go();
+    go.argv = ["rodent-v", "alloptions"];
     const bytes = await wasmResponse.arrayBuffer();
     const result = await WebAssembly.instantiate(bytes, go.importObject);
     const runPromise = go.run(result.instance);
@@ -116,7 +144,7 @@ async function startEngine() {
     self.postMessage({ type: "ready" });
     for (const command of pendingCommands) self.rodentSend(command);
     pendingCommands = [];
-    await bookPromise;
+    await Promise.all([bookPromise, personalityPromise]);
     await runPromise;
     self.postMessage({ type: "exit" });
   } catch (error) {
