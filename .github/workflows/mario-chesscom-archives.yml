@@ -16,7 +16,7 @@ on:
       - .github/workflows/mario-chesscom-archives.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   download-and-build:
