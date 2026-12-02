@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<title>Mario – ACAS Fusion proefversie | Schaakkanaal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard.js/1.0.0/chessboard-1.0.0.min.css">
+<link rel="stylesheet" href="acas-mario.css?v=ACAS-MARIO-POC-20261202-1">
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">SCHAAKKANAAL · EXPERIMENTEEL</div>
+  <h1>Speel tegen Mario</h1>
+  <p>Een nieuwe proefversie op basis van ACAS Fusion: Maia 3 + Stockfish 18 Lite.</p>
+  <div class="version">Versie ACAS-MARIO-POC-20261202-1</div>
+</header>
+<main class="layout">
+  <section class="play">
+    <div class="board-shell"><div id="board"></div></div>
+    <div class="buttons">
+      <button id="newGame" class="primary" disabled>Nieuwe partij</button>
+      <button id="fixedGame" disabled>Teststelling</button>
+      <button id="flip" disabled>Bord draaien</button>
+    </div>
+    <p class="hint">Sleep je stukken naar een veld. Promotie gaat voorlopig automatisch naar een dame.</p>
+  </section>
+  <aside class="panel">
+    <h2>Jouw tegenstander</h2>
+    <label>Speel met
+      <select id="humanColor"><option value="w">Wit</option><option value="b">Zwart</option></select>
+    </label>
+    <label>Maia-profiel
+      <select id="elo">
+        <option value="800">800</option><option value="1200">1200</option>
+        <option value="1600">1600</option><option value="2000">2000</option>
+      </select>
+    </label>
+    <div class="status" id="status">ACAS Fusion wordt gestart…</div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="small" id="progressText">Engine initialiseren…</div>
+    <div class="metrics">
+      <div><span>Maia</span><strong id="maiaState">wachten</strong></div>
+      <div><span>Stockfish</span><strong id="sfState">wachten</strong></div>
+      <div><span>Profiel</span><strong id="profileState">Mario agressief</strong></div>
+      <div><span>Zoekdiepte</span><strong id="depthState">—</strong></div>
+    </div>
+    <h3>Partijverloop</h3>
+    <ol id="moves"></ol>
+    <details>
+      <summary>Technische meldingen</summary>
+      <pre id="log"></pre>
+    </details>
+    <p class="disclaimer">Dit is een technische proef. De gekozen Maia-rating en zoekdiepte zijn instellingen, geen bewezen Elo-rating van Mario.</p>
+  </aside>
+</main>
+<footer>Gebruikt ACAS Fusion, Maia 3 en Stockfish 18 Lite. Zie de meegeleverde licentie- en bronvermeldingen.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+<script type="module" src="acas-mario.js?v=ACAS-MARIO-POC-20261202-1"></script>
+</body>
+</html>
