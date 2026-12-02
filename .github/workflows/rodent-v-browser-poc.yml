@@ -93,6 +93,7 @@ jobs:
           cp rodent-src/rodent.wasm rodent-browser-bundle/
           cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" rodent-browser-bundle/
           cp experiments/rodent-v-browser/rodent-worker.js rodent-browser-bundle/
+          cp experiments/rodent-v-browser/index.html rodent-browser-bundle/
 
       - name: Upload isolated WASM proof bundle
         uses: actions/upload-artifact@v4
