@@ -84,7 +84,7 @@ async function loadPersonality() {
     const response = await fetch(PERSONALITY_URL, { cache: "no-store" });
     if (!response.ok) throw new Error("HTTP " + response.status + " " + response.statusText);
     const raw = await response.text();
-    const commands = raw.split(/\\r?\\n/).map(line => line.trim())
+    const commands = raw.split(/\r?\n/).map(line => line.trim())
       .filter(line => line && !line.startsWith(";"));
     if (!commands.length || commands.some(line => !line.startsWith("setoption name "))) {
       throw new Error("Mario-profiel bevat ongeldige of ontbrekende UCI-instellingen.");
