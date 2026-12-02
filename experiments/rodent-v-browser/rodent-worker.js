@@ -7,7 +7,7 @@ let currentFenKey = null;
 
 const START_FEN_KEY = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
 const BOOK_URL = "./mario-opening-book.json?v=20261202-2";
-const PERSONALITY_URL = "./mario-personality.txt?v=20261202-6";
+const PERSONALITY_URL = "./mario-personality.txt?v=20261202-7";
 let personalityCommands = [];
 
 console.log = (...args) => self.postMessage({ type: "stdout", line: args.map(String).join(" ") });
