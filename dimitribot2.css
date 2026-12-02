@@ -1369,9 +1369,9 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .new-analysis-button[hidden]{display:none!important}
 
 
-/* v2.3.25 – subtiele einddialoog, gecentreerd op het schaakbord. */
-#board-wrap .game-result-backdrop{position:absolute;inset:49px 0 0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(3,10,18,.48);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:game-result-fade-in .32s ease both}
-#board-wrap .game-result-backdrop[hidden]{display:none!important}
+/* v2.3.26 – resultaat-overlay volgt exact de afmetingen van het schaakbord. */
+#board .game-result-backdrop{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(3,10,18,.48);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:game-result-fade-in .32s ease both}
+#board .game-result-backdrop[hidden]{display:none!important}
 .game-result-dialog{position:relative;width:min(100%,390px);box-sizing:border-box;padding:27px 25px 23px;text-align:center;border:1px solid rgba(217,166,78,.42);border-radius:19px;background:linear-gradient(150deg,#1b2b3d 0%,#101d2b 58%,#0b1521 100%);box-shadow:0 24px 75px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.07);animation:game-result-enter .42s cubic-bezier(.2,.8,.2,1) both}
 .game-result-close{position:absolute;top:8px;right:9px;width:30px;height:30px;padding:0!important;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12)!important;border-radius:9px!important;background:rgba(255,255,255,.06)!important;color:#c5ced8!important;font:400 22px/1 Arial,sans-serif!important;cursor:pointer}
 .game-result-close:hover{background:rgba(255,255,255,.13)!important;color:#fff!important}
@@ -1386,3 +1386,6 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 @keyframes game-result-enter{0%{opacity:0;transform:translateY(12px) scale(.975)}65%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.game-result-dialog{padding:25px 18px 18px}.game-result-dialog p{margin-bottom:16px}.game-result-analyze{min-height:44px}.game-result-actions button{min-height:40px}}
 @media(prefers-reduced-motion:reduce){#board-wrap .game-result-backdrop,.game-result-dialog{animation:none}}
+
+/* De overlay is een directe child van #board en schaalt daardoor mee met de resizer. */
+#board{position:relative}
