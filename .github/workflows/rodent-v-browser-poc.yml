@@ -71,14 +71,14 @@ jobs:
                       i += 1
                   if depth != 0:
                       raise SystemExit("Could not parse an AVX2 function signature.")
-                  funcs.append("\\n".join(signature))
+                  funcs.append("\n".join(signature))
                   continue
               i += 1
           if not funcs:
               raise SystemExit("No AVX2 functions found; upstream source changed.")
-          stubs = "//go:build js && wasm\\n\\npackage main\\n\\n"
+          stubs = "//go:build js && wasm\n\npackage main\n\n"
           for signature in funcs:
-              stubs += signature + " {\\n\\tpanic(\\\"AVX2 kernel is unavailable in the WASM scalar build\\\")\\n}\\n\\n"
+              stubs += signature + " {\n\tpanic(\\"AVX2 kernel is unavailable in the WASM scalar build\\")\n}\n\n"
           Path("rodent-src/nnue_avx2_wasm.go").write_text(stubs)
           print(f"Generated {len(funcs)} WASM-only AVX2 fallback stubs.")
           PY
