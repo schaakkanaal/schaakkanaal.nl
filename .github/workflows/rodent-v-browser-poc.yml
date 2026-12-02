@@ -101,6 +101,7 @@ jobs:
           cp experiments/rodent-v-browser/rodent-worker.js rodent-browser-bundle/
           cp experiments/rodent-v-browser/index.html rodent-browser-bundle/
           cp mario-book-data/mario-opening-book.json rodent-browser-bundle/
+          cp experiments/rodent-v-browser/mario-personality.txt rodent-browser-bundle/
 
 
       - name: Publish temporary browser preview branch
