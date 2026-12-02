@@ -158,6 +158,20 @@
         </aside>
     </section>
     <footer>Schaakkanaal · CommunityBots <span class="version-tag">v2.3.23</span></footer>
+
+    <div id="gameResultModal" class="game-result-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gameResultTitle" aria-describedby="gameResultMessage">
+        <section class="game-result-dialog">
+            <div class="game-result-icon" aria-hidden="true">♛</div>
+            <div class="game-result-eyebrow">PARTIJ AFGEROND</div>
+            <h2 id="gameResultTitle">U heeft gewonnen!</h2>
+            <p id="gameResultMessage">U heeft gewonnen door schaakmat.</p>
+            <button type="button" id="gameResultAnalyzeBtn" class="primary game-result-analyze">♟&nbsp; ANALYSEER PARTIJ</button>
+            <div class="game-result-actions">
+                <button type="button" id="gameResultRematchBtn" class="secondary">Rematch</button>
+                <button type="button" id="gameResultNewBotBtn" class="secondary">Nieuwe bot</button>
+            </div>
+        </section>
+    </div>
 </main>
 <script src="site-music-player.js?v=20261201-music-time-1"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
