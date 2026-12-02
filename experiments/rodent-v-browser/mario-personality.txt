@@ -1,26 +1,25 @@
-; Mario – eerste agressieve profiel voor Rodent V
-; Doel: aanvallend, voorwaarts en bereid tot praktische offers,
-; zonder materiaal en koningveiligheid volledig te negeren.
-; HCE wordt ingeschakeld naast de ingebouwde NNUE zodat de stijlflairs werken.
+; Mario – wilde agressieve testvariant v2
+; Meer initiatief, koningdruk en voorwaartse pionnen; minder materialistisch.
+; Dit is een experimenteel profiel dat in echte partijen gekalibreerd moet worden.
 setoption name hceWeight value 100
 setoption name nnueWeight value 100
 setoption name nnueScale value 240
-setoption name likesClosed value -90
-setoption name kingTropism value 140
-setoption name forwardness value 90
-setoption name OwnMaterial value 85
+setoption name likesClosed value -140
+setoption name kingTropism value 180
+setoption name forwardness value 145
+setoption name OwnMaterial value 55
 setoption name OppMaterial value 100
-setoption name OwnPST value 85
+setoption name OwnPST value 80
 setoption name OppPST value 85
-setoption name OwnMobility value 125
+setoption name OwnMobility value 135
 setoption name OppMobility value 100
-setoption name OwnSafety value 85
-setoption name OppSafety value 150
-setoption name OwnPawns value 70
+setoption name OwnSafety value 65
+setoption name OppSafety value 190
+setoption name OwnPawns value 60
 setoption name OppPawns value 70
-setoption name OwnPassers value 90
+setoption name OwnPassers value 115
 setoption name OppPassers value 90
-setoption name OwnThreats value 140
-setoption name OppThreats value 80
-setoption name OwnOther value 100
+setoption name OwnThreats value 180
+setoption name OppThreats value 65
+setoption name OwnOther value 95
 setoption name OppOther value 100
