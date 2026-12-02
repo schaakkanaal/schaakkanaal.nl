@@ -51,6 +51,7 @@ let gameFinished = false;
 let reviewIndex = null;
 let endSoundPlayed = false;
 let botMateAnimationPlayed = false;
+let gameResultModalShown = false;
 let botMateOverlay = null;
 const startSound = new Audio(new URL("game-start.mp3", document.baseURI).href);
 const endSound = new Audio(new URL("game-end.mp3", document.baseURI).href);
@@ -253,6 +254,40 @@ function updateStatus() {
     }
 }
 
+function showGameResultModal() {
+    const modal = document.getElementById("gameResultModal");
+    if (!modal || gameResultModalShown) return;
+    const title = document.getElementById("gameResultTitle");
+    const message = document.getElementById("gameResultMessage");
+
+    if (chess.isCheckmate() && chess.turn() !== playerColor) {
+        title.textContent = "U heeft gewonnen!";
+        message.textContent = "U heeft gewonnen door schaakmat.";
+    } else if (chess.isThreefoldRepetition()) {
+        title.textContent = "Remise!";
+        message.textContent = "Remise door herhaling.";
+    } else if (chess.isStalemate()) {
+        title.textContent = "Remise!";
+        message.textContent = "Remise door patstelling.";
+    } else if (chess.isDraw()) {
+        title.textContent = "Remise!";
+        message.textContent = chess.isInsufficientMaterial()
+            ? "Remise door onvoldoende materiaal."
+            : "De partij is in remise geëindigd.";
+    } else {
+        return;
+    }
+
+    gameResultModalShown = true;
+    modal.hidden = false;
+    document.getElementById("gameResultAnalyzeBtn").focus();
+}
+
+function hideGameResultModal() {
+    const modal = document.getElementById("gameResultModal");
+    if (modal) modal.hidden = true;
+}
+
 function updateGameStatus() {
     refreshGamePanel();
     if (!gameStarted) {
@@ -264,14 +299,19 @@ function updateGameStatus() {
         if (!endSoundPlayed) { playSound(endSound); endSoundPlayed = true; }
         if (activeBot.id==="dimitri" && chess.isCheckmate() && chess.turn() !== playerColor) {
             showBotMateAnimation();
+        } else if (chess.isGameOver() && (chess.isDraw() || (chess.isCheckmate() && chess.turn() !== playerColor))) {
+            showGameResultModal();
         }
         updateStatus();
-    } else if (botThinking) {
-        status.textContent = `${activeBot.name} denkt na…`;
-    } else if (chess.turn() !== playerColor) {
-        status.textContent = `${activeBot.name} is aan zet`;
     } else {
-        status.textContent = `Jij bent aan zet (${playerColor === "w" ? "wit" : "zwart"})`;
+        hideGameResultModal();
+        if (botThinking) {
+            status.textContent = `${activeBot.name} denkt na…`;
+        } else if (chess.turn() !== playerColor) {
+            status.textContent = `${activeBot.name} is aan zet`;
+        } else {
+            status.textContent = `Jij bent aan zet (${playerColor === "w" ? "wit" : "zwart"})`;
+        }
     }
 }
 
@@ -727,6 +767,8 @@ function startGame() {
     gameFinished = false;
     reviewIndex = null;
     botMateAnimationPlayed = false;
+    gameResultModalShown = false;
+    hideGameResultModal();
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
     gameStarted = true;
     window.SchaakkanaalStats?.track("bot_game_started");
@@ -806,6 +848,18 @@ document.getElementById("resignBtn").addEventListener("click", resignGame);
 document.getElementById("restartBtn").addEventListener("click", restartGame);
 document.getElementById("downloadPgnBtn").addEventListener("click", downloadPgn);
 document.getElementById("analyzePgnBtn").addEventListener("click", sendPgnToAnalysis);
+document.getElementById("gameResultAnalyzeBtn").addEventListener("click", sendPgnToAnalysis);
+document.getElementById("gameResultRematchBtn").addEventListener("click", () => {
+    hideGameResultModal();
+    startGame();
+});
+document.getElementById("gameResultNewBotBtn").addEventListener("click", () => {
+    hideGameResultModal();
+    resetToStartingPosition();
+    returnToBotGallery();
+    refreshGamePanel();
+});
+
 document.getElementById("newAnalysisButton").addEventListener("click", event => {
     if (!gameStarted) return;
     if (!(gameFinished || chess.isGameOver())) { event.preventDefault(); return; }
