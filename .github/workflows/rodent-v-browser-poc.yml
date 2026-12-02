@@ -46,10 +46,6 @@ jobs:
           if source.count(old) != 1:
               raise SystemExit("Expected exactly one UCI stdin scanner; upstream source changed.")
           source = source.replace(old, new)
-          # os was only used for stdin in uci.go; main.go keeps its own os import.
-          if '\t"os"\n' not in source:
-              raise SystemExit("Expected the os import in uci.go; upstream source changed.")
-          source = source.replace('\t"os"\n', "", 1)
           path.write_text(source)
 
           # Rodent's AVX2 assembly declarations are amd64-only. The WASM
