@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodent V – browserproef Schaakkanaal</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    body { max-width: 900px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { margin-bottom: 6px; font-size: 1.8rem; }
+    .muted { color: #9ca3af; }
+    .panel { background: #1f2937; border: 1px solid #374151; border-radius: 12px; padding: 18px; margin-top: 18px; }
+    .status { display: inline-flex; gap: 8px; align-items: center; padding: 7px 11px; border-radius: 999px; background: #374151; font-size: .9rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
+    .status.ready .dot { background: #34d399; }
+    .status.error .dot { background: #f87171; }
+    button { border: 0; border-radius: 8px; padding: 10px 15px; margin: 6px 6px 0 0; font-weight: 650; cursor: pointer; background: #d1d5db; color: #111827; }
+    button.primary { background: #fbbf24; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #030712; border-radius: 8px; padding: 14px; min-height: 190px; max-height: 420px; overflow: auto; font: 13px/1.5 ui-monospace, monospace; }
+    .result { font-size: 1.1rem; font-weight: 700; }
+    code { color: #fde68a; }
+  </style>
+</head>
+<body>
+  <h1>Rodent V – browserproef</h1>
+  <p class="muted">Een volledig geïsoleerde technische test. Deze pagina verandert niets aan de live Schaakkanaal-site of de analysepagina.</p>
+  <div id="status" class="status"><span class="dot"></span><span id="statusText">Engine wordt gestart…</span></div>
+
+  <section class="panel">
+    <h2>Engine-test</h2>
+    <p class="muted">De test stuurt de UCI-initialisatie, stelt de speelsterkte in op ongeveer 1500 Elo en vraagt Rodent om een zet vanuit de beginstelling.</p>
+    <button id="run" class="primary" disabled>Start volledige test</button>
+    <button id="stop" disabled>Stop zoeken</button>
+    <button id="clear">Wis log</button>
+    <p id="result" class="result">Nog geen zet berekend.</p>
+    <p class="muted">Zoekdiepte: <span id="depth">—</span> · Nodes: <span id="nodes">—</span></p>
+  </section>
+
+  <section class="panel">
+    <h2>UCI-communicatie</h2>
+    <pre id="log" aria-live="polite">Worker wordt geladen…</pre>
+  </section>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const statusText = document.getElementById("statusText");
+    const runButton = document.getElementById("run");
+    const stopButton = document.getElementById("stop");
+    const logEl = document.getElementById("log");
+    const resultEl = document.getElementById("result");
+    const depthEl = document.getElementById("depth");
+    const nodesEl = document.getElementById("nodes");
+    let worker;
+    let engineReady = false;
+    let testStage = "idle";
+    let searchActive = false;
+
+    function log(message) {
+      logEl.textContent += (logEl.textContent ? "\n" : "") + message;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    function setStatus(state, label) {
+      statusEl.className = "status " + state;
+      statusText.textContent = label;
+    }
+    function send(command) {
+      if (!worker || !engineReady) return;
+      log("> " + command);
+      worker.postMessage({ type: "command", command });
+    }
+    function fail(message) {
+      setStatus("error", "Fout: " + message);
+      log("[FOUT] " + message);
+      runButton.disabled = true;
+      stopButton.disabled = true;
+    }
+
+    worker = new Worker("./rodent-worker.js");
+    worker.onmessage = ({ data }) => {
+      if (data.type === "ready") {
+        engineReady = true;
+        setStatus("ready", "Engine gestart – klaar voor test");
+        runButton.disabled = false;
+        log("[WORKER] Rodent V is gestart.");
+      } else if (data.type === "stdout") {
+        const line = data.line.trim();
+        if (!line) return;
+        log(line);
+        if (line === "uciok" && testStage === "uci") {
+          testStage = "ready";
+          send("isready");
+        } else if (line === "readyok" && testStage === "ready") {
+          testStage = "search";
+          send("setoption name UCI_LimitStrength value true");
+          send("setoption name UCI_Elo value 1500");
+          send("ucinewgame");
+          send("position startpos");
+          send("go depth 10");
+          searchActive = true;
+          stopButton.disabled = false;
+          resultEl.textContent = "Rodent denkt…";
+        } else if (line.startsWith("info ")) {
+          const depth = line.match(/\bdepth (\d+)/);
+          const nodes = line.match(/\bnodes (\d+)/);
+          if (depth) depthEl.textContent = depth[1];
+          if (nodes) nodesEl.textContent = Number(nodes[1]).toLocaleString("nl-NL");
+        } else if (line.startsWith("bestmove ")) {
+          const move = line.split(/\s+/)[1] || "onbekend";
+          resultEl.textContent = "Rodent kiest: " + move;
+          searchActive = false;
+          stopButton.disabled = true;
+          log("[GESLAAGD] Rodent heeft een zet teruggegeven.");
+        }
+      } else if (data.type === "warning") {
+        log("[WAARSCHUWING] " + data.line);
+      } else if (data.type === "error") {
+        fail(data.message);
+      } else if (data.type === "exit") {
+        log("[WORKER] Engine-proces beëindigd.");
+      }
+    };
+    worker.onerror = (event) => fail(event.message || "Worker kon niet worden gestart.");
+
+    runButton.addEventListener("click", () => {
+      if (!engineReady || searchActive) return;
+      testStage = "uci";
+      resultEl.textContent = "UCI-handshake wordt uitgevoerd…";
+      depthEl.textContent = "—";
+      nodesEl.textContent = "—";
+      send("uci");
+    });
+    stopButton.addEventListener("click", () => {
+      if (searchActive) send("stop");
+    });
+    document.getElementById("clear").addEventListener("click", () => {
+      logEl.textContent = "";
+    });
+    window.addEventListener("beforeunload", () => {
+      try { worker.terminate(); } catch (_) {}
+    });
+  </script>
+</body>
+</html>
