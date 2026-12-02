@@ -140,11 +140,11 @@ async function startEngine() {
     const runPromise = go.run(result.instance);
     while (typeof self.rodentSend !== "function") await new Promise((resolve) => setTimeout(resolve, 0));
 
+    await Promise.all([bookPromise, personalityPromise]);
     engineReady = true;
     self.postMessage({ type: "ready" });
     for (const command of pendingCommands) self.rodentSend(command);
     pendingCommands = [];
-    await Promise.all([bookPromise, personalityPromise]);
     await runPromise;
     self.postMessage({ type: "exit" });
   } catch (error) {
