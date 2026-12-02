@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rodent V – browserproef Schaakkanaal</title>
+  <title>Mario + Rodent V – browserproef Schaakkanaal</title>
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111827; color: #e5e7eb; }
     body { max-width: 900px; margin: 0 auto; padding: 28px 18px 48px; }
@@ -20,21 +20,28 @@
     pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #030712; border-radius: 8px; padding: 14px; min-height: 190px; max-height: 420px; overflow: auto; font: 13px/1.5 ui-monospace, monospace; }
     .result { font-size: 1.1rem; font-weight: 700; }
     code { color: #fde68a; }
+    .facts { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .fact { background:#111827; border-radius:8px; padding:9px 12px; }
   </style>
 </head>
 <body>
-  <h1>Rodent V – browserproef</h1>
-  <p class="muted">Een volledig geïsoleerde technische test. Deze pagina verandert niets aan de live Schaakkanaal-site of de analysepagina.</p>
-  <div id="status" class="status"><span class="dot"></span><span id="statusText">Engine wordt gestart…</span></div>
+  <h1>Mario + Rodent V – browserproef</h1>
+  <p class="muted">Geïsoleerde test van Mario's gewogen openingsboek met Rodent V als terugvalmotor. De live Schaakkanaal-site en analysepagina worden niet gewijzigd.</p>
+  <div id="status" class="status"><span class="dot"></span><span id="statusText">Engine en openingsboek worden geladen…</span></div>
 
   <section class="panel">
-    <h2>Engine-test</h2>
-    <p class="muted">De test stuurt de UCI-initialisatie, stelt de speelsterkte in op ongeveer 1500 Elo en vraagt Rodent om een zet vanuit de beginstelling.</p>
-    <button id="run" class="primary" disabled>Start volledige test</button>
+    <h2>Gecombineerde test</h2>
+    <p class="muted">Test 1 vraagt de beginstelling op. Mario kiest dan een zet uit zijn eigen repertoire, gewogen op basis van zijn partijgeschiedenis. Test 2 gebruikt een stelling buiten het openingsboek; Rodent moet dan zelf rekenen.</p>
+    <div class="facts">
+      <div class="fact">Boek: <strong id="bookStatus">laden…</strong></div>
+      <div class="fact">Stellingen: <strong id="bookPositions">—</strong></div>
+      <div class="fact">Diepte: <strong id="bookDepth">—</strong> halve zetten</div>
+    </div>
+    <button id="bookTest" class="primary" disabled>Test Mario-openingszet</button>
+    <button id="engineTest" disabled>Test Rodent-terugval</button>
     <button id="stop" disabled>Stop zoeken</button>
-    <button id="clear">Wis log</button>
-    <p id="result" class="result">Nog geen zet berekend.</p>
-    <p class="muted">Zoekdiepte: <span id="depth">—</span> · Nodes: <span id="nodes">—</span></p>
+    <p id="result" class="result">Nog geen zet gekozen.</p>
+    <p class="muted">Zoekdiepte Rodent: <span id="depth">—</span> · Nodes: <span id="nodes">—</span></p>
   </section>
 
   <section class="panel">
@@ -45,16 +52,20 @@
   <script>
     const statusEl = document.getElementById("status");
     const statusText = document.getElementById("statusText");
-    const runButton = document.getElementById("run");
+    const bookButton = document.getElementById("bookTest");
+    const engineButton = document.getElementById("engineTest");
     const stopButton = document.getElementById("stop");
     const logEl = document.getElementById("log");
     const resultEl = document.getElementById("result");
     const depthEl = document.getElementById("depth");
     const nodesEl = document.getElementById("nodes");
+    const bookStatusEl = document.getElementById("bookStatus");
     let worker;
     let engineReady = false;
+    let bookReady = false;
     let testStage = "idle";
     let searchActive = false;
+    let testKind = "book";
 
     function log(message) {
       logEl.textContent += (logEl.textContent ? "\n" : "") + message;
@@ -72,16 +83,24 @@
     function fail(message) {
       setStatus("error", "Fout: " + message);
       log("[FOUT] " + message);
-      runButton.disabled = true;
+      bookButton.disabled = true;
+      engineButton.disabled = true;
       stopButton.disabled = true;
     }
 
     worker = new Worker("./rodent-worker.js");
     worker.onmessage = ({ data }) => {
-      if (data.type === "ready") {
+      if (data.type === "book-ready") {
+        bookReady = true;
+        bookStatusEl.textContent = "geladen";
+        document.getElementById("bookPositions").textContent = Number(data.positions).toLocaleString("nl-NL");
+        document.getElementById("bookDepth").textContent = data.plies;
+        log("[BOEK] Mario's openingsboek geladen: " + data.positions + " stellingen.");
+      } else if (data.type === "ready") {
         engineReady = true;
-        setStatus("ready", "Engine gestart – klaar voor test");
-        runButton.disabled = false;
+        setStatus("ready", bookReady ? "Rodent en Mario's openingsboek zijn klaar" : "Rodent klaar; openingsboek ontbreekt");
+        bookButton.disabled = !bookReady;
+        engineButton.disabled = false;
         log("[WORKER] Rodent V is gestart.");
       } else if (data.type === "stdout") {
         const line = data.line.trim();
@@ -95,11 +114,18 @@
           send("setoption name UCI_LimitStrength value true");
           send("setoption name UCI_Elo value 1500");
           send("ucinewgame");
-          send("position startpos");
-          send("go depth 10");
+          if (testKind === "book") {
+            send("position startpos");
+            send("go depth 10");
+          } else {
+            // A legal Sicilian Najdorf-family middlegame position beyond
+            // Mario's 12-ply book horizon, so the engine must take over.
+            send("position fen r1bq1rk1/1p1n1ppp/p2ppn2/2p5/4P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 9");
+            send("go depth 10");
+          }
           searchActive = true;
           stopButton.disabled = false;
-          resultEl.textContent = "Rodent denkt…";
+          resultEl.textContent = testKind === "book" ? "Mario zoekt in zijn openingsboek…" : "Rodent rekent…";
         } else if (line.startsWith("info ")) {
           const depth = line.match(/\bdepth (\d+)/);
           const nodes = line.match(/\bnodes (\d+)/);
@@ -107,10 +133,10 @@
           if (nodes) nodesEl.textContent = Number(nodes[1]).toLocaleString("nl-NL");
         } else if (line.startsWith("bestmove ")) {
           const move = line.split(/\s+/)[1] || "onbekend";
-          resultEl.textContent = "Rodent kiest: " + move;
+          resultEl.textContent = (testKind === "book" ? "Mario's openingszet: " : "Rodent kiest: ") + move;
           searchActive = false;
           stopButton.disabled = true;
-          log("[GESLAAGD] Rodent heeft een zet teruggegeven.");
+          log("[GESLAAGD] " + (testKind === "book" ? "Mario's openingsboek" : "Rodent-terugval") + " heeft een zet teruggegeven.");
         }
       } else if (data.type === "warning") {
         log("[WAARSCHUWING] " + data.line);
@@ -122,23 +148,19 @@
     };
     worker.onerror = (event) => fail(event.message || "Worker kon niet worden gestart.");
 
-    runButton.addEventListener("click", () => {
+    function startTest(kind) {
       if (!engineReady || searchActive) return;
+      testKind = kind;
       testStage = "uci";
       resultEl.textContent = "UCI-handshake wordt uitgevoerd…";
       depthEl.textContent = "—";
       nodesEl.textContent = "—";
       send("uci");
-    });
-    stopButton.addEventListener("click", () => {
-      if (searchActive) send("stop");
-    });
-    document.getElementById("clear").addEventListener("click", () => {
-      logEl.textContent = "";
-    });
-    window.addEventListener("beforeunload", () => {
-      try { worker.terminate(); } catch (_) {}
-    });
+    }
+    bookButton.addEventListener("click", () => startTest("book"));
+    engineButton.addEventListener("click", () => startTest("engine"));
+    stopButton.addEventListener("click", () => { if (searchActive) send("stop"); });
+    window.addEventListener("beforeunload", () => { try { worker.terminate(); } catch (_) {} });
   </script>
 </body>
 </html>
