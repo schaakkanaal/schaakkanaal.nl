@@ -50,3 +50,18 @@ jobs:
           path: mario-chesscom-output/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish generated opening book to isolated data branch
+        shell: bash
+        run: |
+          mkdir -p /tmp/mario-book-data
+          cp mario-chesscom-output/mario-opening-book.json /tmp/mario-book-data/
+          cp mario-chesscom-output/mario-opening-book-summary.json /tmp/mario-book-data/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan mario-opening-book-data
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -R /tmp/mario-book-data/. .
+          git add mario-opening-book.json mario-opening-book-summary.json
+          git commit -m "Publish generated Mario weighted opening book"
+          git push --force origin mario-opening-book-data
