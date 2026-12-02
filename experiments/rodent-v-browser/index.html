@@ -98,12 +98,17 @@
         bookReady = false;
         bookStatusEl.textContent = "fout";
         log("[BOEKFOUT] " + data.message);
+        if (engineReady) setStatus("ready", "Rodent klaar; openingsboek ontbreekt");
       } else if (data.type === "book-ready") {
         bookReady = true;
         bookStatusEl.textContent = "geladen";
         document.getElementById("bookPositions").textContent = Number(data.positions).toLocaleString("nl-NL");
         document.getElementById("bookDepth").textContent = data.plies;
         log("[BOEK] Mario's openingsboek geladen: " + data.positions + " stellingen; beginstelling bevat " + data.startMoves + " zetten uit " + data.startTotal + " partijen.");
+        if (engineReady) {
+          bookButton.disabled = false;
+          setStatus("ready", "Rodent en Mario's openingsboek zijn klaar");
+        }
       } else if (data.type === "ready") {
         engineReady = true;
         setStatus("ready", bookReady ? "Rodent en Mario's openingsboek zijn klaar" : "Rodent klaar; openingsboek ontbreekt");
