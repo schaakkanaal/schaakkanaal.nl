@@ -1,4 +1,4 @@
-/* Dedicated Worker: Mario's weighted opening book in front of isolated Rodent V WASM. */
+/* Dedicated Worker: Mario's weighted opening book in front of isolated Rodent V WASM.\n// The book is published separately on mario-opening-book-data. */
 let pendingCommands = [];
 let engineReady = false;
 let bookReady = false;
