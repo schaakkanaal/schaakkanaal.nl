@@ -71,13 +71,13 @@ window.addEventListener("unhandledrejection", event => { const el=document.getEl
    if(data.type==="stdout"){const line=data.line.trim();if(!line)return;log(line);
      if(line==="uciok"&&uciStage==="uci"){uciStage="ready";send("isready")}
      else if(line==="readyok"&&uciStage==="ready"){uciStage="configured";send("setoption name UCI_LimitStrength value true");send("setoption name UCI_Elo value "+elo);beginGame()}
-     else if(line.startsWith("bestmove ")){const uci=line.split(/\s+/)[1];if(uci&&uci!=="(none)"&&uci!=="0000"){const move={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.length>4)move.promotion=uci[4];const made=game.move(move);if(made){refresh();status("Mario speelde "+made.san+".","good")}else status("Mario stuurde een ongeldige zet; partij gepauzeerd.","bad")}thinking=false;$("thinking").textContent="";if(!game.game_over()&&game.turn()===human)status("Jij bent aan zet.");}
+     else if(line.startsWith("bestmove ")){const uci=line.split(/\s+/)[1];if(uci&&uci!=="(none)"&&uci!=="0000"){const move={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.length>4)move.promotion=uci[4];const made=game.move(move);if(made){refresh();status("Mario speelde "+made.san+".","good")}else status("Mario stuurde een ongeldige zet; partij gepauzeerd.","bad")}thinking=false;$("thinking").textContent="";if(!game.isGameOver()&&game.turn()===human)status("Jij bent aan zet.");}
    }
    if(data.type==="error"){status("Enginefout: "+data.message,"bad");log(data.message)}
  };worker.onerror=e=>status("Workerfout: "+e.message,"bad");};
  const beginGame=()=>{game.reset();human=$("humanColor").value;elo=Number($("elo").value);board.orientation(human==="w"?"white":"black");refresh();thinking=false;$("thinking").textContent="";send("setoption name UCI_Elo value "+elo);send("ucinewgame");status("Nieuwe partij. "+(human==="w"?"Jij speelt wit.":"Mario speelt wit.") );if(human==="b")botMove()};
- const botMove=()=>{if(thinking||game.game_over()||game.turn()===human||!engineReady)return;thinking=true;$("thinking").textContent="Mario denkt…";status("Mario is aan zet.");send("position fen "+game.fen());send("go depth 12")};
- const onDrop=(source,target)=>{if(!engineReady||thinking||game.turn()!==human)return "snapback";const move=game.move({from:source,to:target,promotion:"q"});if(!move)return "snapback";refresh();if(!game.game_over())botMove()};
+ const botMove=()=>{if(thinking||game.isGameOver()||game.turn()===human||!engineReady)return;thinking=true;$("thinking").textContent="Mario denkt…";status("Mario is aan zet.");send("position fen "+game.fen());send("go depth 12")};
+ const onDrop=(source,target)=>{if(!engineReady||thinking||game.turn()!==human)return "snapback";const move=game.move({from:source,to:target,promotion:"q"});if(!move)return "snapback";refresh();if(!game.isGameOver())botMove()};
  try { board=Chessboard("board",{position:"start",draggable:true,orientation:"white",pieceTheme:"https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",onDrop}); } catch(error) { status("Schaakbord kon niet starten: "+error.message,"bad"); log("[BOARD ERROR] "+error.stack); return; }
  $("newGame").addEventListener("click",beginGame);
  $("flip").addEventListener("click",()=>board.flip());
