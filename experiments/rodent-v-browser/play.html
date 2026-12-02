@@ -4,7 +4,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speel tegen Mario – Schaakkanaal</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101923;color:#edf2f7}
 *{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;max-width:1120px;margin-inline:auto}
@@ -23,7 +22,7 @@ label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px
 </style>
 </head>
 <body>
-<header><h1>Speel tegen Mario</h1><div class="muted">Een zelfstandige testversie · Mario's eigen openingsrepertoire + Rodent V met zijn agressieve profiel</div></header>
+<header><h1>Speel tegen Mario</h1><div class="small">Wilde testvariant v2 · zoekdiepte 6 · experimenteel</div><div class="muted">Een zelfstandige testversie · Mario's eigen openingsrepertoire + Rodent V met zijn wilde, agressieve profiel</div></header>
 <div class="layout">
 <section>
 <div class="board-wrap"><div id="board"></div></div>
@@ -36,13 +35,13 @@ label{display:grid;gap:6px;margin:10px 0;color:#c5d0da}.status{padding:10px 12px
 <select id="humanColor"><option value="w">Wit</option><option value="b">Zwart</option></select>
 </label>
 <label>Sterkte
-<select id="elo"><option value="1200">1200</option><option value="1400">1400</option><option value="1500" selected>1500</option><option value="1600">1600</option><option value="1800">1800</option></select>
+<select id="elo"><option value="800">800</option><option value="1000">1000</option><option value="1100">1100</option><option value="1200">1200</option><option value="1300">1300</option><option value="1400">1400</option><option value="1500" selected>1500</option></select>
 </label>
 <div id="status" class="status">Mario en het schaakbord worden geladen…</div>
 <div id="thinking"></div>
 <h3>Partijverloop</h3><ol id="moveList"></ol>
 <h3>Technische status</h3>
-<div class="small">Openingsboek: <strong id="bookState">laden…</strong><br>Persoonlijkheid: <strong id="profileState">laden…</strong><br>Engine: <strong id="engineState">laden…</strong></div>
+<div class="small">Openingsboek: <strong id="bookState">laden…</strong><br>Persoonlijkheid: <strong id="profileState">laden…</strong><br>Engine: <strong id="engineState">laden…</strong><br>Zoeknodes laatste zet: <strong id="nodesState">—</strong></div>
 <details style="margin-top:16px"><summary>Technisch log</summary><pre id="log"></pre></details>
 </aside>
 </div>
@@ -62,13 +61,14 @@ window.addEventListener("unhandledrejection", event => { const el=document.getEl
  const send=command=>{if(worker&&engineReady){log("> "+command);worker.postMessage({type:"command",command})}};
  const renderMoves=()=>{$("moveList").innerHTML="";game.history().forEach((m,i)=>{const li=document.createElement("li");li.textContent=(i%2===0?Math.floor(i/2)+1+". ":"")+m;$("moveList").appendChild(li)})};
  const refresh=()=>{board.position(game.fen());renderMoves();if(game.isGameOver()){thinking=false;$("thinking").textContent="";status(game.isCheckmate()?"Schaakmat! "+(game.turn()==="w"?"Mario":"Jij")+" wint.":game.isDraw()?"Remise.":"Partij beëindigd.","good");return true}return false};
- const startEngine=()=>{try { worker=new Worker("./rodent-worker.js"); } catch(error) { status("Worker kon niet worden gestart: "+error.message,"bad"); log("[WORKER ERROR] "+error.stack); return; }worker.onmessage=({data})=>{
+ const startEngine=()=>{try { worker=new Worker("./rodent-worker.js?v=20261202-7"); } catch(error) { status("Worker kon niet worden gestart: "+error.message,"bad"); log("[WORKER ERROR] "+error.stack); return; }worker.onmessage=({data})=>{
    if(data.type==="personality-ready"){$("profileState").textContent="actief ("+data.count+" instellingen)";profileReady=true;log("[MARIO] Profiel actief: "+data.count+" instellingen")}
    if(data.type==="personality-error"){status("Mario-profiel fout: "+data.message,"bad");log("[FOUT] "+data.message)}
    if(data.type==="book-ready"){bookReady=true;$("bookState").textContent=data.positions.toLocaleString("nl-NL")+" stellingen";log("[BOEK] "+data.positions+" stellingen geladen")}
    if(data.type==="book-error"){$("bookState").textContent="niet beschikbaar";log("[BOEKFOUT] "+data.message)}
    if(data.type==="ready"){engineReady=true;$("engineState").textContent="gereed";$("newGame").disabled=false;$("flip").disabled=false;status("Mario is klaar. Kies je kleur en start een partij.","good");send("uci");}
    if(data.type==="stdout"){const line=data.line.trim();if(!line)return;log(line);
+     if(line.startsWith("info ") && line.includes(" nodes ")){const match=line.match(/\bnodes\s+(\d+)/);if(match)$("nodesState").textContent=Number(match[1]).toLocaleString("nl-NL");}
      if(line==="uciok"&&uciStage==="uci"){uciStage="ready";send("isready")}
      else if(line==="readyok"&&uciStage==="ready"){uciStage="configured";send("setoption name UCI_LimitStrength value true");send("setoption name UCI_Elo value "+elo);beginGame()}
      else if(line.startsWith("bestmove ")){const uci=line.split(/\s+/)[1];if(uci&&uci!=="(none)"&&uci!=="0000"){const move={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.length>4)move.promotion=uci[4];const made=game.move(move);if(made){refresh();status("Mario speelde "+made.san+".","good")}else status("Mario stuurde een ongeldige zet; partij gepauzeerd.","bad")}thinking=false;$("thinking").textContent="";if(!game.isGameOver()&&game.turn()===human)status("Jij bent aan zet.");}
@@ -76,7 +76,7 @@ window.addEventListener("unhandledrejection", event => { const el=document.getEl
    if(data.type==="error"){status("Enginefout: "+data.message,"bad");log(data.message)}
  };worker.onerror=e=>status("Workerfout: "+e.message,"bad");};
  const beginGame=()=>{game.reset();human=$("humanColor").value;elo=Number($("elo").value);board.orientation(human==="w"?"white":"black");refresh();thinking=false;$("thinking").textContent="";send("setoption name UCI_Elo value "+elo);send("ucinewgame");status("Nieuwe partij. "+(human==="w"?"Jij speelt wit.":"Mario speelt wit.") );if(human==="b")botMove()};
- const botMove=()=>{if(thinking||game.isGameOver()||game.turn()===human||!engineReady)return;thinking=true;$("thinking").textContent="Mario denkt…";status("Mario is aan zet.");send("position fen "+game.fen());send("go depth 12")};
+ const botMove=()=>{if(thinking||game.isGameOver()||game.turn()===human||!engineReady)return;thinking=true;$("thinking").textContent="Mario denkt…";status("Mario is aan zet.");send("position fen "+game.fen());send("go depth 6")};
  const onDrop=(source,target)=>{if(!engineReady||thinking||game.turn()!==human)return "snapback";const move=game.move({from:source,to:target,promotion:"q"});if(!move)return "snapback";refresh();if(!game.isGameOver())botMove()};
  try { board=Chessboard("board",{position:"start",draggable:true,orientation:"white",pieceTheme:"https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",onDrop}); } catch(error) { status("Schaakbord kon niet starten: "+error.message,"bad"); log("[BOARD ERROR] "+error.stack); return; }
  $("newGame").addEventListener("click",beginGame);
