@@ -31,4 +31,4 @@ jobs:
           grep -q 'mario:{id:"mario"' dimitribot2.js
           grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
           grep -q 'requestMarioEngineMove' dimitribot2.js
-          grep -q 'v2.3.29' communitybots.html
+          grep -q 'v2.3.31' communitybots.html
