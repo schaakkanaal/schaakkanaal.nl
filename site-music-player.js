@@ -183,7 +183,7 @@
   });
   document.addEventListener("input",e=>{if(e.target.matches("#schaakGlobalPlayer .sgp-seek")&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;});
   window.addEventListener("popstate",()=>navigate(location.href,false));
-  audio.addEventListener("play",render);audio.addEventListener("pause",()=>{stopMusicTimer();render();});audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);}});
+  audio.addEventListener("play",render);audio.addEventListener("pause",()=>{stopMusicTimer();render();});audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);const seek=r.querySelector(".sgp-seek");if(seek&&document.activeElement!==seek)seek.value=audio.duration?String(Math.round(audio.currentTime/audio.duration*1000)):"0";}});
   audio.addEventListener("playing",startMusicTimer);
   audio.addEventListener("waiting",stopMusicTimer);
   audio.addEventListener("ended",()=>{stopMusicTimer();next();});
