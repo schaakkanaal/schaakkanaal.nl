@@ -3,7 +3,13 @@ export default class Stockfish {
         this.waiters = [];
         this.onLine = onLine;
         this.onError = onError;
-        this.worker = new Worker(new URL('./stockfishWorker.js', import.meta.url));
+        // Stockfish.js reads its WASM location from the worker URL hash.
+        // Pass the existing single-threaded WASM asset explicitly; changing the
+        // internal Emscripten filename alone is overridden by its worker bootstrap.
+        const workerUrl = new URL('../stockfish-18-lite-single/stockfish-18-lite-single.js', import.meta.url);
+        const wasmUrl = new URL('../stockfish-18-lite-single/stockfish-18-lite-single.wasm', import.meta.url);
+        workerUrl.hash = encodeURIComponent(wasmUrl.href);
+        this.worker = new Worker(workerUrl);
         this.ready = new Promise((resolve, reject) => {
             this.resolveReady = resolve;
             this.rejectReady = reject;
