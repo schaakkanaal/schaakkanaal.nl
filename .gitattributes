@@ -1,0 +1,2 @@
+assets/engines/**.onnx filter=lfs diff=lfs merge=lfs -text
+assets/engines/**.wasm filter=lfs diff=lfs merge=lfs -text
