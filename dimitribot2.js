@@ -225,10 +225,22 @@ function getMarioEngine() {
                 }
             };
             marioWorker.onerror = event => {
-                const error = new Error(event.message || "ACAS Fusion kon niet worden gestart.");
+                const details = [
+                    event.message || "Onbekende workerfout",
+                    event.filename ? `Bestand: ${event.filename}` : "",
+                    event.lineno ? `Regel: ${event.lineno}` : "",
+                    event.colno ? `Kolom: ${event.colno}` : ""
+                ].filter(Boolean).join(" | ");
+                const error = new Error(`ACAS Fusion kon niet worden gestart. ${details}`);
                 if (stage !== "done") { marioEngineReadyPromise = null; reject(error); }
                 if (marioSearchResolve) { const finish = marioSearchResolve; marioSearchResolve = null; finish("(none)"); }
-                console.error("Mario ACAS-worker:", error);
+                console.error("Mario ACAS-worker foutdetails:", {
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error || null
+                });
             };
             marioWorker.postMessage("uci");
         } catch (error) { marioEngineReadyPromise = null; reject(error); }
@@ -823,22 +835,7 @@ function handlePromotion(event) {
     return true;
 }
 
-let boardMoveInProgress = false;
-let boardResizePending = false;
-
 function inputHandler(event) {
-    // Tijdens slepen mag de ResizeObserver het SVG-bord niet opnieuw tekenen:
-    // dat kan de tijdelijke sleepweergave van cm-chessboard laten verdwijnen.
-    if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
-        boardMoveInProgress = true;
-    }
-    if (event.type === INPUT_EVENT_TYPE.moveInputFinished) {
-        boardMoveInProgress = false;
-        if (boardResizePending) {
-            boardResizePending = false;
-            requestAnimationFrame(() => board?.resize());
-        }
-    }
     if (!gameStarted) return false;
     // De engine krijgt exclusief de beurt; invoer van de speler wordt dan geweigerd.
     if (botThinking || chess.turn() !== playerColor || isGameOver()) return false;
@@ -907,7 +904,6 @@ function build() {
     });
     board.enableMoveInput(inputHandler);
     applyTheme();
-    requestAnimationFrame(() => board?.resize());
     updateCheckMarker();
     updateGameStatus();
 }
@@ -1182,11 +1178,7 @@ function syncBoardLayout() {
         sidePanel.style.height = "";
     }
     if (boardToolbar) boardToolbar.style.width = liveWidth;
-    if (boardMoveInProgress) {
-        boardResizePending = true;
-    } else {
-        board?.resize();
-    }
+    // cm-chessboard 8.x schaalt zelf via zijn responsive gedrag.
 }
 
 const resizeObserver = new ResizeObserver(() => {
