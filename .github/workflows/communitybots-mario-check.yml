@@ -6,6 +6,7 @@ on:
       - mario-communitybots-integration
       - mario-communitybots-final-integration
       - mario-engine-diagnostics-fix
+      - mario-fusion-wasm-path-fix
     paths:
       - "communitybots.html"
       - "dimitribot2.js"
@@ -34,7 +35,7 @@ jobs:
           grep -q 'mario:{id:"mario"' dimitribot2.js
           grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
           grep -q 'requestMarioEngineMove' dimitribot2.js
-          grep -q 'v2.3.37' communitybots.html
+          grep -q 'v2.3.38' communitybots.html
           grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
           grep -q 'useOpeningBook:true' dimitribot2.js
 
