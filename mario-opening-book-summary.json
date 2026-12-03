@@ -1,0 +1,142 @@
+{
+  "player": "mariocheckmate40",
+  "source_pgn": "mariocheckmate40-standard-chess.pgn",
+  "games_in_pgn": 16270,
+  "games_with_player": 16270,
+  "games_contributing_moves": 16264,
+  "games_skipped": 0,
+  "max_plies": 12,
+  "positions_in_book": 41062,
+  "recorded_player_moves": 97069,
+  "book_file": "mario-opening-book.json",
+  "book_size_bytes": 6305531,
+  "first_move_choices_as_white": [
+    {
+      "uci": "g1f3",
+      "san": "Nf3",
+      "count": 2637,
+      "probability": 0.32467373
+    },
+    {
+      "uci": "e2e4",
+      "san": "e4",
+      "count": 1753,
+      "probability": 0.21583354
+    },
+    {
+      "uci": "d2d4",
+      "san": "d4",
+      "count": 1236,
+      "probability": 0.15217927
+    },
+    {
+      "uci": "e2e3",
+      "san": "e3",
+      "count": 442,
+      "probability": 0.05442009
+    },
+    {
+      "uci": "d2d3",
+      "san": "d3",
+      "count": 376,
+      "probability": 0.04629402
+    },
+    {
+      "uci": "f2f4",
+      "san": "f4",
+      "count": 363,
+      "probability": 0.04469343
+    },
+    {
+      "uci": "g2g3",
+      "san": "g3",
+      "count": 361,
+      "probability": 0.04444718
+    },
+    {
+      "uci": "b2b3",
+      "san": "b3",
+      "count": 249,
+      "probability": 0.03065747
+    },
+    {
+      "uci": "f2f3",
+      "san": "f3",
+      "count": 138,
+      "probability": 0.01699089
+    },
+    {
+      "uci": "c2c3",
+      "san": "c3",
+      "count": 114,
+      "probability": 0.01403595
+    },
+    {
+      "uci": "c2c4",
+      "san": "c4",
+      "count": 106,
+      "probability": 0.01305097
+    },
+    {
+      "uci": "h2h4",
+      "san": "h4",
+      "count": 98,
+      "probability": 0.01206599
+    },
+    {
+      "uci": "b1c3",
+      "san": "Nc3",
+      "count": 62,
+      "probability": 0.00763359
+    },
+    {
+      "uci": "a2a4",
+      "san": "a4",
+      "count": 52,
+      "probability": 0.00640236
+    },
+    {
+      "uci": "h2h3",
+      "san": "h3",
+      "count": 43,
+      "probability": 0.00529426
+    },
+    {
+      "uci": "a2a3",
+      "san": "a3",
+      "count": 33,
+      "probability": 0.00406304
+    },
+    {
+      "uci": "g2g4",
+      "san": "g4",
+      "count": 31,
+      "probability": 0.00381679
+    },
+    {
+      "uci": "b2b4",
+      "san": "b4",
+      "count": 26,
+      "probability": 0.00320118
+    },
+    {
+      "uci": "b1a3",
+      "san": "Na3",
+      "count": 1,
+      "probability": 0.00012312
+    },
+    {
+      "uci": "g1h3",
+      "san": "Nh3",
+      "count": 1,
+      "probability": 0.00012312
+    }
+  ],
+  "notes": [
+    "Only the player's own moves are stored; opponent moves are never prescribed.",
+    "Observed frequencies become weighted random move choices.",
+    "The book is limited to the first configured half-moves of each game.",
+    "This is a JSON opening book for a browser-side adapter, not a Rodent .bin book.",
+    "Rodent should take over whenever no position matches or the book depth is exhausted."
+  ]
+}
