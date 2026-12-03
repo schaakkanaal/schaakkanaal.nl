@@ -9,6 +9,7 @@ on:
       - mario-fusion-wasm-path-fix
       - mario-fusion-worker-url-fix
       - mario-fusion-error-diagnostics
+      - mario-use-proven-fusion-worker
     paths:
       - "communitybots.html"
       - "dimitribot2.js"
@@ -45,14 +46,15 @@ jobs:
           grep -q 'mario:{id:"mario"' dimitribot2.js
           grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
           grep -q 'requestMarioEngineMove' dimitribot2.js
-          grep -q 'v2.3.40' communitybots.html
+          grep -q 'v2.3.41' communitybots.html
           grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
           grep -q 'useOpeningBook:true' dimitribot2.js
-          grep -q 'workerUrl.hash = encodeURIComponent(wasmUrl.href)' assets/engines/Fusion/stockfish.js
+          grep -q "new Worker(new URL('../stockfish-18-lite-single/stockfish-18-lite-single.js', import.meta.url))" assets/engines/Fusion/stockfish.js
           grep -q 'stockfish-18-lite-single.wasm' assets/engines/Fusion/stockfish.js
           grep -q "type: 'fusion-error'" assets/engines/Fusion/fusionWorker.js
           grep -q 'event.data.type === "fusion-error"' dimitribot2.js
-          grep -q 'Stockfish 18 workerfout' assets/engines/Fusion/stockfish.js
+          grep -q 'Stockfish worker crashed' assets/engines/Fusion/stockfish.js
+          grep -q 'cdn.jsdelivr.net/gh/Psyyke/A.C.A.S@33826990003d964dc422ac583d21aca341e834ff/app/assets/engines/Fusion/fusionWorker.js' dimitribot2.js
 
       - name: Validate Mario opening book chunks
         run: |
