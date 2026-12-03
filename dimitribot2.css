@@ -916,6 +916,7 @@ footer {
 /* Flippo – eigen avatar */
 .flippo-avatar{background-image:url('flippo-avatar.jpg');background-size:cover;background-position:center;color:transparent;font-size:0}
 .bot-card.flippo-card .bot-image{background-image:url('flippo-avatar.jpg');background-size:cover;background-position:center;color:transparent;font-size:0}
+.bot-card.mario-card .bot-image,.mario-avatar{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#8b5a28,#3d2818);color:#f6dfad;font:800 58px/1 Arial,sans-serif;letter-spacing:-2px}
 
 
 /* CommunityBots v2.3.0 – premium nachtblauw, staal en subtiel goud. */

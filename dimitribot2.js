@@ -42,7 +42,8 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
- flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"}
+ flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
+ mario:{id:"mario",name:"Mario",internalElo:1700,displayElo:1600,useOpeningBook:false,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"}
 };
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
@@ -177,6 +178,83 @@ async function getMaia() {
         });
     }
     return maiaLoadPromise;
+}
+
+// Mario gebruikt de reeds geteste ACAS Fusion-worker die op de VPS staat.
+const MARIO_ACAS_WORKER_URL = new URL("/acas-mario/assets/engines/Fusion/fusionWorker.js", document.baseURI);
+const MARIO_ACAS_OPTIONS = [
+    ["UCI_Elo", 1700], ["Enemy_Elo", 1700], ["Personality", "Aggressive"],
+    ["Personality Strength", 180], ["Stockfish Weight", 10],
+    ["Human Plausibility", 85], ["Tactical Safety", false],
+    ["Max Centipawn Loss", 150], ["Maia Temperature", 160],
+    ["Candidate Moves", 24], ["MultiPV", 1], ["Randomness", 0],
+    ["Personal Variation", 20], ["Maia Wait", 10000]
+];
+const MARIO_ACAS_DEPTH = 5;
+let marioWorker = null, marioEngineReadyPromise = null, marioSearchPending = null, marioSearchResolve = null;
+
+function getMarioEngine() {
+    if (marioEngineReadyPromise) return marioEngineReadyPromise;
+    marioEngineReadyPromise = new Promise((resolve, reject) => {
+        let stage = "uci";
+        try {
+            marioWorker = new Worker(MARIO_ACAS_WORKER_URL, { type: "module" });
+            marioWorker.onmessage = event => {
+                if (typeof event.data !== "string") return;
+                const line = event.data;
+                if (line === "uciok" && stage === "uci") {
+                    stage = "ready";
+                    for (const [name, value] of MARIO_ACAS_OPTIONS) marioWorker.postMessage(`setoption name ${name} value ${value}`);
+                    marioWorker.postMessage("isready");
+                    return;
+                }
+                if (line === "readyok" && stage === "ready") {
+                    stage = "done";
+                    console.info("Mario: ACAS Fusion, Maia 3 en Stockfish 18 Lite gereed");
+                    resolve(marioWorker);
+                    return;
+                }
+                if (line.startsWith("info string Fusion:")) {
+                    console.info("Mario ACAS:", line.replace("info string Fusion:", "").trim());
+                    return;
+                }
+                if (line.startsWith("bestmove ") && marioSearchResolve) {
+                    const finish = marioSearchResolve;
+                    marioSearchResolve = null;
+                    finish(line.split(/\s+/)[1] || "(none)");
+                }
+            };
+            marioWorker.onerror = event => {
+                const error = new Error(event.message || "ACAS Fusion kon niet worden gestart.");
+                if (stage !== "done") { marioEngineReadyPromise = null; reject(error); }
+                if (marioSearchResolve) { const finish = marioSearchResolve; marioSearchResolve = null; finish("(none)"); }
+                console.error("Mario ACAS-worker:", error);
+            };
+            marioWorker.postMessage("uci");
+        } catch (error) { marioEngineReadyPromise = null; reject(error); }
+    });
+    return marioEngineReadyPromise;
+}
+
+async function requestMarioEngineMove(fen, requestId) {
+    const worker = await getMarioEngine();
+    if (requestId !== botRequestId) return null;
+    if (marioSearchPending) {
+        worker.postMessage("stop");
+        await marioSearchPending;
+        if (requestId !== botRequestId) return null;
+    }
+    const pending = new Promise(resolve => { marioSearchResolve = resolve; });
+    marioSearchPending = pending;
+    worker.postMessage(`position fen ${fen}`);
+    worker.postMessage(`go depth ${MARIO_ACAS_DEPTH}`);
+    const bestMove = await pending;
+    if (marioSearchPending === pending) marioSearchPending = null;
+    return bestMove;
+}
+
+function stopMarioEngineSearch() {
+    if (marioWorker && marioSearchResolve) marioWorker.postMessage("stop");
 }
 
 // chess.js blijft de enige bron voor de spelstelling en zetgeschiedenis.
@@ -441,6 +519,7 @@ function resignGame() {
     const result = playerColor === "w" ? "0-1" : "1-0";
     gameFinished = true;
     botRequestId++;
+    stopMarioEngineSearch();
     botThinking = false;
     pendingHumanMove = null;
     chess.header("Result", result);
@@ -569,6 +648,23 @@ async function requestBotMove() {
                 console.warn("Boekzet ongeldig; Maia neemt over",bookSan);
             }
         }
+        if (activeBot.id === "mario") {
+            status.textContent = "Mario's Maia 3 + Stockfish 18 Lite wordt geladen…";
+            const uci = await requestMarioEngineMove(fenAtRequest, requestId);
+            if (requestId !== botRequestId) return;
+            if (chess.fen() !== fenAtRequest) throw new Error("De stelling is tijdens het denken gewijzigd; Mario's zet is niet uitgevoerd.");
+            if (typeof uci !== "string" || !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci)) throw new Error(`ACAS Fusion gaf geen geldige zet terug: ${String(uci)}`);
+            await waitMinimumThinkTime(thinkingStartedAt);
+            if (requestId !== botRequestId) return;
+            const marioMove = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), ...(uci.length === 5 ? { promotion: uci[4] } : {}) });
+            if (!marioMove) throw new Error(`ACAS Fusion gaf een ongeldige zet: ${uci}`);
+            playMoveSound(marioMove);
+            await board.setPosition(chess.fen(), true);
+            updateCheckMarker();
+            console.info("Mario: ACAS-zet uitgevoerd", marioMove.san);
+            return;
+        }
+
         console.info(`${activeBot.name}: Maia-3 aanvragen`,fenAtRequest);
         status.textContent = "Maia wordt geladen…";
         const engine = await getMaia();
@@ -763,10 +859,11 @@ async function switchPieceSet(nextSet) {
 
 function startGame() {
     botRequestId++;
+    stopMarioEngineSearch();
     botThinking = false;
     pendingHumanMove = null;
     playerColor=document.getElementById("playerColor").value;
-    botElo=activeBot.id==="dimitri"?activeBot.internalElo:(Number(document.getElementById("botStrength").value)||1500);
+    botElo=(activeBot.id==="dimitri" || activeBot.id==="mario")?activeBot.internalElo:(Number(document.getElementById("botStrength").value)||1500);
     orientation=playerColor==="w"?COLOR.white:COLOR.black;
     document.getElementById("gameBotName").textContent=activeBot.name;
     setBotAvatar(document.getElementById("gameBotAvatar"), activeBot.id);
@@ -800,6 +897,7 @@ function returnToBotGallery() {
 
 function resetToStartingPosition() {
     botRequestId++;
+    stopMarioEngineSearch();
     botThinking = false;
     pendingHumanMove = null;
     gameStarted = false;
@@ -820,7 +918,17 @@ refreshGamePanel();
 function setBotAvatar(target, botId) {
     target.replaceChildren();
     target.classList.toggle("flippo-avatar", botId === "flippo");
-    if (botId === "dimitri") {
+    target.classList.toggle("mario-avatar", botId === "mario");
+    if (botId === "mario") {
+        const source = document.querySelector("#marioBotCard .bot-image img");
+        if (source) {
+            const image = source.cloneNode(true);
+            image.alt = "Mario en Manley";
+            target.appendChild(image);
+        } else {
+            target.textContent = "M";
+        }
+    } else if (botId === "dimitri") {
         const source = document.querySelector("#dimitriBotCard .bot-image img");
         if (source) {
             const image = source.cloneNode(true);
@@ -841,12 +949,15 @@ function selectBot(id){
  document.getElementById("selectedBotName").textContent=activeBot.name;
  document.getElementById("selectedBotDescription").textContent="";
  setBotAvatar(document.getElementById("selectedBotAvatar"), id);
- document.getElementById("botStrengthControl").hidden=id==="dimitri";
- document.getElementById("botFixedStrength").hidden=id!=="dimitri";
+ const fixedStrength = id === "dimitri" || id === "mario";
+ document.getElementById("botStrengthControl").hidden=fixedStrength;
+ document.getElementById("botFixedStrength").hidden=!fixedStrength;
+ document.querySelector("#botFixedStrength strong").textContent=`${activeBot.displayElo} Elo`;
  status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
+document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
