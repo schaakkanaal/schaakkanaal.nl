@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - mario-communitybots-integration
+      - mario-communitybots-final-integration
     paths:
       - "communitybots.html"
       - "dimitribot2.js"
       - "dimitribot2.css"
+      - "mario-opening-book/**"
       - ".github/workflows/communitybots-mario-check.yml"
   pull_request:
     paths:
@@ -31,4 +33,23 @@ jobs:
           grep -q 'mario:{id:"mario"' dimitribot2.js
           grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
           grep -q 'requestMarioEngineMove' dimitribot2.js
-          grep -q 'v2.3.31' communitybots.html
+          grep -q 'v2.3.36' communitybots.html
+          grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
+          grep -q 'useOpeningBook:true' dimitribot2.js
+
+      - name: Validate Mario opening book chunks
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          folder = Path("mario-opening-book")
+          book = json.loads("".join(
+              (folder / f"part-{i:02d}.txt").read_text(encoding="utf-8")
+              for i in range(1, 20)
+          ))
+          assert book["format"] == "schaakkanaal-mario-opening-book"
+          assert book["player"] == "mariocheckmate40"
+          assert len(book["positions"]) == 41062
+          assert book["recorded_player_moves"] == 97069
+          print("Mario opening book OK:", len(book["positions"]), "positions")
+          PY
