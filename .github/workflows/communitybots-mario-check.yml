@@ -31,7 +31,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check JavaScript syntax
-        run: node --check dimitribot2.js
+        run: |
+          node --check dimitribot2.js
+          node --check assets/engines/Fusion/stockfish.js
       - name: Check Mario integration hooks
         run: |
           grep -q 'id="marioBotCard"' communitybots.html
