@@ -1,0 +1,34 @@
+name: CommunityBots Mario integration checks
+
+on:
+  push:
+    branches:
+      - mario-communitybots-integration
+    paths:
+      - "communitybots.html"
+      - "dimitribot2.js"
+      - "dimitribot2.css"
+      - ".github/workflows/communitybots-mario-check.yml"
+  pull_request:
+    paths:
+      - "communitybots.html"
+      - "dimitribot2.js"
+      - "dimitribot2.css"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-markup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check dimitribot2.js
+      - name: Check Mario integration hooks
+        run: |
+          grep -q 'id="marioBotCard"' communitybots.html
+          grep -q 'mario:{id:"mario"' dimitribot2.js
+          grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
+          grep -q 'requestMarioEngineMove' dimitribot2.js
+          grep -q 'v2.3.28' communitybots.html
