@@ -42,7 +42,20 @@ export default class Stockfish {
                 }
             }
         };
-        this.worker.onerror = event => this.fail(new Error(event.message || 'Stockfish worker crashed'));
+        this.worker.onerror = event => {
+            const details = [
+                event.message || 'Geen fouttekst van de Stockfish-worker',
+                event.filename ? `bestand: ${event.filename}` : '',
+                event.lineno ? `regel: ${event.lineno}` : '',
+                event.error?.message || '',
+                `worker: ${workerUrl.href}`,
+                `WASM: ${wasmUrl.href}`
+            ].filter(Boolean).join(' | ');
+            this.fail(new Error(`Stockfish 18 workerfout: ${details}`));
+        };
+        this.worker.onmessageerror = () => this.fail(new Error(
+            `Stockfish 18 worker kon een bericht niet verwerken. Worker: ${workerUrl.href}`
+        ));
         this.send('uci');
     }
 
