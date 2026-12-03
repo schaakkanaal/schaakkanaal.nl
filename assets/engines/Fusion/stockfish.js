@@ -3,7 +3,7 @@ export default class Stockfish {
         this.waiters = [];
         this.onLine = onLine;
         this.onError = onError;
-        this.worker = new Worker(new URL('../stockfish-18-lite-single/stockfish-18-lite-single.js', import.meta.url));
+        this.worker = new Worker(new URL('./stockfishWorker.js', import.meta.url));
         this.ready = new Promise((resolve, reject) => {
             this.resolveReady = resolve;
             this.rejectReady = reject;
