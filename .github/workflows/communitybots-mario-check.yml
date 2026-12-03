@@ -11,6 +11,8 @@ on:
       - "communitybots.html"
       - "dimitribot2.js"
       - "dimitribot2.css"
+      - "assets/engines/Fusion/**"
+      - "assets/engines/stockfish-18-lite-single/stockfish-18-lite-single.wasm"
       - "mario-opening-book/**"
       - ".github/workflows/communitybots-mario-check.yml"
   pull_request:
@@ -38,6 +40,8 @@ jobs:
           grep -q 'v2.3.38' communitybots.html
           grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
           grep -q 'useOpeningBook:true' dimitribot2.js
+          grep -q "new URL('./stockfishWorker.js', import.meta.url)" assets/engines/Fusion/stockfish.js
+          grep -q '../stockfish-18-lite-single/stockfish-18-lite-single.wasm' assets/engines/Fusion/stockfishWorker.js
 
       - name: Validate Mario opening book chunks
         run: |
