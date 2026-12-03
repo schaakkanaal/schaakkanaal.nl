@@ -920,7 +920,14 @@ function setBotAvatar(target, botId) {
     target.classList.toggle("flippo-avatar", botId === "flippo");
     target.classList.toggle("mario-avatar", botId === "mario");
     if (botId === "mario") {
-        target.textContent = "M";
+        const source = document.querySelector("#marioBotCard .bot-image img");
+        if (source) {
+            const image = source.cloneNode(true);
+            image.alt = "Mario en Manley";
+            target.appendChild(image);
+        } else {
+            target.textContent = "M";
+        }
     } else if (botId === "dimitri") {
         const source = document.querySelector("#dimitriBotCard .bot-image img");
         if (source) {
