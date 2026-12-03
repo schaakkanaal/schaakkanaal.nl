@@ -3,13 +3,7 @@ export default class Stockfish {
         this.waiters = [];
         this.onLine = onLine;
         this.onError = onError;
-        // Stockfish.js reads its WASM location from the worker URL hash.
-        // Pass the existing single-threaded WASM asset explicitly; changing the
-        // internal Emscripten filename alone is overridden by its worker bootstrap.
-        const workerUrl = new URL('../stockfish-18-lite-single/stockfish-18-lite-single.js', import.meta.url);
-        const wasmUrl = new URL('../stockfish-18-lite-single/stockfish-18-lite-single.wasm', import.meta.url);
-        workerUrl.hash = encodeURIComponent(wasmUrl.href);
-        this.worker = new Worker(workerUrl);
+        this.worker = new Worker(new URL('../stockfish-18-lite-single/stockfish-18-lite-single.js', import.meta.url));
         this.ready = new Promise((resolve, reject) => {
             this.resolveReady = resolve;
             this.rejectReady = reject;
@@ -42,20 +36,7 @@ export default class Stockfish {
                 }
             }
         };
-        this.worker.onerror = event => {
-            const details = [
-                event.message || 'Geen fouttekst van de Stockfish-worker',
-                event.filename ? `bestand: ${event.filename}` : '',
-                event.lineno ? `regel: ${event.lineno}` : '',
-                event.error?.message || '',
-                `worker: ${workerUrl.href}`,
-                `WASM: ${wasmUrl.href}`
-            ].filter(Boolean).join(' | ');
-            this.fail(new Error(`Stockfish 18 workerfout: ${details}`));
-        };
-        this.worker.onmessageerror = () => this.fail(new Error(
-            `Stockfish 18 worker kon een bericht niet verwerken. Worker: ${workerUrl.href}`
-        ));
+        this.worker.onerror = event => this.fail(new Error(event.message || 'Stockfish worker crashed'));
         this.send('uci');
     }
 
