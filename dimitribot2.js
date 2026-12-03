@@ -311,9 +311,8 @@ async function loadMarioOpeningBook() {
                 data.recorded_player_moves, "zetten");
         })().catch(error => {
             marioOpeningBook = null;
-            marioOpeningBookReady = null;
             console.warn("Mario-openingsboek kon niet worden geladen; ACAS Fusion neemt over.", error);
-            throw error;
+            return null;
         });
     }
     return marioOpeningBookReady;
