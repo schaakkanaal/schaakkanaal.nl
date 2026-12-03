@@ -43,7 +43,7 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 const BOT_CONFIGS = {
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
  flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
- mario:{id:"mario",name:"Mario",internalElo:1700,displayElo:1600,useOpeningBook:false,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"}
+ mario:{id:"mario",name:"Mario",internalElo:1700,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"}
 };
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
@@ -281,6 +281,67 @@ function loadOpeningBook() {
   .then(data => {openingBook=data&&typeof data==="object"?data:{};console.info("DimitriBot: openingsboek geladen",Object.keys(openingBook).length,"stellingen");})
   .catch(error => {openingBook={};console.warn("DimitriBot: openingsboek kon niet worden geladen; Maia wordt gebruikt",error);});
  return openingBookReady;
+}
+
+// Mario heeft een eigen repertoirebestand. Het grote JSON-bestand wordt in
+// tekststukken geladen zodat GitHub en de browser geen enkele uploadlimiet raken.
+let marioOpeningBook = null;
+let marioOpeningBookReady = null;
+async function loadMarioOpeningBook() {
+    if (!marioOpeningBookReady) {
+        marioOpeningBookReady = (async () => {
+            const partNames = Array.from({ length: 19 }, (_, i) =>
+                `part-${String(i + 1).padStart(2, "0")}.txt`
+            );
+            const parts = await Promise.all(partNames.map(async name => {
+                const url = new URL(`mario-opening-book/${name}`, document.baseURI);
+                const response = await fetch(url, { cache: "no-store" });
+                if (!response.ok) throw new Error(`Mario-openingsboek: HTTP ${response.status} bij ${name}`);
+                return response.text();
+            }));
+            const data = JSON.parse(parts.join(""));
+            if (data?.format !== "schaakkanaal-mario-opening-book" ||
+                data?.player !== "mariocheckmate40" ||
+                !data.positions || typeof data.positions !== "object") {
+                throw new Error("Mario-openingsboek heeft een onbekend formaat.");
+            }
+            marioOpeningBook = data;
+            console.info("Mario: persoonlijk openingsboek geladen",
+                Object.keys(data.positions).length, "stellingen",
+                data.recorded_player_moves, "zetten");
+        })().catch(error => {
+            marioOpeningBook = null;
+            marioOpeningBookReady = null;
+            console.warn("Mario-openingsboek kon niet worden geladen; ACAS Fusion neemt over.", error);
+            throw error;
+        });
+    }
+    return marioOpeningBookReady;
+}
+
+function chooseMarioOpeningBookMove() {
+    if (!marioOpeningBook) return null;
+    const positionKey = chess.fen().split(" ").slice(0, 4).join(" ");
+    const entry = marioOpeningBook.positions[positionKey];
+    if (!entry || !Array.isArray(entry.moves)) return null;
+
+    const legalMoves = new Set(chess.moves({ verbose: true }).map(move =>
+        move.from + move.to + (move.promotion || "")
+    ));
+    const candidates = entry.moves.filter(move =>
+        move && typeof move.uci === "string" &&
+        legalMoves.has(move.uci) && Number.isFinite(Number(move.count)) &&
+        Number(move.count) > 0
+    );
+    const totalWeight = candidates.reduce((sum, move) => sum + Number(move.count), 0);
+    if (!candidates.length || totalWeight <= 0) return null;
+
+    let roll = Math.random() * totalWeight;
+    for (const move of candidates) {
+        roll -= Number(move.count);
+        if (roll < 0) return move.uci;
+    }
+    return candidates[candidates.length - 1].uci;
 }
 
 function chooseOpeningBookMove() {
@@ -635,7 +696,7 @@ async function requestBotMove() {
     updateGameStatus();
 
     try {
-        if (activeBot.useOpeningBook) {
+        if (activeBot.id === "dimitri") {
             await loadOpeningBook();
             if(requestId!==botRequestId)return;
             if(chess.fen()!==fenAtRequest)throw new Error("Stelling gewijzigd tijdens laden openingsboek.");
@@ -648,6 +709,34 @@ async function requestBotMove() {
                 console.warn("Boekzet ongeldig; Maia neemt over",bookSan);
             }
         }
+        if (activeBot.id === "mario") {
+            try {
+                await loadMarioOpeningBook();
+            } catch (bookError) {
+                // Het repertoire is optioneel: bij een laadfout blijft Mario spelen via ACAS.
+            }
+            if (requestId !== botRequestId) return;
+            if (chess.fen() !== fenAtRequest) throw new Error("Stelling gewijzigd tijdens laden Mario's openingsboek.");
+            const bookUci = chooseMarioOpeningBookMove();
+            if (bookUci) {
+                await waitMinimumThinkTime(thinkingStartedAt);
+                if (requestId !== botRequestId) return;
+                const bookMove = chess.move({
+                    from: bookUci.slice(0, 2),
+                    to: bookUci.slice(2, 4),
+                    ...(bookUci.length === 5 ? { promotion: bookUci[4] } : {})
+                });
+                if (bookMove) {
+                    playMoveSound(bookMove);
+                    await board.setPosition(chess.fen(), true);
+                    updateCheckMarker();
+                    console.info("Mario: persoonlijke openingsboekzet", bookMove.san);
+                    return;
+                }
+                console.warn("Mario-openingsboek bevatte een ongeldige zet; ACAS Fusion neemt over.", bookUci);
+            }
+        }
+
         if (activeBot.id === "mario") {
             status.textContent = "Mario's Maia 3 + Stockfish 18 Lite wordt geladen…";
             const uci = await requestMarioEngineMove(fenAtRequest, requestId);
@@ -957,7 +1046,7 @@ function selectBot(id){
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
-// Mario is van de CommunityBots-pagina verwijderd; geen listener koppelen.
+document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
