@@ -957,7 +957,7 @@ function selectBot(id){
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
-document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
+// Mario is van de CommunityBots-pagina verwijderd; geen listener koppelen.
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
