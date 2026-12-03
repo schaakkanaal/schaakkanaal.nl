@@ -1,0 +1,29 @@
+{
+  "format": "schaakkanaal-mario-opening-book",
+  "format_version": 1,
+  "player": "mariocheckmate40",
+  "source": "Chess.com Published-Data API public standard-chess PGNs",
+  "max_plies": 12,
+  "position_key": "FEN first four fields: piece placement, side to move, castling, legal en-passant",
+  "selection": "weighted random by observed move frequency",
+  "games_in_pgn": 16270,
+  "games_with_player": 16270,
+  "games_contributing_moves": 16264,
+  "recorded_player_moves": 97069,
+  "positions_count": 41062,
+  "chunks": [
+    "mario-opening-book-01.json",
+    "mario-opening-book-02.json",
+    "mario-opening-book-03.json",
+    "mario-opening-book-04.json",
+    "mario-opening-book-05.json",
+    "mario-opening-book-06.json",
+    "mario-opening-book-07.json",
+    "mario-opening-book-08.json",
+    "mario-opening-book-09.json",
+    "mario-opening-book-10.json",
+    "mario-opening-book-11.json",
+    "mario-opening-book-12.json",
+    "mario-opening-book-13.json"
+  ]
+}
