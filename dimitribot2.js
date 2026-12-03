@@ -200,6 +200,10 @@ function getMarioEngine() {
         try {
             marioWorker = new Worker(MARIO_ACAS_WORKER_URL, { type: "module" });
             marioWorker.onmessage = event => {
+                if (event.data && typeof event.data === "object" && event.data.type === "fusion-error") {
+                    console.error("Mario ACAS Fusion backendfout:", event.data.message, event.data.stack || "");
+                    return;
+                }
                 if (typeof event.data !== "string") return;
                 const line = event.data;
                 if (line === "uciok" && stage === "uci") {
