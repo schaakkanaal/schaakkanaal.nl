@@ -2,7 +2,15 @@ import FusionEngine from './fusionEngine.js';
 
 const engine = new FusionEngine(
     message => postMessage(message),
-    error => { setTimeout(() => { throw error; }); },
+    error => {
+        // Preserve the real backend error across the worker boundary instead of
+        // throwing it asynchronously (which strips filename/message details).
+        postMessage({
+            type: 'fusion-error',
+            message: error?.message || String(error),
+            stack: error?.stack || ''
+        });
+    },
     Number(new URL(import.meta.url).searchParams.get('identitySeed'))
 );
 let loaded = false;
