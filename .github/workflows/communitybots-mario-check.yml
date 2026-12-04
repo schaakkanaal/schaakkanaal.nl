@@ -12,6 +12,7 @@ on:
       - mario-use-proven-fusion-worker
       - mario-same-origin-fusion-worker
       - mario-fusion-error-propagation
+      - mario-live-restore-20261204
     paths:
       - "communitybots.html"
       - "dimitribot2.js"
@@ -49,10 +50,15 @@ jobs:
           grep -q 'mario:{id:"mario"' dimitribot2.js
           grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
           grep -q 'requestMarioEngineMove' dimitribot2.js
-          grep -q 'v2.3.43' communitybots.html
+          grep -q 'v2.3.46' communitybots.html
           grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
           grep -q 'useOpeningBook:true' dimitribot2.js
           grep -q 'new URL("/assets/engines/Fusion/fusionWorker.js", document.baseURI)' dimitribot2.js
+          ! grep -q 'id="marioBotCard" hidden' communitybots.html
+          grep -q "import MaiaEngine from '../../Maia3/maiaEngine.js'" assets/engines/Fusion/Neural/neural.js
+          test -s assets/engines/Maia3/maiaEngine.js
+          test -s assets/engines/Maia3/model/maia3_simplified.onnx
+          test -s assets/engines/libraries/chessjs/chess.js
           grep -q 'event.data.type === "fusion-error"' dimitribot2.js
           grep -q 'marioSearchReject' dimitribot2.js
           test -s assets/engines/Fusion/fusionWorker.js
