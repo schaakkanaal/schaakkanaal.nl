@@ -185,3 +185,35 @@ Nog niet vastgesteld hoe het hoofddomein `schaakkanaal.nl` wordt afgehandeld. Ni
 ## Volgende stap
 
 Lees de volledige inhoud van `/etc/nginx/sites-available/default` om te controleren of de eerder bekeken regels alle relevante serverblokken omvatten. Nog geen wijzigingen.
+
+
+## Volledige Nginx-configuratie — 2026-12-04
+
+Dimitri heeft `sudo cat /etc/nginx/sites-available/default` uitgelezen. De volledige actieve configuratie bevat drie serverblokken:
+
+1. HTTP default-server op poort 80:
+   - `listen 80 default_server;`
+   - `server_name _;`
+   - `root /var/www/html;`
+   - `location /` gebruikt `try_files $uri $uri/ =404;`
+
+2. HTTPS-server voor `api.schaakkanaal.nl`:
+   - `root /var/www/html;`
+   - `server_name api.schaakkanaal.nl;`
+   - `location /` gebruikt `try_files $uri $uri/ =404;`
+   - bestaande proxy-routes voor `/api/`, `/move`, `/stats/`
+   - `/stockfish-full/` alias naar `/var/www/stockfish-full/`
+   - `/acas-mario/` alias naar `/var/www/acas-mario/`
+   - TLS-certificaatpaden voor `api.schaakkanaal.nl`
+
+3. HTTP-server voor `api.schaakkanaal.nl`:
+   - Certbot-redirectvoorwaarde naar HTTPS
+   - `return 404;` als fallback
+
+Er is geen HTTPS-serverblok met `server_name schaakkanaal.nl` in dit volledige bestand. De enige ingeschakelde site is de symlink `default`.
+
+**Conclusie:** deze Nginx-configuratie bedient expliciet het API-domein en een algemene HTTP-defaultserver, maar toont geen expliciete virtuele host voor het hoofddomein. We weten daarom nog niet of het hoofddomein via een andere infrastructuur/CDN/proxy wordt bediend, of dat het via een andere route bij deze VPS aankomt. Niet aannemen dat de hoofdwebsite door dit Nginx-bestand wordt geserveerd.
+
+## Volgende stap
+
+Vergelijk uitsluitend de HTTP-responsheaders van `https://schaakkanaal.nl/` en `https://api.schaakkanaal.nl/` met `curl -sSI` om aanwijzingen te krijgen over de afhandeling van beide hosts. Dit is alleen-lezen. Geen configuratie aanpassen.
