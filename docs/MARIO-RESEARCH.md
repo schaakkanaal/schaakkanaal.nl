@@ -124,3 +124,30 @@ Dit ondersteunt dat de POC-route via de API-host naar de map `/var/www/acas-mari
 ## Bijgewerkte volgende stap
 
 Lees de volledige relevante Nginx-configuratie rond de getoonde regels (bijvoorbeeld `sed -n '95,230p' /etc/nginx/sites-enabled/default`) om de serverblokken en locatie van de alias exact vast te stellen. Zoek daarna alleen-lezen waar het HTTPS-serverblok van `schaakkanaal.nl` staat en of daar al een route bestaat. Geen configuratie wijzigen of Nginx herladen.
+
+
+## Volledige API-Nginx-serverconfiguratie — 2026-12-04
+
+Dimitri heeft de regels 95–230 van `/etc/nginx/sites-enabled/default` uitgelezen.
+
+Bevestigd in het HTTPS-serverblok van `api.schaakkanaal.nl`:
+- `root /var/www/html;`
+- `server_name api.schaakkanaal.nl;`
+- `location /` gebruikt `try_files $uri $uri/ =404;`
+- `location /stockfish-full/` heeft een alias naar `/var/www/stockfish-full/` en CORS-headers voor `https://schaakkanaal.nl`.
+- API-proxyroutes bestaan onder meer voor `/api/`, `/move` en `/stats/`.
+- De Mario-route is:
+  ```nginx
+  location ^~ /acas-mario/ {
+      alias /var/www/acas-mario/;
+      index index.html;
+      add_header Access-Control-Allow-Origin "https://schaakkanaal.nl" always;
+  }
+  ```
+- Het getoonde HTTP-serverblok voor `api.schaakkanaal.nl` stuurt HTTPS-verkeer af via Certbot-redirect en bevat verder `return 404;`.
+
+De uitgelezen regels tonen het API-serverblok. Ze tonen niet de configuratie van het HTTPS-serverblok voor `schaakkanaal.nl`; dat moet nog apart worden gevonden.
+
+## Volgende stap — hoofddomeinconfiguratie
+
+Zoek alleen-lezen naar het serverblok voor `schaakkanaal.nl` in de ingeschakelde Nginx-configuratie, inclusief de bijbehorende bestandsnaam en regelnummers. Geen wijzigingen.
