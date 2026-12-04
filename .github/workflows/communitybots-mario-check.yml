@@ -11,6 +11,7 @@ on:
       - mario-fusion-error-diagnostics
       - mario-use-proven-fusion-worker
       - mario-same-origin-fusion-worker
+      - mario-fusion-error-propagation
     paths:
       - "communitybots.html"
       - "dimitribot2.js"
@@ -52,6 +53,8 @@ jobs:
           grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
           grep -q 'useOpeningBook:true' dimitribot2.js
           grep -q 'new URL("/assets/engines/Fusion/fusionWorker.js", document.baseURI)' dimitribot2.js
+          grep -q 'event.data.type === "fusion-error"' dimitribot2.js
+          grep -q 'marioSearchReject' dimitribot2.js
           test -s assets/engines/Fusion/fusionWorker.js
           test -s assets/engines/Fusion/fusionEngine.js
           test -s assets/engines/Fusion/Neural/neural.js
