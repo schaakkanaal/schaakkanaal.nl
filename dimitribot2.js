@@ -1085,7 +1085,7 @@ function selectBot(id){
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
-document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
+// Mario is verwijderd; geen listener koppelen aan een niet-bestaande kaart.
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
