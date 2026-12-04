@@ -348,3 +348,20 @@ Vanaf de map `/assets/engines/Fusion/Neural/` verwijst dit relatieve pad naar `/
 Dit is een belangrijke dependency buiten de Fusion-map. De eerdere inventarisatie van alleen `/assets/engines/Fusion/` heeft deze Maia3-map dus niet meegenomen. De grep-uitvoer toont geen andere imports, URL-, fetch-, ONNX- of WASM-verwijzingen in `neural.js` die aan het zoekpatroon voldoen; dit sluit andere dynamische of indirecte laadmechanismen niet volledig uit.
 
 Volgende stap: controleer alleen-lezen of het doelbestand `/var/www/acas-mario/assets/Maia3/maiaEngine.js` bestaat. Geen wijzigingen.
+
+
+## Concrete relatieve-pad-afwijking Maia3 — 2026-12-04
+
+De VPS-uitvoer van Dimitri toont:
+- Import in `/var/www/acas-mario/assets/engines/Fusion/Neural/neural.js`:
+  `../../../Maia3/maiaEngine.js`
+- Bestand werkelijk aanwezig op:
+  `/var/www/acas-mario/assets/engines/Maia3/maiaEngine.js`
+
+Resolutie vanaf `/assets/engines/Fusion/Neural/`:
+- `../../../Maia3/maiaEngine.js` wijst naar `/assets/Maia3/maiaEngine.js` (niet de gevonden locatie).
+- `../../Maia3/maiaEngine.js` zou wijzen naar `/assets/engines/Maia3/maiaEngine.js`.
+
+Dit is een concrete relatieve-pad-mismatch in de huidige testomgevingbestanden. Nog niet bewezen is of deze dynamische import daadwerkelijk wordt uitgevoerd tijdens het starten van ACAS in CommunityBots, of dat deze mismatch de gemelde workerfout veroorzaakt. Er is niets aangepast.
+
+Volgende stap: inspecteer alleen-lezen de context rond de dynamische import in `fusionEngine.js` om te bepalen wanneer `Neural/neural.js` wordt geladen. Daarna vergelijken we de overeenkomstige bestanden van de werkende testpagina en CommunityBots.
