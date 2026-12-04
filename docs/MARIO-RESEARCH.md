@@ -393,3 +393,18 @@ Eerdere dossiernotitie noemde het verwachte pad verkeerd. Vanuit `/assets/engine
 
 De mismatch is reëel in de getoonde bestanden. Niet aanpassen tijdens deze onderzoeksfase.
 
+
+
+## GitHub-integratiecheck en herstelplan — 2026-12-04
+
+Herinspectie van de actuele `main`-branch (niet de oudere VPS-kopie) leverde op:
+- CommunityBots gebruikt `/assets/engines/Fusion/fusionWorker-cdn.js`, een same-origin wrapper die daarna de vastgepinde upstream ACAS-worker via jsDelivr importeert.
+- De lokale `/assets/engines/Fusion/fusionWorker.js` en de volledige lokale afhankelijkheden zijn aanwezig in de repository.
+- De lokale Fusion-keten heeft correcte paden: `fusionEngine.js` importeert `../libraries/chessjs/chess.js`; `stockfish.js` maakt de Stockfish-worker via `../stockfish-18-lite-single/`; `Neural/neural.js` importeert `../../Maia3/maiaEngine.js`; MaiaEngine verwijst naar het lokale Maia3-model via `new URL('./model/maia3_simplified.onnx', import.meta.url)`.
+- De Mario-tegel in `communitybots.html` staat verborgen met het HTML-attribuut `hidden`; er is geen JavaScript dat die tegel vanzelf weer zichtbaar maakt.
+- De scriptcacheversie in de HTML (`2.3.43`) loopt achter op de footer (`2.3.45`).
+- De bestaande Mario CI-workflow verwachtte nog versie `2.3.43` en de lokale worker, terwijl main inmiddels de CDN-wrapper gebruikte. De controle was dus niet meer in lijn met de actuele integratie.
+
+Op basis hiervan is een gecontroleerde herstelbranch aangemaakt: `mario-live-restore-20261204`. Voorgestelde wijziging op die branch: gebruik de aanwezige lokale same-origin Fusion-worker, maak de Mario-tegel zichtbaar, bump CommunityBots/cacheversie naar `2.3.46`, en actualiseer de CI-controles zodat ze de lokale worker- en Maia-afhankelijkheden controleren. Dit is nog geen live-deployment; eerst worden de branchwijzigingen en CI gecontroleerd.
+
+Belangrijke nuance: de 404 van `/acas-mario/` op het hoofddomein verklaart de huidige main-code niet rechtstreeks, omdat main niet langer dat pad gebruikt. De worker-/origin-hypothese uit eerdere notities moet daarom als achterhaald worden beschouwd voor de actuele GitHub-versie.
