@@ -151,3 +151,20 @@ De uitgelezen regels tonen het API-serverblok. Ze tonen niet de configuratie van
 ## Volgende stap — hoofddomeinconfiguratie
 
 Zoek alleen-lezen naar het serverblok voor `schaakkanaal.nl` in de ingeschakelde Nginx-configuratie, inclusief de bijbehorende bestandsnaam en regelnummers. Geen wijzigingen.
+
+
+## Zoekactie naar hoofddomein — 2026-12-04
+
+Dimitri zocht in `/etc/nginx/sites-enabled/` naar de exacte tekst `server_name schaakkanaal.nl`; dit gaf geen resultaat.
+
+Een ruimere zoekactie naar `schaakkanaal.nl` vond alleen vermeldingen in `/etc/nginx/sites-enabled/default`:
+- `server_name api.schaakkanaal.nl;`
+- CORS-headers met origin `https://schaakkanaal.nl`
+- Certificaatpaden voor `api.schaakkanaal.nl`
+- HTTP-redirect/serverblok voor `api.schaakkanaal.nl`
+
+**Conclusie:** in de doorzochte map is geen expliciete `server_name schaakkanaal.nl` gevonden. Dit bewijst niet dat de hoofdwebsite niet door Nginx wordt geserveerd; mogelijk staat de configuratie elders, gebruikt ze een andere naam/notatie, of is de site anders ingericht.
+
+## Volgende stap
+
+Bekijk alleen de inhoud van `/etc/nginx/sites-enabled/` met `ls -la` om vast te stellen welke configuratiebestanden of symlinks actief zijn. Nog geen wijzigingen.
