@@ -5,7 +5,7 @@
   // De preloader observeert alleen het laden; hij blokkeert of vertraagt geen resources.
   var ready = document.readyState === "complete";
   var overlay = null;
-  var messageTimer = null;
+  var messageTimer = null;\n  var longMessageTimer = null;
 
   var css = document.createElement("style");
   css.textContent = [
@@ -45,7 +45,7 @@
 
   function markReady() {
     ready = true;
-    if (messageTimer) window.clearTimeout(messageTimer);
+    if (messageTimer) window.clearTimeout(messageTimer);\n    if (longMessageTimer) window.clearTimeout(longMessageTimer);
     if (!overlay) return;
     overlay.classList.remove("sk-visible");
     overlay.classList.add("sk-leaving");
@@ -56,6 +56,6 @@
     }, 480);
   }
 
-  window.setTimeout(createOverlay, 3000);
+  window.setTimeout(createOverlay, 3000);\n  longMessageTimer = window.setTimeout(function () {\n    if (ready || !overlay) return;\n    var detail = document.getElementById("sk-preloader-detail");\n    if (detail) detail.textContent = "Het laden duurt iets langer dan verwacht. Bedankt voor je geduld.";\n  }, 15000);
   if (!ready) window.addEventListener("load", markReady, { once: true });
 })();
