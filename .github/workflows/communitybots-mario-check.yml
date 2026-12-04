@@ -49,7 +49,7 @@ jobs:
           grep -q 'mario:{id:"mario"' dimitribot2.js
           grep -q 'MARIO_ACAS_WORKER_URL' dimitribot2.js
           grep -q 'requestMarioEngineMove' dimitribot2.js
-          grep -q 'v2.3.42' communitybots.html
+          grep -q 'v2.3.43' communitybots.html
           grep -q 'chooseMarioOpeningBookMove' dimitribot2.js
           grep -q 'useOpeningBook:true' dimitribot2.js
           grep -q 'new URL("/assets/engines/Fusion/fusionWorker.js", document.baseURI)' dimitribot2.js
