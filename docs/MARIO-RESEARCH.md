@@ -248,3 +248,24 @@ Eerder vastgesteld:
 2. Onderzoek een same-origin manier om de worker en alle bijbehorende module-imports te leveren vanaf `schaakkanaal.nl`. Omdat de site via GitHub Pages draait, kan Nginx op de VPS niet zomaar een route op dat hoofddomein toevoegen. Mogelijke architectuurkeuzes moeten eerst worden onderzocht.
 3. Behoud de testpagina op `api.schaakkanaal.nl/acas-mario/` als bewezen referentie.
 4. Geen code, GitHub Pages-instellingen, Nginx-configuratie of live bestanden wijzigen totdat de oplossing en impact duidelijk zijn.
+
+
+## ACAS-worker importketen — 2026-12-04
+
+Dimitri heeft op de VPS de imports in `/var/www/acas-mario/assets/engines/Fusion/fusionWorker.js` gecontroleerd.
+
+Gevonden regels:
+```js
+import FusionEngine from './FusionEngine.js';
+...
+new URL(import.meta.url)
+```
+
+Dit bevestigt dat de worker ten minste een directe relatieve module-afhankelijkheid heeft: `FusionEngine.js` in dezelfde map. De code gebruikt daarnaast de eigen module-URL als basis voor een URL-constructie.
+
+Nog niet vastgesteld:
+- Welke verdere imports `FusionEngine.js` heeft.
+- Of en hoe WASM-bestanden of andere assets worden geladen.
+- Of de browserfout in CommunityBots uitsluitend door de 404 van de worker komt of ook door een volgende ontbrekende afhankelijkheid.
+
+Volgende alleen-lezen stap: inspecteer de imports en URL/WASM-verwijzingen in `/var/www/acas-mario/assets/engines/Fusion/FusionEngine.js`. Geen wijzigingen.
