@@ -191,7 +191,8 @@ const MARIO_ACAS_OPTIONS = [
     ["Personal Variation", 20], ["Maia Wait", 10000]
 ];
 const MARIO_ACAS_DEPTH = 5;
-let marioWorker = null, marioEngineReadyPromise = null, marioSearchPending = null, marioSearchResolve = null;
+let marioWorker = null, marioEngineReadyPromise = null, marioSearchPending = null;
+let marioSearchResolve = null, marioSearchReject = null;
 
 function getMarioEngine() {
     if (marioEngineReadyPromise) return marioEngineReadyPromise;
@@ -201,7 +202,21 @@ function getMarioEngine() {
             marioWorker = new Worker(MARIO_ACAS_WORKER_URL, { type: "module" });
             marioWorker.onmessage = event => {
                 if (event.data && typeof event.data === "object" && event.data.type === "fusion-error") {
-                    console.error("Mario ACAS Fusion backendfout:", event.data.message, event.data.stack || "");
+                    const error = new Error(`ACAS Fusion backendfout: ${event.data.message || "Onbekende fout"}`);
+                    if (event.data.stack) error.stack += `\n${event.data.stack}`;
+                    console.error("Mario ACAS Fusion backendfout:", error);
+                    marioEngineReadyPromise = null;
+                    const failedWorker = marioWorker;
+                    marioWorker = null;
+                    failedWorker?.terminate();
+                    if (stage !== "done") reject(error);
+                    if (marioSearchReject) {
+                        const fail = marioSearchReject;
+                        marioSearchResolve = null;
+                        marioSearchReject = null;
+                        marioSearchPending = null;
+                        fail(error);
+                    }
                     return;
                 }
                 if (typeof event.data !== "string") return;
@@ -225,6 +240,7 @@ function getMarioEngine() {
                 if (line.startsWith("bestmove ") && marioSearchResolve) {
                     const finish = marioSearchResolve;
                     marioSearchResolve = null;
+                    marioSearchReject = null;
                     finish(line.split(/\s+/)[1] || "(none)");
                 }
             };
@@ -236,8 +252,18 @@ function getMarioEngine() {
                     event.colno ? `Kolom: ${event.colno}` : ""
                 ].filter(Boolean).join(" | ");
                 const error = new Error(`ACAS Fusion kon niet worden gestart. ${details}`);
-                if (stage !== "done") { marioEngineReadyPromise = null; reject(error); }
-                if (marioSearchResolve) { const finish = marioSearchResolve; marioSearchResolve = null; finish("(none)"); }
+                marioEngineReadyPromise = null;
+                const failedWorker = marioWorker;
+                marioWorker = null;
+                failedWorker?.terminate();
+                if (stage !== "done") reject(error);
+                if (marioSearchReject) {
+                    const fail = marioSearchReject;
+                    marioSearchResolve = null;
+                    marioSearchReject = null;
+                    marioSearchPending = null;
+                    fail(error);
+                }
                 console.error("Mario ACAS-worker foutdetails:", {
                     message: event.message,
                     filename: event.filename,
@@ -247,7 +273,12 @@ function getMarioEngine() {
                 });
             };
             marioWorker.postMessage("uci");
-        } catch (error) { marioEngineReadyPromise = null; reject(error); }
+        } catch (error) {
+            marioEngineReadyPromise = null;
+            marioWorker?.terminate();
+            marioWorker = null;
+            reject(error);
+        }
     });
     return marioEngineReadyPromise;
 }
@@ -260,13 +291,22 @@ async function requestMarioEngineMove(fen, requestId) {
         await marioSearchPending;
         if (requestId !== botRequestId) return null;
     }
-    const pending = new Promise(resolve => { marioSearchResolve = resolve; });
+    const pending = new Promise((resolve, reject) => {
+        marioSearchResolve = resolve;
+        marioSearchReject = reject;
+    });
     marioSearchPending = pending;
     worker.postMessage(`position fen ${fen}`);
     worker.postMessage(`go depth ${MARIO_ACAS_DEPTH}`);
-    const bestMove = await pending;
-    if (marioSearchPending === pending) marioSearchPending = null;
-    return bestMove;
+    try {
+        return await pending;
+    } finally {
+        if (marioSearchPending === pending) marioSearchPending = null;
+        if (!marioSearchPending) {
+            marioSearchResolve = null;
+            marioSearchReject = null;
+        }
+    }
 }
 
 function stopMarioEngineSearch() {
