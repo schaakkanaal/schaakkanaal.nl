@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091522">
+  <title>Mario – Schaakkanaal</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261202-4">
+  <link rel="stylesheet" href="/dimitribot2.css?v=2.3.46">
+  <link rel="stylesheet" href="/site-music-player.css">
+  <style>
+    :root,body{background:#f1f2ef}
+    .mario-app{max-width:1450px;margin:0 auto;padding:26px}
+    .mario-topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .mario-brand img{display:block;width:104px;height:auto}
+    .mario-title{font-size:20px;font-weight:700;color:#20231f}
+    .mario-title span{color:#bd7737}
+    .mario-back{color:#8b765f;text-decoration:none;font-size:13px;font-weight:700}
+    .mario-back:hover{color:#bd7737}
+    .mario-frame-wrap{background:#fff;border:1px solid #e7e8e3;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #2221}
+    .mario-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:680px;border:0;background:#f6f6f3}
+    .mario-footer{margin:12px 3px 0;color:#72766f;font-size:11px}
+    @media(max-width:600px){.mario-app{padding:12px}.mario-topbar{flex-wrap:wrap}.mario-brand img{width:82px}.mario-title{font-size:17px}.mario-frame{height:calc(100dvh - 125px);min-height:620px}}
+  </style>
+</head>
+<body>
+  <main class="mario-app">
+    <header class="mario-topbar">
+      <a class="mario-brand" href="/index.html" aria-label="Terug naar Schaakkanaal"><img src="/schaakkanaal-logo.png" alt="Schaakkanaal"></a>
+      <div class="mario-title">Community<span>Bot</span> · Mario</div>
+      <a class="mario-back" href="/communitybots.html">← Alle tegenstanders</a>
+      <div id="siteMusicPlayerSlot"></div>
+    </header>
+    <section class="mario-frame-wrap" aria-label="Mario schaakspel">
+      <iframe class="mario-frame" src="https://api.schaakkanaal.nl/acas-mario/" title="Speel tegen Mario" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+    </section>
+    <footer class="mario-footer">Schaakkanaal · Mario <span> | Integratie v1.0.0</span></footer>
+  </main>
+  <script src="/site-music-player.js?v=20261203-progress-2"></script>
+</body>
+</html>
