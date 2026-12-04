@@ -365,3 +365,31 @@ Resolutie vanaf `/assets/engines/Fusion/Neural/`:
 Dit is een concrete relatieve-pad-mismatch in de huidige testomgevingbestanden. Nog niet bewezen is of deze dynamische import daadwerkelijk wordt uitgevoerd tijdens het starten van ACAS in CommunityBots, of dat deze mismatch de gemelde workerfout veroorzaakt. Er is niets aangepast.
 
 Volgende stap: inspecteer alleen-lezen de context rond de dynamische import in `fusionEngine.js` om te bepalen wanneer `Neural/neural.js` wordt geladen. Daarna vergelijken we de overeenkomstige bestanden van de werkende testpagina en CommunityBots.
+
+
+## Context dynamische Neural-import en padcorrectie — 2026-12-04
+
+Dimitri liet regels 15–45 van `/var/www/acas-mario/assets/engines/Fusion/fusionEngine.js` zien. De constructor start direct:
+```js
+this.neural = import('./Neural/neural.js').then(async ({ default: Neural }) => {
+    if(this.closed) return null;
+    const neural = new Neural(message => this.report(message));
+    this.neuralEngine = neural;
+    await neural.ready;
+    return neural;
+}).catch(error => {
+    this.neuralError = error;
+    this.report(`Maia 3 initialization unavailable; suggestions paused: ${error.message}`);
+    return null;
+});
+```
+Daarmee is vastgesteld dat de dynamische Neural-import bij initialisatie van FusionEngine wordt gestart. Een fout in de daaropvolgende Maia-import wordt opgevangen en gerapporteerd; op basis van dit fragment alleen is niet bewezen dat dit de worker-start zelf afbreekt.
+
+### Correctie relatieve padberekening
+Eerdere dossiernotitie noemde het verwachte pad verkeerd. Vanuit `/assets/engines/Fusion/Neural/neural.js`:
+- `../../../Maia3/maiaEngine.js` resolveert naar `/assets/Maia3/maiaEngine.js`.
+- Het aangetroffen bestand staat op `/assets/engines/Maia3/maiaEngine.js`.
+- Het relatieve pad dat naar het aangetroffen bestand resolveert is `../../Maia3/maiaEngine.js`.
+
+De mismatch is reëel in de getoonde bestanden. Niet aanpassen tijdens deze onderzoeksfase.
+
