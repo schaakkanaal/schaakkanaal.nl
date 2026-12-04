@@ -281,3 +281,28 @@ import FusionEngine from './fusionEngine.js';
 De daaropvolgende grep-opdracht zocht per ongeluk naar `FusionEngine.js` met een hoofdletter F en gaf daarom `No such file or directory`. Linux-bestandssystemen zijn hoofdlettergevoelig. Dit resultaat bewijst dus niet dat de dependency ontbreekt; de zoekopdracht gebruikte een andere bestandsnaam.
 
 Volgende stap: controleer met `ls -la` welke exacte bestandsnaam in de Fusion-map staat, of zoek met de correcte kleine f. Alleen lezen.
+
+
+## FusionEngine.js succesvol gevonden — 2026-12-04
+
+Na correctie van de hoofdlettergevoelige bestandsnaam heeft Dimitri de juiste file uitgelezen:
+`/var/www/acas-mario/assets/engines/Fusion/fusionEngine.js`.
+
+De grep-uitvoer toont deze imports:
+```js
+import { Chess } from '../libraries/chessjs/chess.js';
+import Stockfish from './stockfish.js';
+import { defaultOptions, optionLines, setOption } from './options.js';
+import { readPosition, readGo, readInfo } from './protocol.js';
+import { blendMoves, objectiveRoot } from './blend.js';
+import { moveFeatures } from './personality.js';
+import { createSeed, individualStyle, isValidated } from './identity.js';
+```
+Verder toont de uitvoer een dynamische import:
+```js
+import('./Neural/neural.js')
+```
+
+Dit is de zichtbare directe afhankelijkhedenlijst van FusionEngine. De grep-opdracht zocht ook naar `.wasm`, maar in de getoonde uitvoer staat geen WASM-verwijzing. Dat sluit indirecte of anders opgebouwde WASM-/assetlading niet uit.
+
+Volgende stap: inventariseer de bestanden en submappen in de Fusion-map, zodat we de daadwerkelijke aanwezigheid en hoofdletterspelling van deze afhankelijkheden kunnen controleren. Alleen lezen.
