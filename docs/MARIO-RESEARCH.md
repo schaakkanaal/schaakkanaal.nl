@@ -217,3 +217,34 @@ Er is geen HTTPS-serverblok met `server_name schaakkanaal.nl` in dit volledige b
 ## Volgende stap
 
 Vergelijk uitsluitend de HTTP-responsheaders van `https://schaakkanaal.nl/` en `https://api.schaakkanaal.nl/` met `curl -sSI` om aanwijzingen te krijgen over de afhandeling van beide hosts. Dit is alleen-lezen. Geen configuratie aanpassen.
+
+
+## Domeinvergelijking en waarschijnlijke hoofdoorzaak — 2026-12-04
+
+Dimitri voerde `curl -sSI` uit op beide domeinen.
+
+Waargenomen headers:
+- `https://schaakkanaal.nl/` → HTTP/2 200, `server: GitHub.com`. Dit bevestigt dat de hoofdpagina via GitHub Pages wordt geleverd.
+- `https://api.schaakkanaal.nl/` → HTTP/1.1 200, `Server: nginx/1.24.0 (Ubuntu)`. Dit bevestigt dat het API-domein via Nginx op de VPS wordt geleverd.
+
+Eerder vastgesteld:
+- `https://api.schaakkanaal.nl/acas-mario/assets/engines/Fusion/fusionWorker.js` → HTTP 200.
+- `https://schaakkanaal.nl/acas-mario/assets/engines/Fusion/fusionWorker.js` → HTTP 404.
+- In `/home/dimitriokkerse/mario-site/dimitribot2.js` wordt de worker-URL momenteel opgebouwd met:
+  ```js
+  const MARIO_ACAS_WORKER_URL = new URL(
+      "/acas-mario/assets/engines/Fusion/fusionWorker.js",
+      document.baseURI
+  );
+  ```
+
+**Sterke werkhypothese:** op CommunityBots (hoofddomein) resolveert deze relatieve-basis-URL naar `https://schaakkanaal.nl/acas-mario/assets/engines/Fusion/fusionWorker.js`, waar de worker 404 geeft. De werkende testomgeving gebruikt daarentegen het API-domein, waar het bestand 200 geeft. Dit verklaart waarschijnlijk de fout bij het starten van ACAS Fusion.
+
+**Belangrijke browserbeperking:** module-workers moeten same-origin met het document zijn. Alleen de URL in de code veranderen naar `https://api.schaakkanaal.nl/...` is daarom niet zonder meer een geldige oplossing; een cross-origin module-worker kan door de browser worden geweigerd. CORS-headers maken dat niet automatisch toegestaan.
+
+## Nog te onderzoeken vóór een wijziging
+
+1. Controleer in de browserconsole/netwerklog van CommunityBots de exacte worker-request en foutmelding, zodat de feitelijke URL en browserblokkade bevestigd zijn.
+2. Onderzoek een same-origin manier om de worker en alle bijbehorende module-imports te leveren vanaf `schaakkanaal.nl`. Omdat de site via GitHub Pages draait, kan Nginx op de VPS niet zomaar een route op dat hoofddomein toevoegen. Mogelijke architectuurkeuzes moeten eerst worden onderzocht.
+3. Behoud de testpagina op `api.schaakkanaal.nl/acas-mario/` als bewezen referentie.
+4. Geen code, GitHub Pages-instellingen, Nginx-configuratie of live bestanden wijzigen totdat de oplossing en impact duidelijk zijn.
