@@ -306,3 +306,29 @@ import('./Neural/neural.js')
 Dit is de zichtbare directe afhankelijkhedenlijst van FusionEngine. De grep-opdracht zocht ook naar `.wasm`, maar in de getoonde uitvoer staat geen WASM-verwijzing. Dat sluit indirecte of anders opgebouwde WASM-/assetlading niet uit.
 
 Volgende stap: inventariseer de bestanden en submappen in de Fusion-map, zodat we de daadwerkelijke aanwezigheid en hoofdletterspelling van deze afhankelijkheden kunnen controleren. Alleen lezen.
+
+
+## Inventarisatie Fusion-map — 2026-12-04
+
+Dimitri heeft alle gewone bestanden tot maximaal twee mapniveaus onder `/var/www/acas-mario/assets/engines/Fusion` opgesomd.
+
+Aanwezig volgens de uitvoer:
+- `fusionWorker.js`
+- `fusionEngine.js`
+- `stockfish.js`
+- `options.js`
+- `identity.js`
+- `blend.js`
+- `personality.js`
+- `protocol.js`
+- `README.md`
+- Submap `Neural/` met:
+  - `maia_rapid.onnx`
+  - `meangirl.onnx`
+  - `neural.js`
+
+Dit bevestigt dat de directe Fusion-modules en de Neural-bestanden die in de inventaris vallen aanwezig zijn in de testomgeving. De inventarisatie bewijst nog niet dat de imports onderling correct laden of dat alle bestanden op de CommunityBots-origin beschikbaar zijn.
+
+Let op: `fusionEngine.js` importeert ook `../libraries/chessjs/chess.js`. Dit pad ligt buiten de doorzochte Fusion-map en is dus niet door deze `find`-opdracht gecontroleerd.
+
+Volgende kleine stap: lees alleen de import-/URL-/fetch-verwijzingen in `Neural/neural.js` om te bepalen of er nog externe afhankelijkheden zijn. Geen wijzigingen.
