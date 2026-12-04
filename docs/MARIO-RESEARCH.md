@@ -98,3 +98,29 @@ Lees uitsluitend de relevante Nginx-configuratie voor `schaakkanaal.nl` en `api.
 - **Bewezen** — direct uit code of een uitgevoerde test vastgesteld.
 - **Aanwijzing** — plausibele verklaring die nog verder getest moet worden.
 - **Onbekend** — nog niet onderzocht of onvoldoende gegevens.
+
+
+## Nginx-inspectie — 2026-12-04
+
+Dimitri voerde een alleen-lezende grep uit op:
+`/etc/nginx/sites-enabled/` en `/etc/nginx/conf.d/`.
+
+De screenshot toont treffers in `/etc/nginx/sites-enabled/default`:
+- Rond regel 115 staat `server_name api.schaakkanaal.nl;`
+- Rond regel 203 staat:
+  ```nginx
+  location ^~ /acas-mario/ {
+      alias /var/www/acas-mario/;
+      index index.html;
+      add_header Access-Control-Allow-Origin "https://schaakkanaal.nl" always;
+  }
+  ```
+- Rond regel 225 staat een HTTP-serverblok voor `api.schaakkanaal.nl` dat `return 404;` gebruikt.
+
+Dit ondersteunt dat de POC-route via de API-host naar de map `/var/www/acas-mario/` wordt verwezen. De screenshot toont niet de volledige omliggende serverblokken en bewijst niet of er elders een vergelijkbare route op het hoofddomein bestaat.
+
+**Belangrijk:** de CORS-header staat ingesteld voor de origin `https://schaakkanaal.nl`, maar dat betekent niet automatisch dat een module-worker vanaf een andere origin gestart mag worden. Een worker-URL met dezelfde origin als de CommunityBots-pagina blijft de veiligste onderzoekslijn.
+
+## Bijgewerkte volgende stap
+
+Lees de volledige relevante Nginx-configuratie rond de getoonde regels (bijvoorbeeld `sed -n '95,230p' /etc/nginx/sites-enabled/default`) om de serverblokken en locatie van de alias exact vast te stellen. Zoek daarna alleen-lezen waar het HTTPS-serverblok van `schaakkanaal.nl` staat en of daar al een route bestaat. Geen configuratie wijzigen of Nginx herladen.
