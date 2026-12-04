@@ -181,7 +181,7 @@ async function getMaia() {
 }
 
 // Mario gebruikt de reeds geteste ACAS Fusion-worker die op de VPS staat.
-const MARIO_ACAS_WORKER_URL = "https://cdn.jsdelivr.net/gh/Psyyke/A.C.A.S@33826990003d964dc422ac583d21aca341e834ff/app/assets/engines/Fusion/fusionWorker.js";
+const MARIO_ACAS_WORKER_URL = new URL("/assets/engines/Fusion/fusionWorker.js", document.baseURI);
 const MARIO_ACAS_OPTIONS = [
     ["UCI_Elo", 1700], ["Enemy_Elo", 1700], ["Personality", "Aggressive"],
     ["Personality Strength", 180], ["Stockfish Weight", 10],
