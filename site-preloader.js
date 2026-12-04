@@ -2,10 +2,10 @@
   "use strict";
 
   // Schaakkanaal sitebrede laadscherm — v1.0.0
-  // De preloader observeert alleen het laden; hij blokkeert of vertraagt geen resources.
+  // Observeert het laden, maar blokkeert of vertraagt geen resources.
   var ready = document.readyState === "complete";
   var overlay = null;
-  var messageTimer = null;\n  var longMessageTimer = null;
+  var longMessageTimer = null;
 
   var css = document.createElement("style");
   css.textContent = [
@@ -18,11 +18,11 @@
     "#sk-preloader .sk-detail{min-height:20px;font-size:12px;line-height:1.55;color:#c3ced8}",
     "@keyframes sk-knight-breathe{0%,100%{transform:translateY(0) scale(1);opacity:.88}50%{transform:translateY(-4px) scale(1.045);opacity:1}}",
     "@media(prefers-reduced-motion:reduce){#sk-preloader .sk-knight{animation:none}#sk-preloader{transition:none}}"
-  ].join("\n");
+  ].join("");
   document.head.appendChild(css);
 
   function createOverlay() {
-    if (overlay || ready) return;
+    if (overlay || ready || !document.body) return;
     overlay = document.createElement("div");
     overlay.id = "sk-preloader";
     overlay.setAttribute("role", "status");
@@ -36,16 +36,11 @@
         overlay.setAttribute("aria-hidden", "false");
       }
     });
-    messageTimer = window.setTimeout(function () {
-      if (!ready || !overlay) return;
-      var detail = document.getElementById("sk-preloader-detail");
-      if (detail) detail.textContent = "Het laden duurt iets langer dan verwacht. Bedankt voor je geduld.";
-    }, 15000);
   }
 
   function markReady() {
     ready = true;
-    if (messageTimer) window.clearTimeout(messageTimer);\n    if (longMessageTimer) window.clearTimeout(longMessageTimer);
+    if (longMessageTimer) window.clearTimeout(longMessageTimer);
     if (!overlay) return;
     overlay.classList.remove("sk-visible");
     overlay.classList.add("sk-leaving");
@@ -56,6 +51,12 @@
     }, 480);
   }
 
-  window.setTimeout(createOverlay, 3000);\n  longMessageTimer = window.setTimeout(function () {\n    if (ready || !overlay) return;\n    var detail = document.getElementById("sk-preloader-detail");\n    if (detail) detail.textContent = "Het laden duurt iets langer dan verwacht. Bedankt voor je geduld.";\n  }, 15000);
+  window.setTimeout(createOverlay, 3000);
+  longMessageTimer = window.setTimeout(function () {
+    if (ready || !overlay) return;
+    var detail = document.getElementById("sk-preloader-detail");
+    if (detail) detail.textContent = "Het laden duurt iets langer dan verwacht. Bedankt voor je geduld.";
+  }, 15000);
+
   if (!ready) window.addEventListener("load", markReady, { once: true });
 })();
