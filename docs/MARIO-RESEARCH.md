@@ -168,3 +168,20 @@ Een ruimere zoekactie naar `schaakkanaal.nl` vond alleen vermeldingen in `/etc/n
 ## Volgende stap
 
 Bekijk alleen de inhoud van `/etc/nginx/sites-enabled/` met `ls -la` om vast te stellen welke configuratiebestanden of symlinks actief zijn. Nog geen wijzigingen.
+
+
+## Actieve Nginx-sites — 2026-12-04
+
+Dimitri voerde `ls -la /etc/nginx/sites-enabled/` uit.
+
+Resultaat toont:
+- Alleen de symlink `default -> /etc/nginx/sites-available/default`.
+- Geen andere bestanden of symlinks in `sites-enabled`.
+
+In combinatie met de eerdere zoekactie is bevestigd dat de enige ingeschakelde Nginx-site de configuratie `default` is, en dat daarin de zichtbare servernaam `api.schaakkanaal.nl` is. De eerdere zoekactie vond geen expliciete `server_name schaakkanaal.nl`.
+
+Nog niet vastgesteld hoe het hoofddomein `schaakkanaal.nl` wordt afgehandeld. Niet aannemen dat Nginx het hoofddomein serveert of dat er geen andere proxy/CDN/webserver tussen zit.
+
+## Volgende stap
+
+Lees de volledige inhoud van `/etc/nginx/sites-available/default` om te controleren of de eerder bekeken regels alle relevante serverblokken omvatten. Nog geen wijzigingen.
