@@ -269,3 +269,15 @@ Nog niet vastgesteld:
 - Of de browserfout in CommunityBots uitsluitend door de 404 van de worker komt of ook door een volgende ontbrekende afhankelijkheid.
 
 Volgende alleen-lezen stap: inspecteer de imports en URL/WASM-verwijzingen in `/var/www/acas-mario/assets/engines/Fusion/FusionEngine.js`. Geen wijzigingen.
+
+
+## Correctie bestandsnaam FusionEngine — 2026-12-04
+
+De worker-import die Dimitri eerder liet zien is exact:
+```js
+import FusionEngine from './fusionEngine.js';
+```
+
+De daaropvolgende grep-opdracht zocht per ongeluk naar `FusionEngine.js` met een hoofdletter F en gaf daarom `No such file or directory`. Linux-bestandssystemen zijn hoofdlettergevoelig. Dit resultaat bewijst dus niet dat de dependency ontbreekt; de zoekopdracht gebruikte een andere bestandsnaam.
+
+Volgende stap: controleer met `ls -la` welke exacte bestandsnaam in de Fusion-map staat, of zoek met de correcte kleine f. Alleen lezen.
