@@ -332,3 +332,19 @@ Dit bevestigt dat de directe Fusion-modules en de Neural-bestanden die in de inv
 Let op: `fusionEngine.js` importeert ook `../libraries/chessjs/chess.js`. Dit pad ligt buiten de doorzochte Fusion-map en is dus niet door deze `find`-opdracht gecontroleerd.
 
 Volgende kleine stap: lees alleen de import-/URL-/fetch-verwijzingen in `Neural/neural.js` om te bepalen of er nog externe afhankelijkheden zijn. Geen wijzigingen.
+
+
+## Neural-module import — 2026-12-04
+
+Dimitri heeft de verwijzingen in `/var/www/acas-mario/assets/engines/Fusion/Neural/neural.js` gecontroleerd.
+
+De getoonde uitvoer bevat één import:
+```js
+import MaiaEngine from '../../../Maia3/maiaEngine.js';
+```
+
+Vanaf de map `/assets/engines/Fusion/Neural/` verwijst dit relatieve pad naar `/assets/Maia3/maiaEngine.js` (drie niveaus omhoog naar `/assets`, daarna `Maia3/maiaEngine.js`).
+
+Dit is een belangrijke dependency buiten de Fusion-map. De eerdere inventarisatie van alleen `/assets/engines/Fusion/` heeft deze Maia3-map dus niet meegenomen. De grep-uitvoer toont geen andere imports, URL-, fetch-, ONNX- of WASM-verwijzingen in `neural.js` die aan het zoekpatroon voldoen; dit sluit andere dynamische of indirecte laadmechanismen niet volledig uit.
+
+Volgende stap: controleer alleen-lezen of het doelbestand `/var/www/acas-mario/assets/Maia3/maiaEngine.js` bestaat. Geen wijzigingen.
