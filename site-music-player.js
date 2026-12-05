@@ -116,7 +116,7 @@
     let root=$("#schaakGlobalPlayer");
     if(!root){
       root=document.createElement("section"); root.id="schaakGlobalPlayer"; root.className="sgp";
-      root.innerHTML=`<div class="sgp-main"><div class="sgp-meta"><strong class="sgp-title">Community Muziek</strong><span class="sgp-artist">Kies een nummer</span></div><div class="sgp-progress"><span class="sgp-current">0:00</span><input class="sgp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer"><span class="sgp-duration">0:00</span></div><button data-act="previous" title="Vorig nummer" aria-label="Vorig nummer">⏮</button><button class="sgp-play" data-act="toggle" aria-label="Afspelen">▶</button><button data-act="next" title="Volgend nummer" aria-label="Volgend nummer">⏭</button><button class="sgp-list-toggle" data-act="expand" aria-label="Afspeellijst">☷ <span class="sgp-count">0</span></button></div><div class="sgp-panel" hidden><div class="sgp-panel-head"><strong>Jouw afspeellijst</strong><div><button data-act="shuffle">🔀</button><button data-act="repeat">🔁</button><button data-act="close">×</button></div></div><ol class="sgp-queue"></ol><p class="sgp-empty">Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.</p><a class="sgp-link" href="muziek.html">Naar Community Muziek</a></div>`;
+      root.innerHTML=`<div class="sgp-main"><div class="sgp-meta"><strong class="sgp-title">Community Muziek</strong><span class="sgp-artist">Kies een nummer</span></div><div class="sgp-progress"><span class="sgp-current">0:00</span><input class="sgp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer"><span class="sgp-duration">0:00</span></div><button data-act="previous" title="Vorig nummer" aria-label="Vorig nummer">⏮</button><button class="sgp-play" data-act="toggle" aria-label="Afspelen">▶</button><button data-act="next" title="Volgend nummer" aria-label="Volgend nummer">⏭</button><button class="sgp-list-toggle" data-act="expand" aria-label="Afspeellijst">☷ <span class="sgp-count">0</span></button></div><div class="sgp-panel" hidden><div class="sgp-panel-head"><strong>Jouw afspeellijst</strong><div><button data-act="shuffle">🔀</button><button data-act="repeat">🔁</button><button data-act="close">×</button></div></div><ol class="sgp-queue"></ol><p class="sgp-empty">Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.</p><a class="sgp-link" href="/muziek.html">Naar Community Muziek</a></div>`;
     }
     if(root.parentElement!==slot)slot.append(root);
     render();
@@ -143,7 +143,7 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html"]);
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html"]);
   function navigate(url,push=true){
     const target=new URL(url,location.href);
     if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
