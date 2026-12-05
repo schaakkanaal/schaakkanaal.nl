@@ -20,6 +20,17 @@
 .action-button{margin-top:18px;padding:12px 19px;border:0;border-radius:9px;background:linear-gradient(135deg,#f3d28e,#c99442);color:#142536;font-weight:800;font-size:13px;cursor:pointer}.action-button:disabled{opacity:.45;cursor:not-allowed}
 .status{margin-top:15px;padding:12px 14px;border-radius:9px;background:#10283b;color:#b9c9d6;font-size:13px}.status.error{border:1px solid #a95050;color:#ffd0d0}.status.success{border:1px solid #477c65;color:#c5f1d8}
 .table-wrap{overflow:auto;margin-top:18px;border:1px solid #29465d;border-radius:10px}table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #29465d}th{background:#142e43;color:#d8bd87;font-size:11px;text-transform:uppercase;letter-spacing:.06em}td{color:#dce5ec}tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.subheading{margin:22px 0 0;font-size:16px}.hidden{display:none!important}.privacy-note{font-size:12px;color:#8fa4b6;margin-top:13px}.tournament-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:25px;color:#8296a8;font-size:12px}.tournament-meta a{color:#d8bd87;text-decoration:none}
+.standings-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.standings-toolbar select,.period-toggle button{min-height:42px;padding:9px 13px;border:1px solid #38566d;border-radius:9px;background:#091d2d;color:#eef4f8;font:inherit}
+.period-toggle{display:flex;gap:7px}.period-toggle button{cursor:pointer}.period-toggle button.active{background:#d6b77c;color:#142536;border-color:#d6b77c;font-weight:800}
+.standings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.standing-card{padding:16px;border:1px solid #29465d;border-radius:12px;background:#10283b}
+.standing-card h3{margin:0 0 12px;color:#d8bd87;font-size:16px}
+.standing-row{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;padding:9px 2px;border-bottom:1px solid rgba(164,188,207,.12);font-size:13px}
+.standing-row:last-child{border-bottom:0}.standing-rank{color:#d8bd87;font-weight:800}.standing-points{font-weight:800;font-variant-numeric:tabular-nums}
+.standing-empty{color:#aebdca;font-size:13px;padding:8px 0}
+@media(max-width:760px){.standings-grid{grid-template-columns:1fr}}
+
 @media(max-width:760px){.tournament-content{grid-template-columns:repeat(2,minmax(0,1fr))}.tournament-main{padding-top:32px}.points-grid{grid-template-columns:repeat(3,1fr)}.import-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.tournament-content{grid-template-columns:1fr}.tournament-hero{padding:27px 21px}.panel{padding:19px}.points-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -41,6 +52,19 @@
 <article class="rating-card"><span>Ratingcategorie 2</span><strong>1000–1499</strong></article>
 <article class="rating-card"><span>Ratingcategorie 3</span><strong>1500–1799</strong></article>
 <article class="rating-card"><span>Ratingcategorie 4</span><strong>1800+</strong></article>
+</section>
+<section class="panel" id="liveStandings">
+<h2>Klassement</h2>
+<p class="muted">Bekijk de actuele tussenstand per ratinggroep en het algemene klassement. Kies een maand of jaar.</p>
+<div class="standings-toolbar">
+<div class="period-toggle" role="group" aria-label="Periode"><button type="button" class="active" id="monthMode">Maand</button><button type="button" id="yearMode">Jaar</button></div>
+<select id="standingsPeriod" aria-label="Kies maand of jaar"></select>
+</div>
+<div id="standingsStatus" class="status">Klassement wordt geladen…</div>
+<div id="standingsContent" class="hidden">
+<h3 class="subheading">Ratinggroepen</h3><div id="ratingStandings" class="standings-grid"></div>
+<h3 class="subheading">Algemeen klassement</h3><div id="overallStandings" class="standing-card"></div>
+</div>
 </section>
 <section class="panel">
 <h2>Zo werkt de puntentelling</h2><p class="muted">Na ieder toernooi worden spelers ingedeeld op basis van hun Chess.com-rating tijdens dat toernooi. Je ratinggroep wordt per toernooi vastgelegd; een latere ratingverandering wijzigt oude resultaten niet.</p>
@@ -74,7 +98,7 @@
 <p class="privacy-note">Deze berekening blijft op dit apparaat. Sluit of vernieuw je browser niet voordat je de uitkomst hebt gecontroleerd. Er is nog geen openbare opslag of beheerderslogin gekoppeld.</p>
 </div>
 </section>
-<div class="tournament-meta"><span>Toernooiresultaten · versie 0.2.0</span><a href="/index.html">← Terug naar Schaakkanaal</a></div>
+<div class="tournament-meta"><span>Toernooiresultaten · versie 0.3.0</span><a href="/index.html">← Terug naar Schaakkanaal</a></div>
 </main>
 <footer class="home-footer"><a class="footer-brand" href="/index.html"><img src="/logowit.png" alt=""> SCHAAKKANAAL</a><span>Tempo is goed. En gezelligheid ook.</span><div><a href="https://www.youtube.nl/@schaakkanaal" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BTVNrKTU7Y" target="_blank" rel="noopener">Discord</a></div><small>© Schaakkanaal.nl</small></footer>
 <script>
@@ -146,6 +170,50 @@ $("previewButton").addEventListener("click",async()=>{
 });
 $("calculateButton").addEventListener("click",calculate);
 $("eventDate").value=new Date().toISOString().slice(0,10);
+})();
+</script>
+<script>
+(() => {
+ const API = "https://api.schaakkanaal.nl";
+ const $ = id => document.getElementById(id);
+ let mode = "month", periods = {months:[], years:[]};
+ const labels = ["0–999","1000–1499","1500–1799","1800+"];
+ const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function status(message,error=false){$("standingsStatus").textContent=message;$("standingsStatus").className="status"+(error?" error":"")}
+ function card(title,entries){
+  const rows = (entries||[]).map((p,i)=>'<div class="standing-row"><span class="standing-rank">'+(p.rank||i+1)+'</span><span>'+esc(p.username)+'</span><span class="standing-points">'+Number(p.points||0)+' pt</span></div>').join("");
+  return '<section class="standing-card"><h3>'+title+'</h3>'+(rows||'<div class="standing-empty">Nog geen resultaten.</div>')+'</section>';
+ }
+ async function loadPeriods(){
+  try{
+   const response=await fetch(API+"/standings/periods");
+   if(!response.ok)throw new Error("Periodes konden niet worden opgehaald.");
+   periods=await response.json();
+   updateOptions();
+  }catch(e){status("Het klassement is tijdelijk niet bereikbaar. Probeer het later opnieuw.",true)}
+ }
+ function updateOptions(){
+  const values=mode==="month"?periods.months:periods.years;
+  $("standingsPeriod").innerHTML=values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+  if(!values.length){status("Er zijn nog geen klassementen beschikbaar.");$("standingsContent").classList.add("hidden");return}
+  loadStandings(values[0]);
+ }
+ async function loadStandings(period){
+  status("Klassement laden…");$("standingsContent").classList.add("hidden");
+  try{
+   const response=await fetch(API+"/standings/"+mode+"/"+encodeURIComponent(period));
+   if(!response.ok)throw new Error("Klassement niet gevonden.");
+   const data=await response.json();
+   $("ratingStandings").innerHTML=labels.map(g=>card(g,data.groups?.[g]||[])).join("");
+   $("overallStandings").innerHTML=card("Alle ratinggroepen",data.overall||[]);
+   $("standingsContent").classList.remove("hidden");
+   status((mode==="month"?"Maandklassement ":"Jaarklassement ")+period);
+  }catch(e){status("Het klassement kon niet worden geladen.",true)}
+ }
+ $("monthMode").addEventListener("click",()=>{mode="month";$("monthMode").classList.add("active");$("yearMode").classList.remove("active");updateOptions()});
+ $("yearMode").addEventListener("click",()=>{mode="year";$("yearMode").classList.add("active");$("monthMode").classList.remove("active");updateOptions()});
+ $("standingsPeriod").addEventListener("change",e=>loadStandings(e.target.value));
+ loadPeriods();
 })();
 </script>
 <script src="/site-music-player.js?v=20261203-progress-2"></script>
