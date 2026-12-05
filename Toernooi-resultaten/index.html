@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091827">
+<meta name="description" content="Toernooiresultaten en klassementen van Schaakkanaal.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261202-4">
+<link rel="stylesheet" href="/homepage.css">
+<link rel="stylesheet" href="/site-music-player.css">
+<title>Toernooiresultaten | Schaakkanaal.nl</title>
+<style>
+  .tournament-page{min-height:100vh;color:#edf4fa}
+  .tournament-main{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:76px 0 100px}
+  .tournament-hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,72px);border:1px solid rgba(202,169,103,.22);border-radius:24px;background:radial-gradient(ellipse at 80% 10%,rgba(190,151,82,.16),transparent 42%),linear-gradient(135deg,#10283b,#0b1c2b 68%,#101e2b)}
+  .tournament-kicker{display:inline-flex;align-items:center;gap:10px;color:#d4b77e;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .tournament-kicker:before{content:"";width:22px;height:1px;background:#d4b77e}
+  .tournament-hero h1{max-width:760px;margin:18px 0 14px;font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.04em}
+  .tournament-hero h1 em{color:#d8bd87;font-style:normal}
+  .tournament-lead{max-width:650px;color:#b8c7d4;font-size:17px;line-height:1.7}
+  .tournament-content{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+  .rating-card{padding:22px;border:1px solid rgba(164,188,207,.14);border-radius:16px;background:rgba(17,39,57,.72)}
+  .rating-card span{display:block;color:#aabaca;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .rating-card strong{display:block;margin-top:8px;color:#f0d7a4;font-size:25px}
+  .tournament-note{margin-top:24px;padding:24px 26px;border:1px solid rgba(164,188,207,.14);border-radius:16px;background:rgba(11,29,44,.68)}
+  .tournament-note h2{margin:0 0 8px;font-size:20px}
+  .tournament-note p{margin:0;color:#aebdca;line-height:1.65}
+  .tournament-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:26px;color:#8296a8;font-size:12px}
+  .tournament-meta a{color:#d8bd87;text-decoration:none}
+  @media(max-width:760px){.tournament-content{grid-template-columns:repeat(2,minmax(0,1fr))}.tournament-main{padding-top:38px}}
+  @media(max-width:420px){.tournament-content{grid-template-columns:1fr}.tournament-hero{padding:28px 22px}}
+</style>
+</head>
+<body class="home-page tournament-page">
+<header class="home-header">
+  <a class="brand" href="/index.html" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" alt="Schaakkanaal"><span>SCHAAKKANAAL</span></a>
+  <nav class="home-nav" aria-label="Hoofdnavigatie">
+    <a href="/index.html">Home</a>
+    <a href="/communitybots.html">Schaakbots</a>
+    <a href="/muziek.html">Muziek</a>
+  </nav>
+  <div id="siteMusicPlayerSlot"></div>
+</header>
+<main class="tournament-main">
+  <section class="tournament-hero">
+    <span class="tournament-kicker">SCHAAKKANAAL · LIVE TOERNOOIEN</span>
+    <h1>Strijd mee.<br><em>Verdien je punten.</em></h1>
+    <p class="tournament-lead">Iedere woensdag en zaterdag spelen we samen. Hier vind je straks de uitslagen, de klassementen per ratingcategorie en de maandelijkse top 3.</p>
+  </section>
+  <section class="tournament-content" aria-label="Ratingcategorieën">
+    <article class="rating-card"><span>Ratingcategorie 1</span><strong>0–999</strong></article>
+    <article class="rating-card"><span>Ratingcategorie 2</span><strong>1000–1499</strong></article>
+    <article class="rating-card"><span>Ratingcategorie 3</span><strong>1500–1799</strong></article>
+    <article class="rating-card"><span>Ratingcategorie 4</span><strong>1800+</strong></article>
+  </section>
+  <section class="tournament-note">
+    <h2>De klassementen komen eraan</h2>
+    <p>We bouwen hier aan een automatisch overzicht van onze Zwitserse toernooien. De puntentelling en historische resultaten worden eerst zorgvuldig gecontroleerd. Zodra de gegevens zijn ingelezen, verschijnen hier de actuele standen.</p>
+  </section>
+  <div class="tournament-meta">
+    <span>Pagina in ontwikkeling · versie 0.1.0</span>
+    <a href="/index.html">← Terug naar Schaakkanaal</a>
+  </div>
+</main>
+<footer class="home-footer">
+  <a class="footer-brand" href="/index.html"><img src="/logowit.png" alt=""> SCHAAKKANAAL</a>
+  <span>Tempo is goed. En gezelligheid ook.</span>
+  <div><a href="https://www.youtube.nl/@schaakkanaal" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BTVNrKTU7Y" target="_blank" rel="noopener">Discord</a></div>
+  <small>© Schaakkanaal.nl</small>
+</footer>
+<script src="/site-music-player.js?v=20261203-progress-2"></script>
+<script src="/site-stats.js?v=20261201-music-time-1"></script>
+</body>
+</html>
