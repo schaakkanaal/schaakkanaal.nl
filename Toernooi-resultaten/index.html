@@ -1,222 +1,29 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091827">
-<meta name="description" content="Toernooiresultaten en klassementen van Schaakkanaal.">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261202-4">
-<link rel="stylesheet" href="/homepage.css">
-<link rel="stylesheet" href="/site-music-player.css">
-<title>Toernooiresultaten | Schaakkanaal.nl</title>
-<style>
-.tournament-page{min-height:100vh;color:#edf4fa}.tournament-main{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:58px 0 90px}
-.tournament-hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,68px);border:1px solid rgba(202,169,103,.22);border-radius:24px;background:radial-gradient(ellipse at 80% 10%,rgba(190,151,82,.16),transparent 42%),linear-gradient(135deg,#10283b,#0b1c2b 68%,#101e2b)}
-.tournament-kicker{display:inline-flex;align-items:center;gap:10px;color:#d4b77e;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.tournament-kicker:before{content:"";width:22px;height:1px;background:#d4b77e}
-.tournament-hero h1{max-width:760px;margin:18px 0 14px;font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.04em}.tournament-hero h1 em{color:#d8bd87;font-style:normal}.tournament-lead{max-width:690px;color:#b8c7d4;font-size:17px;line-height:1.7}
-.tournament-content{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.rating-card{padding:19px;border:1px solid rgba(164,188,207,.14);border-radius:15px;background:rgba(17,39,57,.72)}.rating-card span{display:block;color:#aabaca;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.rating-card strong{display:block;margin-top:7px;color:#f0d7a4;font-size:24px}
-.panel{margin-top:22px;padding:25px;border:1px solid rgba(164,188,207,.16);border-radius:17px;background:rgba(11,29,44,.78)}.panel h2{margin:0 0 8px;font-size:22px}.muted{color:#aebdca;line-height:1.65}.points-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.point-rule{padding:13px;border-radius:11px;background:#142e43;border:1px solid #29465d;text-align:center}.point-rule strong{display:block;color:#f0d7a4;font-size:23px}.point-rule span{font-size:11px;color:#b6c5d1}
-.import-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:#c5d1db;font-weight:700}.field input,.field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #38566d;border-radius:9px;background:#091d2d;color:#eef4f8;font:inherit}.field input[type=file]{padding:9px}.field small{color:#8fa4b6;font-size:11px}.checkline{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:#c5d1db;font-size:13px}.checkline input{margin-top:4px;accent-color:#d6b77c}
-.action-button{margin-top:18px;padding:12px 19px;border:0;border-radius:9px;background:linear-gradient(135deg,#f3d28e,#c99442);color:#142536;font-weight:800;font-size:13px;cursor:pointer}.action-button:disabled{opacity:.45;cursor:not-allowed}
-.status{margin-top:15px;padding:12px 14px;border-radius:9px;background:#10283b;color:#b9c9d6;font-size:13px}.status.error{border:1px solid #a95050;color:#ffd0d0}.status.success{border:1px solid #477c65;color:#c5f1d8}
-.table-wrap{overflow:auto;margin-top:18px;border:1px solid #29465d;border-radius:10px}table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #29465d}th{background:#142e43;color:#d8bd87;font-size:11px;text-transform:uppercase;letter-spacing:.06em}td{color:#dce5ec}tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.subheading{margin:22px 0 0;font-size:16px}.hidden{display:none!important}.privacy-note{font-size:12px;color:#8fa4b6;margin-top:13px}.tournament-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:25px;color:#8296a8;font-size:12px}.tournament-meta a{color:#d8bd87;text-decoration:none}
-.standings-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
-.standings-toolbar select,.period-toggle button{min-height:42px;padding:9px 13px;border:1px solid #38566d;border-radius:9px;background:#091d2d;color:#eef4f8;font:inherit}
-.period-toggle{display:flex;gap:7px}.period-toggle button{cursor:pointer}.period-toggle button.active{background:#d6b77c;color:#142536;border-color:#d6b77c;font-weight:800}
-.standings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-.standing-card{padding:16px;border:1px solid #29465d;border-radius:12px;background:#10283b}
-.standing-card h3{margin:0 0 12px;color:#d8bd87;font-size:16px}
-.standing-row{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;padding:9px 2px;border-bottom:1px solid rgba(164,188,207,.12);font-size:13px}
-.standing-row:last-child{border-bottom:0}.standing-rank{color:#d8bd87;font-weight:800}.standing-points{font-weight:800;font-variant-numeric:tabular-nums}
-.standing-empty{color:#aebdca;font-size:13px;padding:8px 0}
-@media(max-width:760px){.standings-grid{grid-template-columns:1fr}}
-
-@media(max-width:760px){.tournament-content{grid-template-columns:repeat(2,minmax(0,1fr))}.tournament-main{padding-top:32px}.points-grid{grid-template-columns:repeat(3,1fr)}.import-grid{grid-template-columns:1fr}}
-@media(max-width:420px){.tournament-content{grid-template-columns:1fr}.tournament-hero{padding:27px 21px}.panel{padding:19px}.points-grid{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
-<body class="home-page tournament-page">
-<header class="home-header">
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toernooien | Schaakkanaal</title><link rel="stylesheet" href="/homepage.css"><link rel="stylesheet" href="/site-music-player.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/chessboard.css"><style>
+main{max-width:1700px;margin:auto;padding:20px;color:#e5edf5} .tabs,.controls,.filters{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px 0 20px}button,select{font:inherit;color:inherit;background:#102435;border:1px solid #385063;border-radius:7px;padding:8px;cursor:pointer}button.active{background:#d6b77c;color:#142536}button:disabled{opacity:.4;cursor:default}.layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.8fr) minmax(260px,1fr);gap:12px;align-items:start}.pane{background:#0b1c2a;border:1px solid #354859;border-radius:12px;padding:14px;min-width:0}h2{font-size:19px;margin:0 0 14px}select{max-width:100%;width:100%}.scroll{max-height:490px;overflow:auto}.game{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #293c4c;border-radius:0;font-size:13px}.game.active{background:#66542d;color:white}.boardrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px}#board{width:100%;min-width:0}.moves{max-height:420px;overflow:auto;font-size:13px}.move{padding:5px;border:0;background:transparent}.move.active{background:#66542d;color:white}.players{text-align:center;margin:8px 0 18px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #293c4c}td:last-child,th:last-child{text-align:right}td button{border:0;background:none;padding:0;text-align:left;overflow-wrap:anywhere}small{color:#9baebd}.hidden{display:none!important}.filters button{font-size:11px;padding:6px}.status{font-size:13px;color:#b8c7d4}#period{width:auto} @media(max-width:1100px){.layout{grid-template-columns:1fr 1.7fr}.layout>aside:last-child{grid-column:1/-1}}@media(max-width:720px){.layout{grid-template-columns:1fr}.boardrow{grid-template-columns:minmax(0,1fr) 90px}.layout>aside:last-child{grid-column:auto}}
+</style></head><body class="home-page"><header class="home-header">
 <a class="brand" href="/index.html" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" alt="Schaakkanaal"><span>SCHAAKKANAAL</span></a>
 <nav class="home-nav" aria-label="Hoofdnavigatie"><a href="/index.html">Home</a><a href="/communitybots.html">Schaakbots</a><a href="/muziek.html">Muziek</a></nav>
 <div id="siteMusicPlayerSlot"></div>
 </header>
-<main class="tournament-main">
-<section class="tournament-hero">
-<span class="tournament-kicker">SCHAAKKANAAL · LIVE TOERNOOIEN</span>
-<h1>Strijd mee.<br><em>Verdien je punten.</em></h1>
-<p class="tournament-lead">Iedere woensdag en zaterdag spelen we samen. Hier vind je de uitslagen, de klassementen per ratingcategorie en aan het einde van de maand de top 3.</p>
-</section>
-<section class="tournament-content" aria-label="Ratingcategorieën">
-<article class="rating-card"><span>Ratingcategorie 1</span><strong>0–999</strong></article>
-<article class="rating-card"><span>Ratingcategorie 2</span><strong>1000–1499</strong></article>
-<article class="rating-card"><span>Ratingcategorie 3</span><strong>1500–1799</strong></article>
-<article class="rating-card"><span>Ratingcategorie 4</span><strong>1800+</strong></article>
-</section>
-<section class="panel" id="liveStandings">
-<h2>Klassement</h2>
-<p class="muted">Bekijk de actuele tussenstand per ratinggroep en het algemene klassement. Kies een maand of jaar.</p>
-<div class="standings-toolbar">
-<div class="period-toggle" role="group" aria-label="Periode"><button type="button" class="active" id="monthMode">Maand</button><button type="button" id="yearMode">Jaar</button></div>
-<select id="standingsPeriod" aria-label="Kies maand of jaar"></select>
-</div>
-<div id="standingsStatus" class="status">Klassement wordt geladen…</div>
-<div id="standingsContent" class="hidden">
-<h3 class="subheading">Ratinggroepen</h3><div id="ratingStandings" class="standings-grid"></div>
-<h3 class="subheading">Algemeen klassement</h3><div id="overallStandings" class="standing-card"></div>
-</div>
-</section>
-<section class="panel">
-<h2>Zo werkt de puntentelling</h2><p class="muted">Na ieder toernooi worden spelers ingedeeld op basis van hun Chess.com-rating tijdens dat toernooi. Je ratinggroep wordt per toernooi vastgelegd; een latere ratingverandering wijzigt oude resultaten niet.</p>
-<div class="points-grid">
-<div class="point-rule"><strong>8</strong><span>1e plaats</span></div><div class="point-rule"><strong>6</strong><span>2e plaats</span></div><div class="point-rule"><strong>4</strong><span>3e plaats</span></div><div class="point-rule"><strong>2</strong><span>4e t/m 10e</span></div><div class="point-rule"><strong>1</strong><span>11e en lager</span></div>
-</div>
-</section>
-<section class="panel" id="importeren">
-<h2>Toernooiresultaten controleren</h2>
-<p class="muted">Eerste bouwstap: een Chess.com-CSV lokaal inlezen, spelers op rating indelen en de punten per ratinggroep berekenen. Dit is een controle-/testfunctie: gegevens worden nog niet centraal opgeslagen en zijn dus nog niet zichtbaar voor andere bezoekers.</p>
-<div class="import-grid">
-<div class="field"><label for="eventName">Naam van het toernooi</label><input id="eventName" type="text" placeholder="Bijv. Schaakkanaal Swiss"></div>
-<div class="field"><label for="eventDate">Datum van het toernooi</label><input id="eventDate" type="date"></div>
-<div class="field"><label for="eventUrl">Chess.com-toernooilink</label><input id="eventUrl" type="url" placeholder="https://www.chess.com/tournament/live/..."><small>Wordt bewaard bij de uitslag als bronverwijzing.</small></div>
-<div class="field"><label for="csvFile">Chess.com-resultatenbestand (.csv)</label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
-</div>
-<label class="checkline"><input id="swissConfirm" type="checkbox"><span>Ik heb gecontroleerd dat dit een <strong>Zwitser(s) / Swiss</strong>-toernooi is. Arena-toernooien tellen niet mee.</span></label>
-<button class="action-button" id="previewButton" type="button">CSV controleren en punten berekenen</button>
-<div id="importStatus" class="status" role="status">Kies een CSV-bestand en bevestig dat het toernooi Swiss is.</div>
-<div id="mappingArea" class="import-grid hidden">
-<div class="field"><label for="nameColumn">Kolom met Chess.com-gebruikersnaam</label><select id="nameColumn"></select></div>
-<div class="field"><label for="ratingColumn">Kolom met rating tijdens het toernooi</label><select id="ratingColumn"></select></div>
-<div class="field"><label for="rankColumn">Kolom met eindpositie / plaats</label><select id="rankColumn"></select></div>
-</div>
-<button class="action-button hidden" id="calculateButton" type="button">Bereken opnieuw met deze kolommen</button>
-<div id="resultsArea" class="hidden">
-<h3 class="subheading">Controle per ratinggroep</h3>
-<div id="groupResults"></div>
-<h3 class="subheading">Alle deelnemers</h3>
-<div class="table-wrap"><table><thead><tr><th>Groep</th><th>Speler</th><th class="num">Rating</th><th class="num">Groepsplaats</th><th class="num">Punten</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
-<p class="privacy-note">Deze berekening blijft op dit apparaat. Sluit of vernieuw je browser niet voordat je de uitkomst hebt gecontroleerd. Er is nog geen openbare opslag of beheerderslogin gekoppeld.</p>
-</div>
-</section>
-<div class="tournament-meta"><span>Toernooiresultaten · versie 0.3.0</span><a href="/index.html">← Terug naar Schaakkanaal</a></div>
-</main>
-<footer class="home-footer"><a class="footer-brand" href="/index.html"><img src="/logowit.png" alt=""> SCHAAKKANAAL</a><span>Tempo is goed. En gezelligheid ook.</span><div><a href="https://www.youtube.nl/@schaakkanaal" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BTVNrKTU7Y" target="_blank" rel="noopener">Discord</a></div><small>© Schaakkanaal.nl</small></footer>
-<script>
-(() => {
-const $ = id => document.getElementById(id);
-let rows = [], headers = [], delimiter = ",";
-const aliases = {
- name:["username","user name","player","player name","speler","chess.com username","chesscom username","account"],
- rating:["rating","rtg","elo","chess.com rating","player rating","rating at start"],
- rank:["rank","place","position","plaats","positie","standing","finish","final place"]
-};
-function norm(s){return String(s||"").replace(/^\uFEFF/,"").trim().toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ")}
-function parseCSV(text){
- const first=(text.split(/\r?\n/).find(x=>x.trim())||"");
- const counts=[",",";","\t"].map(d=>({d,n:(first.match(new RegExp(d==="\t"?"\\t":d.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"))||[]).length}));
- delimiter=counts.sort((a,b)=>b.n-a.n)[0].d;
- const out=[];let row=[],cell="",quoted=false;
- for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
- else if(c===delimiter&&!quoted){row.push(cell);cell=""}
- else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))out.push(row);row=[];cell=""}
- else cell+=c}
- row.push(cell);if(row.some(v=>v.trim()))out.push(row);
- if(out.length<2)throw new Error("Ik kan geen tabel met kolomkoppen en deelnemers herkennen.");
- headers=out[0].map((h,i)=>h.trim()||("Kolom "+(i+1)));
- return out.slice(1).map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||"").trim()])));
-}
-function chooseColumn(type){const opts=aliases[type];return headers.findIndex(h=>opts.includes(norm(h)))}
-function fillSelect(id,selected){$(id).innerHTML=headers.map((h,i)=>'<option value="'+i+'" '+(i===selected?'selected':'')+'>'+escapeHTML(h)+'</option>').join("")}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setStatus(message,type=""){ $("importStatus").className="status "+type;$("importStatus").textContent=message}
-function number(v){const s=String(v||"").replace(/[^0-9,.-]/g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)?n:null}
-function groupFor(r){if(r<1000)return "0–999";if(r<1500)return "1000–1499";if(r<1800)return "1500–1799";return "1800+"}
-function pointsFor(place){if(place===1)return 8;if(place===2)return 6;if(place===3)return 4;if(place<=10)return 2;return 1}
-function calculate(){
- const ni=Number($("nameColumn").value),ri=Number($("ratingColumn").value),pi=Number($("rankColumn").value);
- const players=rows.map(row=>({name:row[headers[ni]]||"",rating:number(row[headers[ri]]),overall:number(row[headers[pi]])}))
- .filter(p=>p.name&&p.rating!==null&&p.rating>=0);
- if(!players.length){setStatus("Geen deelnemers gevonden. Controleer de gekozen kolommen en het CSV-bestand.","error");return}
- const invalid=rows.length-players.length;
- const groups=["0–999","1000–1499","1500–1799","1800+"];
- const result=[];
- groups.forEach(group=>{
-  const list=players.filter(p=>groupFor(p.rating)===group).sort((a,b)=>{
-   if(a.overall===null&&b.overall!==null)return 1;if(b.overall===null&&a.overall!==null)return -1;
-   if(a.overall!==b.overall)return (a.overall??999999)-(b.overall??999999);
-   return a.name.localeCompare(b.name);
-  });
-  let previousOverall=null,place=0;
-  list.forEach((p,i)=>{if(p.overall===null){place=i+1}else if(p.overall!==previousOverall){place=i+1;previousOverall=p.overall}
-   p.group=group;p.groupPlace=place;p.points=pointsFor(place);result.push(p)});
- });
- result.sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group)||a.groupPlace-b.groupPlace||a.name.localeCompare(b.name));
- $("resultsBody").innerHTML=result.map(p=>'<tr><td>'+p.group+'</td><td>'+escapeHTML(p.name)+'</td><td class="num">'+p.rating+'</td><td class="num">'+(p.groupPlace||"—")+'</td><td class="num"><strong>'+p.points+'</strong></td></tr>').join("");
- $("groupResults").innerHTML=groups.map(g=>{const list=result.filter(p=>p.group===g);return '<div class="status"><strong>'+g+'</strong> · '+list.length+' deelnemers · '+list.reduce((s,p)=>s+p.points,0)+' punten totaal</div>'}).join("");
- $("resultsArea").classList.remove("hidden");
- setStatus("Controleberekening klaar: "+result.length+" deelnemers verwerkt"+(invalid?" ("+invalid+" regels overgeslagen wegens ontbrekende naam of rating).":"."),"success");
-}
-$("previewButton").addEventListener("click",async()=>{
- const file=$("csvFile").files[0];
- if(!file){setStatus("Selecteer eerst het CSV-bestand.","error");return}
- if(!$("swissConfirm").checked){setStatus("Bevestig eerst dat dit een Swiss/Zwitsers toernooi is. Arena wordt uitgesloten.","error");return}
- try{
-  const text=await file.text();rows=parseCSV(text);
-  fillSelect("nameColumn",chooseColumn("name"));fillSelect("ratingColumn",chooseColumn("rating"));fillSelect("rankColumn",chooseColumn("rank"));
-  $("mappingArea").classList.remove("hidden");$("calculateButton").classList.remove("hidden");
-  setStatus("CSV ingelezen: "+rows.length+" regels. Controleer de drie kolomkeuzes en bereken daarna de punten.","success");
-  if(chooseColumn("name")>=0&&chooseColumn("rating")>=0&&chooseColumn("rank")>=0)calculate();
- }catch(e){setStatus("CSV kon niet worden ingelezen: "+e.message,"error")}
-});
-$("calculateButton").addEventListener("click",calculate);
-$("eventDate").value=new Date().toISOString().slice(0,10);
-})();
-</script>
-<script>
-(() => {
- const API = "https://api.schaakkanaal.nl";
- const $ = id => document.getElementById(id);
- let mode = "month", periods = {months:[], years:[]};
- const groups = [{key:"0-999",label:"0–999"},{key:"1000-1499",label:"1000–1499"},{key:"1500-1799",label:"1500–1799"},{key:"1800+",label:"1800+"}];
- const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- function status(message,error=false){$("standingsStatus").textContent=message;$("standingsStatus").className="status"+(error?" error":"")}
- function card(title,entries){
-  const rows = (entries||[]).map((p,i)=>'<div class="standing-row"><span class="standing-rank">'+(p.rank||i+1)+'</span><span>'+esc(p.username)+'</span><span class="standing-points">'+Number(p.points||0)+' pt</span></div>').join("");
-  return '<section class="standing-card"><h3>'+title+'</h3>'+(rows||'<div class="standing-empty">Nog geen resultaten.</div>')+'</section>';
- }
- async function loadPeriods(){
-  try{
-   const response=await fetch(API+"/standings/periods");
-   if(!response.ok)throw new Error("Periodes konden niet worden opgehaald.");
-   periods=await response.json();
-   updateOptions();
-  }catch(e){status("Het klassement is tijdelijk niet bereikbaar. Probeer het later opnieuw.",true)}
- }
- function updateOptions(){
-  const values=mode==="month"?periods.months:periods.years;
-  $("standingsPeriod").innerHTML=values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
-  if(!values.length){status("Er zijn nog geen klassementen beschikbaar.");$("standingsContent").classList.add("hidden");return}
-  loadStandings(values[0]);
- }
- async function loadStandings(period){
-  status("Klassement laden…");$("standingsContent").classList.add("hidden");
-  try{
-   const response=await fetch(API+"/standings/"+mode+"/"+encodeURIComponent(period));
-   if(!response.ok)throw new Error("Klassement niet gevonden.");
-   const data=await response.json();
-   $("ratingStandings").innerHTML=groups.map(g=>card(g.label,data.groups?.[g.key]||[])).join("");
-   $("overallStandings").innerHTML=card("Alle ratinggroepen",data.overall||[]);
-   $("standingsContent").classList.remove("hidden");
-   status((mode==="month"?"Maandklassement ":"Jaarklassement ")+period);
-  }catch(e){status("Het klassement kon niet worden geladen.",true)}
- }
- $("monthMode").addEventListener("click",()=>{mode="month";$("monthMode").classList.add("active");$("yearMode").classList.remove("active");updateOptions()});
- $("yearMode").addEventListener("click",()=>{mode="year";$("yearMode").classList.add("active");$("monthMode").classList.remove("active");updateOptions()});
- $("standingsPeriod").addEventListener("change",e=>loadStandings(e.target.value));
- loadPeriods();
-})();
-</script>
-<script src="/site-music-player.js?v=20261203-progress-2"></script>
-<script src="/site-stats.js?v=20261201-music-time-1"></script>
-</body>
-</html>
+<main><nav class="tabs" id="tabs"><button data-tab="event" class="active">Toernooi</button><button data-tab="month">Maandklassement</button><button data-tab="year">Jaarklassement</button><button data-tab="archive">Toernooiarchief</button><button data-tab="rules">Reglement</button></nav><div id="status" class="status" role="status"></div><section id="event" class="layout"><aside class="pane"><h2>Toernooi</h2><select id="events" aria-label="Toernooi kiezen"></select><h3>Rondes</h3><div id="rounds" class="controls"></div><h3 id="gameTitle">Partijen</h3><div id="games" class="scroll"></div></aside><section class="pane"><div id="players" class="players">Kies een partij</div><div class="boardrow"><div id="board"></div><div><small>PGN</small><div id="moves" class="moves"></div></div></div><div class="controls"><button id="first" aria-label="Begin">|◀</button><button id="prev" aria-label="Vorige zet">◀</button><button id="next" aria-label="Volgende zet">▶</button><button id="last" aria-label="Einde">▶|</button><button id="flip" aria-label="Bord draaien">↻</button><button id="analysis" disabled>Analyseer partij →</button></div></section><aside class="pane"><h2>Klassement</h2><div id="filters" class="filters"></div><div id="results" class="scroll"></div></aside></section><section id="periodPanel" class="pane hidden"><h2 id="periodTitle"></h2><select id="period"></select><div id="periodFilters" class="filters"></div><div id="periodResults"></div></section><section id="archive" class="pane hidden"><h2>Toernooiarchief</h2><div id="archiveList"></div></section><section id="rules" class="pane hidden"><h2>Reglement</h2><p>Woensdag 19:00 en zaterdag 20:00 live op <a href="https://www.youtube.com/@schaakkanaal">Schaakkanaal</a>. De toernooilink verschijnt in de streamchat. Minimaal 50 rapidpartijen op Chess.com vereist.</p><p>Alleen Zwitserse toernooien tellen mee. Ratinggroepen: 0–999, 1000–1499, 1500–1799 en 1800+. Per groep: 8, 6, 4, 2 (plaats 4–10), daarna 1 punt. Voortijdig stoppen: 1 punt. Niet gespeeld: geen punten.</p><p>Moderatoren controleren fair play en kunnen bij gegronde redenen punten intrekken. Contact via een ticket op Discord.</p></section><small>Toernooiresultaten · versie 0.4.0</small></main><script type="module">
+import {Chessboard,COLOR,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
+const $=id=>document.getElementById(id),api="https://api.schaakkanaal.nl",esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=async(path,json=true)=>{const r=await fetch(api+path);if(!r.ok)throw Error("Gegevens niet beschikbaar");return json?r.json():r.text()};
+const board=new Chessboard($("board"),{position:new Chess().fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{cssClass:"default",showCoordinates:true,borderType:BORDER_TYPE.frame,pieces:{file:location.origin+"/pieces/cburnett.svg"}}});
+let events=[],games=[],results=[],selected=null,positions=[],history=[],ply=0,round="",filter="",player="",mode="month",periodData=null,periodFilter="",token=0,periodToken=0,orientation=COLOR.white;
+const groups=[["","Alle"],["1800+","1800+"],["1500-1799","1500–1799"],["1000-1499","1000–1499"],["0-999","0–999"]];
+function buttons(id,active,fn){$(id).replaceChildren(...groups.map(([key,label])=>{let b=document.createElement("button");b.textContent=label;b.classList.toggle("active",key===active);b.onclick=()=>fn(key);return b}))}
+function table(id,rows,event=false){$(id).innerHTML='<table><thead><tr><th>#</th><th>Speler</th>'+(event?'<th>Rating</th><th>Score</th>':'')+'<th>Ptn</th></tr></thead><tbody>'+rows.map((p,i)=>'<tr><td>'+esc(event?(filter?p.group_rank??"–":p.overall_rank):p.rank??i+1)+'</td><td>'+(event?'<button data-player="'+esc(p.username)+'">'+esc(p.username)+'</button>':esc(p.username))+'</td>'+(event?'<td>'+esc(p.rating_snapshot)+'</td><td>'+esc(p.score)+'</td>':'')+'<td>'+esc(event?p.points??p.base_points:p.points)+'</td></tr>').join("")+'</tbody></table>';if(event)$(id).querySelectorAll("[data-player]").forEach(b=>b.onclick=()=>{player=b.dataset.player;renderGames()})}
+function renderResults(){buttons("filters",filter,k=>{filter=k;renderResults()});table("results",results.filter(p=>!filter||p.rating_group===filter).sort((a,b)=>(filter?(a.group_rank??9999)-(b.group_rank??9999):a.overall_rank-b.overall_rank)),true)}
+function renderGames(){let list=games.filter(g=>player?[g.tags.White,g.tags.Black].some(n=>n?.toLowerCase()===player.toLowerCase()):g.round===round);$("gameTitle").textContent=player?player+" · alle partijen":"Partijen · ronde "+round;$("games").replaceChildren();if(player){let b=document.createElement("button");b.textContent="Alle partijen";b.onclick=()=>{player="";renderGames()};$("games").append(b)}for(const g of list){let b=document.createElement("button");b.className="game"+(selected===g?" active":"");b.textContent=(player?"R"+g.round+" · ":"")+g.tags.White+" – "+g.tags.Black+"   "+(g.tags.Result||"");b.onclick=()=>choose(g);$("games").append(b)}if(!list.length)$("games").append("Geen partijen beschikbaar");if(!list.includes(selected)&&list.length)choose(list[0])}
+function choose(g){try{let c=new Chess();c.loadPgn(g.pgn);history=c.history({verbose:true});positions=history.length?[history[0].before,...history.map(m=>m.after)]:[c.fen()];selected=g;$("players").textContent=g.tags.White+" ("+(g.tags.WhiteElo||"–")+")   "+g.tags.Result+"   "+g.tags.Black+" ("+(g.tags.BlackElo||"–")+")";$("analysis").disabled=false;$("moves").replaceChildren(...history.map((m,i)=>{let b=document.createElement("button");b.className="move";b.textContent=(i%2===0?Math.floor(i/2+1)+". ":"")+m.san;b.onclick=()=>go(i+1);return b}));go(0);renderGames()}catch(e){$("status").textContent="Deze partij kan niet worden gelezen."}}
+function go(n){ply=Math.max(0,Math.min(n,positions.length-1));if(positions.length)board.setPosition(positions[ply]);[...$("moves").children].forEach((b,i)=>b.classList.toggle("active",i===ply-1))}
+$("first").onclick=()=>go(0);$("prev").onclick=()=>go(ply-1);$("next").onclick=()=>go(ply+1);$("last").onclick=()=>go(positions.length-1);$("flip").onclick=()=>{orientation=orientation===COLOR.white?COLOR.black:COLOR.white;board.setOrientation(orientation)};$("analysis").onclick=()=>{if(selected){sessionStorage.setItem("schaakkanaal-analysis-pgn",selected.pgn);location.href="/analyse/"}};
+async function loadEvent(id){const t=++token;player="";filter="";selected=null;games=[];results=[];positions=[];$("analysis").disabled=true;$("players").textContent="Kies een partij";$("moves").replaceChildren();$("games").replaceChildren();$("rounds").replaceChildren();board.setPosition(new Chess().fen());renderResults();$("status").textContent="Toernooi laden…";const [a,b]=await Promise.allSettled([get("/tournaments/"+id+"/results"),get("/tournaments/"+id+"/pgn",false)]);if(t!==token)return;results=a.status==="fulfilled"?(Array.isArray(a.value)?a.value:a.value.results||[]):[];renderResults();if(b.status==="fulfilled"){games=b.value.split(/(?=^\[Event )/m).filter(s=>s.trim().startsWith("[Event")).map(pgn=>({pgn,tags:Object.fromEntries([...pgn.matchAll(/^\[(\w+) "([^"]*)"\]/gm)].map(m=>[m[1],m[2]]))}));const times=[...new Set(games.map(g=>(g.tags.UTCDate||g.tags.Date||"")+" "+(g.tags.UTCTime||"")))].sort();let buckets=[];for(const time of times){let ms=Date.parse(time.replace(/\./g,"-").replace(" ","T")+"Z");if(!buckets.length||ms-buckets.at(-1)>120000)buckets.push(ms)}for(const g of games){let ms=Date.parse(((g.tags.UTCDate||g.tags.Date||"")+" "+(g.tags.UTCTime||"")).replace(/\./g,"-").replace(" ","T")+"Z");g.round=/^\d+$/.test(g.tags.Round)?g.tags.Round:String(Math.max(1,buckets.filter(x=>x<=ms).length))}const rounds=[...new Set(games.map(g=>g.round))].sort((a,b)=>+a-+b);round=rounds[0]||"";for(const n of rounds){let el=document.createElement("button");el.textContent=n;el.classList.toggle("active",n===round);el.onclick=()=>{round=n;player="";[...$("rounds").children].forEach(x=>x.classList.toggle("active",x===el));renderGames()};$("rounds").append(el)}renderGames()}$("status").textContent=a.status==="rejected"?"Klassement niet beschikbaar":b.status==="rejected"?"PGN niet beschikbaar":games.some(g=>!/^\d+$/.test(g.tags.Round))?"Ronde-indeling voorlopig afgeleid uit starttijden.":""}
+async function loadPeriod(){const t=++periodToken;try{const data=await get("/standings/"+mode+"/"+$("period").value);if(t!==periodToken)return;periodData=data;renderPeriod()}catch(e){$("periodResults").textContent=e.message}}
+function renderPeriod(){buttons("periodFilters",periodFilter,k=>{periodFilter=k;renderPeriod()});table("periodResults",periodFilter?periodData?.groups?.[periodFilter]||[]:periodData?.overall||[])}
+async function tab(name){for(const id of ["event","periodPanel","archive","rules"])$(id).classList.toggle("hidden",id!==(name==="month"||name==="year"?"periodPanel":name));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));if(name==="month"||name==="year"){mode=name;periodFilter="";$("periodTitle").textContent=name==="month"?"Maandklassement":"Jaarklassement";try{const p=await get("/standings/periods");$("period").replaceChildren(...(name==="month"?p.months:p.years).map(v=>new Option(v,v)));loadPeriod()}catch(e){$("periodResults").textContent=e.message}}}
+$("period").onchange=loadPeriod;document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));$("events").onchange=()=>loadEvent($("events").value);
+try{events=(await get("/tournaments")).filter(e=>!e.excluded);$("events").replaceChildren(...events.map(e=>new Option(e.name+" · "+e.tournament_date,e.id)));$("archiveList").replaceChildren(...events.map(e=>{let b=document.createElement("button");b.className="game";b.textContent=e.tournament_date+" · "+e.name;b.onclick=()=>{tab("event");$("events").value=e.id;loadEvent(e.id)};return b}));if(events.length)loadEvent(events[0].id)}catch(e){$("status").textContent=e.message}
+</script><script src="/site-music-player.js?v=20261203-progress-2"></script><script src="/site-stats.js?v=20261201-music-time-1"></script></body></html>
