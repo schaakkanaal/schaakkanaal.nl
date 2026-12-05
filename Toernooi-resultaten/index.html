@@ -177,7 +177,7 @@ $("eventDate").value=new Date().toISOString().slice(0,10);
  const API = "https://api.schaakkanaal.nl";
  const $ = id => document.getElementById(id);
  let mode = "month", periods = {months:[], years:[]};
- const labels = ["0–999","1000–1499","1500–1799","1800+"];
+ const groups = [{key:"0-999",label:"0–999"},{key:"1000-1499",label:"1000–1499"},{key:"1500-1799",label:"1500–1799"},{key:"1800+",label:"1800+"}];
  const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function status(message,error=false){$("standingsStatus").textContent=message;$("standingsStatus").className="status"+(error?" error":"")}
  function card(title,entries){
@@ -204,7 +204,7 @@ $("eventDate").value=new Date().toISOString().slice(0,10);
    const response=await fetch(API+"/standings/"+mode+"/"+encodeURIComponent(period));
    if(!response.ok)throw new Error("Klassement niet gevonden.");
    const data=await response.json();
-   $("ratingStandings").innerHTML=labels.map(g=>card(g,data.groups?.[g]||[])).join("");
+   $("ratingStandings").innerHTML=groups.map(g=>card(g.label,data.groups?.[g.key]||[])).join("");
    $("overallStandings").innerHTML=card("Alle ratinggroepen",data.overall||[]);
    $("standingsContent").classList.remove("hidden");
    status((mode==="month"?"Maandklassement ":"Jaarklassement ")+period);
