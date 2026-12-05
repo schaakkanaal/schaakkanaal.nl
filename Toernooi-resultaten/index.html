@@ -66,6 +66,32 @@ body.home-page{min-height:100vh;background:radial-gradient(ellipse at 50% 100%,#
 #periodSummary{color:#aabac7;font-size:13px}
 @media(max-width:1100px){#periodPanel{grid-template-columns:1fr 2fr}#periodPanel>.period-view{grid-column:1/-1;height:auto;min-height:420px}}
 @media(max-width:720px){#periodPanel{grid-template-columns:1fr}#periodPanel>.pane{height:auto;max-height:650px}#periodViewer{grid-template-columns:1fr}#periodGames{max-height:300px}}
+
+/* Month and year competition accents */
+#periodPanel h2{color:#eef2f5}
+#periodHeading:before{content:"🏆";font-size:.85em;margin-right:10px}
+#periodPanel #period{width:100%;font-size:15px}
+#periodFilters{gap:9px}
+#periodFilters button{--accent:#d9b451;position:relative;background:#102435;color:#dce6ee;border:1px solid #405463;border-left:3px solid var(--accent);border-radius:6px;padding:12px 14px;font-weight:500}
+#periodFilters button:nth-child(2){--accent:#a88bd0}
+#periodFilters button:nth-child(3){--accent:#6eabd8}
+#periodFilters button:nth-child(4){--accent:#7eaf88}
+#periodFilters button:nth-child(5){--accent:#c69269}
+#periodFilters button.active{background:#d9b45120;border-color:#d9b451;color:#f5d17c;font-weight:600}
+#periodFilters button:hover{background:#ffffff0b}
+#periodResults{scrollbar-width:thin;scrollbar-color:#53636e transparent}
+#periodResults table{font-variant-numeric:tabular-nums;font-size:clamp(14px,1.08vw,18px)}
+#periodResults th{font-size:.82em;color:#aabac7;font-weight:500}
+#periodResults td:first-child,#periodResults th:first-child{width:48px;text-align:center}
+#periodResults td:last-child{font-size:1.08em;font-weight:700;padding-right:12px}
+#periodResults tbody tr:nth-child(1){background:#d9b45118}
+#periodResults tbody tr:nth-child(2){background:#b5bdc613}
+#periodResults tbody tr:nth-child(3){background:#b480541a}
+#periodResults tbody tr:nth-child(-n+3) button{font-weight:700}
+#periodResults tbody tr.chosen{outline:1px solid #b99a50;outline-offset:-1px;background:#d9b45122}
+#periodResults tbody tr:hover{background:#ffffff0d}
+#periodResults td button:hover{color:#f5d17c}
+#periodResults .rank-number{font-weight:600}
 </style></head><body class="home-page"><header class="home-header">
 <a class="brand" href="/index.html" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" alt="Schaakkanaal"><span>Schaakkanaal</span></a>
 <nav class="home-nav" aria-label="Hoofdnavigatie"><a href="/index.html">Home</a><a href="/analyse/">Analyse</a><a href="/communitybots.html">Bots</a><a class="current" href="/Toernooi-resultaten/index.html">🏆 Toernooien</a><a href="/muziek.html">Muziek</a></nav>
@@ -77,7 +103,7 @@ body.home-page{min-height:100vh;background:radial-gradient(ellipse at 50% 100%,#
                 <option value="classic-wood" selected>Klassiek hout</option><option value="tournament">Toernooi</option><option value="anthracite">Antraciet</option><option value="ocean">Oceaan</option><option value="lavender">Lavendel</option><option value="minimalist">Minimalistisch</option><option value="mahogany">Mahonie</option><option value="night">Nacht</option>
               </select><label for="pieceSet">Schaakstukken</label><select id="pieceSet">
                 <option value="staunty">Staunty</option><option value="alpha">Alpha</option><option value="anarchy">Anarchy</option><option value="cardinal">Cardinal</option><option value="cburnett" selected>CBurnett</option><option value="chicago">Chicago</option><option value="fantasy">Fantasy</option><option value="governor_bw">Governor BW</option><option value="livius">Livius</option><option value="pixel_neon">Pixel Neon</option>
-              </select></div></div><button id="analysis" disabled>Analyseer partij →</button></div></section><aside class="pane"><h2><span>▥</span>Klassement</h2><div id="filters" class="filters"></div><div id="results" class="scroll"></div></aside></section><section id="periodPanel" class="hidden"><aside class="pane"><h2 id="periodTitle"></h2><select id="period" aria-label="Periode kiezen"></select><h3>Ratinggroepen</h3><div id="periodFilters" class="filters"></div></aside><section class="pane"><h2 id="periodHeading">Algemeen klassement</h2><div id="periodResults"></div></section><section class="pane period-view"><div><h2 id="periodPlayerTitle">Kies een speler</h2><div id="periodSummary"></div></div><div id="periodViewer"><div id="periodBoardSlot"></div><div id="periodGames" class="scroll"></div></div></section></section><section id="archive" class="pane hidden"><h2>Toernooiarchief</h2><div id="archiveList"></div></section><section id="rules" class="pane hidden"><h2>Reglement</h2><p>Woensdag 19:00 en zaterdag 20:00 live op <a href="https://www.youtube.com/@schaakkanaal">Schaakkanaal</a>. De toernooilink verschijnt in de streamchat. Minimaal 50 rapidpartijen op Chess.com vereist.</p><p>Alleen Zwitserse toernooien tellen mee. Ratinggroepen: 0–999, 1000–1499, 1500–1799 en 1800+. Per groep: 8, 6, 4, 2 (plaats 4–10), daarna 1 punt. Voortijdig stoppen: 1 punt. Niet gespeeld: geen punten.</p><p>Moderatoren controleren fair play en kunnen bij gegronde redenen punten intrekken. Contact via een ticket op Discord.</p></section><small>Toernooiresultaten · versie 0.5.1</small></main><script type="module">
+              </select></div></div><button id="analysis" disabled>Analyseer partij →</button></div></section><aside class="pane"><h2><span>▥</span>Klassement</h2><div id="filters" class="filters"></div><div id="results" class="scroll"></div></aside></section><section id="periodPanel" class="hidden"><aside class="pane"><h2 id="periodTitle"></h2><select id="period" aria-label="Periode kiezen"></select><h3>Ratinggroepen</h3><div id="periodFilters" class="filters"></div></aside><section class="pane"><h2 id="periodHeading">Algemeen klassement</h2><div id="periodResults"></div></section><section class="pane period-view"><div><h2 id="periodPlayerTitle">Kies een speler</h2><div id="periodSummary"></div></div><div id="periodViewer"><div id="periodBoardSlot"></div><div id="periodGames" class="scroll"></div></div></section></section><section id="archive" class="pane hidden"><h2>Toernooiarchief</h2><div id="archiveList"></div></section><section id="rules" class="pane hidden"><h2>Reglement</h2><p>Woensdag 19:00 en zaterdag 20:00 live op <a href="https://www.youtube.com/@schaakkanaal">Schaakkanaal</a>. De toernooilink verschijnt in de streamchat. Minimaal 50 rapidpartijen op Chess.com vereist.</p><p>Alleen Zwitserse toernooien tellen mee. Ratinggroepen: 0–999, 1000–1499, 1500–1799 en 1800+. Per groep: 8, 6, 4, 2 (plaats 4–10), daarna 1 punt. Voortijdig stoppen: 1 punt. Niet gespeeld: geen punten.</p><p>Moderatoren controleren fair play en kunnen bij gegronde redenen punten intrekken. Contact via een ticket op Discord.</p></section><small>Toernooiresultaten · versie 0.5.2</small></main><script type="module">
 import {Chessboard,COLOR,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 const $=id=>document.getElementById(id),api="https://api.schaakkanaal.nl",esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
