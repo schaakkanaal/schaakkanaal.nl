@@ -1898,5 +1898,380 @@ window.TRIVIANT_TEXT = [
     "explanation": "De pion kan steunpunten en open lijnen opleveren, ondanks zijn structurele kwetsbaarheid.",
     "final": false,
     "source": "AI-concept · inhoudelijke beoordeling vereist"
+  },
+  {
+    "id": "EG001",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk stuk kan samen met de koning een kale koning geforceerd matzetten?",
+    "answers": [
+      "Toren",
+      "Loper",
+      "Paard",
+      "Geen van deze"
+    ],
+    "correct": 0,
+    "explanation": "Een toren kan de vijandelijke koning naar de rand drijven."
+  },
+  {
+    "id": "EG002",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is oppositie in een koningseindspel?",
+    "answers": [
+      "Koningen op aangrenzende velden",
+      "Koningen tegenover elkaar met één veld ertussen",
+      "Twee pionnen op dezelfde lijn",
+      "Een koning achter zijn eigen pion"
+    ],
+    "correct": 1,
+    "explanation": "Bij directe oppositie staan de koningen tegenover elkaar met één tussenveld."
+  },
+  {
+    "id": "EG003",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat bepaalt de regel van het vierkant?",
+    "answers": [
+      "Of een loper een paard kan vangen",
+      "Of een toren mat kan geven",
+      "Of de koning een vrijpion kan inhalen",
+      "Of een pion gedekt staat"
+    ],
+    "correct": 2,
+    "explanation": "Het vierkant geeft aan of een koning een oprukkende pion kan bereiken, zonder andere hindernissen."
+  },
+  {
+    "id": "EG004",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke pion heet een vrijpion?",
+    "answers": [
+      "Een pion die niet wordt aangevallen",
+      "Een pion zonder eigen buurpionnen",
+      "Een pion op de zevende rij",
+      "Een pion zonder vijandelijke pionnen vóór zich op eigen of aangrenzende lijnen"
+    ],
+    "correct": 3,
+    "explanation": "Vijandelijke pionnen kunnen een vrijpion niet meer rechtstreeks tegenhouden."
+  },
+  {
+    "id": "EG005",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Waar staat een toren volgens de regel van Tarrasch doorgaans het best ten opzichte van een vrijpion?",
+    "answers": [
+      "Achter de vrijpion",
+      "Direct naast de vrijpion",
+      "Altijd vóór de vrijpion",
+      "Op de tegenoverliggende vleugel"
+    ],
+    "correct": 0,
+    "explanation": "Van achteren behoudt de toren zijn bereik wanneer de pion oprukt."
+  },
+  {
+    "id": "EG006",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke materiaalverhouding is zonder overige stukken altijd onvoldoende om mat te kunnen zetten?",
+    "answers": [
+      "Koning en toren tegen koning",
+      "Koning en één loper tegen koning",
+      "Koning en dame tegen koning",
+      "Koning en twee lopers van verschillende veldkleur tegen koning"
+    ],
+    "correct": 1,
+    "explanation": "Met slechts één loper is geen matstelling mogelijk."
+  },
+  {
+    "id": "EG007",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Waarom wordt de koning in het eindspel vaak actiever?",
+    "answers": [
+      "Hij kan dan niet meer schaak staan",
+      "Hij mag dan twee velden lopen",
+      "Er zijn minder vijandelijke stukken die hem bedreigen",
+      "Hij krijgt de waarde van een toren"
+    ],
+    "correct": 2,
+    "explanation": "Door minder materiaal op het bord kan de koning vaker veilig aanvallen."
+  },
+  {
+    "id": "EG008",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is een buitenvrijpion?",
+    "answers": [
+      "Een pion die achter zijn koning staat",
+      "Een pion buiten het bord",
+      "Een pion die uitsluitend op de h-lijn staat",
+      "Een vrijpion ver van de overige pionnen"
+    ],
+    "correct": 3,
+    "explanation": "Een verre vrijpion kan de vijandelijke koning weglokken."
+  },
+  {
+    "id": "EG009",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke promotiekeuze kan nuttig zijn om een paardvork te geven?",
+    "answers": [
+      "Paard",
+      "Toren",
+      "Loper",
+      "Dame"
+    ],
+    "correct": 0,
+    "explanation": "Een paard heeft een uniek bewegingspatroon dat de dame niet bezit."
+  },
+  {
+    "id": "EG010",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat betekent pat?",
+    "answers": [
+      "De speler staat schaak en heeft geen legale zet",
+      "De speler aan zet staat niet schaak en heeft geen legale zet",
+      "Beide koningen staan schaak",
+      "De speler heeft alleen nog een koning"
+    ],
+    "correct": 1,
+    "explanation": "Pat beëindigt de partij onmiddellijk in remise."
+  },
+  {
+    "id": "EG011",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke eindspelstelling staat bekend om het bouwen van een brug?",
+    "answers": [
+      "Réti",
+      "Philidor",
+      "Lucena",
+      "Saavedra"
+    ],
+    "correct": 2,
+    "explanation": "In Lucena kan de toren een brug bouwen tegen schaakjes."
+  },
+  {
+    "id": "EG012",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke klassieke verdedigingsmethode gebruikt de derde rij om de vijandelijke koning af te houden in een toren-pioneindspel?",
+    "answers": [
+      "De regel van het vierkant",
+      "Lucena",
+      "Triangulatie",
+      "Philidor"
+    ],
+    "correct": 3,
+    "explanation": "De Philidorverdediging houdt de koning tegen en schakelt later over op schaakjes van achteren."
+  },
+  {
+    "id": "EG013",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is triangulatie in een koningseindspel?",
+    "answers": [
+      "Een omweg waarmee je de zetplicht overdraagt",
+      "Een aanval met drie pionnen",
+      "Een driehoek van gedekte stukken",
+      "Een promotie met drie mogelijkheden"
+    ],
+    "correct": 0,
+    "explanation": "De koning gebruikt een extra tempo om dezelfde relevante stelling met de tegenstander aan zet te bereiken."
+  },
+  {
+    "id": "EG014",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een verkeerde loper bij een randpion?",
+    "answers": [
+      "Een loper die op de rand staat",
+      "Een loper die het promotieveld niet bestrijkt",
+      "Een loper die achter de pion staat",
+      "Een loper die de eigen koning dekt"
+    ],
+    "correct": 1,
+    "explanation": "Als de verdedigende koning de promotiehoek bereikt, kan dit remise opleveren."
+  },
+  {
+    "id": "EG015",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke eigenschap maakt ongelijke lopers in zuivere lopereindspelen vaak remisegevoelig?",
+    "answers": [
+      "Ze bewegen op dezelfde kleur",
+      "Ze mogen niet slaan",
+      "Ze kunnen elkaars velden niet bestrijken",
+      "Ze kunnen geen pionnen aanvallen"
+    ],
+    "correct": 2,
+    "explanation": "De verdediger kan velden blokkeren die de vijandelijke loper niet kan aanvallen."
+  },
+  {
+    "id": "EG016",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat betekent wederzijdse zetdwang?",
+    "answers": [
+      "Beide partijen moeten promoveren",
+      "Beide partijen staan schaak",
+      "Beide partijen hebben precies één legale zet",
+      "Beide partijen zouden liever de ander aan zet zien"
+    ],
+    "correct": 3,
+    "explanation": "De partij die moet zetten verslechtert haar positie."
+  },
+  {
+    "id": "EG017",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel zetten kan mat met koning, loper en paard tegen kale koning maximaal vereisen bij optimaal spel vanuit een gewonnen stelling?",
+    "answers": [
+      "33",
+      "16",
+      "25",
+      "50"
+    ],
+    "correct": 0,
+    "explanation": "De maximale afstand tot mat is 33 zetten."
+  },
+  {
+    "id": "EG018",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Naar welke hoek drijf je de koning bij het standaard matplan met loper en paard?",
+    "answers": [
+      "Een hoek van de andere kleur",
+      "Een hoek van de kleur van de loper",
+      "Uitsluitend a8",
+      "Een willekeurige hoek zonder onderscheid"
+    ],
+    "correct": 1,
+    "explanation": "De loper moet het hoekveld kunnen bestrijken."
+  },
+  {
+    "id": "EG019",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een sleutelveld in een koning-pioneindspel?",
+    "answers": [
+      "Het huidige veld van de vijandelijke koning",
+      "Elk veld naast de pion",
+      "Een veld waarvan bezetting door de eigen koning onder de betreffende theoretische voorwaarden winst verzekert",
+      "Uitsluitend het promotieveld"
+    ],
+    "correct": 2,
+    "explanation": "Sleutelvelden helpen bepalen of de koning de pion kan laten promoveren."
+  },
+  {
+    "id": "EG020",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke promotie is de beroemde pointe van de Saavedrastudie?",
+    "answers": [
+      "Damepromotie",
+      "Paardpromotie",
+      "Loperpromotie",
+      "Torenpromotie"
+    ],
+    "correct": 3,
+    "explanation": "Torenpromotie vermijdt de patcombinatie die damepromotie mogelijk maakt."
+  },
+  {
+    "id": "EG021",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat beschrijft het Réti-motief in een pionneneindspel?",
+    "answers": [
+      "De koning kan via diagonale routes twee doelen tegelijk nastreven",
+      "De koning mag diagonaal twee velden lopen",
+      "Een pion kan achteruit slaan",
+      "Een toren kan twee pionnen tegelijk slaan"
+    ],
+    "correct": 0,
+    "explanation": "De koning combineert het naderen van een vijandelijke pion met steun aan zijn eigen pion."
+  },
+  {
+    "id": "EG022",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat is een corresponderend veld in eindspeltheorie?",
+    "answers": [
+      "Een veld met dezelfde kleur als de loper",
+      "Een veld dat gekoppeld is aan een specifiek antwoordveld van de andere koning",
+      "Een veld op dezelfde lijn als een toren",
+      "Een veld dat door beide pionnen wordt aangevallen"
+    ],
+    "correct": 1,
+    "explanation": "Corresponderende velden beschrijven precieze verdedigings- en aanvalsroutes."
+  },
+  {
+    "id": "EG023",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Waarom is een paard vaak kwetsbaar tegen een verre vrijpion?",
+    "answers": [
+      "Het kan geen randveld bereiken",
+      "Het kan geen pion slaan",
+      "Het heeft meerdere zetten nodig om grote afstanden af te leggen",
+      "Het mag niet achteruit bewegen"
+    ],
+    "correct": 2,
+    "explanation": "De beperkte mobiliteit over grote afstanden kan de verdediging bemoeilijken."
+  },
+  {
+    "id": "EG024",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat betekent DTM bij eindspeldatabases?",
+    "answers": [
+      "Depth to mobility",
+      "Distance to move",
+      "Draw through material",
+      "Distance to mate"
+    ],
+    "correct": 3,
+    "explanation": "DTM meet de afstand tot mat bij optimaal spel volgens die maatstaf."
+  },
+  {
+    "id": "EG025",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat betekent DTZ bij Syzygy-eindspeldatabases?",
+    "answers": [
+      "Distance to zeroing move",
+      "Distance to zugzwang",
+      "Depth to zone",
+      "Draw through zero material"
+    ],
+    "correct": 0,
+    "explanation": "DTZ betreft de afstand tot een zet die de vijftigzettenteller reset, of een beëindigende zet volgens de tablebaseconventie."
   }
 ];
