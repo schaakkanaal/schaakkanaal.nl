@@ -122,7 +122,7 @@ let pendingEngineFen = null;
 let engineSearchInProgress = false;
 let engineStopRequested = false;
 const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night","wood2","maple","maple2","canvas","green-plastic","bordeaux"]);
-const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon","signature"]);
+const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","signature"]);
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
 const incomingStyle = new URLSearchParams(window.location.search);
 function savedStyle(key){try{return localStorage.getItem(key)}catch{return null}}
