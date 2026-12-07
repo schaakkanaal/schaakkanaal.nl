@@ -126,8 +126,8 @@ const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburne
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
 const incomingStyle = new URLSearchParams(window.location.search);
 function savedStyle(key){try{return localStorage.getItem(key)}catch{return null}}
-const preferredTheme=incomingStyle.get("theme")||savedStyle("schaakkanaal-analysis-theme");
-const preferredPieces=incomingStyle.get("pieces")||savedStyle("schaakkanaal-analysis-pieces");
+const preferredTheme=savedStyle("schaakkanaal-board-theme")||incomingStyle.get("theme");
+const preferredPieces=savedStyle("schaakkanaal-board-pieces")||incomingStyle.get("pieces");
 let theme = allowedThemes.has(preferredTheme) ? preferredTheme : "classic-wood";
 let pieces = allowedPieceSets.has(preferredPieces) ? preferredPieces : "cburnett";
 let coordinateMode = "outside";
@@ -779,7 +779,7 @@ async function switchPieceSet(nextSet) {
     board.props.style.pieces.file = spriteUrl;
     board.view.redrawPieces();
     pieces = nextSet;
-    try{localStorage.setItem("schaakkanaal-analysis-pieces",pieces)}catch{}
+    try{localStorage.setItem("schaakkanaal-board-pieces",pieces)}catch{}
     setStatus(`Stukken gewijzigd naar ${nextSet}.`);
   } catch (error) {
     if (requestNumber !== pieceLoadNumber) return;
@@ -812,7 +812,7 @@ document.addEventListener("click", event => {
 document.getElementById("theme").addEventListener("change", event => {
   theme = event.target.value;
   applyTheme();
-  try{localStorage.setItem("schaakkanaal-analysis-theme",theme)}catch{}
+  try{localStorage.setItem("schaakkanaal-board-theme",theme)}catch{}
 });
 document.getElementById("pieceSet").addEventListener("change", event => {
   switchPieceSet(event.target.value);
