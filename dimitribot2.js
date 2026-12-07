@@ -319,8 +319,8 @@ let board;
 let activeOrigin = null;
 let orientation = COLOR.white;
 function botStyle(id,key,fallback){try{const value=localStorage.getItem(key);return Array.from(document.getElementById(id).options).some(o=>o.value===value)?value:fallback}catch{return fallback}}
-let theme = botStyle("theme","schaakkanaal-bot-theme","classic-wood");
-let pieces = botStyle("pieceSet","schaakkanaal-bot-pieces","cburnett");
+let theme = botStyle("theme","schaakkanaal-board-theme","classic-wood");
+let pieces = botStyle("pieceSet","schaakkanaal-board-pieces","cburnett");
 document.getElementById("theme").value=theme;
 document.getElementById("pieceSet").value=pieces;
 let coordinateMode = "outside";
@@ -979,7 +979,7 @@ async function switchPieceSet(nextSet) {
         board.props.style.pieces.file = spriteUrl;
         board.view.redrawPieces();
         pieces = nextSet;
-        try{localStorage.setItem('schaakkanaal-bot-pieces',pieces)}catch{}
+        try{localStorage.setItem('schaakkanaal-board-pieces',pieces)}catch{}
         updateGameStatus();
     } catch (error) {
         if (requestNumber !== pieceLoadNumber) return;
@@ -1125,7 +1125,7 @@ document.getElementById("flipBtn").addEventListener("click", () => {
 document.getElementById("theme").addEventListener("change", event => {
     theme = event.target.value;
     applyTheme();
-    try{localStorage.setItem('schaakkanaal-bot-theme',theme)}catch{}
+    try{localStorage.setItem('schaakkanaal-board-theme',theme)}catch{}
 });
 document.getElementById("pieceSet").addEventListener("change", event => switchPieceSet(event.target.value));
 document.getElementById("coordinateMode").addEventListener("change", event => {
