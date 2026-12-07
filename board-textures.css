@@ -9,3 +9,27 @@
 .theme-maple2 .cm-chessboard .board .border{fill:#e4c39d!important}.theme-maple2 .cm-chessboard .board .border-inner{fill:#a66b40!important}.theme-maple2 .cm-chessboard .coordinates .coordinate{fill:#a66b40!important}
 .theme-canvas .cm-chessboard .board .border{fill:#dce2eb!important}.theme-canvas .cm-chessboard .board .border-inner{fill:#63758d!important}.theme-canvas .cm-chessboard .coordinates .coordinate{fill:#63758d!important}
 .theme-green-plastic .cm-chessboard .board .border{fill:#e4edcf!important}.theme-green-plastic .cm-chessboard .board .border-inner{fill:#527e46!important}.theme-green-plastic .cm-chessboard .coordinates .coordinate{fill:#527e46!important}
+#board-wrap.theme-wood2,#board.theme-wood2{--board-frame-fill:#c7ae83;--board-frame-line:#77603d}
+#board-wrap.theme-wood2 .cm-chessboard .board .border,#board.theme-wood2 .cm-chessboard .board .border{fill:#c7ae83!important;stroke:#77603d!important}
+#board-wrap.theme-wood2 .cm-chessboard .board .border-inner,#board.theme-wood2 .cm-chessboard .board .border-inner{fill:#c7ae83!important;stroke:#77603d!important}
+#board-wrap.theme-wood2 .cm-chessboard .coordinate,#board.theme-wood2 .cm-chessboard .coordinate{fill:#77603d!important}
+#board-wrap.theme-maple,#board.theme-maple{--board-frame-fill:#e6c49b;--board-frame-line:#a66b40}
+#board-wrap.theme-maple .cm-chessboard .board .border,#board.theme-maple .cm-chessboard .board .border{fill:#e6c49b!important;stroke:#a66b40!important}
+#board-wrap.theme-maple .cm-chessboard .board .border-inner,#board.theme-maple .cm-chessboard .board .border-inner{fill:#e6c49b!important;stroke:#a66b40!important}
+#board-wrap.theme-maple .cm-chessboard .coordinate,#board.theme-maple .cm-chessboard .coordinate{fill:#a66b40!important}
+#board-wrap.theme-maple2,#board.theme-maple2{--board-frame-fill:#e4c39d;--board-frame-line:#a66b40}
+#board-wrap.theme-maple2 .cm-chessboard .board .border,#board.theme-maple2 .cm-chessboard .board .border{fill:#e4c39d!important;stroke:#a66b40!important}
+#board-wrap.theme-maple2 .cm-chessboard .board .border-inner,#board.theme-maple2 .cm-chessboard .board .border-inner{fill:#e4c39d!important;stroke:#a66b40!important}
+#board-wrap.theme-maple2 .cm-chessboard .coordinate,#board.theme-maple2 .cm-chessboard .coordinate{fill:#a66b40!important}
+#board-wrap.theme-canvas,#board.theme-canvas{--board-frame-fill:#dce2eb;--board-frame-line:#63758d}
+#board-wrap.theme-canvas .cm-chessboard .board .border,#board.theme-canvas .cm-chessboard .board .border{fill:#dce2eb!important;stroke:#63758d!important}
+#board-wrap.theme-canvas .cm-chessboard .board .border-inner,#board.theme-canvas .cm-chessboard .board .border-inner{fill:#dce2eb!important;stroke:#63758d!important}
+#board-wrap.theme-canvas .cm-chessboard .coordinate,#board.theme-canvas .cm-chessboard .coordinate{fill:#63758d!important}
+#board-wrap.theme-green-plastic,#board.theme-green-plastic{--board-frame-fill:#e4edcf;--board-frame-line:#527e46}
+#board-wrap.theme-green-plastic .cm-chessboard .board .border,#board.theme-green-plastic .cm-chessboard .board .border{fill:#e4edcf!important;stroke:#527e46!important}
+#board-wrap.theme-green-plastic .cm-chessboard .board .border-inner,#board.theme-green-plastic .cm-chessboard .board .border-inner{fill:#e4edcf!important;stroke:#527e46!important}
+#board-wrap.theme-green-plastic .cm-chessboard .coordinate,#board.theme-green-plastic .cm-chessboard .coordinate{fill:#527e46!important}
+#board-wrap.theme-bordeaux,#board.theme-bordeaux{--board-frame-fill:#f0d9ce;--board-frame-line:#91434d}
+#board-wrap.theme-bordeaux .cm-chessboard .board .border,#board.theme-bordeaux .cm-chessboard .board .border{fill:#f0d9ce!important;stroke:#91434d!important}
+#board-wrap.theme-bordeaux .cm-chessboard .board .border-inner,#board.theme-bordeaux .cm-chessboard .board .border-inner{fill:#f0d9ce!important;stroke:#91434d!important}
+#board-wrap.theme-bordeaux .cm-chessboard .coordinate,#board.theme-bordeaux .cm-chessboard .coordinate{fill:#91434d!important}
