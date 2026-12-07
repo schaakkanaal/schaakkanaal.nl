@@ -84,6 +84,7 @@
       .sgp-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(330px,calc(100vw - 24px));max-height:55vh;overflow:auto;padding:13px;border:1px solid #536a7d;border-top:2px solid #e8ad43;border-radius:12px;background:#0d2031;box-shadow:0 12px 30px #0009}
       .sgp-panel-head{display:flex;justify-content:space-between;align-items:center;color:#ffd27a}.sgp-queue{list-style:none;padding:0;margin:10px 0}.sgp-queue li{display:flex;gap:6px;align-items:center;padding:7px 2px;border-bottom:1px solid #ffffff18}.sgp-queue li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sgp-queue li.active span{color:#ffd27a}.sgp-empty{color:#aabaca;font-size:11px}.sgp-link{color:#ffd27a;font-size:11px}
       .sgp-progress{display:flex;align-items:center;gap:5px;font-size:9px;color:#b8c6d2}.sgp-progress input{width:70px;accent-color:#e8ad43}
+      .sgp-volume{display:flex;align-items:center;gap:3px;flex:none;color:#ffd27a}.sgp-volume svg{width:15px;height:15px;flex:none}.sgp-volume input{width:55px!important;min-width:0!important;margin:0!important;padding:0!important;accent-color:#e8ad43;cursor:pointer;background:transparent!important;border:0!important}.sgp-main{max-width:510px}@media(max-width:500px){.sgp-volume input{width:38px!important}}
       @media(max-width:850px){.sgp-main{min-width:0;max-width:100%;gap:3px;padding:5px 7px}.sgp-meta{max-width:100px}.sgp-title,.sgp-artist{max-width:100px}.sgp-progress{display:none}}
     `;
     document.head.appendChild(style);
@@ -98,6 +99,7 @@
     root.querySelector(".sgp-current").textContent=fmt(audio.currentTime);
     root.querySelector(".sgp-duration").textContent=fmt(audio.duration);
     const seek=root.querySelector(".sgp-seek"); if(document.activeElement!==seek) seek.value=audio.duration?String(Math.round(audio.currentTime/audio.duration*1000)):"0";
+    const volume=root.querySelector(".sgp-volume-slider");if(volume&&document.activeElement!==volume)volume.value=String(Math.round(audio.volume*100));
     root.querySelector(".sgp-panel").hidden=!state.expanded;
     root.querySelector(".sgp-empty").hidden=state.queue.length>0;
     const list=root.querySelector(".sgp-queue"); list.replaceChildren();
@@ -116,7 +118,7 @@
     let root=$("#schaakGlobalPlayer");
     if(!root){
       root=document.createElement("section"); root.id="schaakGlobalPlayer"; root.className="sgp";
-      root.innerHTML=`<div class="sgp-main"><div class="sgp-meta"><strong class="sgp-title">Community Muziek</strong><span class="sgp-artist">Kies een nummer</span></div><div class="sgp-progress"><span class="sgp-current">0:00</span><input class="sgp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer"><span class="sgp-duration">0:00</span></div><button data-act="previous" title="Vorig nummer" aria-label="Vorig nummer">⏮</button><button class="sgp-play" data-act="toggle" aria-label="Afspelen">▶</button><button data-act="next" title="Volgend nummer" aria-label="Volgend nummer">⏭</button><button class="sgp-list-toggle" data-act="expand" aria-label="Afspeellijst">☷ <span class="sgp-count">0</span></button></div><div class="sgp-panel" hidden><div class="sgp-panel-head"><strong>Jouw afspeellijst</strong><div><button data-act="shuffle">🔀</button><button data-act="repeat">🔁</button><button data-act="close">×</button></div></div><ol class="sgp-queue"></ol><p class="sgp-empty">Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.</p><a class="sgp-link" href="/muziek.html">Naar Community Muziek</a></div>`;
+      root.innerHTML=`<div class="sgp-main"><div class="sgp-meta"><strong class="sgp-title">Community Muziek</strong><span class="sgp-artist">Kies een nummer</span></div><div class="sgp-progress"><span class="sgp-current">0:00</span><input class="sgp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie in nummer"><span class="sgp-duration">0:00</span></div><button data-act="previous" title="Vorig nummer" aria-label="Vorig nummer">⏮</button><button class="sgp-play" data-act="toggle" aria-label="Afspelen">▶</button><button data-act="next" title="Volgend nummer" aria-label="Volgend nummer">⏭</button><label class="sgp-volume" title="Muziekvolume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><input class="sgp-volume-slider" type="range" min="0" max="100" step="1" value="80" aria-label="Muziekvolume"></label><button class="sgp-list-toggle" data-act="expand" aria-label="Afspeellijst">☷ <span class="sgp-count">0</span></button></div><div class="sgp-panel" hidden><div class="sgp-panel-head"><strong>Jouw afspeellijst</strong><div><button data-act="shuffle">🔀</button><button data-act="repeat">🔁</button><button data-act="close">×</button></div></div><ol class="sgp-queue"></ol><p class="sgp-empty">Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.</p><a class="sgp-link" href="/muziek.html">Naar Community Muziek</a></div>`;
     }
     if(root.parentElement!==slot)slot.append(root);
     render();
@@ -181,8 +183,9 @@
     if(u.origin!==location.origin||u.protocol!=="http:"&&u.protocol!=="https:"||!SPA_PATHS.has(u.pathname)||u.pathname===location.pathname&&u.hash)return;
     e.preventDefault();navigate(u.href,true);
   });
-  document.addEventListener("input",e=>{if(e.target.matches("#schaakGlobalPlayer .sgp-seek")&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;});
+  document.addEventListener("input",e=>{if(e.target.matches("#schaakGlobalPlayer .sgp-volume-slider")){audio.volume=Math.max(0,Math.min(1,Number(e.target.value)/100));persist();return;}if(e.target.matches("#schaakGlobalPlayer .sgp-seek")&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;});
   window.addEventListener("popstate",()=>navigate(location.href,false));
+  audio.addEventListener("volumechange",()=>{persist();const slider=$("#schaakGlobalPlayer .sgp-volume-slider");if(slider&&document.activeElement!==slider)slider.value=String(Math.round(audio.volume*100));});
   audio.addEventListener("play",render);audio.addEventListener("pause",()=>{stopMusicTimer();render();});audio.addEventListener("loadedmetadata",render);audio.addEventListener("timeupdate",()=>{const r=$("#schaakGlobalPlayer");if(r){r.querySelector(".sgp-current").textContent=fmt(audio.currentTime);r.querySelector(".sgp-duration").textContent=fmt(audio.duration);const seek=r.querySelector(".sgp-seek");if(seek&&document.activeElement!==seek)seek.value=audio.duration?String(Math.round(audio.currentTime/audio.duration*1000)):"0";}});
   audio.addEventListener("playing",startMusicTimer);
   audio.addEventListener("waiting",stopMusicTimer);
