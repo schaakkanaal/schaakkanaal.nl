@@ -1273,5 +1273,5 @@ if (resizeHandle) {
     resizeHandle.addEventListener("pointercancel", finishResize);
 }
 
-import {mountBoardPicker} from "/board-style-picker.js?v=4";
+import {mountBoardPicker} from "/board-style-picker.js?v=5";
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});

@@ -4,3 +4,8 @@
 .theme-canvas .cm-chessboard .board .square.white,.theme-canvas .cm-chessboard .board .square.black{fill:url(#sk-texture-canvas)!important}
 .theme-green-plastic .cm-chessboard .board .square.white,.theme-green-plastic .cm-chessboard .board .square.black{fill:url(#sk-texture-green-plastic)!important}
 .theme-bordeaux .cm-chessboard .board .square.white{fill:#f0d9ce!important}.theme-bordeaux .cm-chessboard .board .square.black{fill:#91434d!important}
+.theme-wood2 .cm-chessboard .board .border{fill:#c7ae83!important}.theme-wood2 .cm-chessboard .board .border-inner{fill:#77603d!important}.theme-wood2 .cm-chessboard .coordinates .coordinate{fill:#77603d!important}
+.theme-maple .cm-chessboard .board .border{fill:#e6c49b!important}.theme-maple .cm-chessboard .board .border-inner{fill:#a66b40!important}.theme-maple .cm-chessboard .coordinates .coordinate{fill:#a66b40!important}
+.theme-maple2 .cm-chessboard .board .border{fill:#e4c39d!important}.theme-maple2 .cm-chessboard .board .border-inner{fill:#a66b40!important}.theme-maple2 .cm-chessboard .coordinates .coordinate{fill:#a66b40!important}
+.theme-canvas .cm-chessboard .board .border{fill:#dce2eb!important}.theme-canvas .cm-chessboard .board .border-inner{fill:#63758d!important}.theme-canvas .cm-chessboard .coordinates .coordinate{fill:#63758d!important}
+.theme-green-plastic .cm-chessboard .board .border{fill:#e4edcf!important}.theme-green-plastic .cm-chessboard .board .border-inner{fill:#527e46!important}.theme-green-plastic .cm-chessboard .coordinates .coordinate{fill:#527e46!important}
