@@ -2273,5 +2273,390 @@ window.TRIVIANT_TEXT = [
     ],
     "correct": 0,
     "explanation": "DTZ betreft de afstand tot een zet die de vijftigzettenteller reset, of een beëindigende zet volgens de tablebaseconventie."
+  },
+  {
+    "id": "EG026",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wit aan zet. Op welk veld promoveert de witte pion?",
+    "answers": [
+      "e8",
+      "e1",
+      "d8",
+      "f8"
+    ],
+    "correct": 0,
+    "explanation": "Een witte pion promoveert op de achtste rij.",
+    "fen": "7k/4P3/8/8/8/8/8/K7 w - - 0 1"
+  },
+  {
+    "id": "EG027",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Zwart aan zet. Op welk veld promoveert de zwarte pion?",
+    "answers": [
+      "c8",
+      "c1",
+      "b1",
+      "d1"
+    ],
+    "correct": 1,
+    "explanation": "Een zwarte pion promoveert op de eerste rij.",
+    "fen": "7k/8/8/8/8/8/2p5/K7 b - - 0 1"
+  },
+  {
+    "id": "EG028",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke partij heeft de oppositie in deze stelling, met wit aan zet?",
+    "answers": [
+      "Geen van beide",
+      "Wit",
+      "Zwart",
+      "Beide partijen"
+    ],
+    "correct": 2,
+    "explanation": "De koningen staan tegenover elkaar met één tussenveld; zwart heeft de directe oppositie.",
+    "fen": "8/8/4k3/8/4K3/8/8/8 w - - 0 1"
+  },
+  {
+    "id": "EG029",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is de uitslag van deze stelling met zwart aan zet?",
+    "answers": [
+      "De partij gaat verder",
+      "Wit wint door mat",
+      "Zwart wint",
+      "Remise door pat"
+    ],
+    "correct": 3,
+    "explanation": "De zwarte koning staat niet schaak en heeft geen legaal veld.",
+    "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"
+  },
+  {
+    "id": "EG030",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke partij heeft een vrijpion op de a-lijn?",
+    "answers": [
+      "Wit",
+      "Zwart",
+      "Beide",
+      "Geen van beide"
+    ],
+    "correct": 0,
+    "explanation": "De witte a-pion heeft geen vijandelijke pion vóór zich op de a- of b-lijn.",
+    "fen": "7k/8/7p/8/P7/8/8/K7 w - - 0 1"
+  },
+  {
+    "id": "EG031",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke kleur heeft het promotieveld van de witte h-pion?",
+    "answers": [
+      "Donker",
+      "Licht",
+      "Afhankelijk van de zetplicht",
+      "Afhankelijk van de promotiekeuze"
+    ],
+    "correct": 1,
+    "explanation": "h8 is een licht veld.",
+    "fen": "k7/7P/8/8/8/8/8/K7 w - - 0 1"
+  },
+  {
+    "id": "EG032",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke pion staat het dichtst bij promotie?",
+    "answers": [
+      "De zwarte h-pion",
+      "De witte f-pion",
+      "De witte b-pion",
+      "Alle drie even dichtbij"
+    ],
+    "correct": 2,
+    "explanation": "De b-pion staat op de zevende rij.",
+    "fen": "7k/1P6/8/5P2/7p/8/8/K7 w - - 0 1"
+  },
+  {
+    "id": "EG033",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk wit stuk kan in deze materiaalverhouding samen met de koning geforceerd matzetten?",
+    "answers": [
+      "De zwarte koning",
+      "Geen enkel stuk",
+      "Alleen de koning",
+      "De dame"
+    ],
+    "correct": 3,
+    "explanation": "Koning en dame kunnen een kale koning geforceerd matzetten.",
+    "fen": "7k/8/8/8/3Q4/8/8/K7 w - - 0 1"
+  },
+  {
+    "id": "EG034",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke twee witte pionnen staan naast elkaar op de vierde rij?",
+    "answers": [
+      "c4 en d4",
+      "a2 en c4",
+      "d4 en h2",
+      "a2 en h2"
+    ],
+    "correct": 0,
+    "explanation": "De pionnen op c4 en d4 staan op aangrenzende lijnen en dezelfde rij.",
+    "fen": "7k/8/8/8/2PP4/8/P6P/K7 w - - 0 1"
+  },
+  {
+    "id": "EG035",
+    "category": "eindspelen",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk stuk heeft wit in deze stelling extra?",
+    "answers": [
+      "Een loper",
+      "Een paard",
+      "Een toren",
+      "Een dame"
+    ],
+    "correct": 1,
+    "explanation": "Wit heeft naast de koning een paard op d4.",
+    "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1"
+  },
+  {
+    "id": "EG036",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is doorgaans de theoretische uitslag van koning en twee paarden tegen een kale koning, zonder directe matcombinatie?",
+    "answers": [
+      "Geforceerde winst voor de kale koning",
+      "Geforceerde winst voor de paarden",
+      "Remise",
+      "Altijd pat"
+    ],
+    "correct": 2,
+    "explanation": "Twee paarden kunnen wel een matstelling bereiken, maar doorgaans geen mat afdwingen tegen een kale koning."
+  },
+  {
+    "id": "EG037",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is het belangrijkste doel van het afsnijden van de koning met een toren?",
+    "answers": [
+      "De pionnenstructuur verdubbelen",
+      "De eigen toren ruilen",
+      "De eigen koning op de rand houden",
+      "Zijn toegang tot belangrijke velden beperken"
+    ],
+    "correct": 3,
+    "explanation": "Een toren kan een rij of lijn afsluiten zodat de vijandelijke koning niet kan oversteken."
+  },
+  {
+    "id": "EG038",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke loperkleur heeft wit nodig om met een h-pion de promotiehoek h8 te bestrijken?",
+    "answers": [
+      "Licht",
+      "Donker",
+      "Beide kleuren",
+      "Geen van beide"
+    ],
+    "correct": 0,
+    "explanation": "h8 is licht; een lichtveldige loper kan dit veld bestrijken."
+  },
+  {
+    "id": "EG039",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een doorbraak in een pionneneindspel?",
+    "answers": [
+      "Een koning die schaak geeft",
+      "Een pionoffer of pionnenactie die een vrijpion creëert",
+      "Een gedwongen torenruil",
+      "Een promotie tot loper"
+    ],
+    "correct": 1,
+    "explanation": "Een doorbraak kan geblokkeerde pionnen losmaken en een vrijpion opleveren."
+  },
+  {
+    "id": "EG040",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Waarom kan een pionneneindspel na een stukkenruil riskant zijn?",
+    "answers": [
+      "Remise is dan verboden",
+      "Pionnen mogen dan niet meer slaan",
+      "Een klein positioneel verschil kan beslissend worden",
+      "De koning verliest zijn diagonale zetten"
+    ],
+    "correct": 2,
+    "explanation": "Zetdwang, oppositie en vrijpionnen kunnen de uitslag bepalen."
+  },
+  {
+    "id": "EG041",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een reservetempo?",
+    "answers": [
+      "Een verplichte koningszet",
+      "Een extra seconde op de klok",
+      "Een zet die niet wordt genoteerd",
+      "Een beschikbare wachtzet die de zetplicht kan beïnvloeden"
+    ],
+    "correct": 3,
+    "explanation": "Een reservetempo kan beslissend zijn in een zetdwangstelling."
+  },
+  {
+    "id": "EG042",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is het voordeel van een gedekte vrijpion?",
+    "answers": [
+      "Een andere pion beschermt hem",
+      "Hij kan twee velden blijven lopen",
+      "Hij kan niet door een koning worden geblokkeerd",
+      "Hij promoveert op de zevende rij"
+    ],
+    "correct": 0,
+    "explanation": "Een eigen pion beschermt de vrijpion tegen slag."
+  },
+  {
+    "id": "EG043",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Waarom is een actieve toren soms belangrijker dan een extra pion?",
+    "answers": [
+      "Een actieve toren telt dubbel",
+      "De toren kan tegenpionnen aanvallen en schaakjes geven",
+      "De extra pion kan niet promoveren",
+      "Een actieve toren kan over stukken springen"
+    ],
+    "correct": 1,
+    "explanation": "Activiteit kan voldoende compensatie voor een pion bieden."
+  },
+  {
+    "id": "EG044",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een vesting in het eindspel?",
+    "answers": [
+      "Een toren op de zevende rij",
+      "Een koning met drie pionnen op de beginrij",
+      "Een verdedigingsopstelling die ondanks materieel nadeel niet kan worden doorbroken",
+      "Een geforceerde promotie"
+    ],
+    "correct": 2,
+    "explanation": "Een vesting verhindert de sterkere partij om beslissende vooruitgang te boeken."
+  },
+  {
+    "id": "EG045",
+    "category": "eindspelen",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is het kenmerk van een pionnenmeerderheid op een vleugel?",
+    "answers": [
+      "De koning staat op die vleugel",
+      "Alle pionnen staan op dezelfde lijn",
+      "Alle pionnen zijn vrijpionnen",
+      "Meer eigen dan vijandelijke pionnen op die vleugel"
+    ],
+    "correct": 3,
+    "explanation": "Een meerderheid kan onder geschikte omstandigheden een vrijpion creëren."
+  },
+  {
+    "id": "EG046",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat is het nut van voldoende afstand bij zijwaartse torenschaakjes?",
+    "answers": [
+      "De vijandelijke koning kan de toren minder gemakkelijk aanvallen",
+      "De toren mag dan diagonaal bewegen",
+      "De pion verliest zijn promotierrecht",
+      "De eigen koning mag schaak blijven staan"
+    ],
+    "correct": 0,
+    "explanation": "Voldoende afstand maakt het mogelijk herhaaldelijk schaak te geven zonder dat de koning de toren direct verjaagt."
+  },
+  {
+    "id": "EG047",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat is het klassieke doel van de Vancuraverdediging?",
+    "answers": [
+      "Mat geven met twee paarden",
+      "Remise houden tegen een randpion met de aanvallende toren ervoor",
+      "Een centrale pion promoveren zonder koning",
+      "Een dame tegen een toren winnen"
+    ],
+    "correct": 1,
+    "explanation": "De verdedigende toren valt de randpion van opzij aan en kan zijwaarts schaak geven."
+  },
+  {
+    "id": "EG048",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat betekent een theoretisch gewonnen eindspel?",
+    "answers": [
+      "De tegenstander moet opgeven",
+      "Elke legale zet wint",
+      "Er bestaat een geforceerde winst bij optimaal spel",
+      "De winst volgt binnen vijf zetten"
+    ],
+    "correct": 2,
+    "explanation": "Een winnende strategie bestaat, maar onnauwkeurige zetten kunnen de winst verspelen."
+  },
+  {
+    "id": "EG049",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat is een schouderduw in een koningseindspel?",
+    "answers": [
+      "De koning op het promotieveld zetten",
+      "Een pion met de koning slaan",
+      "De koning achteruit zetten om pat te maken",
+      "Met de koning de route van de vijandelijke koning beperken"
+    ],
+    "correct": 3,
+    "explanation": "De eigen koning neemt velden weg en dwingt de andere koning tot een omweg."
+  },
+  {
+    "id": "EG050",
+    "category": "eindspelen",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Waarom is een dame tegen een pion op de voorlaatste rij niet altijd gewonnen?",
+    "answers": [
+      "Bij bepaalde rand- of loperpionnen kan pat de verdediging redden",
+      "De dame mag geen pion slaan",
+      "De pion promoveert onmiddellijk bij schaak",
+      "De dame moet altijd worden geruild"
+    ],
+    "correct": 0,
+    "explanation": "Bij specifieke stellingen met een a-, c-, f- of h-pion kunnen patmotieven remise afdwingen."
   }
 ];
