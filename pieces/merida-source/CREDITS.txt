@@ -1,0 +1,2 @@
+Merida — Armando Hernandez Marroquin. GPLv2 or later. Source: https://github.com/lichess-org/lila/tree/master/public/piece/merida
+Original SVGs retained; sprite scaled and IDs prefixed.
