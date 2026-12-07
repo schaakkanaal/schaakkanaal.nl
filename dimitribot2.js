@@ -956,7 +956,7 @@ function build() {
 }
 
 function applyTheme() {
-    wrap.classList.remove("theme-classic-wood", "theme-tournament", "theme-anthracite", "theme-ocean", "theme-lavender", "theme-minimalist", "theme-mahogany", "theme-night");
+    wrap.classList.remove("theme-classic-wood", "theme-tournament", "theme-anthracite", "theme-ocean", "theme-lavender", "theme-minimalist", "theme-mahogany", "theme-night","theme-wood2","theme-maple","theme-maple2","theme-canvas","theme-green-plastic","theme-bordeaux");
     wrap.classList.add(`theme-${theme}`);
 }
 
@@ -1273,5 +1273,5 @@ if (resizeHandle) {
     resizeHandle.addEventListener("pointercancel", finishResize);
 }
 
-import {mountBoardPicker} from "/board-style-picker.js?v=3";
+import {mountBoardPicker} from "/board-style-picker.js?v=4";
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
