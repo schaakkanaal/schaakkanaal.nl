@@ -125,8 +125,11 @@ const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean",
 const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon"]);
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
 const incomingStyle = new URLSearchParams(window.location.search);
-let theme = allowedThemes.has(incomingStyle.get("theme")) ? incomingStyle.get("theme") : "classic-wood";
-let pieces = allowedPieceSets.has(incomingStyle.get("pieces")) ? incomingStyle.get("pieces") : "cburnett";
+function savedStyle(key){try{return localStorage.getItem(key)}catch{return null}}
+const preferredTheme=incomingStyle.get("theme")||savedStyle("schaakkanaal-analysis-theme");
+const preferredPieces=incomingStyle.get("pieces")||savedStyle("schaakkanaal-analysis-pieces");
+let theme = allowedThemes.has(preferredTheme) ? preferredTheme : "classic-wood";
+let pieces = allowedPieceSets.has(preferredPieces) ? preferredPieces : "cburnett";
 let coordinateMode = "outside";
 document.getElementById("theme").value = theme;
 document.getElementById("pieceSet").value = pieces;
@@ -776,6 +779,7 @@ async function switchPieceSet(nextSet) {
     board.props.style.pieces.file = spriteUrl;
     board.view.redrawPieces();
     pieces = nextSet;
+    try{localStorage.setItem("schaakkanaal-analysis-pieces",pieces)}catch{}
     setStatus(`Stukken gewijzigd naar ${nextSet}.`);
   } catch (error) {
     if (requestNumber !== pieceLoadNumber) return;
@@ -808,6 +812,7 @@ document.addEventListener("click", event => {
 document.getElementById("theme").addEventListener("change", event => {
   theme = event.target.value;
   applyTheme();
+  try{localStorage.setItem("schaakkanaal-analysis-theme",theme)}catch{}
 });
 document.getElementById("pieceSet").addEventListener("change", event => {
   switchPieceSet(event.target.value);
@@ -1125,3 +1130,6 @@ boardElement.addEventListener("click", event => {
     board.removeMarkers();
   }
 });
+
+import {mountBoardPicker} from "/board-style-picker.js?v=1";
+mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
