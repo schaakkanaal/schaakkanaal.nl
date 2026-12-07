@@ -122,7 +122,7 @@ let pendingEngineFen = null;
 let engineSearchInProgress = false;
 let engineStopRequested = false;
 const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night","wood2","maple","maple2","canvas","green-plastic","bordeaux"]);
-const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon"]);
+const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","pixel_neon","signature"]);
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
 const incomingStyle = new URLSearchParams(window.location.search);
 function savedStyle(key){try{return localStorage.getItem(key)}catch{return null}}
@@ -1131,5 +1131,5 @@ boardElement.addEventListener("click", event => {
   }
 });
 
-import {mountBoardPicker} from "/board-style-picker.js?v=5";
+import {mountBoardPicker} from "/board-style-picker.js?v=6";
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
