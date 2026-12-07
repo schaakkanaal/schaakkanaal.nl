@@ -318,8 +318,11 @@ const chess = new Chess();
 let board;
 let activeOrigin = null;
 let orientation = COLOR.white;
-let theme = "classic-wood";
-let pieces = "cburnett";
+function botStyle(id,key,fallback){try{const value=localStorage.getItem(key);return Array.from(document.getElementById(id).options).some(o=>o.value===value)?value:fallback}catch{return fallback}}
+let theme = botStyle("theme","schaakkanaal-bot-theme","classic-wood");
+let pieces = botStyle("pieceSet","schaakkanaal-bot-pieces","cburnett");
+document.getElementById("theme").value=theme;
+document.getElementById("pieceSet").value=pieces;
 let coordinateMode = "outside";
 let pieceLoadNumber = 0;
 let playerColor = "w";
@@ -976,6 +979,7 @@ async function switchPieceSet(nextSet) {
         board.props.style.pieces.file = spriteUrl;
         board.view.redrawPieces();
         pieces = nextSet;
+        try{localStorage.setItem('schaakkanaal-bot-pieces',pieces)}catch{}
         updateGameStatus();
     } catch (error) {
         if (requestNumber !== pieceLoadNumber) return;
@@ -1121,6 +1125,7 @@ document.getElementById("flipBtn").addEventListener("click", () => {
 document.getElementById("theme").addEventListener("change", event => {
     theme = event.target.value;
     applyTheme();
+    try{localStorage.setItem('schaakkanaal-bot-theme',theme)}catch{}
 });
 document.getElementById("pieceSet").addEventListener("change", event => switchPieceSet(event.target.value));
 document.getElementById("coordinateMode").addEventListener("change", event => {
@@ -1267,3 +1272,6 @@ if (resizeHandle) {
     resizeHandle.addEventListener("pointerup", finishResize);
     resizeHandle.addEventListener("pointercancel", finishResize);
 }
+
+import {mountBoardPicker} from "/board-style-picker.js?v=3";
+mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
