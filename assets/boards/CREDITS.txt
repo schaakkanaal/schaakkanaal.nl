@@ -1,0 +1,4 @@
+Lichess board images: Lila authors and pirouetti, AGPLv3 or later.
+Source: https://github.com/lichess-org/lila/tree/master/public/images/board
+Credits: https://github.com/lichess-org/lila/blob/master/COPYING.md
+Original images unmodified.
