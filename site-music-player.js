@@ -146,7 +146,7 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html"]);
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html"]);
   function navigate(url,push=true){
     const target=new URL(url,location.href);
     if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
@@ -167,7 +167,8 @@
       document.body.replaceChildren(...bodyNodes.map(n=>n.cloneNode(true)));
       if(root){const slot=$("#siteMusicPlayerSlot");if(slot)slot.append(root);}
       if(push)history.pushState({}, "",target.href);
-      scripts.forEach(old=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.type==="module"&&old.src){const u=new URL(old.src,location.href);u.searchParams.set("spa",String(Date.now()));s.src=u.href;}else{s.textContent=old.textContent;}document.body.append(s);});
+      const loadScript=old=>new Promise((resolve,reject)=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.src&&old.type!=="module")s.async=false;if(old.type==="module"&&old.src){const u=new URL(old.src,location.href);u.searchParams.set("spa",String(Date.now()));s.src=u.href;}else{s.textContent=old.textContent;}if(old.src||old.type==="module"){s.onload=resolve;s.onerror=reject;}document.body.append(s);if(!old.src&&old.type!=="module")resolve();});
+      if(target.pathname.startsWith("/triviant/")){scripts.reduce((p,old)=>p.then(()=>loadScript(old)),Promise.resolve()).catch(e=>console.warn("Spelscript laden mislukt",e));}else{scripts.forEach(old=>loadScript(old).catch(e=>console.warn("Script laden mislukt",e)));}
       mount();
       window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
       if(target.hash)setTimeout(()=>document.querySelector(target.hash)?.scrollIntoView(),40);else window.scrollTo(0,0);
