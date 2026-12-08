@@ -870,21 +870,6 @@ window.TRIVIANT_TEXT = [
     "explanation": "Dat gebeurde in 1963."
   },
   {
-    "id": "K500-HI027",
-    "category": "schaakgeschiedenis",
-    "difficulty": "moeilijk",
-    "final": false,
-    "question": "Welke tegenstander of omstandigheid hoort bij de eerste klassieke wereldtitel van Tigran Petrosjan?",
-    "answers": [
-      "Ian Nepomniachtchi",
-      "Tigran Petrosjan",
-      "Michail Botvinnik",
-      "Emanuel Lasker"
-    ],
-    "correct": 2,
-    "explanation": "In 1963 was dit de beslissende tegenstander of omstandigheid: Michail Botvinnik."
-  },
-  {
     "id": "K500-HI028",
     "category": "schaakgeschiedenis",
     "difficulty": "makkelijk",
@@ -2038,21 +2023,6 @@ window.TRIVIANT_TEXT = [
     ],
     "correct": 1,
     "explanation": "Elke speler begint met acht pionnen."
-  },
-  {
-    "id": "K500-AK005",
-    "category": "algemene_kennis",
-    "difficulty": "makkelijk",
-    "final": false,
-    "question": "Hoeveel dames staan bij aanvang op het bord?",
-    "answers": [
-      "2",
-      "64",
-      "16",
-      "4"
-    ],
-    "correct": 0,
-    "explanation": "Elke speler begint met één dame."
   },
   {
     "id": "K500-AK006",
@@ -5130,21 +5100,6 @@ window.TRIVIANT_TEXT = [
     "explanation": "Mecking eindigde alleen bovenaan."
   },
   {
-    "id": "K2000-GE178",
-    "category": "schaakgeschiedenis",
-    "difficulty": "moeilijk",
-    "final": false,
-    "question": "Welke speler won het interzonale toernooi van Riga 1979?",
-    "answers": [
-      "Lev Polugajevski",
-      "Andras Adorjan",
-      "Bent Larsen",
-      "Michail Tal"
-    ],
-    "correct": 3,
-    "explanation": "Tal won met 14 uit 17."
-  },
-  {
     "id": "K2000-GE179",
     "category": "schaakgeschiedenis",
     "difficulty": "moeilijk",
@@ -7633,21 +7588,6 @@ window.TRIVIANT_TEXT = [
     ],
     "correct": 2,
     "explanation": "Alexander Grischuk eindigde als winnaar van dit evenement."
-  },
-  {
-    "id": "K2000-GE345",
-    "category": "schaakgeschiedenis",
-    "difficulty": "gemiddeld",
-    "final": false,
-    "question": "Welke speler won het WK blitz van 2021 in Warschau?",
-    "answers": [
-      "Magnus Carlsen",
-      "Jan-Krzysztof Duda",
-      "Maxime Vachier-Lagrave",
-      "Hikaru Nakamura"
-    ],
-    "correct": 2,
-    "explanation": "Maxime Vachier-Lagrave eindigde als winnaar van dit evenement."
   },
   {
     "id": "K2000-GE346",
@@ -15345,21 +15285,6 @@ window.TRIVIANT_TEXT = [
     "explanation": "Een blokkade verhindert verdere opmars."
   },
   {
-    "id": "EG054",
-    "category": "schaaktheorie",
-    "difficulty": "makkelijk",
-    "final": false,
-    "question": "Welke stukkencombinatie kan een kale koning geforceerd matzetten?",
-    "answers": [
-      "Alleen koning",
-      "Koning en één paard",
-      "Koning en één loper",
-      "Koning en twee lopers van verschillende veldkleur"
-    ],
-    "correct": 3,
-    "explanation": "De twee lopers bestrijken samen beide veldkleuren."
-  },
-  {
     "id": "EG055",
     "category": "schaaktheorie",
     "difficulty": "makkelijk",
@@ -15673,6 +15598,8526 @@ window.TRIVIANT_TEXT = [
     ],
     "correct": 0,
     "explanation": "In beide gevallen ontbreken legale zetten, maar alleen bij mat staat de koning schaak."
+  },
+  {
+    "id": "AK01-001",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke oplossing voorkomt dat schaakstukken in een ruimtestation wegzweven?",
+    "answers": [
+      "Een bord met klittenband",
+      "Een bord met hoge randen",
+      "Een bord met extra zware stukken",
+      "Een bord met een waterpas"
+    ],
+    "correct": 0,
+    "explanation": "Bij gewichtloosheid helpt een bevestiging zoals klittenband; extra gewicht houdt stukken niet op hun plaats."
+  },
+  {
+    "id": "AK01-002",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke naam heeft het Japanse schaakspel waarbij je geslagen stukken opnieuw kunt inzetten?",
+    "answers": [
+      "Mahjong",
+      "Shogi",
+      "Go",
+      "Renju"
+    ],
+    "correct": 1,
+    "explanation": "In shogi kunnen buitgemaakte stukken voor de eigen partij terugkeren op het bord."
+  },
+  {
+    "id": "AK01-003",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is een mouse slip bij online schaken?",
+    "answers": [
+      "Een onbedoelde zet door een bedieningsfout",
+      "Een automatisch remiseaanbod",
+      "Een fout in de ratingberekening",
+      "Een verbroken internetverbinding"
+    ],
+    "correct": 0,
+    "explanation": "Een verkeerde muisbeweging of klik kan een heel andere zet opleveren dan bedoeld."
+  },
+  {
+    "id": "AK01-004",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk materiaal is ebbenhout, vaak gebruikt voor luxe zwarte schaakstukken?",
+    "answers": [
+      "Een metaallegering",
+      "Een donkere houtsoort",
+      "Een zwarte natuursteen",
+      "Een harde kunststof"
+    ],
+    "correct": 1,
+    "explanation": "Ebbenhout is een dicht, vaak zeer donker hout dat zich mooi laat polijsten."
+  },
+  {
+    "id": "AK01-005",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoeveel minuten krijgt iedere speler bij 40 zetten extra door een increment van 30 seconden per zet?",
+    "answers": [
+      "30 minuten",
+      "10 minuten",
+      "40 minuten",
+      "20 minuten"
+    ],
+    "correct": 3,
+    "explanation": "Veertig keer een halve minuut levert twintig minuten extra bedenktijd op."
+  },
+  {
+    "id": "AK01-006",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat doet een speler bij een premove?",
+    "answers": [
+      "Een zet terugnemen na overleg",
+      "Een zet alvast invoeren tijdens de beurt van de tegenstander",
+      "Een openingsvariant opslaan na afloop",
+      "Een zet invoeren zonder klok"
+    ],
+    "correct": 1,
+    "explanation": "De vooraf ingevoerde zet wordt uitgevoerd zodra de speler aan de beurt is, mits die legaal is."
+  },
+  {
+    "id": "AK01-007",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Engelse schaakterm betekent letterlijk ook een vork?",
+    "answers": [
+      "File",
+      "Fork",
+      "Skewer",
+      "Pin"
+    ],
+    "correct": 1,
+    "explanation": "Een fork is een vork, maar in schaaktaal ook een aanval op meerdere doelen tegelijk."
+  },
+  {
+    "id": "AK01-008",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende schaakstukken hebben in het Engels een kerkelijke titel?",
+    "answers": [
+      "Torens",
+      "Lopers",
+      "Paarden",
+      "Pionnen"
+    ],
+    "correct": 1,
+    "explanation": "De loper heet bishop, oftewel bisschop."
+  },
+  {
+    "id": "AK01-009",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoeveel meter lang is een rij van alle witte pionnen uit een set als iedere pion 4 centimeter breed is en ze elkaar raken?",
+    "answers": [
+      "Ongeveer 0,32 meter",
+      "Ongeveer 1,28 meter",
+      "Ongeveer 0,64 meter",
+      "Ongeveer 0,16 meter"
+    ],
+    "correct": 0,
+    "explanation": "Acht pionnen van vier centimeter vormen samen een rij van 32 centimeter."
+  },
+  {
+    "id": "AK01-010",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is een lag bij online schaken?",
+    "answers": [
+      "Een tijdelijk verbod op rokeren",
+      "Een automatisch openingsadvies",
+      "Een vertraging in de gegevensoverdracht",
+      "Een verborgen ratingcorrectie"
+    ],
+    "correct": 2,
+    "explanation": "Netwerkvertraging kan ervoor zorgen dat zetten later aankomen dan verwacht."
+  },
+  {
+    "id": "AK01-011",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk schaakstuk heet in het Duits Springer?",
+    "answers": [
+      "Toren",
+      "Loper",
+      "Paard",
+      "Dame"
+    ],
+    "correct": 2,
+    "explanation": "Springer verwijst naar het vermogen van het paard om over stukken heen te springen."
+  },
+  {
+    "id": "AK01-012",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke eigenschap maakt een magnetisch reisschaakbord handig in een trein?",
+    "answers": [
+      "De klok loopt nauwkeuriger",
+      "De stukken worden automatisch herkend",
+      "De stukken verschuiven minder snel",
+      "Het bord wordt vanzelf rechtgezet"
+    ],
+    "correct": 2,
+    "explanation": "Magneten houden de stukken beter op hun veld tijdens bewegingen van de trein."
+  },
+  {
+    "id": "AK01-013",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoeveel zetten speel je in totaal als je in een simultaan op 25 borden op elk bord 40 eigen zetten doet?",
+    "answers": [
+      "2.500",
+      "1.000",
+      "250",
+      "500"
+    ],
+    "correct": 1,
+    "explanation": "Vijfentwintig partijen maal veertig eigen zetten is duizend zetten."
+  },
+  {
+    "id": "AK01-014",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is bij online schaken een berserk-optie zoals bij Lichess-arena's?",
+    "answers": [
+      "Een partij zonder rating spelen",
+      "Een sterkere tegenstander automatisch kiezen",
+      "Vrijwillig met minder bedenktijd spelen voor een mogelijke extra toernooipunt",
+      "Alle stukken tegelijk mogen verplaatsen"
+    ],
+    "correct": 2,
+    "explanation": "Berserk halveert de oorspronkelijke bedenktijd en kan bij winst een extra arenapunt opleveren onder de geldende voorwaarden."
+  },
+  {
+    "id": "AK01-015",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke vorm heeft een traditioneel Chinees xiangqi-stuk meestal?",
+    "answers": [
+      "Een driedimensionaal dier",
+      "Een driehoekige houten tegel",
+      "Een platte ronde schijf met een karakter",
+      "Een kubus met een cijfer"
+    ],
+    "correct": 2,
+    "explanation": "De stukken zijn doorgaans schijven met Chinese karakters die hun functie aangeven."
+  },
+  {
+    "id": "AK01-016",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke kleur heeft de neutrale eend in Duck Chess voor het speltechnische onderscheid?",
+    "answers": [
+      "Altijd wit",
+      "Altijd zwart",
+      "De kleur van de speler aan zet",
+      "Geen spelerskleur"
+    ],
+    "correct": 3,
+    "explanation": "De eend behoort niet tot een van beide legers en dient als verplaatsbare blokkade."
+  },
+  {
+    "id": "AK01-017",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is een schaakrobot die fysieke stukken verplaatst vooral extra nodig naast een schaakengine?",
+    "answers": [
+      "Een extra digitale klok",
+      "Een hogere Elo-rating",
+      "Een mechanisme om stukken te bewegen",
+      "Een grotere openingsdatabase"
+    ],
+    "correct": 2,
+    "explanation": "Een engine berekent zetten, maar motoren of een robotarm voeren die fysiek uit."
+  },
+  {
+    "id": "AK01-018",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke term wordt gebruikt voor een speler die expres zijn online rating verlaagt om zwakkere tegenstanders te treffen?",
+    "answers": [
+      "Pairing",
+      "Castling",
+      "Pondering",
+      "Sandbagging"
+    ],
+    "correct": 3,
+    "explanation": "Sandbagging is het opzettelijk drukken van de rating en is op veel platforms verboden."
+  },
+  {
+    "id": "AK01-019",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk onderdeel van een mechanische schaakklok gaf de uitdrukking door de vlag gaan haar naam?",
+    "answers": [
+      "Een rode wijzerplaat",
+      "Een draaiknop achterop",
+      "Een klein vallend hefboompje",
+      "Een veer onder de klok"
+    ],
+    "correct": 2,
+    "explanation": "Een klein vlaggetje wordt door de minutenwijzer opgetild en valt wanneer de tijd verstrijkt."
+  },
+  {
+    "id": "AK01-020",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende schaakvariant heeft een bord waarop vier spelers tegelijk tegen elkaar kunnen spelen?",
+    "answers": [
+      "King of the Hill",
+      "Racing Kings",
+      "Atomic chess",
+      "Four-player chess"
+    ],
+    "correct": 3,
+    "explanation": "Four-player chess gebruikt doorgaans een kruisvormig uitgebreid bord met vier legers."
+  },
+  {
+    "id": "AK01-021",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke orde van grootte heeft het aantal legale beginopstellingen bij Chess960?",
+    "answers": [
+      "Ongeveer duizend",
+      "Ongeveer tienduizend",
+      "Ongeveer honderd",
+      "Ongeveer een miljoen"
+    ],
+    "correct": 0,
+    "explanation": "Er zijn precies 960 beginopstellingen die voldoen aan de voorwaarden van Chess960."
+  },
+  {
+    "id": "AK01-022",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel kilogram rijst past ongeveer op het laatste veld van de verdubbelingslegende als één korrel 25 milligram weegt?",
+    "answers": [
+      "230 biljoen kilogram",
+      "230 miljard kilogram",
+      "230 miljoen kilogram",
+      "230 duizend kilogram"
+    ],
+    "correct": 0,
+    "explanation": "Het laatste veld bevat 2 tot de macht 63 korrels. Bij 25 milligram per korrel is dat circa 230 biljoen kilogram."
+  },
+  {
+    "id": "AK01-023",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is bij het Chinese xiangqi bijzonder aan de plaatsing van de stukken?",
+    "answers": [
+      "Ze staan tussen twee afzonderlijke borden",
+      "Ze staan uitsluitend op donkere velden",
+      "Ze staan op zeshoekige velden",
+      "Ze staan op kruispunten van lijnen"
+    ],
+    "correct": 3,
+    "explanation": "Xiangqi wordt gespeeld op de kruispunten van het lijnennet, niet in de vakjes."
+  },
+  {
+    "id": "AK01-024",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is de belangrijkste trainingsbron van het oorspronkelijke AlphaZero-schaaksysteem?",
+    "answers": [
+      "Handmatig ingevoerde openingsboeken",
+      "Een verzameling grootmeesterpartijen",
+      "Live partijen tegen menselijke vrijwilligers",
+      "Partijen tegen zichzelf"
+    ],
+    "correct": 3,
+    "explanation": "AlphaZero leerde door zelfspel, met de spelregels als uitgangspunt."
+  },
+  {
+    "id": "AK01-025",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel Amerikaanse dollar bracht een afzonderlijk Lewis-schaakstuk, een warder, in 2019 bij Sotheby’s ongeveer op (omgerekend)?",
+    "answers": [
+      "9 miljoen dollar",
+      "900.000 dollar",
+      "9.000 dollar",
+      "90.000 dollar"
+    ],
+    "correct": 1,
+    "explanation": "Het stuk werd verkocht voor 735.000 Britse pond, destijds ongeveer 900.000 dollar."
+  },
+  {
+    "id": "AK01-026",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een kenmerk van een Zwitsers toernooi dat het geschikt maakt voor grote groepen?",
+    "answers": [
+      "Iedere verliezer valt direct af",
+      "Niet iedereen hoeft tegen iedereen te spelen",
+      "Alle spelers beginnen met een verschillende score",
+      "Iedereen speelt altijd tegen dezelfde tegenstander"
+    ],
+    "correct": 1,
+    "explanation": "Spelers worden per ronde gekoppeld, vaak aan iemand met een vergelijkbare score."
+  },
+  {
+    "id": "AK01-027",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grondstof werd veel gebruikt voor de beroemde middeleeuwse Lewis-schaakstukken?",
+    "answers": [
+      "Porselein",
+      "Brons",
+      "Barnsteen",
+      "Walrusivoor"
+    ],
+    "correct": 3,
+    "explanation": "De meeste Lewis-stukken zijn uit walrusivoor gesneden; enkele zijn van walvistand."
+  },
+  {
+    "id": "AK01-028",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een belangrijk verschil tussen een schaakengine en een eindspeldatabase?",
+    "answers": [
+      "Een engine kan uitsluitend openingszetten spelen",
+      "Een eindspeldatabase kan voor gedekte stellingen exacte uitkomsten bevatten",
+      "Een engine gebruikt nooit berekeningen",
+      "Een database kan geen remisestellingen bevatten"
+    ],
+    "correct": 1,
+    "explanation": "Een tablebase bevat vooraf berekende exacte resultaten voor de stellingen die zij dekt."
+  },
+  {
+    "id": "AK01-029",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel verschillende wedstrijden zijn nodig in een enkelvoudige competitie waarin 20 schakers allemaal eenmaal tegen elkaar spelen?",
+    "answers": [
+      "200",
+      "100",
+      "400",
+      "190"
+    ],
+    "correct": 3,
+    "explanation": "Iedere speler heeft negentien tegenstanders, maar elke partij telt voor twee spelers: 20 maal 19 gedeeld door twee."
+  },
+  {
+    "id": "AK01-030",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat blijkt doorgaans uit geheugenexperimenten waarin ervaren schakers willekeurig geplaatste stukken moeten onthouden?",
+    "answers": [
+      "Hun voordeel wordt altijd groter",
+      "Hun voordeel tegenover beginners wordt kleiner",
+      "Ze onthouden uitsluitend de witte stukken",
+      "Ze kunnen geen enkele willekeurige stelling onthouden"
+    ],
+    "correct": 1,
+    "explanation": "Schaakexpertise steunt sterk op herkenning van betekenisvolle patronen; bij willekeurige stellingen helpt die minder."
+  },
+  {
+    "id": "AK01-031",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat gebeurt er in de variant Crazyhouse met een geslagen gepromoveerde dame?",
+    "answers": [
+      "Ze wordt een neutraal stuk",
+      "Ze komt als dame in de voorraad",
+      "Ze verdwijnt definitief",
+      "Ze komt als pion in de voorraad van de slaande speler"
+    ],
+    "correct": 3,
+    "explanation": "Een gepromoveerd stuk keert bij slaan terug naar zijn oorspronkelijke pionvorm."
+  },
+  {
+    "id": "AK01-032",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel minuten duurde de historische schaakpartij tussen de ruimte en de aarde in 1970 ongeveer?",
+    "answers": [
+      "720 minuten",
+      "90 minuten",
+      "30 minuten",
+      "360 minuten"
+    ],
+    "correct": 3,
+    "explanation": "De partij tussen de Sojoez 9-kosmonauten en spelers op aarde duurde ongeveer zes uur en eindigde in remise."
+  },
+  {
+    "id": "AK01-033",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Waarvoor dient het protocol UCI bij computerschaak?",
+    "answers": [
+      "Communicatie tussen een schaakprogramma en een engine",
+      "Kalibratie van mechanische klokken",
+      "Versleuteling van online betalingen",
+      "Automatische registratie van FIDE-titels"
+    ],
+    "correct": 0,
+    "explanation": "Universal Chess Interface standaardiseert opdrachten en antwoorden tussen engine en gebruikersinterface."
+  },
+  {
+    "id": "AK01-034",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is bij een traditioneel Staunton-schaakstuk een praktisch doel van het herkenbare ontwerp?",
+    "answers": [
+      "Stuktypen snel van elkaar onderscheiden",
+      "Alle stukken exact even zwaar maken",
+      "Alle stukken even hoog maken",
+      "Het bord zonder veldaanduidingen kunnen draaien"
+    ],
+    "correct": 0,
+    "explanation": "De gestandaardiseerde silhouetten maken de verschillende stuktypen goed herkenbaar."
+  },
+  {
+    "id": "AK01-035",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel seconden bedraagt de maximale totale kloktijd van beide spelers samen bij 3+2 als beiden precies 30 zetten voltooien en alle increments worden toegekend?",
+    "answers": [
+      "360 seconden",
+      "480 seconden",
+      "600 seconden",
+      "240 seconden"
+    ],
+    "correct": 1,
+    "explanation": "Samen beginnen ze met 360 seconden en verdienen ze 60 maal twee seconden extra."
+  },
+  {
+    "id": "AK01-036",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke naam heeft de schaakvariant waarin een speler bij een explosie rond een geslagen stuk ook andere stukken kan verliezen?",
+    "answers": [
+      "Atomic chess",
+      "Racing Kings",
+      "Cilinderschaak",
+      "Hordeschaak"
+    ],
+    "correct": 0,
+    "explanation": "Bij Atomic chess veroorzaakt een slag een explosie die ook naburige stukken kan verwijderen; naburige pionnen zijn doorgaans uitgezonderd."
+  },
+  {
+    "id": "AK01-037",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke vorm heeft het bord van de bekende zeshoekige schaakvariant van Gliński?",
+    "answers": [
+      "Een grote zeshoek van kleinere zeshoeken",
+      "Een cirkel met driehoekige velden",
+      "Een vierkant met zeshoekige velden",
+      "Een driehoek met vierkante velden"
+    ],
+    "correct": 0,
+    "explanation": "Gliński's variant gebruikt een zeshoekig bord met 91 zeshoekige velden."
+  },
+  {
+    "id": "AK01-038",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat is een belangrijk doel van het anti-cheatingmiddel een uitgestelde live-uitzending?",
+    "answers": [
+      "De rating van spelers nauwkeuriger berekenen",
+      "De zetten sneller publiceren",
+      "Actuele externe hulp via de uitzending bemoeilijken",
+      "De klok automatisch stilzetten"
+    ],
+    "correct": 2,
+    "explanation": "Een vertraging voorkomt dat de actuele stelling onmiddellijk via de uitzending beschikbaar is."
+  },
+  {
+    "id": "AK01-039",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel velden telt een standaard shogibord?",
+    "answers": [
+      "100",
+      "64",
+      "81",
+      "90"
+    ],
+    "correct": 2,
+    "explanation": "Shogi wordt gespeeld op een bord van negen bij negen velden."
+  },
+  {
+    "id": "AK01-040",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat betekent het als een schaakengine deterministisch werkt bij identieke invoer en omstandigheden?",
+    "answers": [
+      "De engine kiest altijd de eerste legale zet",
+      "De engine kan nooit remise spelen",
+      "Dezelfde invoer geeft dezelfde uitkomst",
+      "De engine speelt uitsluitend op vaste diepte"
+    ],
+    "correct": 2,
+    "explanation": "Determinisme betekent dat dezelfde uitgangssituatie en omstandigheden dezelfde uitkomst opleveren."
+  },
+  {
+    "id": "AK01-041",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel procent van de velden op een standaardbord raakt een rand van het bord?",
+    "answers": [
+      "Ongeveer 44 procent",
+      "Ongeveer 75 procent",
+      "Ongeveer 56 procent",
+      "Ongeveer 25 procent"
+    ],
+    "correct": 0,
+    "explanation": "Er zijn 28 randvelden op 64 velden, dus 43,75 procent."
+  },
+  {
+    "id": "AK01-042",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel verschillende vierkanten van alle groottes, met zijden langs de rasterlijnen, bevat een gewoon schaakbord?",
+    "answers": [
+      "128",
+      "512",
+      "256",
+      "204"
+    ],
+    "correct": 3,
+    "explanation": "De som van 1² tot en met 8² is 204; ook grotere vierkanten tellen mee."
+  },
+  {
+    "id": "AK01-043",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke eigenschap onderscheidt een gesloten paardentocht van een open paardentocht?",
+    "answers": [
+      "Het paard mag onderweg een veld overslaan",
+      "Vanaf het laatste veld kan het paard naar het startveld springen",
+      "Het paard bezoekt ieder veld tweemaal",
+      "Het paard begint en eindigt op hetzelfde veld tijdens de 64 bezoeken"
+    ],
+    "correct": 1,
+    "explanation": "Een gesloten tocht bezoekt elk veld eenmaal en kan daarna met één paardzet terug naar het begin."
+  },
+  {
+    "id": "AK01-044",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel verschillende manieren zijn er om acht onderling niet-aanvallende dames op een leeg standaardbord te plaatsen, waarbij spiegelingen en draaiingen apart tellen?",
+    "answers": [
+      "128",
+      "256",
+      "64",
+      "92"
+    ],
+    "correct": 3,
+    "explanation": "Het klassieke achtdamenprobleem heeft 92 oplossingen, waarvan 12 fundamenteel verschillend zijn onder bordsymmetrieën."
+  },
+  {
+    "id": "AK01-045",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat is de bijzondere eigenschap van de schaakvariant Kriegspiel?",
+    "answers": [
+      "Je ziet de stukken van de tegenstander niet",
+      "Je speelt zonder koningen",
+      "Je mag uitsluitend met pionnen beginnen",
+      "Je moet alle zetten vooraf opschrijven"
+    ],
+    "correct": 0,
+    "explanation": "Een scheidsrechter of computer geeft beperkte informatie over de verborgen stelling en de legaliteit van zetten."
+  },
+  {
+    "id": "AK01-046",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke theoretische grootheid wordt met het Shannon-getal bedoeld?",
+    "answers": [
+      "De geschatte omvang van de spelboom van schaken",
+      "Het exacte aantal legale schaakstellingen",
+      "Het maximale aantal zetten van een schaakpartij",
+      "Het aantal mogelijke beginopstellingen"
+    ],
+    "correct": 0,
+    "explanation": "Claude Shannon schatte de complexiteit van de spelboom op een orde van grootte van 10 tot de macht 120."
+  },
+  {
+    "id": "AK01-047",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat is bij een schaakprobleem een nightrider?",
+    "answers": [
+      "Een paard dat alleen achteruit mag springen",
+      "Een stuk dat herhaalde paardensprongen in dezelfde richting kan maken",
+      "Een paard dat alleen op zwarte velden landt",
+      "Een paard dat ook één veld recht mag bewegen"
+    ],
+    "correct": 1,
+    "explanation": "De nightrider kan meerdere gelijke paardensprongen achter elkaar maken, mits de tussenliggende landingsvelden vrij zijn."
+  },
+  {
+    "id": "AK01-048",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel verschillende legale zetreeksen zijn er vanaf de beginstelling na precies vier halve zetten, volgens de klassieke perft-telling?",
+    "answers": [
+      "Ongeveer 2 miljoen",
+      "Ongeveer 20.000",
+      "Ongeveer 197.000",
+      "Ongeveer 20 miljoen"
+    ],
+    "correct": 2,
+    "explanation": "Perft op diepte vier levert 197.281 zetreeksen op; verschillende reeksen kunnen dezelfde stelling bereiken."
+  },
+  {
+    "id": "AK01-049",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat wordt in computerschaak met een null move bedoeld?",
+    "answers": [
+      "Een zet die geen stuk aanvalt",
+      "Een zet die een partij in remise beëindigt",
+      "Een denkbeeldige beurt waarin de speler geen zet doet",
+      "Een zet die de evaluatie exact nul maakt"
+    ],
+    "correct": 2,
+    "explanation": "Engines kunnen een denkbeeldige overgeslagen beurt gebruiken als hulpmiddel bij het doorzoeken van de spelboom."
+  },
+  {
+    "id": "AK01-050",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakvariant gebruikt een bord waarvan de linker- en rechterrand denkbeeldig met elkaar verbonden zijn?",
+    "answers": [
+      "Cilinderschaak",
+      "Hordeschaak",
+      "Racing Kings",
+      "Spiegelschaak"
+    ],
+    "correct": 0,
+    "explanation": "Bij cilinderschaak lopen de lijnen als het ware rondom een cilinder, waardoor stukken over de zijrand kunnen bewegen volgens de variantregels."
+  },
+  {
+    "id": "AK02-001",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke sport beoefende de bekende schaker en voetballiefhebber Simen Agdestein ook als international voor Noorwegen?",
+    "answers": [
+      "Voetbal",
+      "IJshockey",
+      "Handbal",
+      "Basketbal"
+    ],
+    "correct": 0,
+    "explanation": "Agdestein speelde daadwerkelijk voor het Noorse nationale voetbalelftal."
+  },
+  {
+    "id": "AK02-002",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke acteur uit de Terminator-films speelde graag schaak en liet zich geregeld met een schaakbord fotograferen?",
+    "answers": [
+      "Jean-Claude Van Damme",
+      "Arnold Schwarzenegger",
+      "Bruce Willis",
+      "Sylvester Stallone"
+    ],
+    "correct": 1,
+    "explanation": "Schwarzenegger is een bekende schaakliefhebber, ook buiten de filmset."
+  },
+  {
+    "id": "AK02-003",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Waarom hebben sommige schaakstukken voor blinde spelers een pinnetje aan de onderkant?",
+    "answers": [
+      "Om ze bij het voelen niet om te stoten",
+      "Om de klok te bedienen",
+      "Om hun kleur te veranderen",
+      "Om hun waarde aan te geven"
+    ],
+    "correct": 0,
+    "explanation": "De pinnetjes passen in gaatjes in het bord, zodat stukken tijdens het voelen blijven staan."
+  },
+  {
+    "id": "AK02-004",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "In welke Amerikaanse stad ligt het beroemde Chess Forum, een schaakwinkel waar bezoekers ook kunnen spelen?",
+    "answers": [
+      "Seattle",
+      "New York",
+      "Boston",
+      "Chicago"
+    ],
+    "correct": 1,
+    "explanation": "Chess Forum ligt in Greenwich Village en is een ontmoetingsplek voor schakers."
+  },
+  {
+    "id": "AK02-005",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk dier gaf zijn naam aan de beruchte Orang-oetanopening?",
+    "answers": [
+      "Een reptiel",
+      "Een vogel",
+      "Een knaagdier",
+      "Een mensaap"
+    ],
+    "correct": 3,
+    "explanation": "De opening 1.b4 wordt ook Orang-oetan genoemd, naar de mensaap."
+  },
+  {
+    "id": "AK02-006",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke zanger van de band The Police is een schaakliefhebber en speelde in een publiciteitsevenement tegen Garri Kasparov?",
+    "answers": [
+      "Bono",
+      "Sting",
+      "Phil Collins",
+      "Bryan Adams"
+    ],
+    "correct": 1,
+    "explanation": "Sting speelde in 2000 met andere muzikanten tegen Kasparov in een simultaan."
+  },
+  {
+    "id": "AK02-007",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke lichaamsfunctie kan bij een spannende schaakpartij tijdelijk duidelijk versnellen, ook als je stilzit?",
+    "answers": [
+      "Nagelgroei",
+      "Hartslag",
+      "Haargroei",
+      "Botgroei"
+    ],
+    "correct": 1,
+    "explanation": "Spanning activeert het autonome zenuwstelsel en kan de hartslag verhogen."
+  },
+  {
+    "id": "AK02-008",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bijzondere schaaklocatie bevindt zich in Marostica in Italië?",
+    "answers": [
+      "Een ondergrondse zoutmijn",
+      "Een stadsplein met een levensgroot schaakbord",
+      "Een drijvend schaakstadion",
+      "Een schaakbord in een vuurtoren"
+    ],
+    "correct": 1,
+    "explanation": "Op het plein wordt een historische voorstelling met levende schaakstukken opgevoerd."
+  },
+  {
+    "id": "AK02-009",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat gebruiken spelers in het traditionele Mongoolse schaakspel shatar vaak als voorstelling van een toren?",
+    "answers": [
+      "Een wagen",
+      "Een molen",
+      "Een vuurtoren",
+      "Een kerk"
+    ],
+    "correct": 0,
+    "explanation": "De toren wordt traditioneel als wagen voorgesteld; moderne sets kennen ook andere afbeeldingen."
+  },
+  {
+    "id": "AK02-010",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is het idee achter het internationale programma Chess for Freedom van FIDE?",
+    "answers": [
+      "Gratis toegang tot alle WK-matches",
+      "Gratis schaaksets op vliegvelden",
+      "Schaken toegankelijk maken voor gevangenen",
+      "Visumvrij reizen voor grootmeesters"
+    ],
+    "correct": 2,
+    "explanation": "Het programma bevordert schaken in gevangenissen en organiseert internationale wedstrijden voor gedetineerden."
+  },
+  {
+    "id": "AK02-011",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Hollywoodfilm met Tobey Maguire draait om Bobby Fischer?",
+    "answers": [
+      "The Luzhin Defence",
+      "Searching for Bobby Fischer",
+      "Pawn Sacrifice",
+      "Queen of Katwe"
+    ],
+    "correct": 2,
+    "explanation": "Maguire speelt Fischer in Pawn Sacrifice, over zijn leven en de match tegen Spassky."
+  },
+  {
+    "id": "AK02-012",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk voorwerp gebruikte men bij het vroege wedstrijdschaken om bedenktijd te meten voordat mechanische schaakklokken gangbaar werden?",
+    "answers": [
+      "Kompasses",
+      "Barometers",
+      "Zandlopers",
+      "Metronomen"
+    ],
+    "correct": 2,
+    "explanation": "Zandlopers werden in de negentiende eeuw gebruikt om de bedenktijd te begrenzen."
+  },
+  {
+    "id": "AK02-013",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat stelt de Engelse term chess pie in de Amerikaanse keuken voor?",
+    "answers": [
+      "Een zwart-witte chocoladereep",
+      "Een zoete taart",
+      "Een schaakvormige pizza",
+      "Een sandwich met kaas"
+    ],
+    "correct": 1,
+    "explanation": "Chess pie is een traditionele zoete taart uit het zuiden van de Verenigde Staten; de herkomst van de naam is onzeker."
+  },
+  {
+    "id": "AK02-014",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke acteur speelde de rol van Spock in de oorspronkelijke Star Trek-serie, waarin driedimensionaal schaken voorkwam?",
+    "answers": [
+      "George Takei",
+      "Patrick Stewart",
+      "Leonard Nimoy",
+      "William Shatner"
+    ],
+    "correct": 2,
+    "explanation": "Nimoy speelde Spock, die in de serie regelmatig driedimensionaal schaakte."
+  },
+  {
+    "id": "AK02-015",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Britse wereldkampioen boksen staat bekend als schaakliefhebber en heeft schaken gepromoot onder jongeren?",
+    "answers": [
+      "Anthony Joshua",
+      "Tyson Fury",
+      "Lennox Lewis",
+      "Ricky Hatton"
+    ],
+    "correct": 2,
+    "explanation": "Lewis is een enthousiaste schaker en heeft het spel bij jongeren aangemoedigd."
+  },
+  {
+    "id": "AK02-016",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke sportieve activiteit wordt in de film The Seventh Seal gecombineerd met een ontmoeting met de Dood?",
+    "answers": [
+      "Een schermduel",
+      "Een worstelwedstrijd",
+      "Een boogschietwedstrijd",
+      "Een schaakpartij"
+    ],
+    "correct": 3,
+    "explanation": "De ridder speelt schaak tegen de Dood om zijn einde uit te stellen."
+  },
+  {
+    "id": "AK02-017",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bijzondere eigenschap heeft een schaakbord voor spelers met een visuele beperking vaak?",
+    "answers": [
+      "De hoeken zijn magnetisch en het midden niet",
+      "De rijen zijn elastisch",
+      "De donkere velden liggen hoger",
+      "De velden draaien rond"
+    ],
+    "correct": 2,
+    "explanation": "Door hoogteverschil kunnen spelers de veldkleuren op de tast onderscheiden."
+  },
+  {
+    "id": "AK02-018",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke stad heeft het Parc des Bastions, waar bezoekers met levensgrote schaakstukken kunnen spelen?",
+    "answers": [
+      "Vevey",
+      "Montreux",
+      "Lausanne",
+      "Genève"
+    ],
+    "correct": 3,
+    "explanation": "Het park in Genève heeft openbare grote schaakborden."
+  },
+  {
+    "id": "AK02-019",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat wordt in het Engels met een poisoned pawn beeldend bedoeld?",
+    "answers": [
+      "Een pion die niet mag promoveren",
+      "Een pion die achteruit mag",
+      "Een pion die je beter niet kunt slaan",
+      "Een pion die dubbel telt"
+    ],
+    "correct": 2,
+    "explanation": "De ogenschijnlijk gratis pion kan een tactische of positionele val blijken."
+  },
+  {
+    "id": "AK02-020",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde sciencefictionfilm laat astronaut Frank Poole schaken tegen HAL 9000?",
+    "answers": [
+      "Interstellar",
+      "Solaris",
+      "Alien",
+      "2001: A Space Odyssey"
+    ],
+    "correct": 3,
+    "explanation": "HAL speelt een partij tegen Poole en kondigt een matcombinatie aan."
+  },
+  {
+    "id": "AK02-021",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel Britse pond kostte een complete Staunton-set van de firma Jaques bij introductie in 1849 volgens de oorspronkelijke prijs voor de houten uitvoering ongeveer?",
+    "answers": [
+      "1 à 2 pond",
+      "50 à 60 pond",
+      "10 à 20 pond",
+      "100 à 120 pond"
+    ],
+    "correct": 0,
+    "explanation": "De houten set werd aangeboden voor 21 shilling, oftewel één guinea."
+  },
+  {
+    "id": "AK02-022",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel centimeter hoog adviseert FIDE voor de koning van een standaard wedstrijdset ongeveer?",
+    "answers": [
+      "9,5 cm",
+      "5 cm",
+      "14 cm",
+      "19 cm"
+    ],
+    "correct": 0,
+    "explanation": "De aanbevolen hoogte van de koning is 9,5 centimeter."
+  },
+  {
+    "id": "AK02-023",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel meter boven zeeniveau ligt de Zwitserse plaats Zermatt, waar ook schaakevenementen worden gehouden, ongeveer?",
+    "answers": [
+      "3.600 meter",
+      "600 meter",
+      "2.600 meter",
+      "1.600 meter"
+    ],
+    "correct": 3,
+    "explanation": "Zermatt ligt op ongeveer 1.620 meter hoogte aan de voet van de Matterhorn."
+  },
+  {
+    "id": "AK02-024",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel Amerikaanse dollar bedroeg de prijzenpot van de beroemde match Fischer–Spassky in Reykjavik in 1972 ongeveer?",
+    "answers": [
+      "1 miljoen dollar",
+      "25.000 dollar",
+      "5 miljoen dollar",
+      "250.000 dollar"
+    ],
+    "correct": 3,
+    "explanation": "Een extra bijdrage van zakenman Jim Slater verdubbelde de prijzenpot tot ongeveer 250.000 dollar."
+  },
+  {
+    "id": "AK02-025",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel uur duurde de marathonpartij Nikolić–Arsović in Belgrado in 1989 ongeveer?",
+    "answers": [
+      "36 uur",
+      "20 uur",
+      "12 uur",
+      "8 uur"
+    ],
+    "correct": 1,
+    "explanation": "De partij duurde 20 uur en 15 minuten en eindigde in remise."
+  },
+  {
+    "id": "AK02-026",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel uur duurde de simultaan van de Cubaanse schaker José Raúl Capablanca in Cleveland in 1922 tegen 103 tegenstanders ongeveer?",
+    "answers": [
+      "2 uur",
+      "7 uur",
+      "24 uur",
+      "15 uur"
+    ],
+    "correct": 1,
+    "explanation": "Capablanca voltooide de simultaan in iets meer dan zeven uur."
+  },
+  {
+    "id": "AK02-027",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel borden omvatte de simultaan van Ehsan Ghaem-Maghami in Teheran in 2011 ongeveer?",
+    "answers": [
+      "1.200",
+      "2.000",
+      "200",
+      "600"
+    ],
+    "correct": 3,
+    "explanation": "Hij speelde tegen 604 tegenstanders in een enorme simultaan."
+  },
+  {
+    "id": "AK02-028",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel Amerikaanse dollar bedroeg de aangekondigde prijzenpot van het eerste Millionaire Chess Open in Las Vegas in 2014?",
+    "answers": [
+      "100.000 dollar",
+      "1 miljoen dollar",
+      "10 miljoen dollar",
+      "5 miljoen dollar"
+    ],
+    "correct": 1,
+    "explanation": "Het open toernooi werd aangekondigd met een prijzenpot van één miljoen dollar."
+  },
+  {
+    "id": "AK02-029",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel centimeter hoog is de koning van de grote buitenschaaksets die als 25-inch-sets worden verkocht ongeveer?",
+    "answers": [
+      "100 cm",
+      "25 cm",
+      "150 cm",
+      "64 cm"
+    ],
+    "correct": 3,
+    "explanation": "De aanduiding 25 inch verwijst naar de hoogte van de koning, ongeveer 63,5 centimeter."
+  },
+  {
+    "id": "AK02-030",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel centimeter breed zijn volgens de FIDE-aanbevelingen de velden van een normaal wedstrijdschaakbord ongeveer?",
+    "answers": [
+      "2 à 3 cm",
+      "5 à 6 cm",
+      "8 à 9 cm",
+      "11 à 12 cm"
+    ],
+    "correct": 1,
+    "explanation": "FIDE adviseert velden van 5 tot 6 centimeter breed."
+  },
+  {
+    "id": "AK02-031",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel deelnemers telde de eerste officiële Schaakolympiade voor vrouwen in Emmen in 1957 ongeveer?",
+    "answers": [
+      "500",
+      "100",
+      "250",
+      "40"
+    ],
+    "correct": 3,
+    "explanation": "Er deden 21 teams mee, met in totaal 43 speelsters."
+  },
+  {
+    "id": "AK02-032",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel minuten duurde een schaakronde in het oorspronkelijke moderne schaakboksformat maximaal per ronde?",
+    "answers": [
+      "15 minuten",
+      "10 minuten",
+      "1 minuut",
+      "4 minuten"
+    ],
+    "correct": 3,
+    "explanation": "Het oorspronkelijke format kende schaakronden van vier minuten, afgewisseld met boksen."
+  },
+  {
+    "id": "AK02-033",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel kilometer liggen Reykjavik en Moskou hemelsbreed ongeveer uit elkaar, de steden die verbonden zijn met de match Fischer–Spassky?",
+    "answers": [
+      "3.300 km",
+      "7.300 km",
+      "1.300 km",
+      "5.300 km"
+    ],
+    "correct": 0,
+    "explanation": "De afstand is ongeveer 3.300 kilometer; Spassky vertegenwoordigde de Sovjet-Unie."
+  },
+  {
+    "id": "AK02-034",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel Amerikaanse dollar bedroeg de totale prijzenpot van de WK-match Carlsen–Caruana in Londen in 2018 omgerekend ongeveer?",
+    "answers": [
+      "1,1 miljoen dollar",
+      "110.000 dollar",
+      "5 miljoen dollar",
+      "10 miljoen dollar"
+    ],
+    "correct": 0,
+    "explanation": "De prijzenpot bedroeg één miljoen euro, destijds ongeveer 1,1 miljoen dollar."
+  },
+  {
+    "id": "AK02-035",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel mensen speelden in 2010 ongeveer tegelijk schaak tijdens het grote schaakevenement in Ahmedabad in India?",
+    "answers": [
+      "5.000",
+      "20.000",
+      "100.000",
+      "2.000"
+    ],
+    "correct": 1,
+    "explanation": "Het evenement bracht 20.483 deelnemers bijeen voor een massale simultaan."
+  },
+  {
+    "id": "AK02-036",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke artiest zong de hit One Night in Bangkok uit de musical Chess?",
+    "answers": [
+      "Murray Head",
+      "Elton John",
+      "George Michael",
+      "David Bowie"
+    ],
+    "correct": 0,
+    "explanation": "Murray Head verzorgde de gesproken en gerapte coupletten van de bekende hit."
+  },
+  {
+    "id": "AK02-037",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde locatie in Parijs huisvestte jarenlang het Café de la Régence, een ontmoetingsplaats voor schakers?",
+    "answers": [
+      "De omgeving van het Palais-Royal",
+      "De top van de Eiffeltoren",
+      "Het paleis van Versailles",
+      "De catacomben"
+    ],
+    "correct": 0,
+    "explanation": "Het café lag aanvankelijk bij het Palais-Royal en trok beroemde schakers en denkers."
+  },
+  {
+    "id": "AK02-038",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Waarom kan een schaakspeler bij langdurig stilzitten toch zweterige handen krijgen?",
+    "answers": [
+      "Door verhoogde botdichtheid",
+      "Door extra zuurstof in de huid",
+      "Door een stressreactie",
+      "Door afkoeling van de hersenen"
+    ],
+    "correct": 2,
+    "explanation": "Emotionele spanning kan de zweetklieren in de handpalmen activeren."
+  },
+  {
+    "id": "AK02-039",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke nationale vlag heeft een rood-wit schaakbordpatroon als onderdeel van het staatswapen?",
+    "answers": [
+      "Servië",
+      "Slovenië",
+      "Kroatië",
+      "Slowakije"
+    ],
+    "correct": 2,
+    "explanation": "Het Kroatische wapen bevat een karakteristiek rood-wit geblokt schild."
+  },
+  {
+    "id": "AK02-040",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde natuurkundige was bevriend met Emanuel Lasker en schreef een voorwoord bij een biografie over hem?",
+    "answers": [
+      "Niels Bohr",
+      "Max Planck",
+      "Albert Einstein",
+      "Erwin Schrödinger"
+    ],
+    "correct": 2,
+    "explanation": "Einstein kende Lasker persoonlijk en schreef een voorwoord voor diens biografie."
+  },
+  {
+    "id": "AK02-041",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel Amerikaanse dollar was de prijzenpot van de WK-match Kasparov–Short in Londen in 1993 ongeveer?",
+    "answers": [
+      "2,5 miljoen dollar",
+      "25 miljoen dollar",
+      "10 miljoen dollar",
+      "250.000 dollar"
+    ],
+    "correct": 0,
+    "explanation": "De prijzenpot was 1,7 miljoen Britse pond, destijds ongeveer 2,5 miljoen dollar."
+  },
+  {
+    "id": "AK02-042",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel verdiepingen boven de begane grond bevond zich de speelzaal van de match Kasparov–Anand in het World Trade Center volgens de Amerikaanse verdiepingsnummering?",
+    "answers": [
+      "De 17e verdieping",
+      "De 77e verdieping",
+      "De 47e verdieping",
+      "De 107e verdieping"
+    ],
+    "correct": 3,
+    "explanation": "De match werd hoog boven Manhattan gespeeld op de 107e verdieping."
+  },
+  {
+    "id": "AK02-043",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel kilometer ligt het schaakdorp Ströbeck hemelsbreed van Berlijn vandaan ongeveer?",
+    "answers": [
+      "700 km",
+      "190 km",
+      "50 km",
+      "400 km"
+    ],
+    "correct": 1,
+    "explanation": "Ströbeck ligt in Saksen-Anhalt, ongeveer 190 kilometer ten zuidwesten van Berlijn."
+  },
+  {
+    "id": "AK02-044",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel schaakstukken bevat de complete bewaard gebleven vondst van de Lewis-schaakstukken, exclusief andere spelstukken en gesp?",
+    "answers": [
+      "120",
+      "200",
+      "32",
+      "78"
+    ],
+    "correct": 3,
+    "explanation": "De vondst omvat 78 schaakstukken, naast 14 andere speelstukken en een gesp."
+  },
+  {
+    "id": "AK02-045",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel centimeter hoog is de grootste van de Lewis-schaakstukken ongeveer?",
+    "answers": [
+      "10 cm",
+      "20 cm",
+      "3 cm",
+      "35 cm"
+    ],
+    "correct": 0,
+    "explanation": "De grotere koningen meten ongeveer tien centimeter."
+  },
+  {
+    "id": "AK02-046",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke kunstenaar ontwierp een schaakset met abstracte geometrische vormen waarin de looprichting van de stukken zichtbaar werd gemaakt, als onderdeel van het Bauhaus?",
+    "answers": [
+      "Josef Hartwig",
+      "Piet Mondriaan",
+      "Salvador Dalí",
+      "Paul Klee"
+    ],
+    "correct": 0,
+    "explanation": "Hartwig gebruikte geometrische vormen die de bewegingsmogelijkheden van de stukken uitbeelden."
+  },
+  {
+    "id": "AK02-047",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke bijzondere eigenschap heeft het schaakspel dat Yoko Ono ontwierp onder de titel Play It by Trust?",
+    "answers": [
+      "De stukken zijn allemaal koningen",
+      "Alle stukken en velden zijn wit",
+      "Alle stukken zijn van glas",
+      "Het bord heeft geen hoeken"
+    ],
+    "correct": 1,
+    "explanation": "Doordat alles wit is, wordt het steeds moeilijker om vriend en vijand te onderscheiden."
+  },
+  {
+    "id": "AK02-048",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke oude schaakvorm kent een stuk dat olifant heet en precies twee velden diagonaal springt?",
+    "answers": [
+      "Makruk",
+      "Shogi",
+      "Shatranj",
+      "Xiangqi"
+    ],
+    "correct": 2,
+    "explanation": "De alfil in shatranj springt twee velden diagonaal, ook over een tussenliggend stuk."
+  },
+  {
+    "id": "AK02-049",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakterm komt van het Perzische woord voor koning?",
+    "answers": [
+      "Remise",
+      "Rokade",
+      "Schaak",
+      "Gambiet"
+    ],
+    "correct": 2,
+    "explanation": "Het Perzische sjah betekent koning en ligt aan de oorsprong van het woord schaak."
+  },
+  {
+    "id": "AK02-050",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke kunstenaar maakte het schilderij The Chess Players uit 1911 met kubistische vormen?",
+    "answers": [
+      "Marcel Duchamp",
+      "Henri Rousseau",
+      "Edvard Munch",
+      "Claude Monet"
+    ],
+    "correct": 0,
+    "explanation": "Duchamp schilderde zijn schakende broers in een kubistische compositie."
+  },
+  {
+    "id": "AK03-001",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse koekjes dragen afbeeldingen van schaakstukken en worden verkocht onder de naam Chessmen?",
+    "answers": [
+      "Pepperidge Farm-boterkoekjes",
+      "TUC-crackers",
+      "Lotus-speculoos",
+      "Oreo-koekjes"
+    ],
+    "correct": 0,
+    "explanation": "Chessmen zijn rechthoekige boterkoekjes met reliëfafbeeldingen van schaakstukken."
+  },
+  {
+    "id": "AK03-003",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel afleveringen telt de Netflix-miniserie The Queen’s Gambit?",
+    "answers": [
+      "4",
+      "10",
+      "7",
+      "13"
+    ],
+    "correct": 2,
+    "explanation": "Het verhaal van Beth Harmon wordt verteld in zeven afleveringen."
+  },
+  {
+    "id": "AK03-004",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende modefirma gebruikt het Damier-patroon dat aan een schaakbord doet denken?",
+    "answers": [
+      "Burberry",
+      "Louis Vuitton",
+      "Prada",
+      "Gucci"
+    ],
+    "correct": 1,
+    "explanation": "Damier is Frans voor dambord of geblokt bord; het patroon is een klassiek motief van Louis Vuitton."
+  },
+  {
+    "id": "AK03-005",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke tovenaarsschool heeft een levensgroot schaakspel dat Harry en zijn vrienden moeten trotseren?",
+    "answers": [
+      "Klammfels",
+      "Ilvermorny",
+      "Beauxbatons",
+      "Zweinstein"
+    ],
+    "correct": 3,
+    "explanation": "In Harry Potter en de Steen der Wijzen moeten de vrienden een betoverd schaakspel overwinnen."
+  },
+  {
+    "id": "AK03-009",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk schaakstuk gaf zijn Engelse naam aan een veelgebruikte term voor een klein figuurtje dat door anderen wordt gemanipuleerd?",
+    "answers": [
+      "Loper",
+      "Paard",
+      "Toren",
+      "Pion"
+    ],
+    "correct": 3,
+    "explanation": "Een pawn is ook figuurlijk iemand die als middel wordt gebruikt in andermans plannen."
+  },
+  {
+    "id": "AK03-010",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke naam heeft de schaakachtige tegelvloer in de symboliek van de vrijmetselarij?",
+    "answers": [
+      "Kompasvloer",
+      "Zonnesteen",
+      "Mozaïekvloer",
+      "Sterrenplaveisel"
+    ],
+    "correct": 2,
+    "explanation": "De zwart-witte mozaïekvloer is een traditioneel symbool in vrijmetselaarsloges."
+  },
+  {
+    "id": "AK03-011",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke videogamepersonages zijn als schaakstukken verkrijgbaar in een officieel gelicentieerde set met Bowser als tegenstander?",
+    "answers": [
+      "Sonic-personages",
+      "Super Mario-personages",
+      "Mega Man-personages",
+      "Pac-Man-personages"
+    ],
+    "correct": 1,
+    "explanation": "De Super Mario Chess-set gebruikt personages uit het Mushroom Kingdom als stukken."
+  },
+  {
+    "id": "AK03-013",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel meter hoog is de grote houten koning die in 2018 bij het World Chess Hall of Fame in St. Louis werd onthuld ongeveer?",
+    "answers": [
+      "20 meter",
+      "2 meter",
+      "6 meter",
+      "12 meter"
+    ],
+    "correct": 2,
+    "explanation": "De koning is 20 voet hoog, ongeveer 6,1 meter."
+  },
+  {
+    "id": "AK03-014",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk kledingstuk heeft vaak een patroon dat in het Engels checkerboard heet en is een klassieker van Vans?",
+    "answers": [
+      "Handschoenen",
+      "Schoenen",
+      "Stropdassen",
+      "Hoeden"
+    ],
+    "correct": 1,
+    "explanation": "De geblokte Vans Slip-On is een herkenbaar model van het schoenenmerk."
+  },
+  {
+    "id": "AK03-015",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke naam draagt het schaakbordpatroon op een klassieke politieband in onder meer het Verenigd Koninkrijk?",
+    "answers": [
+      "Argyle tartan",
+      "Royal Stewart tartan",
+      "Sillitoe tartan",
+      "Black Watch tartan"
+    ],
+    "correct": 2,
+    "explanation": "De geblokte band is genoemd naar politiechef Percy Sillitoe."
+  },
+  {
+    "id": "AK03-016",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse stad heeft het World Chess Hall of Fame, met een reusachtige koning voor de ingang?",
+    "answers": [
+      "St. Louis",
+      "Dallas",
+      "Atlanta",
+      "Portland"
+    ],
+    "correct": 0,
+    "explanation": "Het museum in St. Louis heeft buiten een monumentaal schaakstuk staan."
+  },
+  {
+    "id": "AK03-019",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke vorm hebben de schaakstukken in het beroemde holografische spel Dejarik uit Star Wars?",
+    "answers": [
+      "Robots met letters",
+      "Ruimteschepen",
+      "Fantastische monsters",
+      "Klassieke middeleeuwse ridders"
+    ],
+    "correct": 2,
+    "explanation": "Dejarik toont holografische wezens die elkaar op een rond bord bestrijden."
+  },
+  {
+    "id": "AK03-021",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke taal gebruikt het woord caballo voor het schaakpaard?",
+    "answers": [
+      "Frans",
+      "Spaans",
+      "Italiaans",
+      "Portugees"
+    ],
+    "correct": 1,
+    "explanation": "Caballo betekent letterlijk paard in het Spaans; in het Italiaans is het cavallo."
+  },
+  {
+    "id": "AK03-022",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "In welke videogame kun je een volledig schaakspel spelen met stukken die elkaar bij het slaan op humoristische wijze bevechten?",
+    "answers": [
+      "Battle Chess",
+      "Lemmings",
+      "Civilization",
+      "SimCity"
+    ],
+    "correct": 0,
+    "explanation": "Battle Chess maakt van het slaan van stukken korte geanimeerde gevechten."
+  },
+  {
+    "id": "AK03-023",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke naam draagt het mini-album van de Zuid-Koreaanse groep ITZY met een schaakterm als titel?",
+    "answers": [
+      "CHECKMATE",
+      "BLUNDER",
+      "ENDGAME",
+      "GAMBIT"
+    ],
+    "correct": 0,
+    "explanation": "CHECKMATE verscheen in 2022 en gebruikt schaakmat als titel."
+  },
+  {
+    "id": "AK03-024",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke bekende Nederlandse kunstenaar maakte de prent Metamorphosis II met een schaakbord als onderdeel van het ontwerp?",
+    "answers": [
+      "Piet Mondriaan",
+      "M.C. Escher",
+      "Jan Toorop",
+      "Karel Appel"
+    ],
+    "correct": 1,
+    "explanation": "Escher liet geometrische patronen in elkaar overvloeien, waaronder een schaakbord."
+  },
+  {
+    "id": "AK03-025",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke beroemde schilder maakte het werk The Chess Game uit 1555, waarop drie meisjes bij een schaakbord te zien zijn?",
+    "answers": [
+      "Mary Cassatt",
+      "Artemisia Gentileschi",
+      "Judith Leyster",
+      "Sofonisba Anguissola"
+    ],
+    "correct": 3,
+    "explanation": "Anguissola schilderde haar zussen bij het schaakbord, met een oudere bediende op de achtergrond."
+  },
+  {
+    "id": "AK03-026",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke naam heeft de schaakbordachtige verdeling van een raster in computerbeelden waarbij afwisselend pixels worden berekend?",
+    "answers": [
+      "Checkerboard rendering",
+      "Texture filtering",
+      "Ray tracing",
+      "Motion blur"
+    ],
+    "correct": 0,
+    "explanation": "Bij checkerboard rendering wordt een deel van de pixels berekend en de rest gereconstrueerd."
+  },
+  {
+    "id": "AK03-027",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Engelse naam voor een schaakstuk is ook de naam van een kraaiachtige vogel?",
+    "answers": [
+      "Knight",
+      "Pawn",
+      "Rook",
+      "Bishop"
+    ],
+    "correct": 2,
+    "explanation": "Een rook is in het Engels zowel een toren als een roek."
+  },
+  {
+    "id": "AK03-028",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Amerikaanse rapper bracht de diss-track Checkmate uit, gericht aan 50 Cent?",
+    "answers": [
+      "Nas",
+      "Snoop Dogg",
+      "Ludacris",
+      "Jadakiss"
+    ],
+    "correct": 3,
+    "explanation": "Jadakiss gebruikte schaakmat als titel van zijn muzikale tegenaanval."
+  },
+  {
+    "id": "AK03-029",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke stad is de thuisbasis van de Amerikaanse schaakclub Mechanics' Institute, gevestigd in een historisch instituut voor onderwijs en techniek?",
+    "answers": [
+      "Philadelphia",
+      "Seattle",
+      "Boston",
+      "San Francisco"
+    ],
+    "correct": 3,
+    "explanation": "De Mechanics' Institute Chess Club bevindt zich in San Francisco."
+  },
+  {
+    "id": "AK03-030",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel meter lang is de originele prent Metamorphosis II van M.C. Escher ongeveer?",
+    "answers": [
+      "4 meter",
+      "9 meter",
+      "1 meter",
+      "16 meter"
+    ],
+    "correct": 0,
+    "explanation": "De langgerekte houtsnede is ongeveer 3,9 meter breed en bevat onder meer een schaakbord."
+  },
+  {
+    "id": "AK03-031",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "In welke film speelt een schaakpartij tussen Professor X en Magneto een rol in de slotscène?",
+    "answers": [
+      "Iron Man",
+      "X-Men",
+      "Batman Begins",
+      "Spider-Man"
+    ],
+    "correct": 1,
+    "explanation": "Professor X bezoekt Magneto in zijn kunststof gevangenis en speelt met hem schaak."
+  },
+  {
+    "id": "AK03-032",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende animatiefilm van Pixar draait om een oudere man die tegen zichzelf schaakt?",
+    "answers": [
+      "Lifted",
+      "Presto",
+      "Geri's Game",
+      "For the Birds"
+    ],
+    "correct": 2,
+    "explanation": "Geri wisselt van stoel en speelt beide tegenstanders in deze korte film."
+  },
+  {
+    "id": "AK03-033",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welk dier heeft in het Engels de naam chessboard wrasse vanwege zijn patroon?",
+    "answers": [
+      "Een krab",
+      "Een slang",
+      "Een vis",
+      "Een vlinder"
+    ],
+    "correct": 2,
+    "explanation": "De lipvis Halichoeres hortulanus heeft een opvallend geblokt patroon."
+  },
+  {
+    "id": "AK03-034",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In de beroemde schaakbord-schaduwillusie van Edward Adelson lijken twee grijze vakken verschillend. Wat blijkt als je de vakken los van hun omgeving bekijkt?",
+    "answers": [
+      "Ze wisselen voortdurend van kleur",
+      "Het ene is rood",
+      "Ze hebben dezelfde grijstint",
+      "Het ene is transparant"
+    ],
+    "correct": 2,
+    "explanation": "De omgeving en de getekende schaduw misleiden onze waarneming; de twee aangewezen vakken hebben dezelfde grijswaarde."
+  },
+  {
+    "id": "AK03-035",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel bouwsteentjes bevat de LEGO-set Hogwarts Wizard’s Chess (76392) ongeveer?",
+    "answers": [
+      "1.700",
+      "880",
+      "3.500",
+      "250"
+    ],
+    "correct": 1,
+    "explanation": "De set bevat 876 onderdelen, waaronder de bouwbare schaakstukken."
+  },
+  {
+    "id": "AK03-036",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende fotograaf ontwierp een schaakset waarin het paard de vorm van een vioolkrul kreeg?",
+    "answers": [
+      "Annie Leibovitz",
+      "Man Ray",
+      "Robert Capa",
+      "Helmut Newton"
+    ],
+    "correct": 1,
+    "explanation": "Man Ray ontwierp geometrische stukken; het paard is geïnspireerd op de krul van een viool."
+  },
+  {
+    "id": "AK03-037",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke kleuren heeft het schaakbordpatroon op militaire vliegtuigen van Polen?",
+    "answers": [
+      "Groen en rood",
+      "Blauw en wit",
+      "Zwart en geel",
+      "Rood en wit"
+    ],
+    "correct": 3,
+    "explanation": "Het Poolse militaire luchtvaartteken is een rood-wit schaakbord met vier vakken."
+  },
+  {
+    "id": "AK03-039",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke sport wordt in de manga en anime March Comes in Like a Lion professioneel beoefend door hoofdpersoon Rei Kiriyama?",
+    "answers": [
+      "Mahjong",
+      "Go",
+      "Shogi",
+      "Sumo"
+    ],
+    "correct": 2,
+    "explanation": "Rei is een jonge professionele speler van shogi, het Japanse schaakspel."
+  },
+  {
+    "id": "AK03-040",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke fictieve organisatie uit DC Comics gebruikt schaakstukken als rangnamen?",
+    "answers": [
+      "Checkmate",
+      "S.H.I.E.L.D.",
+      "The Hand",
+      "Hydra"
+    ],
+    "correct": 0,
+    "explanation": "Checkmate gebruikt onder meer koningen, dames en lopers als titels binnen de organisatie."
+  },
+  {
+    "id": "AK03-041",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke naam draagt de schaakachtige zwart-witte vlag die aan het einde van een autorace wordt gezwaaid?",
+    "answers": [
+      "Gele vlag",
+      "Rode vlag",
+      "Finishvlag",
+      "Blauwe vlag"
+    ],
+    "correct": 2,
+    "explanation": "De geblokte finishvlag markeert het einde van de race."
+  },
+  {
+    "id": "AK03-043",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel centimeter lang kan de schaakbordslang uit Azië, Fowlea piscator, ongeveer worden?",
+    "answers": [
+      "600 centimeter",
+      "25 centimeter",
+      "350 centimeter",
+      "120 centimeter"
+    ],
+    "correct": 3,
+    "explanation": "De checkered keelback is een waterslang die ongeveer 1,2 meter lang kan worden, soms langer."
+  },
+  {
+    "id": "AK03-044",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bedrijfstak sponsort het schaaktoernooi in Wijk aan Zee via Tata Steel?",
+    "answers": [
+      "Staalindustrie",
+      "Scheepsverzekeringen",
+      "Luchtvaart",
+      "Farmacie"
+    ],
+    "correct": 0,
+    "explanation": "Tata Steel produceert staal in de nabijgelegen fabriek in IJmuiden."
+  },
+  {
+    "id": "AK03-047",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke taal gebruikt voor de schaakloper het woord fou, dat ook dwaas betekent?",
+    "answers": [
+      "Duits",
+      "Frans",
+      "Spaans",
+      "Zweeds"
+    ],
+    "correct": 1,
+    "explanation": "De Franse loper heet fou, letterlijk dwaas of nar."
+  },
+  {
+    "id": "AK03-048",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke naam draagt de schaakbordachtige afbeelding die op een computer transparante delen van een afbeelding aanduidt?",
+    "answers": [
+      "Kleurenwiel",
+      "Transparantieraster",
+      "Histogram",
+      "Watermerk"
+    ],
+    "correct": 1,
+    "explanation": "Grafische programma's gebruiken vaak een grijs-wit dambord om doorzichtige pixels zichtbaar te maken."
+  },
+  {
+    "id": "AK04-001",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Je hebt net een stuk weggegeven en begint uit frustratie steeds sneller te spelen. Welke Engelse gamerterm past daarbij?",
+    "answers": [
+      "Tilt",
+      "Grinding",
+      "Camping",
+      "Smurfing"
+    ],
+    "correct": 0,
+    "explanation": "Tilt is een emotionele toestand waarin frustratie je beslissingen verslechtert."
+  },
+  {
+    "id": "AK04-002",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Je tegenstander staat op en loopt langs andere borden. Hoe heet het in het Nederlands als iemand daar alleen maar staat te kijken?",
+    "answers": [
+      "Seinen",
+      "Arbitreren",
+      "Kibitzen",
+      "Adjourneren"
+    ],
+    "correct": 2,
+    "explanation": "Een kibitzer is een toeschouwer bij een partij; commentaar geven tijdens de partij is niet de bedoeling."
+  },
+  {
+    "id": "AK04-003",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke psychologische term past bij het overschatten van je winstkansen omdat je de vorige drie partijen won?",
+    "answers": [
+      "Overmoed",
+      "Cognitieve dissonantie",
+      "Gewenning",
+      "Conditionering"
+    ],
+    "correct": 0,
+    "explanation": "Overmoed betekent dat je meer vertrouwen hebt in je oordeel dan gerechtvaardigd is."
+  },
+  {
+    "id": "AK04-004",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse badplaats trekt traditioneel in januari grote groepen schakers naar De Moriaan?",
+    "answers": [
+      "Wijk aan Zee",
+      "Egmond aan Zee",
+      "Zandvoort",
+      "Scheveningen"
+    ],
+    "correct": 0,
+    "explanation": "De Moriaan is de bekende speellocatie van het jaarlijkse schaakfestival in Wijk aan Zee."
+  },
+  {
+    "id": "AK04-005",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Je wilt op een toernooi een stuk netjes midden op zijn veld zetten. Welke Franse woorden worden daarvoor traditioneel gebruikt?",
+    "answers": [
+      "À votre santé",
+      "Au revoir",
+      "J’adoube",
+      "En garde"
+    ],
+    "correct": 2,
+    "explanation": "J’adoube betekent in deze context dat je een stuk wilt rechtzetten, niet ermee wilt spelen."
+  },
+  {
+    "id": "AK04-006",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Waarom is een vilten onderkant van een schaakstuk prettig in een stille speelzaal?",
+    "answers": [
+      "Het dempt het geluid bij het neerzetten",
+      "Het maakt het stuk zwaarder",
+      "Het voorkomt verkleuring door zonlicht",
+      "Het maakt het hout magnetisch"
+    ],
+    "correct": 0,
+    "explanation": "Vilt dempt contactgeluid en beschermt het bord tegen krassen."
+  },
+  {
+    "id": "AK04-007",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is bij een online schaakstream een raid op Twitch?",
+    "answers": [
+      "Een account tijdelijk blokkeren",
+      "Een toernooi zonder rating spelen",
+      "Een partij versneld afspelen",
+      "Kijkers doorsturen naar een andere stream"
+    ],
+    "correct": 3,
+    "explanation": "Met een raid neemt een streamer zijn publiek mee naar een andere uitzending."
+  },
+  {
+    "id": "AK04-008",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse afkorting staat voor de landelijke schaakbond?",
+    "answers": [
+      "NTTB",
+      "NBB",
+      "KNVB",
+      "KNSB"
+    ],
+    "correct": 3,
+    "explanation": "KNSB staat voor Koninklijke Nederlandse Schaakbond."
+  },
+  {
+    "id": "AK04-010",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat doet een schaker die zijn tegenstander na afloop vraagt om samen de partij door te nemen?",
+    "answers": [
+      "Een gezamenlijke analyse voorstellen",
+      "Een revanche afdwingen",
+      "Een officiële protestprocedure starten",
+      "Een ratingcorrectie aanvragen"
+    ],
+    "correct": 0,
+    "explanation": "Samen analyseren na afloop wordt ook wel een post-mortem genoemd."
+  },
+  {
+    "id": "AK04-011",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse stad heeft het schaakcafé De Laurierboom?",
+    "answers": [
+      "Utrecht",
+      "Nijmegen",
+      "Amsterdam",
+      "Groningen"
+    ],
+    "correct": 2,
+    "explanation": "De Laurierboom in de Amsterdamse Jordaan staat bekend als schaakcafé."
+  },
+  {
+    "id": "AK04-013",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakwebsite heeft een paard als herkenbaar silhouet in haar logo en is opgericht door Thibault Duplessis?",
+    "answers": [
+      "Chess.com",
+      "Chessable",
+      "ChessTempo",
+      "Lichess"
+    ],
+    "correct": 3,
+    "explanation": "Het logo van Lichess toont een gestileerd paardenhoofd."
+  },
+  {
+    "id": "AK04-015",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is het doel van een schaaknotatieboekje met doorslagpapier?",
+    "answers": [
+      "De stukken inventariseren",
+      "De klok synchroniseren",
+      "Een tweede exemplaar van de zetten maken",
+      "De zetten geheim houden"
+    ],
+    "correct": 2,
+    "explanation": "Met doorslagpapier ontstaat tijdens het schrijven meteen een kopie."
+  },
+  {
+    "id": "AK04-016",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Engelse uitdrukking hoor je vaak wanneer een online schaker een stuk gratis weggeeft?",
+    "answers": [
+      "Closing the file",
+      "Hanging a piece",
+      "Rolling the clock",
+      "Breaking the board"
+    ],
+    "correct": 1,
+    "explanation": "Een hanging piece is een stuk dat onbeschermd aangevallen staat; hanging a piece betekent zo’n stuk weggeven."
+  },
+  {
+    "id": "AK04-018",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat betekent GG in de chat na een online schaakpartij meestal?",
+    "answers": [
+      "Great gambit",
+      "Good game",
+      "Game gone",
+      "Grandmaster grade"
+    ],
+    "correct": 1,
+    "explanation": "GG is een algemene gamingafkorting voor good game, een sportieve afsluiting."
+  },
+  {
+    "id": "AK04-019",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk beroep heeft de persoon die bij een officieel toernooi geschillen over de partijregels beoordeelt?",
+    "answers": [
+      "Secondant",
+      "Sponsor",
+      "Arbiter",
+      "Commentator"
+    ],
+    "correct": 2,
+    "explanation": "De arbiter houdt toezicht op de wedstrijdregels en behandelt geschillen."
+  },
+  {
+    "id": "AK04-020",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Waarom gebruiken sommige schakers oordopjes zonder muziek tijdens een partij, indien toegestaan?",
+    "answers": [
+      "Om de klok beter te horen",
+      "Om hun rating te verhogen",
+      "Om zetten ingefluisterd te krijgen",
+      "Om omgevingsgeluid te verminderen"
+    ],
+    "correct": 3,
+    "explanation": "Passieve oordopjes kunnen afleidende geluiden dempen; toestemming hangt af van de wedstrijdregels."
+  },
+  {
+    "id": "AK04-021",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel seconden duurde de oorspronkelijke Lichess-variant UltraBullet per speler zonder increment?",
+    "answers": [
+      "15 seconden",
+      "60 seconden",
+      "30 seconden",
+      "45 seconden"
+    ],
+    "correct": 0,
+    "explanation": "UltraBullet wordt op Lichess gespeeld met 15 seconden per speler en zonder increment."
+  },
+  {
+    "id": "AK04-022",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel dagen duurt het traditionele open schaaktoernooi in Cappelle-la-Grande ongeveer?",
+    "answers": [
+      "Een maand",
+      "Een weekend",
+      "Drie weken",
+      "Een week"
+    ],
+    "correct": 3,
+    "explanation": "Het Franse open toernooi wordt doorgaans over ongeveer een week gespeeld."
+  },
+  {
+    "id": "AK04-023",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel schaakborden werden gebruikt in de beroemde blindsimultaan van Timur Gareyev in Las Vegas in 2016?",
+    "answers": [
+      "36",
+      "48",
+      "24",
+      "72"
+    ],
+    "correct": 1,
+    "explanation": "Gareyev speelde blind tegen 48 tegenstanders tegelijk."
+  },
+  {
+    "id": "AK04-025",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke denkfout speelt een rol als je alleen varianten onderzoekt die je favoriete zet lijken te rechtvaardigen?",
+    "answers": [
+      "Verliesaversie",
+      "Bevestigingsbias",
+      "Halo-effect",
+      "Recency-effect"
+    ],
+    "correct": 1,
+    "explanation": "Bij bevestigingsbias zoek je vooral informatie die je bestaande overtuiging ondersteunt."
+  },
+  {
+    "id": "AK04-026",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke term past bij het blijven vasthouden aan een slecht plan omdat je er al zoveel bedenktijd in hebt gestoken?",
+    "answers": [
+      "Omstandereffect",
+      "Sunk-cost-effect",
+      "Placebo-effect",
+      "Dunning-Kruger-effect"
+    ],
+    "correct": 1,
+    "explanation": "Eerder geïnvesteerde tijd is niet terug te winnen en zou de nieuwe keuze niet moeten bepalen."
+  },
+  {
+    "id": "AK04-027",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse schaakstad heeft een Max Euweplein met een groot buitenschaakbord?",
+    "answers": [
+      "Rotterdam",
+      "Leiden",
+      "Amsterdam",
+      "Utrecht"
+    ],
+    "correct": 2,
+    "explanation": "Het Max Euweplein in Amsterdam is een bekende ontmoetingsplek voor schakers."
+  },
+  {
+    "id": "AK04-029",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke naam draagt de internationale vereniging voor correspondentieschaak?",
+    "answers": [
+      "ICCF",
+      "FIBA",
+      "WADA",
+      "FIDE Online Arena"
+    ],
+    "correct": 0,
+    "explanation": "De International Correspondence Chess Federation organiseert internationaal correspondentieschaak."
+  },
+  {
+    "id": "AK04-030",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Waarom gebruiken wedstrijdorganisatoren vaak een apart analysevertrek?",
+    "answers": [
+      "Om pratende schakers uit de speelzaal te houden",
+      "Om de klokken op te laden",
+      "Om alleen winnaars toegang te geven",
+      "Om verloren partijen ongeldig te verklaren"
+    ],
+    "correct": 0,
+    "explanation": "Na afloop kunnen spelers daar varianten bespreken zonder anderen te storen."
+  },
+  {
+    "id": "AK04-031",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Engelse term wordt gebruikt voor een toernooi waarin je na verlies van een match direct uitgeschakeld bent?",
+    "answers": [
+      "Arena",
+      "Knockout",
+      "Swiss",
+      "Round robin"
+    ],
+    "correct": 1,
+    "explanation": "Een knockout is een afvaltoernooi; verlies van een match betekent uitschakeling."
+  },
+  {
+    "id": "AK04-032",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoeveel spelers vormen samen een team bij de gebruikelijke variant doorgeefschaak?",
+    "answers": [
+      "6",
+      "3",
+      "2",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "Twee partners spelen op afzonderlijke borden en geven geslagen stukken aan elkaar door."
+  },
+  {
+    "id": "AK04-033",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel vooraf ingestelde tijdschema’s heeft de DGT 3000 schaakklok volgens de handleiding?",
+    "answers": [
+      "100",
+      "10",
+      "50",
+      "25"
+    ],
+    "correct": 3,
+    "explanation": "De DGT 3000 heeft 25 voorgeprogrammeerde opties en vijf handmatige instellingen."
+  },
+  {
+    "id": "AK04-034",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is een voordeel van een verzwaard schaakstuk?",
+    "answers": [
+      "Het is altijd magnetisch",
+      "Het is makkelijker doorzichtig te maken",
+      "Het valt minder gemakkelijk om",
+      "Het beweegt sneller over het bord"
+    ],
+    "correct": 2,
+    "explanation": "Gewicht in de voet verlaagt het zwaartepunt en maakt het stuk stabieler."
+  },
+  {
+    "id": "AK04-035",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke naam draagt het Nederlandse schaakblad van de KNSB dat ook als ledenblad bekend is?",
+    "answers": [
+      "De Schaakklok",
+      "SchaakMagazine",
+      "Denksport Vandaag",
+      "Voetbal International"
+    ],
+    "correct": 1,
+    "explanation": "SchaakMagazine is het blad van de Koninklijke Nederlandse Schaakbond."
+  },
+  {
+    "id": "AK04-036",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel minuten duurt de standaardtijdcontrole van de Lichess-puzzelmodus Puzzle Storm?",
+    "answers": [
+      "3 minuten",
+      "1 minuut",
+      "5 minuten",
+      "10 minuten"
+    ],
+    "correct": 0,
+    "explanation": "Puzzle Storm geeft drie minuten om zoveel mogelijk puzzels op te lossen."
+  },
+  {
+    "id": "AK04-037",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke functie heeft een secondant bij een schaakwedstrijd doorgaans?",
+    "answers": [
+      "Tijdens de partij zetten doorgeven",
+      "De klok bedienen",
+      "De uitslag officieel vaststellen",
+      "Helpen met voorbereiding buiten de partij"
+    ],
+    "correct": 3,
+    "explanation": "Een secondant helpt bij voorbereiding en analyse, niet met ongeoorloofde hulp tijdens het spelen."
+  },
+  {
+    "id": "AK04-038",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is een bye in een schaaktoernooi?",
+    "answers": [
+      "Een verplichte revanche",
+      "Een ronde zonder tegenstander",
+      "Een partij met dubbele ratingwinst",
+      "Een partij met twee arbiters"
+    ],
+    "correct": 1,
+    "explanation": "Een bye betekent dat een speler in die ronde niet tegen een tegenstander speelt."
+  },
+  {
+    "id": "AK04-039",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke psychologische term beschrijft dat een opvallende recente blunder je oordeel over je hele partij kan overheersen?",
+    "answers": [
+      "Omstandereffect",
+      "Recency-effect",
+      "Placebo-effect",
+      "Halo-effect"
+    ],
+    "correct": 1,
+    "explanation": "Bij het recency-effect wegen recente gebeurtenissen relatief zwaar in het oordeel."
+  },
+  {
+    "id": "AK04-040",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel uur duurde de schaakmarathonpartij van Stepak tegen Mashian in Israël in 1980 ongeveer?",
+    "answers": [
+      "8 uur",
+      "24 uur",
+      "48 uur",
+      "12 uur"
+    ],
+    "correct": 1,
+    "explanation": "De partij duurde ruim 24 uur en is bekend om haar uitzonderlijke speelduur."
+  },
+  {
+    "id": "AK04-041",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk product van het Nederlandse bedrijf DGT registreert zetten op een fysiek bord automatisch?",
+    "answers": [
+      "Een mechanische zandloper",
+      "Een notatieboek met carbonpapier",
+      "Een elektronisch sensorbord",
+      "Een magnetische opbergdoos"
+    ],
+    "correct": 2,
+    "explanation": "Een DGT-e-board detecteert de stukken en kan de zetten doorgeven aan software."
+  },
+  {
+    "id": "AK04-042",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel ronden telt het traditionele open schaaktoernooi van Gibraltar in het Masters-format?",
+    "answers": [
+      "15",
+      "7",
+      "10",
+      "5"
+    ],
+    "correct": 2,
+    "explanation": "Het Gibraltar Masters werd traditioneel over tien Zwitserse ronden gespeeld."
+  },
+  {
+    "id": "AK04-043",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel ronden telde het open toernooi van de Schaakolympiade in Chennai in 2022?",
+    "answers": [
+      "11",
+      "19",
+      "7",
+      "15"
+    ],
+    "correct": 0,
+    "explanation": "De Olympiade in Chennai werd over elf ronden gespeeld."
+  },
+  {
+    "id": "AK04-044",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Hoeveel spelers telt een team in de open afdeling van de moderne Schaakolympiade inclusief reservespeler?",
+    "answers": [
+      "8",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": 2,
+    "explanation": "Vier spelers komen per ronde uit en een vijfde kan als reserve worden ingezet."
+  },
+  {
+    "id": "AK04-045",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke wetenschappelijke onderzoeker is bekend om zijn onderzoek naar schaakdenken met hardop denkende spelers?",
+    "answers": [
+      "Ivan Pavlov",
+      "Adriaan de Groot",
+      "Stanley Milgram",
+      "Jean Piaget"
+    ],
+    "correct": 1,
+    "explanation": "De Groot onderzocht hoe schakers zetten kiezen door hun denkprocessen te laten verwoorden."
+  },
+  {
+    "id": "AK04-047",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke naam heeft de Amerikaanse schaakorganisatie die het tijdschrift Chess Life uitgeeft?",
+    "answers": [
+      "US Chess",
+      "Chess Canada",
+      "Chess Scotland",
+      "English Chess Federation"
+    ],
+    "correct": 0,
+    "explanation": "Chess Life is het tijdschrift van de Amerikaanse schaakbond US Chess."
+  },
+  {
+    "id": "AK04-048",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoeveel dagen bedenktijd per zet is een gebruikelijke optie bij Daily Chess op Chess.com?",
+    "answers": [
+      "3 weken",
+      "3 dagen",
+      "3 uur",
+      "3 maanden"
+    ],
+    "correct": 1,
+    "explanation": "Drie dagen per zet is een van de gebruikelijke beschikbare Daily Chess-tempi."
+  },
+  {
+    "id": "AK04-049",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke psychologische term beschrijft dat een bekende zet je verhindert een onverwacht beter alternatief te zien?",
+    "answers": [
+      "Hawthorne-effect",
+      "Pygmalion-effect",
+      "Bystander-effect",
+      "Einstellung-effect"
+    ],
+    "correct": 3,
+    "explanation": "Het Einstellung-effect is mentale fixatie op een vertrouwde oplossing, ook wanneer een betere bestaat."
+  },
+  {
+    "id": "AK04-050",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse stad is de thuisbasis van schaakvereniging LSG, waarvan de naam naar een schaakgenootschap verwijst?",
+    "answers": [
+      "Lelystad",
+      "Leiden",
+      "Leeuwarden",
+      "Lochem"
+    ],
+    "correct": 1,
+    "explanation": "LSG staat voor Leidsch Schaakgenootschap."
+  },
+  {
+    "id": "BS01-001",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakster won in 2014 het wereldkampioenschap voor senioren in de categorie vrouwen 65+?",
+    "answers": [
+      "Nana Alexandria",
+      "Nana Ioseliani",
+      "Nona Gaprindasjvili",
+      "Maja Tsjiboerdanidze"
+    ],
+    "correct": 2,
+    "explanation": "Gaprindasjvili bleef ook op hoge leeftijd internationale titels winnen."
+  },
+  {
+    "id": "BS01-002",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester is bekend van de schaakstreaminggroep Chessbrah, samen met Aman Hambleton?",
+    "answers": [
+      "Eric Hansen",
+      "Robert Hess",
+      "Eric Rosen",
+      "Daniel Naroditsky"
+    ],
+    "correct": 0,
+    "explanation": "De Canadese grootmeesters Hansen en Hambleton werden bekend met hun gezamenlijke schaakstreams."
+  },
+  {
+    "id": "BS01-003",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Belgische speler behaalde in 2021 als tiener de grootmeestertitel?",
+    "answers": [
+      "Bart Michiels",
+      "Daniel Dardha",
+      "Luc Winants",
+      "Tanguy Ringoir"
+    ],
+    "correct": 1,
+    "explanation": "Dardha was pas vijftien toen hij aan de voorwaarden voor de titel voldeed."
+  },
+  {
+    "id": "BS01-004",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Hongaarse grootmeester was een begaafd operazanger en stond bekend om zijn vertolkingen van Schubert?",
+    "answers": [
+      "András Adorján",
+      "Gyula Sax",
+      "Zoltán Ribli",
+      "Lajos Portisch"
+    ],
+    "correct": 3,
+    "explanation": "Portisch is een liefhebber van klassieke zang en gaf ook zangrecitals."
+  },
+  {
+    "id": "BS01-005",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Britse schaakmeester was een vooraanstaand classicus en vertaalde het werk van Aristophanes?",
+    "answers": [
+      "Henry Bird",
+      "William Wayte",
+      "Howard Staunton",
+      "Joseph Blackburne"
+    ],
+    "correct": 1,
+    "explanation": "Wayte was geestelijke, classicus en een sterke negentiende-eeuwse schaakspeler."
+  },
+  {
+    "id": "BS01-006",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2020 de eerste editie van de online Women's Speed Chess Championship van FIDE en Chess.com?",
+    "answers": [
+      "Anna Ushenina",
+      "Hou Yifan",
+      "Ju Wenjun",
+      "Kateryna Lagno"
+    ],
+    "correct": 0,
+    "explanation": "Ushenina versloeg Lagno in de finale."
+  },
+  {
+    "id": "BS01-007",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke online competitie beoefende Magnus Carlsen in de Fantasy Premier League met opvallend succes?",
+    "answers": [
+      "Fantasyvoetbal",
+      "Online poker",
+      "Bridge",
+      "Go"
+    ],
+    "correct": 0,
+    "explanation": "Carlsen stond in december 2019 zelfs kort bovenaan het wereldwijde Fantasy Premier League-klassement."
+  },
+  {
+    "id": "BS01-008",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Indonesische grootmeester werd later voorzitter van de Indonesische schaakbond en parlementslid?",
+    "answers": [
+      "Ardiansyah",
+      "Herman Suradiradja",
+      "Edhi Handoko",
+      "Utut Adianto"
+    ],
+    "correct": 3,
+    "explanation": "Adianto maakte naast zijn schaakloopbaan carrière in de Indonesische politiek."
+  },
+  {
+    "id": "BS01-009",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke andere sport beoefende Simen Agdestein op internationaal niveau?",
+    "answers": [
+      "Voetbal",
+      "Langlaufen",
+      "IJshockey",
+      "Handbal"
+    ],
+    "correct": 0,
+    "explanation": "Hij speelde voor het Noorse nationale voetbalelftal."
+  },
+  {
+    "id": "BS01-010",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster werd in 1991 de eerste Chinese wereldkampioene bij de vrouwen?",
+    "answers": [
+      "Xie Jun",
+      "Zhu Chen",
+      "Hou Yifan",
+      "Xu Yuhua"
+    ],
+    "correct": 0,
+    "explanation": "Haar overwinning op Tsjiboerdanidze doorbrak de langdurige Sovjetdominantie."
+  },
+  {
+    "id": "BS01-011",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker won in 2024 het kandidatentoernooi terwijl hij nog maar zeventien was?",
+    "answers": [
+      "Alireza Firouzja",
+      "Nodirbek Abdusattorov",
+      "Praggnanandhaa",
+      "Gukesh Dommaraju"
+    ],
+    "correct": 3,
+    "explanation": "Gukesh werd de jongste winnaar van het kandidatentoernooi."
+  },
+  {
+    "id": "BS01-012",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester werd in 2014 de eerste Zuid-Afrikaanse grootmeester?",
+    "answers": [
+      "Kenny Solomon",
+      "David Gluckman",
+      "Amon Simutowe",
+      "Bassem Amin"
+    ],
+    "correct": 0,
+    "explanation": "Solomon behaalde de titel via het Afrikaans kampioenschap."
+  },
+  {
+    "id": "BS01-013",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester uit Estland speelde naast het schaken ook op hoog niveau tennis?",
+    "answers": [
+      "Jaan Ehlvest",
+      "Iivo Nei",
+      "Lembit Oll",
+      "Paul Keres"
+    ],
+    "correct": 3,
+    "explanation": "Keres was naast zijn schaakcarrière een sterke tennisser en speelde ook correspondentieschaak."
+  },
+  {
+    "id": "BS01-014",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was een beroemde Franse kunstenaar die in 1924 deelnam aan het Franse schaakkampioenschap en later aan olympiades?",
+    "answers": [
+      "André Breton",
+      "Marcel Duchamp",
+      "Henri Matisse",
+      "Georges Braque"
+    ],
+    "correct": 1,
+    "explanation": "Duchamp nam zijn schaakcarrière zeer serieus en vertegenwoordigde Frankrijk op meerdere olympiades."
+  },
+  {
+    "id": "BS01-015",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester uit Bangladesh behaalde in 1987 als eerste Zuid-Aziatische speler de grootmeestertitel?",
+    "answers": [
+      "Viswanathan Anand",
+      "Pravin Thipsay",
+      "Niaz Murshed",
+      "Ziaur Rahman"
+    ],
+    "correct": 2,
+    "explanation": "Murshed behaalde de titel nog vóór Anand."
+  },
+  {
+    "id": "BS01-016",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Canadese grootmeester werd burgemeester van de gemeente West Kildonan?",
+    "answers": [
+      "Igor Ivanov",
+      "Abe Yanofsky",
+      "Kevin Spraggett",
+      "Duncan Suttles"
+    ],
+    "correct": 1,
+    "explanation": "Yanofsky combineerde zijn schaakcarrière met een juridische en politieke loopbaan in Manitoba."
+  },
+  {
+    "id": "BS01-017",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester uit Azerbeidzjan heeft twee zussen die eveneens schaaktitels behaalden?",
+    "answers": [
+      "Teimour Radjabov",
+      "Shakhriyar Mamedyarov",
+      "Rauf Mamedov",
+      "Nijat Abasov"
+    ],
+    "correct": 1,
+    "explanation": "Zijn zussen Zeinab en Turkan zijn beiden vrouwengrootmeester."
+  },
+  {
+    "id": "BS01-018",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2008 het wereldkampioenschap bij de vrouwen terwijl zij in de finale tegen Hou Yifan speelde?",
+    "answers": [
+      "Xie Jun",
+      "Zhu Chen",
+      "Xu Yuhua",
+      "Alexandra Kosteniuk"
+    ],
+    "correct": 3,
+    "explanation": "Kosteniuk versloeg de toen veertienjarige Hou in de finale."
+  },
+  {
+    "id": "BS01-019",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende grootmeester speelt in de documentaire Magnus uit 2016 de hoofdrol als zichzelf?",
+    "answers": [
+      "Anish Giri",
+      "Fabiano Caruana",
+      "Hikaru Nakamura",
+      "Magnus Carlsen"
+    ],
+    "correct": 3,
+    "explanation": "De documentaire volgt Carlsens ontwikkeling van kind tot wereldkampioen."
+  },
+  {
+    "id": "BS01-020",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke kledingactiviteit deed Magnus Carlsen voor het merk G-Star RAW?",
+    "answers": [
+      "Modellenwerk",
+      "Schoenen ontwerpen",
+      "Sportkleding produceren",
+      "Winkels inrichten"
+    ],
+    "correct": 0,
+    "explanation": "Carlsen was onder meer samen met Liv Tyler te zien in een campagne van het jeansmerk."
+  },
+  {
+    "id": "BS01-021",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester werd vooral bekend als langdurige trainer en secondant van Anatoli Karpov in diens opkomst naar de wereldtop?",
+    "answers": [
+      "Alexander Koblenz",
+      "Vladimir Zak",
+      "Semyon Furman",
+      "Alexander Nikitin"
+    ],
+    "correct": 2,
+    "explanation": "Furman begeleidde Karpov jarenlang en stond bekend om zijn positionele inzicht."
+  },
+  {
+    "id": "BS01-022",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke topschaker was de vaste coach van wereldkampioen Anand en later van Carlsen?",
+    "answers": [
+      "Simen Agdestein",
+      "Jon Ludvig Hammer",
+      "Bent Larsen",
+      "Peter Heine Nielsen"
+    ],
+    "correct": 3,
+    "explanation": "De Deense grootmeester werkte met beide wereldkampioenen."
+  },
+  {
+    "id": "BS01-023",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde schaker gaf op jonge leeftijd een blindsimultaan in Parijs in het Café de la Régence in 1858?",
+    "answers": [
+      "Howard Staunton",
+      "Louis Paulsen",
+      "Paul Morphy",
+      "Adolf Anderssen"
+    ],
+    "correct": 2,
+    "explanation": "Morphy speelde acht partijen tegelijk zonder de borden te zien."
+  },
+  {
+    "id": "BS01-024",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Filipijnse grootmeester hielp Bobby Fischer als secondant tijdens diens match tegen Spasski in 1992?",
+    "answers": [
+      "Mark Paragua",
+      "Eugenio Torre",
+      "Rogelio Antonio",
+      "Bong Villamayor"
+    ],
+    "correct": 1,
+    "explanation": "Torre was een goede vriend van Fischer en hielp hem tijdens zijn comebackmatch."
+  },
+  {
+    "id": "BS01-025",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Joegoslavische grootmeester bracht op hoge leeftijd een muziekalbum uit met eigen composities?",
+    "answers": [
+      "Borislav Ivkov",
+      "Milan Matulović",
+      "Svetozar Gligorić",
+      "Ljubomir Ljubojević"
+    ],
+    "correct": 2,
+    "explanation": "Gligorić bracht in 2011 het album How I Survived the 20th Century uit."
+  },
+  {
+    "id": "BS01-026",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Russische grootmeester is een uitgesproken liefhebber van cricket?",
+    "answers": [
+      "Sergei Karjakin",
+      "Dmitry Andreikin",
+      "Peter Svidler",
+      "Alexander Grischuk"
+    ],
+    "correct": 2,
+    "explanation": "Svidler volgt cricket intensief en spreekt er geregeld over in interviews."
+  },
+  {
+    "id": "BS01-027",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Peruaanse grootmeester groeide op op een boerderij en stond bekend om zijn relatief geringe gebruik van schaakboeken in zijn vroege carrière?",
+    "answers": [
+      "Cristian Cruz",
+      "Jorge Cori",
+      "Julio Granda",
+      "Emilio Córdova"
+    ],
+    "correct": 2,
+    "explanation": "Granda groeide op in een boerenfamilie en ontwikkelde een opvallend intuïtieve speelstijl."
+  },
+  {
+    "id": "BS01-028",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke speler werd beroemd om zijn verdedigende kwaliteitsoffers, waarbij hij bewust een toren voor een licht stuk gaf?",
+    "answers": [
+      "Tigran Petrosjan",
+      "Michail Tal",
+      "Paul Morphy",
+      "Frank Marshall"
+    ],
+    "correct": 0,
+    "explanation": "Petrosjan gebruikte zulke offers vaak om de plannen van zijn tegenstander te neutraliseren."
+  },
+  {
+    "id": "BS01-029",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke andere denksport beoefende Emanuel Lasker op hoog niveau en vertegenwoordigde hij Duitsland internationaal in?",
+    "answers": [
+      "Backgammon",
+      "Dammen",
+      "Bridge",
+      "Go"
+    ],
+    "correct": 2,
+    "explanation": "Lasker speelde onder meer op het Europese bridgekampioenschap van 1932."
+  },
+  {
+    "id": "BS01-030",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster was de eerste vrouw die de grens van 2700 op de klassieke FIDE-ratinglijst doorbrak?",
+    "answers": [
+      "Humpy Koneru",
+      "Hou Yifan",
+      "Judit Polgár",
+      "Susan Polgár"
+    ],
+    "correct": 2,
+    "explanation": "Judit bereikte in 2005 een rating van 2735."
+  },
+  {
+    "id": "BS01-031",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester werd in 1999 de eerste zwarte speler met de reguliere grootmeestertitel?",
+    "answers": [
+      "Amon Simutowe",
+      "Kenny Solomon",
+      "Pontus Carlsson",
+      "Maurice Ashley"
+    ],
+    "correct": 3,
+    "explanation": "Ashley werd later ook bekend als commentator bij grote schaaktoernooien."
+  },
+  {
+    "id": "BS01-032",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen werd in 1997 het gezicht van een historische nederlaag tegen een IBM-computer?",
+    "answers": [
+      "Vladimir Kramnik",
+      "Viswanathan Anand",
+      "Anatoli Karpov",
+      "Garry Kasparov"
+    ],
+    "correct": 3,
+    "explanation": "Kasparov verloor de revanchematch tegen Deep Blue."
+  },
+  {
+    "id": "BS01-033",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester was de eerste winnaar van het wereldkampioenschap schaken voor senioren in 1991?",
+    "answers": [
+      "Bent Larsen",
+      "Viktor Kortchnoi",
+      "Mark Taimanov",
+      "Vasili Smyslov"
+    ],
+    "correct": 3,
+    "explanation": "Smyslov won de eerste editie van het senioren-WK, decennia na zijn klassieke wereldtitel."
+  },
+  {
+    "id": "BS01-034",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was jarenlang een belangrijke rivaal van Capablanca en stond bekend om zijn liefde voor het loperpaar?",
+    "answers": [
+      "Richard Réti",
+      "David Janowski",
+      "Frank Marshall",
+      "Aron Nimzowitsch"
+    ],
+    "correct": 1,
+    "explanation": "Janowski hield van actieve lopers en aanvallend spel."
+  },
+  {
+    "id": "BS01-035",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Afrikaanse grootmeester is ook afgestudeerd als arts?",
+    "answers": [
+      "Kenny Solomon",
+      "Amon Simutowe",
+      "Bassem Amin",
+      "Adly Ahmed"
+    ],
+    "correct": 2,
+    "explanation": "De Egyptische topschaker voltooide een medische opleiding."
+  },
+  {
+    "id": "BS01-036",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen besloot zijn klassieke wereldtitel in 2023 niet opnieuw te verdedigen?",
+    "answers": [
+      "Viswanathan Anand",
+      "Vladimir Kramnik",
+      "Bobby Fischer",
+      "Magnus Carlsen"
+    ],
+    "correct": 3,
+    "explanation": "Carlsen zag af van de match van 2023, waarna Ding en Nepomniachtchi om de titel speelden."
+  },
+  {
+    "id": "BS01-037",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Britse grootmeester promoveerde in Oxford op een onderwerp uit de algebraïsche topologie?",
+    "answers": [
+      "Nigel Short",
+      "Michael Adams",
+      "Matthew Sadler",
+      "John Nunn"
+    ],
+    "correct": 3,
+    "explanation": "Nunn combineerde zijn wiskundige achtergrond met een succesvolle schaakcarrière."
+  },
+  {
+    "id": "BS01-038",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke sport beoefende Max Euwe naast het schaken, ook in wedstrijdverband?",
+    "answers": [
+      "Schermen",
+      "Boksen",
+      "Wielrennen",
+      "Roeien"
+    ],
+    "correct": 1,
+    "explanation": "Euwe hield zich in zijn jeugd serieus bezig met boksen."
+  },
+  {
+    "id": "BS01-039",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster versloeg Garry Kasparov in een rapidpartij in Moskou in 2002?",
+    "answers": [
+      "Pia Cramling",
+      "Judit Polgár",
+      "Susan Polgár",
+      "Xie Jun"
+    ],
+    "correct": 1,
+    "explanation": "Judit won met wit in de wedstrijd Rusland tegen de rest van de wereld."
+  },
+  {
+    "id": "BS01-040",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester stopte met professioneel schaken om voor zakenman Joop van Oosterom te werken?",
+    "answers": [
+      "Friso Nijboer",
+      "Paul van der Sterren",
+      "Jeroen Piket",
+      "John van der Wiel"
+    ],
+    "correct": 2,
+    "explanation": "Piket werd na zijn actieve schaakcarrière persoonlijk secretaris van Van Oosterom."
+  },
+  {
+    "id": "BS01-041",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester won in 2023 voor het eerst het hoofdtoernooi in Wijk aan Zee?",
+    "answers": [
+      "Erwin l'Ami",
+      "Anish Giri",
+      "Loek van Wely",
+      "Jorden van Foreest"
+    ],
+    "correct": 1,
+    "explanation": "Giri eindigde na jaren van deelname eindelijk alleen bovenaan."
+  },
+  {
+    "id": "BS01-042",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was een van de oprichters van de Professional Chess Association in 1993, naast Kasparov?",
+    "answers": [
+      "Jonathan Speelman",
+      "John Nunn",
+      "Nigel Short",
+      "Michael Adams"
+    ],
+    "correct": 2,
+    "explanation": "Short en Kasparov organiseerden hun WK-match buiten de FIDE om."
+  },
+  {
+    "id": "BS01-043",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Duitse grootmeester was gespecialiseerd in papyrologie, de studie van oude teksten op papyrus?",
+    "answers": [
+      "Helmut Pfleger",
+      "Wolfgang Uhlmann",
+      "Lothar Schmid",
+      "Robert Hübner"
+    ],
+    "correct": 3,
+    "explanation": "Hübner combineerde zijn schaakcarrière met onderzoek naar antieke papyri."
+  },
+  {
+    "id": "BS01-044",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse schaakster is ook bekend als pokerprofessional en commentator?",
+    "answers": [
+      "Irina Krush",
+      "Jennifer Shahade",
+      "Anna Zatonskih",
+      "Tatev Abrahamyan"
+    ],
+    "correct": 1,
+    "explanation": "Shahade won tweemaal het Amerikaanse vrouwenkampioenschap en speelde professioneel poker."
+  },
+  {
+    "id": "BS01-045",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester hielp Fischer tijdens het WK van 1972 en werd later jarenlang schaakcolumnist van The Washington Post?",
+    "answers": [
+      "Miroslav Filip",
+      "Lubomir Kavalek",
+      "Vlastimil Hort",
+      "Jan Smejkal"
+    ],
+    "correct": 1,
+    "explanation": "Kavalek hielp Fischer tijdens de match en schreef later een invloedrijke schaakcolumn."
+  },
+  {
+    "id": "BS01-046",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster is getrouwd met de Franse grootmeester Laurent Fressinet?",
+    "answers": [
+      "Elisabeth Paehtz",
+      "Sophie Milliet",
+      "Almira Skripchenko",
+      "Marie Sebag"
+    ],
+    "correct": 2,
+    "explanation": "Skripchenko is internationaal meester en was Europees kampioene."
+  },
+  {
+    "id": "BS01-047",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster won in 2012 het wereldkampioenschap bij de vrouwen?",
+    "answers": [
+      "Anna Ushenina",
+      "Mariya Muzychuk",
+      "Anna Muzychuk",
+      "Natalia Zhukova"
+    ],
+    "correct": 0,
+    "explanation": "Ushenina versloeg Antoaneta Stefanova in de finale."
+  },
+  {
+    "id": "BS01-048",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester won in 2021 het hoofdtoernooi van Tata Steel Chess?",
+    "answers": [
+      "Sergei Tiviakov",
+      "Jorden van Foreest",
+      "Erwin l'Ami",
+      "Loek van Wely"
+    ],
+    "correct": 1,
+    "explanation": "Van Foreest versloeg Anish Giri in de beslissende barrage."
+  },
+  {
+    "id": "BS01-049",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was in de jaren zeventig een bekende professionele pokerspeler en won zes Amerikaanse schaakkampioenschappen?",
+    "answers": [
+      "Walter Browne",
+      "Pal Benko",
+      "Larry Evans",
+      "Robert Byrne"
+    ],
+    "correct": 0,
+    "explanation": "Browne combineerde zijn schaakcarrière met professioneel poker."
+  },
+  {
+    "id": "BS01-050",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende Amerikaanse grootmeester heeft een oudere broer die Asuka heet?",
+    "answers": [
+      "Wesley So",
+      "Hikaru Nakamura",
+      "Sam Shankland",
+      "Fabiano Caruana"
+    ],
+    "correct": 1,
+    "explanation": "Asuka speelde eveneens wedstrijdschaak en was als jeugdspeler sterk."
+  },
+  {
+    "id": "BS01-051",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke voormalige wereldkampioen werd voorzitter van de wereldschaakbond FIDE?",
+    "answers": [
+      "Michail Tal",
+      "Boris Spasski",
+      "Vasili Smyslov",
+      "Max Euwe"
+    ],
+    "correct": 3,
+    "explanation": "Euwe leidde de FIDE van 1970 tot 1978."
+  },
+  {
+    "id": "BS01-052",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester was de eerste uit Schotland en werkte later als schaaktrainer in België?",
+    "answers": [
+      "Paul Motwani",
+      "Colin McNab",
+      "John Shaw",
+      "Jonathan Rowson"
+    ],
+    "correct": 0,
+    "explanation": "Motwani behaalde in 1992 als eerste Schot de grootmeestertitel."
+  },
+  {
+    "id": "BS01-053",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster werd op zestienjarige leeftijd wereldkampioene bij de vrouwen in 2010?",
+    "answers": [
+      "Ju Wenjun",
+      "Kosteniuk",
+      "Tan Zhongyi",
+      "Hou Yifan"
+    ],
+    "correct": 3,
+    "explanation": "Hou was daarmee de jongste wereldkampioene in de geschiedenis van die titel."
+  },
+  {
+    "id": "BS01-054",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmeester was van beroep leraar wiskunde en gaf les aan het Friedrichs-Gymnasium in Breslau?",
+    "answers": [
+      "Louis Paulsen",
+      "Adolf Anderssen",
+      "Wilhelm Steinitz",
+      "Johannes Zukertort"
+    ],
+    "correct": 1,
+    "explanation": "Anderssen combineerde zijn onderwijsbaan met een carrière als topschaker."
+  },
+  {
+    "id": "BS01-055",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester werd in Damascus geboren?",
+    "answers": [
+      "Maurice Ashley",
+      "Yasser Seirawan",
+      "Robert Hess",
+      "Sam Shankland"
+    ],
+    "correct": 1,
+    "explanation": "Seirawan verhuisde als kind naar de Verenigde Staten."
+  },
+  {
+    "id": "BS01-056",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster weigerde in 2017 haar rapid- en blitztitels te verdedigen in Saoedi-Arabië vanwege de regels voor vrouwen?",
+    "answers": [
+      "Valentina Gunina",
+      "Mariya Muzychuk",
+      "Kateryna Lagno",
+      "Anna Muzychuk"
+    ],
+    "correct": 3,
+    "explanation": "Anna maakte publiekelijk bekend dat zij niet onder die voorwaarden wilde deelnemen."
+  },
+  {
+    "id": "BS01-057",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester was in 1950 een van de eerste 27 spelers die de FIDE-grootmeestertitel ontvingen, hoewel hij nooit een wereldtitelmatch speelde?",
+    "answers": [
+      "Bobby Fischer",
+      "Michail Tal",
+      "Géza Maróczy",
+      "Bent Larsen"
+    ],
+    "correct": 2,
+    "explanation": "Maróczy behoorde tot de oorspronkelijke groep grootmeesters; de andere drie kregen de titel later."
+  },
+  {
+    "id": "BS01-058",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester is bekend als de eerste grootmeester uit Zambia?",
+    "answers": [
+      "Amon Simutowe",
+      "Essam El Gindy",
+      "Bassem Amin",
+      "Kenny Solomon"
+    ],
+    "correct": 0,
+    "explanation": "Simutowe behaalde de titel in 2009."
+  },
+  {
+    "id": "BS01-059",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was de coach van de fictieve schaakster Beth Harmon niet, maar wel van de echte wereldkampioen Kasparov?",
+    "answers": [
+      "Bruce Pandolfini",
+      "Maurice Ashley",
+      "Jeremy Silman",
+      "Alexander Nikitin"
+    ],
+    "correct": 3,
+    "explanation": "Nikitin begeleidde Kasparov gedurende een belangrijk deel van zijn opkomst."
+  },
+  {
+    "id": "BS01-060",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen speelde in 1922 een simultaan in Cleveland aan 103 borden zonder een partij te verliezen?",
+    "answers": [
+      "Emanuel Lasker",
+      "Alexander Aljechin",
+      "Wilhelm Steinitz",
+      "José Raúl Capablanca"
+    ],
+    "correct": 3,
+    "explanation": "Capablanca behaalde 102 overwinningen en één remise."
+  },
+  {
+    "id": "BS01-061",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke topschaker heeft de bijnaam MVL?",
+    "answers": [
+      "Vincent Keymer",
+      "Maxime Vachier-Lagrave",
+      "Vladimir Malachov",
+      "Michael Adams"
+    ],
+    "correct": 1,
+    "explanation": "De drie letters zijn de initialen van de Franse grootmeester."
+  },
+  {
+    "id": "BS01-062",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker studeerde rechten aan de Universiteit van Louisiana voordat hij naar Europa reisde om te schaken?",
+    "answers": [
+      "Paul Morphy",
+      "Samuel Reshevsky",
+      "Harry Nelson Pillsbury",
+      "Frank Marshall"
+    ],
+    "correct": 0,
+    "explanation": "Morphy behaalde zijn juridische diploma toen hij nog te jong was om als advocaat te werken."
+  },
+  {
+    "id": "BS01-063",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Georgische schaakster won in 1978 op zeventienjarige leeftijd de wereldtitel bij de vrouwen?",
+    "answers": [
+      "Nona Gaprindasjvili",
+      "Nana Ioseliani",
+      "Maja Tsjiboerdanidze",
+      "Nana Alexandria"
+    ],
+    "correct": 2,
+    "explanation": "Ze bleef wereldkampioene tot 1991."
+  },
+  {
+    "id": "BS01-064",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen gaf zijn naam aan een schaakvariant met 960 beginopstellingen?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Bobby Fischer",
+      "Alexander Aljechin",
+      "Emanuel Lasker"
+    ],
+    "correct": 1,
+    "explanation": "Fischer wilde met willekeurige beginopstellingen het belang van openingsvoorbereiding verminderen."
+  },
+  {
+    "id": "BS01-065",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse schaaklegende trad als klein kind in matrozenpak op bij simultaans?",
+    "answers": [
+      "Bobby Fischer",
+      "Reuben Fine",
+      "Frank Marshall",
+      "Samuel Reshevsky"
+    ],
+    "correct": 3,
+    "explanation": "Reshevsky trok als wonderkind in Europa en Amerika veel publiek met zijn simultaans."
+  },
+  {
+    "id": "BS01-066",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Britse grootmeester is bekend onder de bijnaam Mickey?",
+    "answers": [
+      "David Howell",
+      "Matthew Sadler",
+      "Michael Adams",
+      "Luke McShane"
+    ],
+    "correct": 2,
+    "explanation": "Mickey is de gebruikelijke bijnaam van Michael Adams."
+  },
+  {
+    "id": "BS01-067",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Duitse grootmeester was tevens een bekende arts en schreef over de psychologie van het schaken?",
+    "answers": [
+      "Lothar Schmid",
+      "Helmut Pfleger",
+      "Robert Hübner",
+      "Wolfgang Uhlmann"
+    ],
+    "correct": 1,
+    "explanation": "Pfleger is arts en werd ook bekend als televisiecommentator bij schaakwedstrijden."
+  },
+  {
+    "id": "BS01-068",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester was jarenlang een belangrijke trainer van Magnus Carlsen in zijn jeugd?",
+    "answers": [
+      "Peter Heine Nielsen",
+      "Simen Agdestein",
+      "Erik Hansen",
+      "Jon Ludvig Hammer"
+    ],
+    "correct": 1,
+    "explanation": "Agdestein begeleidde Carlsen tijdens zijn vroege ontwikkeling."
+  },
+  {
+    "id": "BS01-069",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was de eerste Engelsman die via de normale wedstrijdroute de grootmeestertitel behaalde?",
+    "answers": [
+      "Nigel Short",
+      "Michael Adams",
+      "Raymond Keene",
+      "Tony Miles"
+    ],
+    "correct": 3,
+    "explanation": "Miles behaalde de titel in 1976, vóór Keene."
+  },
+  {
+    "id": "BS01-070",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester werd in 2019 lid van de Eerste Kamer?",
+    "answers": [
+      "Jeroen Piket",
+      "Loek van Wely",
+      "Ivan Sokolov",
+      "Jan Timman"
+    ],
+    "correct": 1,
+    "explanation": "Van Wely combineerde zijn schaakcarrière met een periode in de landelijke politiek."
+  },
+  {
+    "id": "BS01-071",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster studeerde aan Oxford met een Rhodes Scholarship?",
+    "answers": [
+      "Hou Yifan",
+      "Ju Wenjun",
+      "Pia Cramling",
+      "Anna Muzychuk"
+    ],
+    "correct": 0,
+    "explanation": "Hou volgde in Oxford een masteropleiding in openbaar beleid."
+  },
+  {
+    "id": "BS01-072",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Oekraïense grootmeester is de zoon van internationaal meester Vladimir Eljanov?",
+    "answers": [
+      "Anton Korobov",
+      "Andrei Volokitin",
+      "Pavel Eljanov",
+      "Alexander Moiseenko"
+    ],
+    "correct": 2,
+    "explanation": "Zijn vader was zelf een sterke wedstrijdschaker en trainer."
+  },
+  {
+    "id": "BS01-073",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde schaker was ook een begaafd pianist en gaf concerten?",
+    "answers": [
+      "Mark Taimanov",
+      "Efim Geller",
+      "David Bronstein",
+      "Isaac Boleslavsky"
+    ],
+    "correct": 0,
+    "explanation": "Taimanov vormde met zijn eerste vrouw Ljubov Broek een bekend pianoduo."
+  },
+  {
+    "id": "BS01-074",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke voormalige wereldkampioen stond model voor de naam van de Capablanca-variant met een groter bord?",
+    "answers": [
+      "Boris Spasski",
+      "Emanuel Lasker",
+      "Max Euwe",
+      "José Raúl Capablanca"
+    ],
+    "correct": 3,
+    "explanation": "Capablanca propageerde een variant op een bord van tien bij acht met twee extra stuktypen."
+  },
+  {
+    "id": "BS01-075",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Indiase topschaker wordt vaak kortweg Vishy genoemd?",
+    "answers": [
+      "Arjun Erigaisi",
+      "Viswanathan Anand",
+      "Pentala Harikrishna",
+      "Vidit Gujrathi"
+    ],
+    "correct": 1,
+    "explanation": "Vishy is de gebruikelijke verkorte naam van Anand."
+  },
+  {
+    "id": "BS01-076",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester was de eerste speler uit Vietnam die de grootmeestertitel behaalde?",
+    "answers": [
+      "Nguyễn Ngọc Trường Sơn",
+      "Lê Quang Liêm",
+      "Đào Thiên Hải",
+      "Nguyễn Anh Dũng"
+    ],
+    "correct": 2,
+    "explanation": "Đào Thiên Hải behaalde de titel in 1995."
+  },
+  {
+    "id": "BS01-077",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen speelde in 2004 als dertienjarige remise tegen Kasparov in een rapidtoernooi in Reykjavik?",
+    "answers": [
+      "Hikaru Nakamura",
+      "Fabiano Caruana",
+      "Magnus Carlsen",
+      "Sergei Karjakin"
+    ],
+    "correct": 2,
+    "explanation": "De jonge Carlsen hield Kasparov in hun eerste partij van de tweekamp op remise."
+  },
+  {
+    "id": "BS01-078",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Indiase grootmeester is getrouwd met de schaakster Aarthie Ramaswamy?",
+    "answers": [
+      "Pentala Harikrishna",
+      "Vidit Gujrathi",
+      "Krishnan Sasikiran",
+      "R.B. Ramesh"
+    ],
+    "correct": 3,
+    "explanation": "Ramesh werd ook bekend als trainer van jonge Indiase talenten."
+  },
+  {
+    "id": "BS01-079",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester was hoogleraar filosofie voordat hij fulltime schaakjournalist werd?",
+    "answers": [
+      "Frank Marshall",
+      "Larry Evans",
+      "Robert Byrne",
+      "Arthur Bisguier"
+    ],
+    "correct": 2,
+    "explanation": "Byrne doceerde filosofie aan de Universiteit van Indiana en werd schaakcolumnist van The New York Times."
+  },
+  {
+    "id": "BS01-080",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen leerde schaken van zijn moeder Susheela?",
+    "answers": [
+      "Viswanathan Anand",
+      "Garry Kasparov",
+      "Vladimir Kramnik",
+      "Magnus Carlsen"
+    ],
+    "correct": 0,
+    "explanation": "Anand leerde als kind de spelregels van zijn moeder."
+  },
+  {
+    "id": "BS01-081",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester uit Hongarije werd bekend als uitvinder van het Benko-gambiet, maar was ook een succesvol componist van eindspelstudies?",
+    "answers": [
+      "Pal Benko",
+      "Lajos Portisch",
+      "Gyula Sax",
+      "Zoltán Ribli"
+    ],
+    "correct": 0,
+    "explanation": "Benko was naast wedstrijdspeler een productief componist van schaakstudies."
+  },
+  {
+    "id": "BS01-082",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester werd in 2006 op 75-jarige leeftijd wereldkampioen bij de senioren?",
+    "answers": [
+      "Vasili Smyslov",
+      "Mark Taimanov",
+      "Bent Larsen",
+      "Viktor Kortchnoi"
+    ],
+    "correct": 3,
+    "explanation": "Kortchnoi won het senioren-WK in Arvier met negen punten uit elf partijen."
+  },
+  {
+    "id": "BS01-083",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster is de dochter van de Duitse schaaktrainer Thomas Pähtz?",
+    "answers": [
+      "Elisabeth Pähtz",
+      "Sarah Hoolt",
+      "Hanna Marie Klek",
+      "Melanie Lubbe"
+    ],
+    "correct": 0,
+    "explanation": "Haar vader was ook haar schaaktrainer."
+  },
+  {
+    "id": "BS01-084",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Britse grootmeester werkte in de financiële sector als handelaar naast zijn schaakcarrière?",
+    "answers": [
+      "Nigel Short",
+      "Gawain Jones",
+      "Luke McShane",
+      "David Howell"
+    ],
+    "correct": 2,
+    "explanation": "McShane werkte onder meer bij Goldman Sachs."
+  },
+  {
+    "id": "BS01-085",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke wereldkampioen had een kat met de naam Chess?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Emanuel Lasker",
+      "Alexander Aljechin",
+      "Wilhelm Steinitz"
+    ],
+    "correct": 2,
+    "explanation": "Aljechin was een kattenliefhebber en zijn Siamese kat heette Chess."
+  },
+  {
+    "id": "BS01-086",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester verhuisde in 1939 naar Argentinië nadat de oorlog tijdens de Olympiade uitbrak?",
+    "answers": [
+      "Miguel Najdorf",
+      "Bent Larsen",
+      "Paul Keres",
+      "Salo Flohr"
+    ],
+    "correct": 0,
+    "explanation": "Najdorf bleef na de Olympiade van Buenos Aires in Argentinië wonen."
+  },
+  {
+    "id": "BS01-087",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaaklegende kreeg in 2005 het IJslandse staatsburgerschap?",
+    "answers": [
+      "Viktor Kortchnoi",
+      "Bobby Fischer",
+      "Bent Larsen",
+      "Boris Spasski"
+    ],
+    "correct": 1,
+    "explanation": "IJsland verleende Fischer het staatsburgerschap nadat hij in Japan was vastgehouden."
+  },
+  {
+    "id": "BS01-088",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke topschaker wordt vaak aangeduid met de bijnaam Nepo?",
+    "answers": [
+      "Ian Nepomniachtchi",
+      "Daniil Dubov",
+      "Nikita Vitiugov",
+      "Alexander Grischuk"
+    ],
+    "correct": 0,
+    "explanation": "Nepo is een verkorting van zijn achternaam."
+  },
+  {
+    "id": "BS01-089",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker is bekend als de eerste grootmeester van IJsland?",
+    "answers": [
+      "Friðrik Ólafsson",
+      "Helgi Ólafsson",
+      "Jóhann Hjartarson",
+      "Hannes Stefánsson"
+    ],
+    "correct": 0,
+    "explanation": "Friðrik behaalde de titel in 1958 en werd later FIDE-voorzitter."
+  },
+  {
+    "id": "BS01-090",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen was de eerste coach van de jonge Kasparov aan zijn beroemde schaakschool, samen met andere trainers?",
+    "answers": [
+      "Boris Spasski",
+      "Vasili Smyslov",
+      "Michail Botvinnik",
+      "Anatoli Karpov"
+    ],
+    "correct": 2,
+    "explanation": "Kasparov bezocht als kind de schaakschool van Botvinnik."
+  },
+  {
+    "id": "BS01-091",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster wordt in Engelstalige media vaak de Chess Queen genoemd?",
+    "answers": [
+      "Nana Dzagnidze",
+      "Humpy Koneru",
+      "Alexandra Kosteniuk",
+      "Pia Cramling"
+    ],
+    "correct": 2,
+    "explanation": "Kosteniuk gebruikt Chess Queen ook als persoonlijke merknaam."
+  },
+  {
+    "id": "BS01-092",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester heeft de bijnaam The Minister of Defense?",
+    "answers": [
+      "Sergei Karjakin",
+      "Alexander Morozevich",
+      "Daniil Dubov",
+      "Peter Svidler"
+    ],
+    "correct": 0,
+    "explanation": "Karjakin kreeg die bijnaam vanwege zijn hardnekkige verdediging in moeilijke stellingen."
+  },
+  {
+    "id": "BS01-093",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Russische grootmeester was succesvol in het computerspel Dota voordat hij terugkeerde naar de schaaktop?",
+    "answers": [
+      "Vladimir Fedoseev",
+      "Daniil Dubov",
+      "Ian Nepomniachtchi",
+      "Alexander Morozevich"
+    ],
+    "correct": 2,
+    "explanation": "Nepomniachtchi speelde competitief Dota en bleef een liefhebber van het spel."
+  },
+  {
+    "id": "BS01-094",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke trainer begeleidde Michail Tal vanaf zijn jeugd en was zelf meervoudig Lets kampioen?",
+    "answers": [
+      "Alexander Koblenz",
+      "Vladimir Zak",
+      "Semyon Furman",
+      "Mark Dvoretsky"
+    ],
+    "correct": 0,
+    "explanation": "Koblenz werkte jarenlang met Tal en hielp diens tactische talent ontwikkelen."
+  },
+  {
+    "id": "BS01-095",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Chinese wereldkampioene trouwde met de Qatarese grootmeester Mohammed Al-Modiahki?",
+    "answers": [
+      "Ju Wenjun",
+      "Zhu Chen",
+      "Xu Yuhua",
+      "Xie Jun"
+    ],
+    "correct": 1,
+    "explanation": "Zhu Chen ging later internationaal voor Qatar spelen."
+  },
+  {
+    "id": "BS01-096",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was de secondant van Carlsen bij het WK van 2018 en won kort daarna het WK rapid?",
+    "answers": [
+      "Daniil Dubov",
+      "Alexander Grischuk",
+      "Vladislav Artemiev",
+      "Nikita Vitiugov"
+    ],
+    "correct": 0,
+    "explanation": "Dubov hielp Carlsen met zijn voorbereiding en werd in december 2018 wereldkampioen rapid."
+  },
+  {
+    "id": "BS01-097",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Duitse grootmeester bezat een enorme particuliere verzameling schaakboeken en was wedstrijdleider bij Fischer–Spasski in 1972?",
+    "answers": [
+      "Lothar Schmid",
+      "Helmut Pfleger",
+      "Robert Hübner",
+      "Wolfgang Uhlmann"
+    ],
+    "correct": 0,
+    "explanation": "Schmid was zowel grootmeester als internationaal arbiter en verzamelaar."
+  },
+  {
+    "id": "BS01-098",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was een van de spelers die in 1914 tijdens het toernooi van Mannheim door het uitbreken van de oorlog in Duitsland werden geïnterneerd?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Alexander Aljechin",
+      "Frank Marshall",
+      "Emanuel Lasker"
+    ],
+    "correct": 1,
+    "explanation": "Aljechin behoorde tot de Russische deelnemers die na het uitbreken van de Eerste Wereldoorlog werden vastgehouden."
+  },
+  {
+    "id": "BS01-099",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker werd in 1947 beroemd door een blindsimultaan aan 45 borden in São Paulo?",
+    "answers": [
+      "Savielly Tartakower",
+      "Reuben Fine",
+      "Samuel Reshevsky",
+      "Miguel Najdorf"
+    ],
+    "correct": 3,
+    "explanation": "Najdorf hoopte met zijn publieke schaakprestaties ook nieuws over zijn familie te krijgen."
+  },
+  {
+    "id": "BS01-100",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester is bekend van de online gebruikersnaam DrNykterstein?",
+    "answers": [
+      "Maxime Vachier-Lagrave",
+      "Anish Giri",
+      "Ian Nepomniachtchi",
+      "Magnus Carlsen"
+    ],
+    "correct": 3,
+    "explanation": "Carlsen gebruikt deze naam op Lichess."
+  },
+  {
+    "id": "BS02-001",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke online schaakpersoonlijkheid is bekend als GothamChess?",
+    "answers": [
+      "Levy Rozman",
+      "Daniel King",
+      "John Bartholomew",
+      "Eric Rosen"
+    ],
+    "correct": 0,
+    "explanation": "Rozman maakt schaakvideo's voor een groot publiek en is internationaal meester."
+  },
+  {
+    "id": "BS02-002",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakstreamer is bekend om zijn Staffordgambiet en pattrucs?",
+    "answers": [
+      "Daniel King",
+      "Simon Williams",
+      "Eric Rosen",
+      "Ben Finegold"
+    ],
+    "correct": 2,
+    "explanation": "Rosen maakte het scherpe Staffordgambiet populair bij online spelers."
+  },
+  {
+    "id": "BS02-003",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Britse grootmeester noemt zichzelf GingerGM?",
+    "answers": [
+      "Daniel King",
+      "Gawain Jones",
+      "Simon Williams",
+      "David Howell"
+    ],
+    "correct": 2,
+    "explanation": "De bijnaam verwijst naar zijn rode haar."
+  },
+  {
+    "id": "BS02-004",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester presenteert het kanaal PowerPlayChess?",
+    "answers": [
+      "David Howell",
+      "Peter Svidler",
+      "Jan Gustafsson",
+      "Daniel King"
+    ],
+    "correct": 3,
+    "explanation": "King legt er onder meer partijen van topspelers uit."
+  },
+  {
+    "id": "BS02-005",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker is bekend als oprichter van de online schaakschool Chessable samen met David Kramaley?",
+    "answers": [
+      "Eric Rosen",
+      "Ben Finegold",
+      "Daniel King",
+      "John Bartholomew"
+    ],
+    "correct": 3,
+    "explanation": "Bartholomew is medeoprichter van het platform dat herhaling gebruikt om schaakstof te leren."
+  },
+  {
+    "id": "BS02-007",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker is bekend als de auteur van de roman Het gouden ei?",
+    "answers": [
+      "Max Pam",
+      "Hans Ree",
+      "Tim Krabbé",
+      "Jan Timman"
+    ],
+    "correct": 2,
+    "explanation": "Krabbé is naast schrijver een sterke schaker en liefhebber van schaakcuriosa."
+  },
+  {
+    "id": "BS02-008",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester is bekend onder de online naam penguingim1?",
+    "answers": [
+      "Samuel Sevian",
+      "Andrew Tang",
+      "Ray Robson",
+      "Jeffery Xiong"
+    ],
+    "correct": 1,
+    "explanation": "Tang is vooral bekend om zijn razendsnelle bulletpartijen."
+  },
+  {
+    "id": "BS02-009",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen speelde in 2014 een partij tegen Bill Gates die slechts negen zetten duurde?",
+    "answers": [
+      "Vladimir Kramnik",
+      "Garry Kasparov",
+      "Magnus Carlsen",
+      "Anatoli Karpov"
+    ],
+    "correct": 2,
+    "explanation": "Carlsen zette Gates mat tijdens een televisieprogramma."
+  },
+  {
+    "id": "BS02-010",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende schaker heet voluit Robert James Fischer?",
+    "answers": [
+      "Bobby Fischer",
+      "Robert Hübner",
+      "Roberto Cifuentes",
+      "Robert Byrne"
+    ],
+    "correct": 0,
+    "explanation": "Bobby is de roepnaam van Robert James Fischer."
+  },
+  {
+    "id": "BS02-011",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester werd in 2013 Nederlands kampioen en is bekend als liefhebber van het Koningsindisch?",
+    "answers": [
+      "Sergei Tiviakov",
+      "Dimitri Reinderman",
+      "Erwin l'Ami",
+      "Jan Smeets"
+    ],
+    "correct": 1,
+    "explanation": "Reinderman won het NK in Amsterdam."
+  },
+  {
+    "id": "BS02-012",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster is de echtgenote van Anish Giri?",
+    "answers": [
+      "Alina Kashlinskaya",
+      "Anna Rudolf",
+      "Dina Belenkaya",
+      "Sopiko Guramishvili"
+    ],
+    "correct": 3,
+    "explanation": "Guramishvili heeft zelf de titel internationaal meester."
+  },
+  {
+    "id": "BS02-013",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2005 het WK junioren in Istanbul?",
+    "answers": [
+      "Levon Aronian",
+      "Shakhriyar Mamedyarov",
+      "Teimour Radjabov",
+      "Vugar Gashimov"
+    ],
+    "correct": 1,
+    "explanation": "Mamedyarov won de juniorentitel voor de tweede keer."
+  },
+  {
+    "id": "BS02-014",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaaklegende is te zien op het Estse bankbiljet van vijf kroon?",
+    "answers": [
+      "Bent Larsen",
+      "Lembit Oll",
+      "Jaan Ehlvest",
+      "Paul Keres"
+    ],
+    "correct": 3,
+    "explanation": "Keres kreeg een plaats op het bankbiljet dat vóór de euro in omloop was."
+  },
+  {
+    "id": "BS02-015",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse schaker staat bekend als componist van eindspelstudies en draagt de voornaam Yochanan?",
+    "answers": [
+      "Ree",
+      "Timman",
+      "Afek",
+      "Böhm"
+    ],
+    "correct": 2,
+    "explanation": "Yochanan Afek is zowel internationaal meester in wedstrijdschaak als grootmeester in schaakcompositie."
+  },
+  {
+    "id": "BS02-016",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester gaf zijn naam aan een jaarlijks herdenkingstoernooi in Shamkir?",
+    "answers": [
+      "Shakhriyar Mamedyarov",
+      "Teimour Radjabov",
+      "Gadir Guseinov",
+      "Vugar Gashimov"
+    ],
+    "correct": 3,
+    "explanation": "Het Gashimov Memorial eert de jong overleden Azerbeidzjaanse grootmeester."
+  },
+  {
+    "id": "BS02-017",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester werd in 2014 wereldkampioen snelschaken én rapid in Dubai?",
+    "answers": [
+      "Alexander Grischuk",
+      "Magnus Carlsen",
+      "Fabiano Caruana",
+      "Hikaru Nakamura"
+    ],
+    "correct": 1,
+    "explanation": "Carlsen bezat daardoor tegelijkertijd de klassieke, rapid- en blitztitel."
+  },
+  {
+    "id": "BS02-018",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester won in 2014 de eerste zeven partijen van de Sinquefield Cup op rij?",
+    "answers": [
+      "Fabiano Caruana",
+      "Magnus Carlsen",
+      "Veselin Topalov",
+      "Levon Aronian"
+    ],
+    "correct": 0,
+    "explanation": "Caruana eindigde met een uitzonderlijke 8,5 uit 10."
+  },
+  {
+    "id": "BS02-019",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde schaker werd in 2024 in New York geweerd uit een rapidronde vanwege zijn spijkerbroek?",
+    "answers": [
+      "Magnus Carlsen",
+      "Daniil Dubov",
+      "Hikaru Nakamura",
+      "Ian Nepomniachtchi"
+    ],
+    "correct": 0,
+    "explanation": "Zijn kleding voldeed niet aan de dresscode van het WK rapid."
+  },
+  {
+    "id": "BS02-020",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester is bekend om zijn lessen voor de Saint Louis Chess Club en zijn uitspraak 'Never play f3'?",
+    "answers": [
+      "Maurice Ashley",
+      "Yasser Seirawan",
+      "Ben Finegold",
+      "Eric Hansen"
+    ],
+    "correct": 2,
+    "explanation": "Finegold gebruikt humor en terugkerende slogans in zijn lessen."
+  },
+  {
+    "id": "BS02-021",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker speelde in 1999 via internet tegen een team van duizenden mensen?",
+    "answers": [
+      "Garry Kasparov",
+      "Anatoli Karpov",
+      "Bobby Fischer",
+      "Vladimir Kramnik"
+    ],
+    "correct": 0,
+    "explanation": "In Kasparov versus the World stemden internetgebruikers over hun zetten."
+  },
+  {
+    "id": "BS02-022",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Indiase grootmeester versloeg Carlsen in de achtste ronde van de online Airthings Masters in 2022 als zestienjarige?",
+    "answers": [
+      "Nihal Sarin",
+      "Vidit Gujrathi",
+      "Arjun Erigaisi",
+      "Praggnanandhaa"
+    ],
+    "correct": 3,
+    "explanation": "Praggnanandhaa won met zwart in het rapidtoernooi."
+  },
+  {
+    "id": "BS02-023",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse schaker was de eerste wereldkampioen Fischer Random in 2019?",
+    "answers": [
+      "Sam Shankland",
+      "Fabiano Caruana",
+      "Wesley So",
+      "Hikaru Nakamura"
+    ],
+    "correct": 2,
+    "explanation": "So versloeg Carlsen in de finale van het officiële WK."
+  },
+  {
+    "id": "BS02-024",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester won het WK Fischer Random van 2022?",
+    "answers": [
+      "Magnus Carlsen",
+      "Nodirbek Abdusattorov",
+      "Hikaru Nakamura",
+      "Wesley So"
+    ],
+    "correct": 2,
+    "explanation": "Nakamura versloeg Nepomniachtchi in de beslissende armageddonpartij."
+  },
+  {
+    "id": "BS02-025",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2024 het kandidatentoernooi voor vrouwen in Toronto?",
+    "answers": [
+      "Ju Wenjun",
+      "Kateryna Lagno",
+      "Lei Tingjie",
+      "Tan Zhongyi"
+    ],
+    "correct": 3,
+    "explanation": "Tan verdiende daarmee opnieuw een kans op de wereldtitel."
+  },
+  {
+    "id": "BS02-026",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster is getrouwd met grootmeester Alexander Grischuk?",
+    "answers": [
+      "Nana Dzagnidze",
+      "Kateryna Lagno",
+      "Valentina Gunina",
+      "Irina Krush"
+    ],
+    "correct": 1,
+    "explanation": "Beiden behoren tot de internationale schaaktop."
+  },
+  {
+    "id": "BS02-027",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse schaakster won in 1998 op veertienjarige leeftijd het Amerikaans vrouwenkampioenschap?",
+    "answers": [
+      "Irina Krush",
+      "Sabina Foisor",
+      "Jennifer Shahade",
+      "Anna Zatonskih"
+    ],
+    "correct": 0,
+    "explanation": "Krush werd daarmee de jongste winnares van dat kampioenschap."
+  },
+  {
+    "id": "BS02-028",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester won in 2021 op zeventienjarige leeftijd het WK rapid?",
+    "answers": [
+      "Vincent Keymer",
+      "Alireza Firouzja",
+      "Nodirbek Abdusattorov",
+      "Gukesh Dommaraju"
+    ],
+    "correct": 2,
+    "explanation": "Abdusattorov versloeg Nepomniachtchi in de tiebreak."
+  },
+  {
+    "id": "BS02-029",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke topschaker heeft een vader die K. Rameshbabu heet?",
+    "answers": [
+      "Gukesh",
+      "Praggnanandhaa",
+      "Vidit Gujrathi",
+      "Arjun Erigaisi"
+    ],
+    "correct": 1,
+    "explanation": "De R in R. Praggnanandhaa verwijst naar de naam van zijn vader."
+  },
+  {
+    "id": "BS02-030",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker speelde de beroemde partij tegen Kasparov in Wijk aan Zee in 1999 waarin Kasparov zijn toren op d4 offerde?",
+    "answers": [
+      "Peter Leko",
+      "Alexei Shirov",
+      "Boris Gelfand",
+      "Veselin Topalov"
+    ],
+    "correct": 3,
+    "explanation": "Topalov was de tegenstander in een van Kasparovs bekendste aanvalspartijen."
+  },
+  {
+    "id": "BS02-031",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen studeerde rechten aan de Universiteit van Peking?",
+    "answers": [
+      "Vladimir Kramnik",
+      "Magnus Carlsen",
+      "Gukesh Dommaraju",
+      "Ding Liren"
+    ],
+    "correct": 3,
+    "explanation": "Ding studeerde rechten aan de Universiteit van Peking."
+  },
+  {
+    "id": "BS02-032",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster werd in 2023 wereldkampioene rapid in Samarkand?",
+    "answers": [
+      "Anastasia Bodnaruk",
+      "Ju Wenjun",
+      "Kateryna Lagno",
+      "Humpy Koneru"
+    ],
+    "correct": 0,
+    "explanation": "Bodnaruk won de tiebreak tegen Humpy Koneru."
+  },
+  {
+    "id": "BS02-033",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester werd in 2023 wereldkampioen snelschaken bij de vrouwen?",
+    "answers": [
+      "Anna Muzychuk",
+      "Ju Wenjun",
+      "Valentina Gunina",
+      "Nana Dzagnidze"
+    ],
+    "correct": 2,
+    "explanation": "Gunina won in Samarkand met 14 uit 17."
+  },
+  {
+    "id": "BS02-034",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2018 het Amerikaanse kampioenschap zonder een partij te verliezen?",
+    "answers": [
+      "Hikaru Nakamura",
+      "Sam Shankland",
+      "Wesley So",
+      "Fabiano Caruana"
+    ],
+    "correct": 1,
+    "explanation": "Shankland scoorde 8,5 uit 11 en bleef de andere favorieten voor."
+  },
+  {
+    "id": "BS02-035",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester werd bekend door zijn spectaculaire loperoffer op h3 tegen Topalov in Linares in 1998?",
+    "answers": [
+      "Boris Gelfand",
+      "Alexei Shirov",
+      "Michael Adams",
+      "Peter Leko"
+    ],
+    "correct": 1,
+    "explanation": "Shirov offerde zijn loper in een eindspel om zijn koning en vrijpionnen te activeren."
+  },
+  {
+    "id": "BS02-036",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker won in 2024 het Tata Steel Masters-toernooi na een tiebreak tegen drie andere spelers?",
+    "answers": [
+      "Anish Giri",
+      "Nodirbek Abdusattorov",
+      "Gukesh Dommaraju",
+      "Wei Yi"
+    ],
+    "correct": 3,
+    "explanation": "Wei Yi won de finale van de tiebreak tegen Gukesh."
+  },
+  {
+    "id": "BS02-037",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2020 het Tata Steel Masters-toernooi met 10 uit 13?",
+    "answers": [
+      "Magnus Carlsen",
+      "Anish Giri",
+      "Wesley So",
+      "Fabiano Caruana"
+    ],
+    "correct": 3,
+    "explanation": "Caruana eindigde twee punten boven Carlsen."
+  },
+  {
+    "id": "BS02-038",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester heeft de voornaam Hans en schreef jarenlang schaakcolumns voor NRC?",
+    "answers": [
+      "Hans Ree",
+      "Hans Berliner",
+      "Hans Böhm",
+      "Hans Niemann"
+    ],
+    "correct": 0,
+    "explanation": "Ree combineerde wedstrijdschaak met journalistiek."
+  },
+  {
+    "id": "BS02-039",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende Nederlandse schaakpresentator schreef samen met Yochanan Afek boeken over de afzonderlijke schaakstukken?",
+    "answers": [
+      "Hans Böhm",
+      "Erwin l'Ami",
+      "Loek van Wely",
+      "Jan Timman"
+    ],
+    "correct": 0,
+    "explanation": "Hun boeken behandelen de mogelijkheden van ieder stuk afzonderlijk."
+  },
+  {
+    "id": "BS02-040",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 1998 een match tegen Kramnik maar kreeg uiteindelijk geen titelmatch tegen Kasparov?",
+    "answers": [
+      "Boris Gelfand",
+      "Nigel Short",
+      "Veselin Topalov",
+      "Alexei Shirov"
+    ],
+    "correct": 3,
+    "explanation": "De geplande titelmatch kwam niet tot stand."
+  },
+  {
+    "id": "BS02-041",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester werd geboren in Sarajevo en speelde later voor Nederland?",
+    "answers": [
+      "Erwin l'Ami",
+      "Sergei Tiviakov",
+      "Friso Nijboer",
+      "Ivan Sokolov"
+    ],
+    "correct": 3,
+    "explanation": "Sokolov vertegenwoordigde eerder Bosnië en Herzegovina."
+  },
+  {
+    "id": "BS02-042",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2008 het Europees individueel kampioenschap voor Nederland?",
+    "answers": [
+      "Sergei Tiviakov",
+      "Jan Smeets",
+      "Daniel Stellwagen",
+      "Ivan Sokolov"
+    ],
+    "correct": 0,
+    "explanation": "Tiviakov won het kampioenschap in Plovdiv."
+  },
+  {
+    "id": "BS02-043",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester won zowel in 2008 als in 2010 het Nederlands kampioenschap?",
+    "answers": [
+      "Jan Smeets",
+      "Erwin l'Ami",
+      "Daniel Stellwagen",
+      "Friso Nijboer"
+    ],
+    "correct": 0,
+    "explanation": "Smeets behoorde in die periode tot de sterkste Nederlandse spelers."
+  },
+  {
+    "id": "BS02-044",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker financierde jarenlang het jaarlijkse Melody Amber-toernooi?",
+    "answers": [
+      "Max Euwe",
+      "Joop van Oosterom",
+      "Jan Timman",
+      "Hans Ree"
+    ],
+    "correct": 1,
+    "explanation": "De Nederlandse zakenman was zelf ook een sterke correspondentieschaker."
+  },
+  {
+    "id": "BS02-045",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse schaakster vertegenwoordigde China voordat zij voor Nederland ging spelen?",
+    "answers": [
+      "Peng Zhaoqin",
+      "Tea Lanchava",
+      "Anne Haast",
+      "Bianca de Jong-Muhren"
+    ],
+    "correct": 0,
+    "explanation": "Peng won talrijke Nederlandse vrouwenkampioenschappen."
+  },
+  {
+    "id": "BS02-046",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse schaakster won vier nationale vrouwenkampioenschappen achter elkaar van 2014 tot en met 2017?",
+    "answers": [
+      "Tea Lanchava",
+      "Anne Haast",
+      "Erika Sziva",
+      "Peng Zhaoqin"
+    ],
+    "correct": 1,
+    "explanation": "Haast was vier opeenvolgende jaren kampioene."
+  },
+  {
+    "id": "BS02-047",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was bekend om zijn uitzonderlijk sterke toreneindspelen en won in 1912 vijf grote toernooien?",
+    "answers": [
+      "Carl Schlechter",
+      "Akiba Rubinstein",
+      "David Janowski",
+      "Frank Marshall"
+    ],
+    "correct": 1,
+    "explanation": "Rubinstein beleefde in 1912 een bijzonder succesvol toernooijaar."
+  },
+  {
+    "id": "BS02-048",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Belgische grootmeester won het Belgische kampioenschap in 1986?",
+    "answers": [
+      "Luc Winants",
+      "Vadim Malakhatko",
+      "Mikhail Gurevich",
+      "Daniel Dardha"
+    ],
+    "correct": 0,
+    "explanation": "Winants was jarenlang een van de sterkste Belgische schakers."
+  },
+  {
+    "id": "BS02-049",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker schreef de roman The Queen’s Gambit, waarop de Netflix-serie is gebaseerd?",
+    "answers": [
+      "Fred Waitzkin",
+      "Stefan Zweig",
+      "Vladimir Nabokov",
+      "Walter Tevis"
+    ],
+    "correct": 3,
+    "explanation": "Tevis was zelf een enthousiaste amateurspeler."
+  },
+  {
+    "id": "BS02-050",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester ontwikkelde samen met Don Dailey de schaakengine Komodo?",
+    "answers": [
+      "Joel Benjamin",
+      "Larry Christiansen",
+      "Larry Kaufman",
+      "Robert Hess"
+    ],
+    "correct": 2,
+    "explanation": "Kaufman combineerde zijn schaakkennis met computerontwikkeling."
+  },
+  {
+    "id": "BS02-051",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester hielp IBM bij de ontwikkeling van Deep Blue als schaakadviseur?",
+    "answers": [
+      "Joel Benjamin",
+      "Gregory Kaidanov",
+      "Alexander Onischuk",
+      "Sam Shankland"
+    ],
+    "correct": 0,
+    "explanation": "Benjamin hielp het computerteam met schaaktechnische kennis."
+  },
+  {
+    "id": "BS02-052",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester werd in 1985 wereldkampioen bij de junioren?",
+    "answers": [
+      "Patrick Wolff",
+      "Larry Christiansen",
+      "Joel Benjamin",
+      "Maxim Dlugy"
+    ],
+    "correct": 3,
+    "explanation": "Dlugy won de jeugdwereldtitel in Sharjah."
+  },
+  {
+    "id": "BS02-053",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester speelde in 1996 een FIDE-wereldtitelmatch tegen Karpov en keerde na een lange pauze terug naar de schaaktop?",
+    "answers": [
+      "Joel Benjamin",
+      "Larry Christiansen",
+      "Gata Kamsky",
+      "Yasser Seirawan"
+    ],
+    "correct": 2,
+    "explanation": "Kamsky onderbrak zijn schaakcarrière om te studeren."
+  },
+  {
+    "id": "BS02-054",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester is bekend om zijn werk als commentator en werd in 2009 tweede op het Amerikaanse kampioenschap?",
+    "answers": [
+      "Daniel Naroditsky",
+      "Robert Hess",
+      "Eric Hansen",
+      "Aman Hambleton"
+    ],
+    "correct": 1,
+    "explanation": "Hess was toen nog een tiener."
+  },
+  {
+    "id": "BS02-055",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester won als elfjarige het WK jeugd onder 12 in 2007?",
+    "answers": [
+      "Daniel Naroditsky",
+      "Ray Robson",
+      "Jeffery Xiong",
+      "Robert Hess"
+    ],
+    "correct": 0,
+    "explanation": "Naroditsky won de titel in Turkije."
+  },
+  {
+    "id": "BS02-056",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester won in 2016 het wereldkampioenschap junioren?",
+    "answers": [
+      "Jeffery Xiong",
+      "Samuel Sevian",
+      "Awonder Liang",
+      "Ray Robson"
+    ],
+    "correct": 0,
+    "explanation": "Xiong was pas vijftien jaar oud toen hij het toernooi won."
+  },
+  {
+    "id": "BS02-057",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2015 het wereldkampioenschap junioren in Chanty-Mansiejsk?",
+    "answers": [
+      "Vladislav Artemiev",
+      "Mikhail Antipov",
+      "Daniil Dubov",
+      "Andrey Esipenko"
+    ],
+    "correct": 1,
+    "explanation": "Antipov won op tiebreak van Jan-Krzysztof Duda."
+  },
+  {
+    "id": "BS02-058",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Poolse grootmeester maakte in 2020 een einde aan Carlsens reeks van 125 klassieke partijen zonder nederlaag?",
+    "answers": [
+      "Mateusz Bartel",
+      "Jan-Krzysztof Duda",
+      "Kacper Piorun",
+      "Radosław Wojtaszek"
+    ],
+    "correct": 1,
+    "explanation": "Duda won tijdens Norway Chess met wit."
+  },
+  {
+    "id": "BS02-059",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was in 2013 secondant van Magnus Carlsen tijdens zijn eerste WK-match tegen Anand?",
+    "answers": [
+      "David Howell",
+      "Jon Ludvig Hammer",
+      "Jan Gustafsson",
+      "Peter Leko"
+    ],
+    "correct": 1,
+    "explanation": "Hammer hielp Carlsen bij zijn voorbereiding."
+  },
+  {
+    "id": "BS02-060",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester werd in 2008 Europees kampioen bij de vrouwen in Plovdiv?",
+    "answers": [
+      "Antoaneta Stefanova",
+      "Anna Muzychuk",
+      "Kateryna Lagno",
+      "Nana Dzagnidze"
+    ],
+    "correct": 2,
+    "explanation": "Lagno won het Europese kampioenschap in Bulgarije."
+  },
+  {
+    "id": "BS02-062",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2004 bijna de klassieke wereldtitel, maar verloor de laatste matchpartij tegen Kramnik?",
+    "answers": [
+      "Boris Gelfand",
+      "Peter Leko",
+      "Veselin Topalov",
+      "Michael Adams"
+    ],
+    "correct": 1,
+    "explanation": "De match eindigde gelijk, waardoor Kramnik zijn titel behield."
+  },
+  {
+    "id": "BS02-063",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Israëlische grootmeester won in 2009 de FIDE-wereldbeker?",
+    "answers": [
+      "Emil Sutovsky",
+      "Maxim Rodshtein",
+      "Ilya Smirin",
+      "Boris Gelfand"
+    ],
+    "correct": 3,
+    "explanation": "Gelfand versloeg Ponomariov in de finale."
+  },
+  {
+    "id": "BS02-064",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Israëlische grootmeester werd in 2018 directeur-generaal van FIDE?",
+    "answers": [
+      "Boris Avrukh",
+      "Boris Gelfand",
+      "Emil Sutovsky",
+      "Ilya Smirin"
+    ],
+    "correct": 2,
+    "explanation": "Sutovsky was eerder Europees kampioen en voorzitter van de Association of Chess Professionals."
+  },
+  {
+    "id": "BS02-065",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester werd in 2012 wereldkampioen snelschaken in Astana?",
+    "answers": [
+      "Peter Svidler",
+      "Vladimir Kramnik",
+      "Sergei Karjakin",
+      "Alexander Grischuk"
+    ],
+    "correct": 3,
+    "explanation": "Grischuk won het blitzkampioenschap met 20 uit 30."
+  },
+  {
+    "id": "BS02-066",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2012 in Astana het WK rapid?",
+    "answers": [
+      "Sergei Karjakin",
+      "Magnus Carlsen",
+      "Alexander Grischuk",
+      "Vladimir Kramnik"
+    ],
+    "correct": 0,
+    "explanation": "Karjakin eindigde een punt boven Carlsen."
+  },
+  {
+    "id": "BS02-067",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester won in 2011 de wereldbeker na een finale tegen Alexander Grischuk?",
+    "answers": [
+      "Alexander Morozevich",
+      "Peter Svidler",
+      "Dmitry Jakovenko",
+      "Vladimir Kramnik"
+    ],
+    "correct": 1,
+    "explanation": "Svidler won de finale met 2,5 tegen 1,5."
+  },
+  {
+    "id": "BS02-068",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke achternaam hoort bij de Bulgaarse wereldkampioene Antoaneta?",
+    "answers": [
+      "Kosteniuk",
+      "Lagno",
+      "Stefanova",
+      "Gunina"
+    ],
+    "correct": 2,
+    "explanation": "De Bulgaarse Antoaneta Stefanova won de titel in Elista."
+  },
+  {
+    "id": "BS02-069",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster werd in 1950 wereldkampioene en was eerder actief als wedstrijdzwemster?",
+    "answers": [
+      "Olga Roebtsova",
+      "Vera Menchik",
+      "Elisaveta Bykova",
+      "Ljoedmila Roedenko"
+    ],
+    "correct": 3,
+    "explanation": "Roedenko was een talentvolle zwemster voordat ze wereldkampioene schaken werd."
+  },
+  {
+    "id": "BS02-070",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2015 de wereldtitel bij de vrouwen na een finale tegen Natalia Pogonina?",
+    "answers": [
+      "Kateryna Lagno",
+      "Anna Muzychuk",
+      "Mariya Muzychuk",
+      "Valentina Gunina"
+    ],
+    "correct": 2,
+    "explanation": "Mariya won het knock-outkampioenschap in Sotsji."
+  },
+  {
+    "id": "BS02-071",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2019 het WK rapid bij de vrouwen na een tiebreak tegen Lei Tingjie?",
+    "answers": [
+      "Humpy Koneru",
+      "Ju Wenjun",
+      "Harika Dronavalli",
+      "Tan Zhongyi"
+    ],
+    "correct": 0,
+    "explanation": "Koneru won de titel in Moskou."
+  },
+  {
+    "id": "BS02-072",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Georgische schaakster won in 2017 het WK blitz bij de vrouwen?",
+    "answers": [
+      "Nino Batsiashvili",
+      "Nana Dzagnidze",
+      "Bela Khotenashvili",
+      "Lela Javakhishvili"
+    ],
+    "correct": 1,
+    "explanation": "Dzagnidze won het kampioenschap in Riyad."
+  },
+  {
+    "id": "BS02-073",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was de eerste winnaar van het Amerikaanse Chess Championship in 1936 in toernooivorm?",
+    "answers": [
+      "Reuben Fine",
+      "Frank Marshall",
+      "Samuel Reshevsky",
+      "Isaac Kashdan"
+    ],
+    "correct": 2,
+    "explanation": "Reshevsky won het eerste kampioenschap in deze toernooivorm."
+  },
+  {
+    "id": "BS02-074",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Litouwse grootmeester werd in 2020 voorzitter van het Litouwse parlement?",
+    "answers": [
+      "Deimantė Daulytė",
+      "Dagnė Čiukšytė",
+      "Viktorija Čmilytė-Nielsen",
+      "Viktorija Ni"
+    ],
+    "correct": 2,
+    "explanation": "Čmilytė-Nielsen combineerde een succesvolle schaakcarrière met politiek."
+  },
+  {
+    "id": "BS02-075",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse grootmeester was ook psychoanalyticus en behoorde in de jaren dertig tot de wereldtop?",
+    "answers": [
+      "Frank Marshall",
+      "Isaac Kashdan",
+      "Samuel Reshevsky",
+      "Reuben Fine"
+    ],
+    "correct": 3,
+    "explanation": "Fine koos uiteindelijk voor een loopbaan in de psychologie."
+  },
+  {
+    "id": "BS02-076",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Poolse grootmeester is getrouwd met schaakster Alina Kashlinskaya?",
+    "answers": [
+      "Radosław Wojtaszek",
+      "Jan-Krzysztof Duda",
+      "Kacper Piorun",
+      "Mateusz Bartel"
+    ],
+    "correct": 0,
+    "explanation": "Beiden zijn internationaal actieve schakers."
+  },
+  {
+    "id": "BS02-077",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was de eerste grootmeester van de Verenigde Arabische Emiraten?",
+    "answers": [
+      "Ahmed Adly",
+      "Bassem Amin",
+      "Salem Saleh",
+      "Taleb Moussa"
+    ],
+    "correct": 3,
+    "explanation": "Moussa behaalde de titel in 2004."
+  },
+  {
+    "id": "BS02-078",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Kazachse schaakster won in 2021 op zeventienjarige leeftijd het WK blitz bij de vrouwen?",
+    "answers": [
+      "Zhansaya Abdumalik",
+      "Guliskhan Nakhbayeva",
+      "Bibisara Assaubayeva",
+      "Dinara Saduakassova"
+    ],
+    "correct": 2,
+    "explanation": "Assaubayeva won het kampioenschap in Warschau."
+  },
+  {
+    "id": "BS02-079",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2017 het WK junioren bij de meisjes in Tarvisio?",
+    "answers": [
+      "Lei Tingjie",
+      "Bibisara Assaubayeva",
+      "Dinara Saduakassova",
+      "Zhansaya Abdumalik"
+    ],
+    "correct": 3,
+    "explanation": "Abdumalik won het toernooi in Italië."
+  },
+  {
+    "id": "BS02-080",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster won in 2016 het WK junioren bij de meisjes in Bhubaneswar?",
+    "answers": [
+      "Dinara Saduakassova",
+      "Bibisara Assaubayeva",
+      "Aleksandra Goryachkina",
+      "Zhansaya Abdumalik"
+    ],
+    "correct": 0,
+    "explanation": "Saduakassova won de titel in India."
+  },
+  {
+    "id": "BS02-081",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was een beroemde arts en een belangrijke tegenstander van Lasker in een wereldtitelmatch in 1908?",
+    "answers": [
+      "Carl Schlechter",
+      "Siegbert Tarrasch",
+      "David Janowski",
+      "Frank Marshall"
+    ],
+    "correct": 1,
+    "explanation": "Tarrasch werkte als arts en was een invloedrijke schaakleraar."
+  },
+  {
+    "id": "BS02-082",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was zowel wereldkampioen bij de vrouwen als wereldkampioen correspondentieschaak bij de vrouwen?",
+    "answers": [
+      "Vera Menchik",
+      "Olga Roebtsova",
+      "Nona Gaprindasjvili",
+      "Elisaveta Bykova"
+    ],
+    "correct": 1,
+    "explanation": "Roebtsova won wereldtitels in beide vormen van schaken."
+  },
+  {
+    "id": "BS02-083",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker verloor in 1910 de laatste partij van zijn wereldtitelmatch tegen Lasker, waardoor de match gelijk eindigde?",
+    "answers": [
+      "David Janowski",
+      "Frank Marshall",
+      "Siegbert Tarrasch",
+      "Carl Schlechter"
+    ],
+    "correct": 3,
+    "explanation": "Schlechter had vóór de laatste partij een punt voorsprong."
+  },
+  {
+    "id": "BS02-084",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Franse grootmeester behaalde in 1997 op veertienjarige leeftijd de grootmeestertitel?",
+    "answers": [
+      "Christian Bauer",
+      "Maxime Vachier-Lagrave",
+      "Etienne Bacrot",
+      "Laurent Fressinet"
+    ],
+    "correct": 2,
+    "explanation": "Bacrot was destijds de jongste grootmeester ooit."
+  },
+  {
+    "id": "BS02-085",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Australiër won het eerste wereldkampioenschap correspondentieschaak?",
+    "answers": [
+      "Ian Rogers",
+      "Walter Browne",
+      "Darryl Johansen",
+      "Cecil Purdy"
+    ],
+    "correct": 3,
+    "explanation": "Purdy won het kampioenschap dat van 1950 tot 1953 liep."
+  },
+  {
+    "id": "BS02-086",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester won in 1985 als eerste Australiër de reguliere grootmeestertitel?",
+    "answers": [
+      "David Smerdon",
+      "Darryl Johansen",
+      "Cecil Purdy",
+      "Ian Rogers"
+    ],
+    "correct": 3,
+    "explanation": "Rogers was jarenlang een leidende Australische speler."
+  },
+  {
+    "id": "BS02-087",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Australische grootmeester is ook werkzaam als econoom en schreef The Complete Chess Swindler?",
+    "answers": [
+      "Darryl Johansen",
+      "Anton Smirnov",
+      "David Smerdon",
+      "Ian Rogers"
+    ],
+    "correct": 2,
+    "explanation": "Smerdon onderzoekt economie en schrijft over praktische schaaktrucs."
+  },
+  {
+    "id": "BS02-088",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was de eerste grootmeester van Canada?",
+    "answers": [
+      "Abe Yanofsky",
+      "Igor Ivanov",
+      "Kevin Spraggett",
+      "Eric Hansen"
+    ],
+    "correct": 0,
+    "explanation": "Yanofsky behaalde de titel in 1964."
+  },
+  {
+    "id": "BS02-089",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester speelde in 1988 een beroemde partij tegen de computer Deep Thought en verloor?",
+    "answers": [
+      "Nigel Short",
+      "Bent Larsen",
+      "Jan Timman",
+      "John Nunn"
+    ],
+    "correct": 1,
+    "explanation": "Deep Thought versloeg Larsen in een toernooi in Long Beach."
+  },
+  {
+    "id": "BS02-090",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester won in 2003 het beroemde Linares-toernooi op tiebreak vóór Kramnik?",
+    "answers": [
+      "Veselin Topalov",
+      "Peter Leko",
+      "Anatoli Karpov",
+      "Garry Kasparov"
+    ],
+    "correct": 1,
+    "explanation": "Leko eindigde op tiebreak boven Kramnik."
+  },
+  {
+    "id": "BS02-091",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was een invloedrijke trainer van grootmeester Artur Joesoepov?",
+    "answers": [
+      "Semyon Furman",
+      "Alexander Koblenz",
+      "Mark Dvoretsky",
+      "Alexander Kotov"
+    ],
+    "correct": 2,
+    "explanation": "Dvoretsky werkte jarenlang met Joesoepov en schreef met hem trainingsboeken."
+  },
+  {
+    "id": "BS02-092",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Indiase grootmeester behaalde in 1991 als tweede Indiër na Anand de grootmeestertitel?",
+    "answers": [
+      "Krishnan Sasikiran",
+      "Abhijit Kunte",
+      "Pravin Thipsay",
+      "Dibyendu Barua"
+    ],
+    "correct": 3,
+    "explanation": "Barua volgde Anand als tweede Indiase grootmeester."
+  },
+  {
+    "id": "BS02-093",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester won in 1993 het WK junioren in Kozhikode?",
+    "answers": [
+      "Igor Miladinović",
+      "Vladimir Kramnik",
+      "Peter Leko",
+      "Alexei Shirov"
+    ],
+    "correct": 0,
+    "explanation": "Miladinović won de titel in India."
+  },
+  {
+    "id": "BS02-094",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Noorse grootmeester won in 2017 het WK junioren?",
+    "answers": [
+      "Johan-Sebastian Christiansen",
+      "Jon Ludvig Hammer",
+      "Aryan Tari",
+      "Frode Urkedal"
+    ],
+    "correct": 2,
+    "explanation": "Tari won het toernooi in Tarvisio."
+  },
+  {
+    "id": "BS02-095",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker won in 2007 het WK junioren in Jerevan?",
+    "answers": [
+      "Hikaru Nakamura",
+      "Ahmed Adly",
+      "Salem Saleh",
+      "Bassem Amin"
+    ],
+    "correct": 1,
+    "explanation": "Adly werd de eerste Afrikaanse winnaar van deze jeugdwereldtitel."
+  },
+  {
+    "id": "BS02-096",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester won in 2009 het WK junioren in Puerto Madryn?",
+    "answers": [
+      "Maxime Vachier-Lagrave",
+      "Fabiano Caruana",
+      "Wesley So",
+      "Anish Giri"
+    ],
+    "correct": 0,
+    "explanation": "De Fransman won de titel in Argentinië."
+  },
+  {
+    "id": "BS02-097",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester werd in 2001 de eerste wereldkampioen bij de vrouwen uit China na Xie Jun?",
+    "answers": [
+      "Zhu Chen",
+      "Ju Wenjun",
+      "Xu Yuhua",
+      "Hou Yifan"
+    ],
+    "correct": 0,
+    "explanation": "Zhu Chen versloeg Alexandra Kosteniuk in de finale."
+  },
+  {
+    "id": "BS02-098",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Turkse schaker behaalde als eerste Turk de grootmeestertitel?",
+    "answers": [
+      "Vahap Şanal",
+      "Mustafa Yılmaz",
+      "Suat Atalık",
+      "Emre Can"
+    ],
+    "correct": 2,
+    "explanation": "Atalık was een pionier voor het Turkse wedstrijdschaak."
+  },
+  {
+    "id": "BS02-099",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was de eerste voorzitter van de wereldschaakbond uit Zweden, na Alexander Rueb?",
+    "answers": [
+      "Gideon Ståhlberg",
+      "Folke Rogard",
+      "Erik Lundin",
+      "Gösta Stoltz"
+    ],
+    "correct": 1,
+    "explanation": "Rogard was FIDE-president van 1949 tot 1970."
+  },
+  {
+    "id": "BS02-100",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker werd in 2016 de eerste grootmeester van de Faeröer?",
+    "answers": [
+      "Helgi Áss Grétarsson",
+      "Helgi Dam Ziska",
+      "Johann Hjartarson",
+      "Hannes Stefansson"
+    ],
+    "correct": 1,
+    "explanation": "Ziska behaalde als eerste Faeröerse speler de titel."
+  },
+  {
+    "id": "BS03-001",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke voornaam wordt in de schaakwereld liefkozend afgekort tot Danya?",
+    "answers": [
+      "Dennis",
+      "Daniel",
+      "David",
+      "Daniil"
+    ],
+    "correct": 1,
+    "explanation": "Daniel Naroditsky werd door fans en collega's vaak Danya genoemd."
+  },
+  {
+    "id": "BS03-002",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat probeert Levy Rozman te raden in Guess the Elo?",
+    "answers": [
+      "De rating van de spelers",
+      "De resterende bedenktijd",
+      "De leeftijd van de spelers",
+      "De volgende opening"
+    ],
+    "correct": 0,
+    "explanation": "Hij bekijkt ingezonden partijen en schat het niveau van de spelers."
+  },
+  {
+    "id": "BS03-003",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat verlies je bij een klassiek Botez-gambiet doorgaans per ongeluk?",
+    "answers": [
+      "Je rokaderecht",
+      "Je laatste pion",
+      "Je dame",
+      "Je beide lopers"
+    ],
+    "correct": 2,
+    "explanation": "De internetterm verwijst naar het onbedoeld weggeven van de dame."
+  },
+  {
+    "id": "BS03-004",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke sport combineerde Andrea Botez met schaken in de ring?",
+    "answers": [
+      "Judo",
+      "Schermen",
+      "Kickboksen",
+      "Boksen"
+    ],
+    "correct": 3,
+    "explanation": "Andrea deed mee aan het schaakboksevenement van Ludwig."
+  },
+  {
+    "id": "BS03-005",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk dier gaf Anna Cramling haar zelfbedachte openingssysteem als naam?",
+    "answers": [
+      "Een geit",
+      "Een paard",
+      "Een koe",
+      "Een eend"
+    ],
+    "correct": 2,
+    "explanation": "De Cow Opening is haar speelse systeem met pionnen op d3 en e3 en omgeleide paarden."
+  },
+  {
+    "id": "BS03-006",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Engelse uitroep gebruikt Eric Rosen graag wanneer zijn dame ogenschijnlijk verloren gaat?",
+    "answers": [
+      "Save the bishop!",
+      "Goodbye, my rook!",
+      "Where is my king?",
+      "Oh no, my queen!"
+    ],
+    "correct": 3,
+    "explanation": "De uitroep komt ook terug in titels van zijn video's."
+  },
+  {
+    "id": "BS03-007",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakstreamer heet in werkelijkheid Antonio Radić?",
+    "answers": [
+      "ChessNetwork",
+      "ChessCoach Andras",
+      "GingerGM",
+      "Agadmator"
+    ],
+    "correct": 3,
+    "explanation": "Radić bespreekt zowel historische als actuele partijen op zijn kanaal."
+  },
+  {
+    "id": "BS03-008",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke voornaam geeft Simon Williams aan de h-pion?",
+    "answers": [
+      "Harry",
+      "Henry",
+      "Hugo",
+      "Harvey"
+    ],
+    "correct": 0,
+    "explanation": "Harry the h-pawn is zijn bekende personificatie van de randpion."
+  },
+  {
+    "id": "BS03-009",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat betekent het als Hikaru in een online partij een premove invoert?",
+    "answers": [
+      "Hij speelt zonder muis",
+      "Hij kiest alvast zijn volgende zet",
+      "Hij vraagt om remise",
+      "Hij zet de klok stil"
+    ],
+    "correct": 1,
+    "explanation": "Een premove wordt uitgevoerd zodra de tegenstander heeft gezet, mits legaal."
+  },
+  {
+    "id": "BS03-010",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke internetberoemdheid organiseerde het schaakboksevenement waaraan Andrea Botez deelnam?",
+    "answers": [
+      "Ninja",
+      "MrBeast",
+      "Ludwig",
+      "PewDiePie"
+    ],
+    "correct": 2,
+    "explanation": "Ludwig organiseerde Mogul Chessboxing."
+  },
+  {
+    "id": "BS03-011",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmaker heeft een videoserie met de ironische titel How to LOSE at Chess?",
+    "answers": [
+      "John Bartholomew",
+      "Daniel King",
+      "Levy Rozman",
+      "Sagar Shah"
+    ],
+    "correct": 2,
+    "explanation": "Rozman gebruikt fouten uit partijen als bron van humor en lessen."
+  },
+  {
+    "id": "BS03-012",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is het centrale idee van Chessbrahs Building Habits-serie?",
+    "answers": [
+      "Goede eenvoudige gewoonten aanleren",
+      "Zo veel mogelijk gambieten onthouden",
+      "Elke partij met een andere variant spelen",
+      "Alleen blindschaken"
+    ],
+    "correct": 0,
+    "explanation": "Aman Hambleton demonstreert hoe eenvoudige regels helpen bij het verbeteren."
+  },
+  {
+    "id": "BS03-013",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster werd in een interview met de Engelse schaakbond omschreven als een echte Beth Harmon?",
+    "answers": [
+      "Dina Belenkaya",
+      "Anna Rudolf",
+      "Pia Cramling",
+      "Andrea Botez"
+    ],
+    "correct": 1,
+    "explanation": "Rudolf vertelde dat fans haar met het fictieve personage vergeleken."
+  },
+  {
+    "id": "BS03-014",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakstreamer presenteert de serie Tricks & Traps Speedrun?",
+    "answers": [
+      "Eric Rosen",
+      "Ben Finegold",
+      "Daniel King",
+      "Antonio Radić"
+    ],
+    "correct": 0,
+    "explanation": "Rosen klimt daarin op de ratingladder met scherpe openingen en valstrikken."
+  },
+  {
+    "id": "BS03-015",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker is bekend onder de naam ChessNetwork?",
+    "answers": [
+      "Sagar",
+      "Aman",
+      "Levy",
+      "Jerry"
+    ],
+    "correct": 3,
+    "explanation": "Jerry maakt al jarenlang Engelstalige schaakvideo's onder deze naam."
+  },
+  {
+    "id": "BS03-016",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Indiase schaakmaker is een van de oprichters van ChessBase India?",
+    "answers": [
+      "Arjun Erigaisi",
+      "Vidit Gujrathi",
+      "Sagar Shah",
+      "Pentala Harikrishna"
+    ],
+    "correct": 2,
+    "explanation": "Shah combineert verslaggeving, interviews en schaakeducatie."
+  },
+  {
+    "id": "BS03-017",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakstreamer gebruikt de naam akaNemsko?",
+    "answers": [
+      "Dina Belenkaya",
+      "Anna Rudolf",
+      "Andrea Botez",
+      "Qiyu Zhou"
+    ],
+    "correct": 3,
+    "explanation": "Qiyu Zhou is ook bekend onder haar Engelse voornaam Nemo."
+  },
+  {
+    "id": "BS03-018",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker geeft op Chess Vibes uitleg bij puzzels en partijen?",
+    "answers": [
+      "Daniel King",
+      "Nelson Lopez",
+      "David Pruess",
+      "Igor Smirnov"
+    ],
+    "correct": 1,
+    "explanation": "Lopez is nationaal meester en maakt toegankelijke schaaklessen."
+  },
+  {
+    "id": "BS03-019",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke titel heeft Levy Rozman behaald bij FIDE?",
+    "answers": [
+      "Internationaal meester",
+      "Grootmeester",
+      "Kandidaat-meester",
+      "FIDE-meester"
+    ],
+    "correct": 0,
+    "explanation": "Zijn titel IM staat voor internationaal meester."
+  },
+  {
+    "id": "BS03-020",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende streamer en gamer werkte met Hikaru samen als schaakleerling tijdens de PogChamps-periode?",
+    "answers": [
+      "xQc",
+      "Peter Leko",
+      "Sagar Shah",
+      "John Nunn"
+    ],
+    "correct": 0,
+    "explanation": "Hikaru gaf de bekende Twitch-streamer xQc schaaklessen."
+  },
+  {
+    "id": "BS03-021",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmaker noemt zijn lesplatform Chessly?",
+    "answers": [
+      "Aman Hambleton",
+      "Ben Finegold",
+      "Eric Rosen",
+      "Levy Rozman"
+    ],
+    "correct": 3,
+    "explanation": "Chessly biedt online schaakcursussen aan."
+  },
+  {
+    "id": "BS03-022",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester presenteert samen met Cristian Chirila de podcast C-Squared?",
+    "answers": [
+      "Wesley So",
+      "Hikaru Nakamura",
+      "Fabiano Caruana",
+      "Sam Shankland"
+    ],
+    "correct": 2,
+    "explanation": "De naam verwijst naar de twee achternamen die met C beginnen."
+  },
+  {
+    "id": "BS03-023",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoe heet de vader van Anna Cramling, die net als haar moeder grootmeester is?",
+    "answers": [
+      "Francisco Vallejo Pons",
+      "Miguel Illescas",
+      "David Antón Guijarro",
+      "Juan Manuel Bellón López"
+    ],
+    "correct": 3,
+    "explanation": "Anna groeide op met twee grootmeesters als ouders."
+  },
+  {
+    "id": "BS03-024",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker is de oprichter van Remote Chess Academy?",
+    "answers": [
+      "Simon Williams",
+      "John Bartholomew",
+      "Igor Smirnov",
+      "Daniel Naroditsky"
+    ],
+    "correct": 2,
+    "explanation": "Smirnov biedt via zijn academie schaaklessen aan."
+  },
+  {
+    "id": "BS03-025",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester is een van de drie gezichten achter ChessDojo, naast David Pruess en Kostya Kavutskiy?",
+    "answers": [
+      "Eric Hansen",
+      "Daniel King",
+      "Jesse Kraai",
+      "Ben Finegold"
+    ],
+    "correct": 2,
+    "explanation": "ChessDojo richt zich op gestructureerde training."
+  },
+  {
+    "id": "BS03-026",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmaker presenteert Climbing the Rating Ladder?",
+    "answers": [
+      "Simon Williams",
+      "Agadmator",
+      "John Bartholomew",
+      "Ben Finegold"
+    ],
+    "correct": 2,
+    "explanation": "Bartholomew legt tijdens partijen uit welke fouten op verschillende niveaus voorkomen."
+  },
+  {
+    "id": "BS03-027",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is de grap achter een speedrun in de stijl van Daniel Naroditsky: wat klimt er vooral?",
+    "answers": [
+      "De leeftijd van de speler",
+      "Het aantal stukken op het bord",
+      "De rating",
+      "De lengte van de klok"
+    ],
+    "correct": 2,
+    "explanation": "Bij een educatieve speedrun speelt de maker tegen steeds sterkere tegenstanders."
+  },
+  {
+    "id": "BS03-028",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakstreamer gebruikt de naam imrosen?",
+    "answers": [
+      "Eric Hansen",
+      "Levy Rozman",
+      "Aman Hambleton",
+      "Eric Rosen"
+    ],
+    "correct": 3,
+    "explanation": "De naam combineert zijn schaaktitel IM met zijn achternaam."
+  },
+  {
+    "id": "BS03-029",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke online schaakvariant met explosies bij het slaan heeft Hikaru ook op zijn kanaal gespeeld?",
+    "answers": [
+      "Three-check",
+      "Horde Chess",
+      "Racing Kings",
+      "Atomic Chess"
+    ],
+    "correct": 3,
+    "explanation": "Bij Atomic Chess veroorzaakt een slagzet een explosie rond het slagveld."
+  },
+  {
+    "id": "BS03-030",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmaker bespreekt vaak partijen met de kijker die zelf eerst een zet mag zoeken, onder de noemer pause the video?",
+    "answers": [
+      "Ludwig",
+      "Qiyu Zhou",
+      "Andrea Botez",
+      "Agadmator"
+    ],
+    "correct": 3,
+    "explanation": "Het pauzemoment maakt de partijbespreking interactief."
+  },
+  {
+    "id": "BS03-031",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmaker heeft een bekende videoserie waarin hij met kijkers de Vienna Gambit bespreekt?",
+    "answers": [
+      "David Pruess",
+      "Pia Cramling",
+      "Levy Rozman",
+      "Daniel King"
+    ],
+    "correct": 2,
+    "explanation": "Rozman behandelt het Weens gambiet regelmatig in zijn openingslessen."
+  },
+  {
+    "id": "BS03-032",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker presenteert de serie Chess Steps samen met zijn kanaal GothamChess?",
+    "answers": [
+      "Sagar Shah",
+      "Eric Hansen",
+      "Levy Rozman",
+      "Daniel King"
+    ],
+    "correct": 2,
+    "explanation": "Rozman gebruikt de reeks om schaakverbetering in stappen te behandelen."
+  },
+  {
+    "id": "BS03-033",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Met welke voornaam vormt Ben Finegold de kanaalnaam itsBenAndKaren?",
+    "answers": [
+      "Anna",
+      "Pia",
+      "Susan",
+      "Karen"
+    ],
+    "correct": 3,
+    "explanation": "Karen is zijn echtgenote en medepresentator."
+  },
+  {
+    "id": "BS03-034",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Amerikaanse universiteit bezocht Daniel Naroditsky?",
+    "answers": [
+      "Harvard",
+      "Princeton",
+      "Yale",
+      "Stanford"
+    ],
+    "correct": 3,
+    "explanation": "Naroditsky studeerde geschiedenis aan Stanford."
+  },
+  {
+    "id": "BS03-035",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker presenteert het kanaal ChessCoach Andras?",
+    "answers": [
+      "András Tóth",
+      "András Kovács",
+      "András Flumbort",
+      "András Adorján"
+    ],
+    "correct": 0,
+    "explanation": "Tóth is internationaal meester en schaaktrainer."
+  },
+  {
+    "id": "BS03-036",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster is bekend als commentator én draagt de titel WGM, maar heeft ook de open titel IM?",
+    "answers": [
+      "Alexandra Botez",
+      "Anna Cramling",
+      "Andrea Botez",
+      "Anna Rudolf"
+    ],
+    "correct": 3,
+    "explanation": "Rudolf bezit zowel de titel internationaal meester als vrouwengrootmeester."
+  },
+  {
+    "id": "BS03-037",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker heeft een kanaalnaam die letterlijk naar hangende pionnen verwijst?",
+    "answers": [
+      "Stjepan Tomić",
+      "Nelson Lopez",
+      "Sagar Shah",
+      "Antonio Radić"
+    ],
+    "correct": 0,
+    "explanation": "Tomić presenteert Hanging Pawns."
+  },
+  {
+    "id": "BS03-038",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakstreamer nam deel aan een schaakbokspartij tegen Andrea Botez bij Mogul Chessboxing?",
+    "answers": [
+      "Dina Belenkaya",
+      "Anna Rudolf",
+      "Pia Cramling",
+      "Qiyu Zhou"
+    ],
+    "correct": 0,
+    "explanation": "Belenkaya en Botez troffen elkaar in dit gecombineerde evenement."
+  },
+  {
+    "id": "BS03-039",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker is bekend van de educatieve serie Chess Fundamentals op YouTube?",
+    "answers": [
+      "John Bartholomew",
+      "Ludwig",
+      "Andrea Botez",
+      "Antonio Radić"
+    ],
+    "correct": 0,
+    "explanation": "De serie behandelt praktische basisvaardigheden voor clubspelers."
+  },
+  {
+    "id": "BS03-040",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakster gebruikt de online naam TheBelenkaya?",
+    "answers": [
+      "Anna Rudolf",
+      "Kateryna Lagno",
+      "Dina Belenkaya",
+      "Nana Dzagnidze"
+    ],
+    "correct": 2,
+    "explanation": "Dina maakt onder die naam schaakcontent."
+  },
+  {
+    "id": "BS03-041",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker noemt zijn trainingsreeks een Slowrun, als tegenhanger van een speedrun?",
+    "answers": [
+      "Jerry",
+      "Agadmator",
+      "Sagar Shah",
+      "Levy Rozman"
+    ],
+    "correct": 3,
+    "explanation": "Rozman gebruikt die naam voor een educatieve ratingklim met uitleg."
+  },
+  {
+    "id": "BS03-042",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk soort muziek is sterk verbonden met de streams van Chessbrah?",
+    "answers": [
+      "Barokmuziek",
+      "Gregoriaanse zang",
+      "Elektronische dansmuziek",
+      "Countrymuziek"
+    ],
+    "correct": 2,
+    "explanation": "Elektronische muziek is een herkenbaar onderdeel van hun streamcultuur."
+  },
+  {
+    "id": "BS03-043",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker is bekend om de begroeting Hello everyone aan het begin van zijn partijbesprekingen?",
+    "answers": [
+      "Ben Finegold",
+      "Agadmator",
+      "Hikaru Nakamura",
+      "Anna Cramling"
+    ],
+    "correct": 1,
+    "explanation": "Radić opent zijn video’s vaak met deze eenvoudige begroeting."
+  },
+  {
+    "id": "BS03-044",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester is bekend van de online schaakschool ChessMood als oprichter?",
+    "answers": [
+      "Eric Hansen",
+      "Avetik Grigoryan",
+      "Fabiano Caruana",
+      "Aman Hambleton"
+    ],
+    "correct": 1,
+    "explanation": "Grigoryan richtte ChessMood op om spelers te trainen."
+  },
+  {
+    "id": "BS03-045",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker gebruikt de naam GMKrikor?",
+    "answers": [
+      "Rafael Leitão",
+      "Krikor Mekhitarian",
+      "Levon Aronian",
+      "Gabriel Sargissian"
+    ],
+    "correct": 1,
+    "explanation": "Mekhitarian is een Braziliaanse grootmeester en maakt Portugeestalige content."
+  },
+  {
+    "id": "BS03-046",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker is medeoprichter van ChessDojo en heeft de titel internationaal meester, net als David Pruess?",
+    "answers": [
+      "Eric Hansen",
+      "Jesse Kraai",
+      "Kostya Kavutskiy",
+      "Aman Hambleton"
+    ],
+    "correct": 2,
+    "explanation": "Kavutskiy vormt met Pruess en Kraai het oorspronkelijke team."
+  },
+  {
+    "id": "BS03-047",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke titel heeft Pia Cramling in de open categorie?",
+    "answers": [
+      "FIDE-meester",
+      "Grootmeester",
+      "Kandidaat-meester",
+      "Internationaal meester"
+    ],
+    "correct": 1,
+    "explanation": "Pia behaalde de reguliere grootmeestertitel."
+  },
+  {
+    "id": "BS03-048",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Onder welke naam maakt Jeetendra Advani zijn instructievideo’s?",
+    "answers": [
+      "ChessTalk",
+      "ChessNetwork",
+      "Chess Vibes",
+      "Chessbrah"
+    ],
+    "correct": 0,
+    "explanation": "Advani presenteert ChessTalk."
+  },
+  {
+    "id": "BS03-049",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker presenteert het kanaal ChessBase India samen met haar echtgenoot Sagar Shah?",
+    "answers": [
+      "Amruta Mokal",
+      "Vaishali Rameshbabu",
+      "Tania Sachdev",
+      "Harika Dronavalli"
+    ],
+    "correct": 0,
+    "explanation": "Mokal is medeoprichter van ChessBase India."
+  },
+  {
+    "id": "BS03-050",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wie presenteert de podcast Perpetual Chess?",
+    "answers": [
+      "Ben Simon",
+      "Ben Johnson",
+      "Ben Finegold",
+      "Ben Goldacre"
+    ],
+    "correct": 1,
+    "explanation": "Johnson interviewt schakers en trainers."
+  },
+  {
+    "id": "BS03-051",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker gebruikt de naam ChessExplained?",
+    "answers": [
+      "Igor Smirnov",
+      "Daniel King",
+      "Christof Sielecki",
+      "Simon Williams"
+    ],
+    "correct": 2,
+    "explanation": "Sielecki is internationaal meester en maakt educatieve video's."
+  },
+  {
+    "id": "BS03-052",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester is bekend van de trainingssite Killer Chess Training als medeoprichter?",
+    "answers": [
+      "Magnus Carlsen",
+      "Eric Hansen",
+      "Jacob Aagaard",
+      "Wesley So"
+    ],
+    "correct": 2,
+    "explanation": "Aagaard is schaaktrainer en medeoprichter van het platform."
+  },
+  {
+    "id": "BS03-053",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakmaker presenteert de podcast The Chess Experience?",
+    "answers": [
+      "Ben Johnson",
+      "Daniel Lona",
+      "David Pruess",
+      "Sagar Shah"
+    ],
+    "correct": 1,
+    "explanation": "Lona interviewt gasten over schaakverbetering en de schaakwereld."
+  },
+  {
+    "id": "BS03-055",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke internationaal meester geeft instructievideo’s voor Chessfactor?",
+    "answers": [
+      "John Bartholomew",
+      "Eric Rosen",
+      "Alex Astaneh",
+      "Levy Rozman"
+    ],
+    "correct": 2,
+    "explanation": "Astaneh is een van de instructeurs van Chessfactor."
+  },
+  {
+    "id": "BS03-056",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker is bekend als GM Noel Studer?",
+    "answers": [
+      "Noel King",
+      "Noel Fischer",
+      "Noel Carlsen",
+      "Noel Studer"
+    ],
+    "correct": 3,
+    "explanation": "Studer is een Zwitserse grootmeester die schrijft over schaakverbetering."
+  },
+  {
+    "id": "BS03-057",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester gebruikt de online naam GMHess?",
+    "answers": [
+      "Robert Hess",
+      "Ben Finegold",
+      "Sam Shankland",
+      "Ray Robson"
+    ],
+    "correct": 0,
+    "explanation": "Hess is grootmeester en commentator."
+  },
+  {
+    "id": "BS03-058",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke open schaaktitel heeft commentator Tania Sachdev?",
+    "answers": [
+      "Internationaal meester",
+      "FIDE-meester",
+      "Kandidaat-meester",
+      "Grootmeester"
+    ],
+    "correct": 0,
+    "explanation": "Sachdev heeft de open IM-titel en de vrouwengrootmeestertitel."
+  },
+  {
+    "id": "BS03-059",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke internationaal meester is een bekend gezicht van Chess.com en heet Rensch van zijn achternaam?",
+    "answers": [
+      "Daniel Naroditsky",
+      "Daniel King",
+      "Daniel Fridman",
+      "Daniel Rensch"
+    ],
+    "correct": 3,
+    "explanation": "Rensch is commentator en schaakpersoonlijkheid."
+  },
+  {
+    "id": "BS03-060",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakmaker is bekend van de podcast Chess Journeys?",
+    "answers": [
+      "David Pruess",
+      "Daniel Lona",
+      "Kevin Scull",
+      "Ben Johnson"
+    ],
+    "correct": 2,
+    "explanation": "Scull interviewt spelers over hun persoonlijke schaakontwikkeling."
+  },
+  {
+    "id": "BS03-061",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakliefhebber schreef Alice in Wonderland en gebruikte een schaakpartij als structuur voor het vervolgboek?",
+    "answers": [
+      "H.G. Wells",
+      "Lewis Carroll",
+      "Jules Verne",
+      "Charles Dickens"
+    ],
+    "correct": 1,
+    "explanation": "In Through the Looking-Glass beweegt Alice door een wereld die als schaakbord is ingericht."
+  },
+  {
+    "id": "BS03-062",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse schrijver en schaakliefhebber schreef De donkere kamer van Damokles?",
+    "answers": [
+      "Gerard Reve",
+      "Jan Wolkers",
+      "Willem Frederik Hermans",
+      "Harry Mulisch"
+    ],
+    "correct": 2,
+    "explanation": "Hermans was een enthousiast schaker naast zijn literaire werk."
+  },
+  {
+    "id": "BS03-063",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Britse schaakmeester kreeg de bijnaam The Black Death?",
+    "answers": [
+      "Amos Burn",
+      "Henry Bird",
+      "Joseph Henry Blackburne",
+      "Howard Staunton"
+    ],
+    "correct": 2,
+    "explanation": "Blackburne was berucht om zijn aanvalsspel."
+  },
+  {
+    "id": "BS03-064",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wie was jarenlang hoofdredacteur van het schaaktijdschrift New In Chess?",
+    "answers": [
+      "Loek van Wely",
+      "Jan Timman",
+      "Hans Ree",
+      "Dirk Jan ten Geuzendam"
+    ],
+    "correct": 3,
+    "explanation": "Ten Geuzendam is bekend om zijn interviews met topschakers."
+  },
+  {
+    "id": "BS03-065",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke natuurkundige schreef een voorwoord bij een biografie van zijn vriend Emanuel Lasker?",
+    "answers": [
+      "Albert Einstein",
+      "Werner Heisenberg",
+      "Erwin Schrödinger",
+      "Max Planck"
+    ],
+    "correct": 0,
+    "explanation": "Einstein kende Lasker persoonlijk en schreef een voorwoord voor de biografie van Jacques Hannak."
+  },
+  {
+    "id": "BS03-066",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nederlandse grootmeester was de oom van de politicus Piet Hein Donner?",
+    "answers": [
+      "Max Euwe",
+      "Jan Hein Donner",
+      "Hans Ree",
+      "Jan Timman"
+    ],
+    "correct": 1,
+    "explanation": "De schaakschrijver Jan Hein Donner was een oom van de voormalige minister."
+  },
+  {
+    "id": "BS03-067",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester was bekend om zijn werk als schaaktrainer én als oprichter van de schaakuitgeverij Quality Chess?",
+    "answers": [
+      "Jacob Aagaard",
+      "Boris Gelfand",
+      "Veselin Topalov",
+      "Peter Leko"
+    ],
+    "correct": 0,
+    "explanation": "Aagaard was medeoprichter van de uitgeverij."
+  },
+  {
+    "id": "BS03-068",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde schaakliefhebber schreef de roman Lolita en componeerde ook schaakproblemen?",
+    "answers": [
+      "Leo Tolstoj",
+      "Vladimir Nabokov",
+      "Boris Pasternak",
+      "Anton Tsjechov"
+    ],
+    "correct": 1,
+    "explanation": "Nabokov beschouwde schaakcompositie als een creatieve kunstvorm."
+  },
+  {
+    "id": "BS03-069",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Polgár-zus is de jongste van het beroemde schaaktrio?",
+    "answers": [
+      "Sofia",
+      "Judit",
+      "Susan",
+      "Geen van drieën, ze zijn een drieling"
+    ],
+    "correct": 1,
+    "explanation": "Judit is de jongste van de drie zussen."
+  },
+  {
+    "id": "BS03-070",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke denksport hielp Edward Lasker in de Verenigde Staten populair te maken?",
+    "answers": [
+      "Backgammon",
+      "Dammen",
+      "Go",
+      "Bridge"
+    ],
+    "correct": 2,
+    "explanation": "De internationaal meester was ook een pionier van het Amerikaanse go."
+  },
+  {
+    "id": "BS03-071",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was bekend als een van de sterkste spelers ter wereld én werkte als accountant?",
+    "answers": [
+      "Bent Larsen",
+      "Samuel Reshevsky",
+      "Boris Spasski",
+      "Miguel Najdorf"
+    ],
+    "correct": 1,
+    "explanation": "Reshevsky combineerde zijn schaakcarrière met werk als accountant."
+  },
+  {
+    "id": "BS03-072",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse schaker werd beroemd als kind en ging later tai chi push hands beoefenen?",
+    "answers": [
+      "Bobby Fischer",
+      "Ray Robson",
+      "Sam Shankland",
+      "Josh Waitzkin"
+    ],
+    "correct": 3,
+    "explanation": "Waitzkin legde zich na zijn schaakcarrière toe op vechtsporten."
+  },
+  {
+    "id": "BS03-073",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke uitvinder bouwde de schaakautomaat El Ajedrecista?",
+    "answers": [
+      "Leonardo Torres Quevedo",
+      "Claude Shannon",
+      "Konrad Zuse",
+      "Alan Turing"
+    ],
+    "correct": 0,
+    "explanation": "De automaat kon een eenvoudig toreneindspel spelen."
+  },
+  {
+    "id": "BS03-074",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke beroemde schaakliefhebber en schrijver was bevriend met de schaker en kunstenaar Marcel Duchamp en maakte de film Entr’acte?",
+    "answers": [
+      "Alfred Hitchcock",
+      "Orson Welles",
+      "René Clair",
+      "Charlie Chaplin"
+    ],
+    "correct": 2,
+    "explanation": "In de film van Clair spelen Duchamp en Man Ray een schaakpartij op een dak."
+  },
+  {
+    "id": "BS03-075",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke voormalige wereldkampioen adviseerde de makers van The Queen’s Gambit over de schaakpartijen?",
+    "answers": [
+      "Magnus Carlsen",
+      "Vladimir Kramnik",
+      "Garry Kasparov",
+      "Anatoli Karpov"
+    ],
+    "correct": 2,
+    "explanation": "Kasparov was naast Bruce Pandolfini schaakadviseur."
+  },
+  {
+    "id": "BS03-076",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Britse dominee componeerde het beroemde Indiase schaakprobleem?",
+    "answers": [
+      "Henry Bird",
+      "Henry Augustus Loveday",
+      "Joseph Blackburne",
+      "Howard Staunton"
+    ],
+    "correct": 1,
+    "explanation": "Loveday was geestelijke en schaakcomponist."
+  },
+  {
+    "id": "BS03-077",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wetenschappelijke discipline doceerde Arpad Elo, de bedenker van het ratingsysteem?",
+    "answers": [
+      "Scheikunde",
+      "Biologie",
+      "Geologie",
+      "Natuurkunde"
+    ],
+    "correct": 3,
+    "explanation": "Elo was hoogleraar natuurkunde."
+  },
+  {
+    "id": "BS03-078",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke voormalige wereldkampioen richtte een stichting op die schaakonderwijs voor kinderen bevordert?",
+    "answers": [
+      "Anatoli Karpov",
+      "Yasser Seirawan",
+      "Bobby Fischer",
+      "Garry Kasparov"
+    ],
+    "correct": 3,
+    "explanation": "De Kasparov Chess Foundation stimuleert schaakonderwijs."
+  },
+  {
+    "id": "BS03-079",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker en programmeur maakte de engine Chess Genius?",
+    "answers": [
+      "David Levy",
+      "Larry Kaufman",
+      "Richard Lang",
+      "John Nunn"
+    ],
+    "correct": 2,
+    "explanation": "Lang ontwikkelde Chess Genius, een bekende commerciële schaakengine."
+  },
+  {
+    "id": "BS03-080",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Russische componist speelde een schaakmatch tegen violist David Oistrach?",
+    "answers": [
+      "Sergej Prokofjev",
+      "Dmitri Sjostakovitsj",
+      "Sergej Rachmaninov",
+      "Igor Stravinsky"
+    ],
+    "correct": 0,
+    "explanation": "Prokofjev was een enthousiaste schaker."
+  },
+  {
+    "id": "BS03-081",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke twee grootmeesters zijn broers uit Oekraïne?",
+    "answers": [
+      "Vasyl en Ruslan Ivantsjoek",
+      "Andrej en Joeri Volokitin",
+      "Aleksandr en Dmitri Moiseenko",
+      "Andrej en Joeri Vovk"
+    ],
+    "correct": 3,
+    "explanation": "Andrej en Joeri Vovk zijn beiden grootmeester."
+  },
+  {
+    "id": "BS03-082",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker is ook bekend als de uitvinder van een schaakklok met extra tijd per zet?",
+    "answers": [
+      "Max Euwe",
+      "Bobby Fischer",
+      "Paul Morphy",
+      "Garry Kasparov"
+    ],
+    "correct": 1,
+    "explanation": "De Fischer-klok voegt na iedere zet een hoeveelheid bedenktijd toe."
+  },
+  {
+    "id": "BS03-083",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was een beroemde Franse filosoof en speelde graag in het Café de la Régence?",
+    "answers": [
+      "Denis Diderot",
+      "Michel Foucault",
+      "René Descartes",
+      "Jean-Paul Sartre"
+    ],
+    "correct": 0,
+    "explanation": "Diderot beschreef het schaakleven in zijn werk Le Neveu de Rameau."
+  },
+  {
+    "id": "BS03-084",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Britse grootmeester schreef jarenlang schaakcolumns voor The Times?",
+    "answers": [
+      "Michael Adams",
+      "David Howell",
+      "Gawain Jones",
+      "Raymond Keene"
+    ],
+    "correct": 3,
+    "explanation": "Keene combineerde wedstrijdschaak met journalistiek."
+  },
+  {
+    "id": "BS03-085",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke beroemde schaakliefhebber ontwierp Arimaa, een bordspel dat met een gewone schaakset gespeeld kan worden?",
+    "answers": [
+      "Richard Lang",
+      "Omar Syed",
+      "Larry Kaufman",
+      "Claude Shannon"
+    ],
+    "correct": 1,
+    "explanation": "Syed ontwierp Arimaa als spel dat voor computers lastig moest zijn."
+  },
+  {
+    "id": "BS03-086",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester was bekend om zijn liefde voor postzegels verzamelen?",
+    "answers": [
+      "Magnus Carlsen",
+      "Michail Tal",
+      "Vladimir Kramnik",
+      "Anatoli Karpov"
+    ],
+    "correct": 3,
+    "explanation": "Karpov is een bekende filatelist met een omvangrijke verzameling."
+  },
+  {
+    "id": "BS03-087",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester trouwde met de Australische schaakster Arianne Caoili?",
+    "answers": [
+      "Veselin Topalov",
+      "Levon Aronian",
+      "Peter Leko",
+      "Boris Gelfand"
+    ],
+    "correct": 1,
+    "explanation": "Caoili en Aronian waren een bekend schaakpaar."
+  },
+  {
+    "id": "BS03-088",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Oegandese schaakster werd begeleid door Robert Katende?",
+    "answers": [
+      "Pia Cramling",
+      "Phiona Mutesi",
+      "Hou Yifan",
+      "Susan Polgár"
+    ],
+    "correct": 1,
+    "explanation": "Katende leerde kinderen in Katwe schaken en begeleidde Mutesi."
+  },
+  {
+    "id": "BS03-089",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wie begon Lichess oorspronkelijk als opensourceproject?",
+    "answers": [
+      "Mark Crowther",
+      "Thibault Duplessis",
+      "Larry Kaufman",
+      "Don Dailey"
+    ],
+    "correct": 1,
+    "explanation": "Duplessis ontwikkelde het platform als programmeur."
+  },
+  {
+    "id": "BS03-090",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker is bekend als de oprichter van The Week in Chess?",
+    "answers": [
+      "John Nunn",
+      "Malcolm Pein",
+      "Daniel King",
+      "Mark Crowther"
+    ],
+    "correct": 3,
+    "explanation": "Crowther verzamelt en publiceert schaaknieuws en partijen."
+  },
+  {
+    "id": "BS03-091",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Britse schaker richtte het goede doel Chess in Schools and Communities op?",
+    "answers": [
+      "Nigel Short",
+      "David Howell",
+      "Michael Adams",
+      "Malcolm Pein"
+    ],
+    "correct": 3,
+    "explanation": "Pein zet zich in voor schaakonderwijs op scholen."
+  },
+  {
+    "id": "BS03-092",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Nieuw-Zeelandse schaakster was getrouwd met grootmeester Gawain Jones?",
+    "answers": [
+      "Pia Cramling",
+      "Sue Maroroa",
+      "Anna Rudolf",
+      "Sopiko Guramishvili"
+    ],
+    "correct": 1,
+    "explanation": "De Nieuw-Zeelandse schaakster Sue Maroroa was getrouwd met Jones."
+  },
+  {
+    "id": "BS03-093",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke jonge schaakster werd gevolgd in de documentaire Brooklyn Castle?",
+    "answers": [
+      "Anna Rudolf",
+      "Irina Krush",
+      "Jennifer Shahade",
+      "Rochelle Ballantyne"
+    ],
+    "correct": 3,
+    "explanation": "Ballantyne was een van de leerlingen van de school in Brooklyn die centraal stond in de film."
+  },
+  {
+    "id": "BS03-094",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke wereldkampioen droeg bij zijn geboorte de achternaam Weinstein?",
+    "answers": [
+      "Vladimir Kramnik",
+      "Garry Kasparov",
+      "Anatoli Karpov",
+      "Boris Spasski"
+    ],
+    "correct": 1,
+    "explanation": "Kasparov droeg aanvankelijk de achternaam van zijn vader."
+  },
+  {
+    "id": "BS03-095",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse staatsman schreef een essay over de levenslessen van schaken?",
+    "answers": [
+      "John Adams",
+      "Benjamin Franklin",
+      "James Madison",
+      "Thomas Jefferson"
+    ],
+    "correct": 1,
+    "explanation": "In The Morals of Chess bespreekt Franklin onder meer vooruitdenken en voorzichtigheid."
+  },
+  {
+    "id": "BS03-096",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Van welke Nederlandse schaakpersoonlijkheid kennen we de uitspraak “Tempo is goed”?",
+    "answers": [
+      "Anish Giri",
+      "Jan Timman",
+      "De Bebaarde Sigaar",
+      "Loek van Wely"
+    ],
+    "correct": 2,
+    "explanation": "Tempo is goed is een kenmerkende uitspraak van Dimitri Okkerse."
+  },
+  {
+    "id": "BS03-097",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoe noemt Dimitri Okkerse rokeren graag?",
+    "answers": [
+      "Rokatie",
+      "Rokadatie",
+      "Koningswissel",
+      "Torentransfer"
+    ],
+    "correct": 0,
+    "explanation": "Rokatie is zijn eigen speelse woord voor rokeren."
+  },
+  {
+    "id": "BS03-098",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoe klinkt de bekende dubbele controle van de Bebaarde Sigaar?",
+    "answers": [
+      "Check check terugcheck",
+      "Check check dubbelcheck",
+      "Check check schaakmat",
+      "Check check eindcheck"
+    ],
+    "correct": 1,
+    "explanation": "Check check dubbelcheck hoort bij de herkenbare uitspraken van Schaakkanaal."
+  },
+  {
+    "id": "BS03-099",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk woord gebruikt Dimitri graag voor een chaotische, onduidelijke stelling?",
+    "answers": [
+      "Murky",
+      "Rocky",
+      "Spicy",
+      "Foggy"
+    ],
+    "correct": 0,
+    "explanation": "Murky is zijn favoriete aanduiding voor zulke stellingen."
+  },
+  {
+    "id": "BS03-100",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoe gaat de uitspraak van de Bebaarde Sigaar verder: “Blijf jezelf, blijf rustig, ...”?",
+    "answers": [
+      "blijf gezond",
+      "blijf rokeren",
+      "blijf rekenen",
+      "blijf winnen"
+    ],
+    "correct": 0,
+    "explanation": "Blijf gezond is het laatste deel van deze kenmerkende uitspraak."
+  },
+  {
+    "id": "BS04-001",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoeveel zetten had Deep Fritz nog nodig om Kramnik mat te zetten na diens beruchte dameblunder in Bonn?",
+    "answers": [
+      "2",
+      "5",
+      "3",
+      "1"
+    ],
+    "correct": 3,
+    "explanation": "Kramnik liet een onmiddellijk mat met Dh7 toe. Zelfs een wereldkampioen kan een mat in één missen."
+  },
+  {
+    "id": "BS04-002",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat liet Tigran Petrosjan tegen David Bronstein zomaar slaan terwijl hij zelf een aanval voorbereidde?",
+    "answers": [
+      "Zijn loper",
+      "Zijn toren",
+      "Zijn paard",
+      "Zijn dame"
+    ],
+    "correct": 3,
+    "explanation": "Bronstein sloeg de ongedekte dame met zijn paard; Petrosjan gaf meteen op."
+  },
+  {
+    "id": "BS04-003",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke kledingaccessoire droeg Viktor Kortsjnoj tijdens zijn match in Baguio om zich tegen vermeende psychologische beïnvloeding te beschermen?",
+    "answers": [
+      "Een pet met lange klep",
+      "Een slaapmasker",
+      "Een spiegelende zonnebril",
+      "Een koptelefoon"
+    ],
+    "correct": 2,
+    "explanation": "Kortsjnoj droeg een spiegelende zonnebril tijdens de beladen confrontatie met Karpov."
+  },
+  {
+    "id": "BS04-004",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Waarover ontstond de beruchte Toiletgate-affaire tussen Kramnik en Topalov?",
+    "answers": [
+      "De kleur van de schaakstukken",
+      "De temperatuur van de speelzaal",
+      "De hoogte van de stoelen",
+      "Toiletbezoeken"
+    ],
+    "correct": 3,
+    "explanation": "Topalovs team klaagde over Kramniks toiletbezoeken. De beschuldigingen van oneerlijk spel werden niet bewezen."
+  },
+  {
+    "id": "BS04-005",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke andere bordspeldiscipline speelt Vasyl Ivantsjoek op competitief niveau?",
+    "answers": [
+      "Internationaal dammen",
+      "Go",
+      "Stratego",
+      "Backgammon"
+    ],
+    "correct": 0,
+    "explanation": "Ivantsjoek nam ook deel aan officiële damtoernooien."
+  },
+  {
+    "id": "BS04-006",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke sportclub volgt Magnus Carlsen als bekende supporter?",
+    "answers": [
+      "Real Madrid",
+      "FC Barcelona",
+      "Bayern München",
+      "Manchester United"
+    ],
+    "correct": 0,
+    "explanation": "Carlsen is supporter van Real Madrid en was ook te gast bij de club."
+  },
+  {
+    "id": "BS04-007",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat was het beroep van de vader van Gukesh?",
+    "answers": [
+      "Architect",
+      "Tandarts",
+      "KNO-arts",
+      "Piloot"
+    ],
+    "correct": 2,
+    "explanation": "Zijn vader Rajinikanth is keel-, neus- en oorarts en begeleidde hem op zijn schaakreizen."
+  },
+  {
+    "id": "BS04-008",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke kleur stukken had Bobby Fischer toen hij in zijn eerste partij tegen Spasski een vergiftigde pion op h2 sloeg?",
+    "answers": [
+      "Geen van beide, het was een analyse",
+      "Beide, in een simultaan",
+      "Wit",
+      "Zwart"
+    ],
+    "correct": 3,
+    "explanation": "Fischer speelde met zwart en zijn loper kwam na het slaan op h2 in de problemen."
+  },
+  {
+    "id": "BS04-009",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welk vervoermiddel staat centraal in het verhaal van Anands reis naar Sofia voor zijn match tegen Topalov, toen het vliegverkeer stilviel?",
+    "answers": [
+      "Een fiets",
+      "Een helikopter",
+      "Een zeilboot",
+      "Een auto"
+    ],
+    "correct": 3,
+    "explanation": "Door de IJslandse vulkaanuitbarsting moest Anand een lange reis over de weg maken."
+  },
+  {
+    "id": "BS04-010",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was als kind te zien in de documentaire The Prince of Chess?",
+    "answers": [
+      "Hikaru Nakamura",
+      "Anish Giri",
+      "Fabiano Caruana",
+      "Magnus Carlsen"
+    ],
+    "correct": 3,
+    "explanation": "De documentaire volgt de jonge Carlsen en zijn familie tijdens zijn opkomst."
+  },
+  {
+    "id": "BS04-011",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat was de bijzondere handicap waarmee Paul Morphy soms tegen minder sterke tegenstanders speelde?",
+    "answers": [
+      "Hij moest elke zet hardop aankondigen",
+      "Hij mocht niet rokeren maar zijn tegenstander wel",
+      "Hij mocht alleen met pionnen slaan",
+      "Hij begon zonder een toren"
+    ],
+    "correct": 3,
+    "explanation": "Morphy speelde geregeld partijen met materiaalvoorgift, bijvoorbeeld zonder een toren."
+  },
+  {
+    "id": "BS04-012",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde schaker werd door de Amerikaanse regering vervolgd wegens het spelen van een match in Joegoslavië ondanks sancties?",
+    "answers": [
+      "Bobby Fischer",
+      "Pal Benko",
+      "Larry Evans",
+      "Samuel Reshevsky"
+    ],
+    "correct": 0,
+    "explanation": "Fischer speelde een revanchematch tegen Spasski in strijd met Amerikaanse sancties."
+  },
+  {
+    "id": "BS04-013",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Amerikaanse schaker reisde naar Engeland in de hoop Howard Staunton uit te dagen, maar kreeg zijn gewenste match nooit?",
+    "answers": [
+      "Paul Morphy",
+      "Johannes Zukertort",
+      "Adolf Anderssen",
+      "Louis Paulsen"
+    ],
+    "correct": 0,
+    "explanation": "Morphy wilde graag een match tegen Staunton spelen, maar die kwam er nooit."
+  },
+  {
+    "id": "BS04-014",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat maakte de schaakpartij tussen Carlsen en Anand in Sotsji waarin Carlsen Kd2 speelde zo opmerkelijk?",
+    "answers": [
+      "Beide spelers promoveerden tot paard",
+      "Beide spelers vergaten hun klok in te drukken",
+      "Beide spelers misten direct na elkaar een tactische kans",
+      "Beide spelers deden een onreglementaire rokade"
+    ],
+    "correct": 2,
+    "explanation": "Carlsen bood een tactische kans met Kd2, maar Anand zag die niet en speelde a4."
+  },
+  {
+    "id": "BS04-015",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Met welk stuk deed Michail Tsjigorin de fatale zet die Steinitz mat in twee toestond?",
+    "answers": [
+      "Een dame",
+      "Een toren",
+      "Een loper",
+      "Een paard"
+    ],
+    "correct": 2,
+    "explanation": "Met Lb4 verliet Tsjigorins loper zijn verdedigende taak en liet hij mat in twee toe."
+  },
+  {
+    "id": "BS04-016",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke bekende schaker speelde zichzelf in een aflevering van The Simpsons?",
+    "answers": [
+      "Anish Giri",
+      "Hikaru Nakamura",
+      "Magnus Carlsen",
+      "Garry Kasparov"
+    ],
+    "correct": 2,
+    "explanation": "Carlsen leende zijn stem aan zijn eigen personage in The Simpsons, in de aflevering The Cad and the Hat."
+  },
+  {
+    "id": "BS04-017",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke jonge schaker verscheen in de Amerikaanse televisiequiz I’ve Got a Secret met als geheim dat hij Amerikaans schaakkampioen was?",
+    "answers": [
+      "Bobby Fischer",
+      "Frank Marshall",
+      "Paul Morphy",
+      "Harry Pillsbury"
+    ],
+    "correct": 0,
+    "explanation": "De jonge Fischer verscheen in de quizshow nadat hij Amerikaans kampioen was geworden."
+  },
+  {
+    "id": "BS04-018",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster kreeg samen met haar twee zussen intensief thuisonderwijs van haar ouders?",
+    "answers": [
+      "Nona Gaprindasjvili",
+      "Judit Polgár",
+      "Pia Cramling",
+      "Hou Yifan"
+    ],
+    "correct": 1,
+    "explanation": "De familie Polgár maakte intensief thuisonderwijs en schaken tot een gezamenlijk project."
+  },
+  {
+    "id": "BS04-019",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde Japanse shogispeler is ook een sterke internationale schaker?",
+    "answers": [
+      "Hikaru Nakamura",
+      "Hideo Kojima",
+      "Yoshiharu Habu",
+      "Takeru Satoh"
+    ],
+    "correct": 2,
+    "explanation": "Habu is een van de grootste shogispelers ooit en behaalde ook een internationale rating boven 2400 in het gewone schaken."
+  },
+  {
+    "id": "BS04-020",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester speelde in een beroemde partij tegen de computer Deep Blue een Caro-Kann en gaf al na negentien zetten op?",
+    "answers": [
+      "Anatoli Karpov",
+      "Vladimir Kramnik",
+      "Garry Kasparov",
+      "Viswanathan Anand"
+    ],
+    "correct": 2,
+    "explanation": "In de beslissende partij van de tweede match tegen Deep Blue verloor Kasparov met zwart na negentien zetten."
+  },
+  {
+    "id": "BS04-021",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaakfotograaf maakte portretten van talloze topschakers?",
+    "answers": [
+      "Nigel Short",
+      "David Llada",
+      "Jan Timman",
+      "Peter Leko"
+    ],
+    "correct": 1,
+    "explanation": "Llada is bekend om zijn schaakfotografie en was ook actief binnen FIDE."
+  },
+  {
+    "id": "BS04-022",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke wereldkampioen speelde een match tegen de computer Deep Junior die in een gelijkspel eindigde?",
+    "answers": [
+      "Bobby Fischer",
+      "Garry Kasparov",
+      "Michail Tal",
+      "Max Euwe"
+    ],
+    "correct": 1,
+    "explanation": "Kasparov en Deep Junior eindigden hun zes partijen tellende match in New York met 3–3."
+  },
+  {
+    "id": "BS04-023",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker speelde in de beroemde partij tegen Savon een zet die hij voor mat aanzag, maar waarna zijn dame werd geslagen?",
+    "answers": [
+      "Samuel Reshevsky",
+      "Bobby Fischer",
+      "Max Euwe",
+      "Paul Morphy"
+    ],
+    "correct": 0,
+    "explanation": "Reshevsky speelde Dxg6 en kondigde mat aan, maar Vladimir Savon kon de dame met zijn loper slaan."
+  },
+  {
+    "id": "BS04-026",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat deed de jonge Magnus Carlsen tijdens zijn beroemde rapidpartij tegen Kasparov in Reykjavik terwijl Kasparov nadacht?",
+    "answers": [
+      "Hij vroeg Kasparov om advies",
+      "Hij liep rond en bekeek andere borden",
+      "Hij zette zijn klok stil",
+      "Hij vroeg om een nieuw bord"
+    ],
+    "correct": 1,
+    "explanation": "Op de bekende beelden is te zien hoe de jonge Carlsen ontspannen rondloopt terwijl Kasparov nadenkt."
+  },
+  {
+    "id": "BS04-027",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Met welke ongebruikelijke eerste zwarte zet versloeg Tony Miles Anatoli Karpov in Skara?",
+    "answers": [
+      "f6",
+      "a6",
+      "h6",
+      "g5"
+    ],
+    "correct": 1,
+    "explanation": "Miles koos na e4 voor a6 en won met de Sint-Jorisverdediging."
+  },
+  {
+    "id": "BS04-028",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Hoe speelde Tony Miles in Tilburg toen hij last had van zijn rug?",
+    "answers": [
+      "Staand op één been",
+      "Met een kussen op zijn hoofd",
+      "Zittend op de grond",
+      "Liggend op een massagetafel"
+    ],
+    "correct": 3,
+    "explanation": "Miles speelde in Tilburg liggend wegens rugproblemen, wat veel aandacht trok."
+  },
+  {
+    "id": "BS04-029",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester was de tegenstander van Kasparov in de beroemde partij waarin Kasparov een stuk aanraakte en vervolgens een andere zet deed, volgens de videobeelden?",
+    "answers": [
+      "Judit Polgár",
+      "Pia Cramling",
+      "Susan Polgár",
+      "Hou Yifan"
+    ],
+    "correct": 0,
+    "explanation": "In Linares ontstond discussie toen Kasparov een paard kort losliet en vervolgens op een ander veld zette tegen Judit Polgár."
+  },
+  {
+    "id": "BS04-030",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaaklegende wordt in Riga geëerd met een monument?",
+    "answers": [
+      "Michail Tal",
+      "Max Euwe",
+      "Anatoli Karpov",
+      "Bobby Fischer"
+    ],
+    "correct": 0,
+    "explanation": "In Riga staat een monument ter herinnering aan Tal."
+  },
+  {
+    "id": "BS04-031",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Met welk bouwspeelgoed speelde Magnus Carlsen graag als kind?",
+    "answers": [
+      "LEGO",
+      "Kapla",
+      "Playmobil",
+      "Meccano"
+    ],
+    "correct": 0,
+    "explanation": "Carlsen hield als kind van LEGO en puzzels."
+  },
+  {
+    "id": "BS04-032",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Met welk soort kunst werd schaker Marcel Duchamp wereldberoemd?",
+    "answers": [
+      "Readymades",
+      "Fresco's",
+      "Marmeren bustes",
+      "Glas-in-loodramen"
+    ],
+    "correct": 0,
+    "explanation": "Duchamp maakte kunst van bestaande voorwerpen, zoals zijn beroemde Fountain."
+  },
+  {
+    "id": "BS04-033",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker was ook een begaafd wiskundige en bewees een stelling over primaire idealen die later door Emmy Noether werd veralgemeend?",
+    "answers": [
+      "Paul Morphy",
+      "Wilhelm Steinitz",
+      "Max Euwe",
+      "Emanuel Lasker"
+    ],
+    "correct": 3,
+    "explanation": "De stelling van Lasker en Noether is een resultaat uit de commutatieve algebra."
+  },
+  {
+    "id": "BS04-034",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wie bedacht Alice Chess, waarin stukken tussen twee borden wisselen?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Bobby Fischer",
+      "Lewis Carroll",
+      "Vernon Rylands Parton"
+    ],
+    "correct": 3,
+    "explanation": "Parton bedacht Alice Chess, geïnspireerd door de wereld achter de spiegel uit het werk van Lewis Carroll."
+  },
+  {
+    "id": "BS04-035",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wie kreeg tegen Alexander McDonnell drie verbonden zwarte pionnen op de tweede rij?",
+    "answers": [
+      "Wilhelm Steinitz",
+      "Paul Morphy",
+      "Louis-Charles Mahé de La Bourdonnais",
+      "Howard Staunton"
+    ],
+    "correct": 2,
+    "explanation": "De beroemde slotstelling toont drie verbonden zwarte pionnen op de tweede rij."
+  },
+  {
+    "id": "BS04-036",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde schaker gaf een simultaan tegen leden van de rockband The Police?",
+    "answers": [
+      "Magnus Carlsen",
+      "Garry Kasparov",
+      "Bobby Fischer",
+      "Max Euwe"
+    ],
+    "correct": 1,
+    "explanation": "Kasparov speelde in New York tegen Sting en andere leden van de band."
+  },
+  {
+    "id": "BS04-037",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Nederlandse kunstenaar ontwikkelde schaakboksen als moderne wedstrijdsport?",
+    "answers": [
+      "Hans Böhm",
+      "Jan Timman",
+      "Iepe Rubingh",
+      "Jeroen Piket"
+    ],
+    "correct": 2,
+    "explanation": "Rubingh organiseerde de eerste moderne schaakbokswedstrijden en combineerde twee totaal verschillende disciplines."
+  },
+  {
+    "id": "BS04-038",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker werd in een beroemde partij tegen de Amerikaan Larry Evans in een patval gelokt nadat Evans zijn dame en toren aanbood?",
+    "answers": [
+      "Bobby Fischer",
+      "Samuel Reshevsky",
+      "Frank Marshall",
+      "Paul Morphy"
+    ],
+    "correct": 1,
+    "explanation": "Evans redde een verloren stelling met een combinatie die bekendstaat als de zwendel van de eeuw."
+  },
+  {
+    "id": "BS04-039",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester speelde in een beroemde partij tegen de Argentijn Oscar Panno slechts één zet doordat Panno uit protest niet wilde spelen?",
+    "answers": [
+      "Magnus Carlsen",
+      "Max Euwe",
+      "Bobby Fischer",
+      "Garry Kasparov"
+    ],
+    "correct": 2,
+    "explanation": "Fischer speelde c4 in Palma de Mallorca; Panno gaf de partij op zonder zelf een zet te doen."
+  },
+  {
+    "id": "BS04-040",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke wereldkampioen ontwierp een schaakvariant met een kanselier en aartsbisschop?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Bobby Fischer",
+      "Michail Tal",
+      "Max Euwe"
+    ],
+    "correct": 0,
+    "explanation": "Capablanca ontwierp een variant met een bord van tien bij acht en twee extra stuktypen."
+  },
+  {
+    "id": "BS04-041",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Tegen welke wereldkampioen voerde Carlos Torre zijn beroemde windmolencombinatie uit?",
+    "answers": [
+      "Emanuel Lasker",
+      "Garry Kasparov",
+      "Bobby Fischer",
+      "Max Euwe"
+    ],
+    "correct": 0,
+    "explanation": "Torre gebruikte een reeks aftrekschaakjes tegen Lasker in Moskou."
+  },
+  {
+    "id": "BS04-042",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat deed de Amerikaanse schaker Bobby Fischer in de derde partij tegen Spasski anders dan gebruikelijk wat betreft de speelruimte?",
+    "answers": [
+      "Hij speelde in de openlucht",
+      "Hij speelde in een aparte ruimte buiten de grote speelzaal",
+      "Hij speelde op het podium van een operahuis",
+      "Hij speelde in zijn hotelkamer"
+    ],
+    "correct": 1,
+    "explanation": "De derde partij werd in een kleinere ruimte gespeeld nadat Fischer bezwaar had gemaakt tegen de omstandigheden in de grote zaal."
+  },
+  {
+    "id": "BS04-043",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Tegen wie sloot Carlsen zijn rapidtiebreak om de wereldtitel af met het spectaculaire dameoffer Dh6+?",
+    "answers": [
+      "Hikaru Nakamura",
+      "Fabiano Caruana",
+      "Sergej Karjakin",
+      "Anish Giri"
+    ],
+    "correct": 2,
+    "explanation": "Carlsen beëindigde de rapidtiebreak tegen Karjakin met Dh6+, waarna mat onvermijdelijk was."
+  },
+  {
+    "id": "BS04-044",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke latere wereldkampioen versloeg als veertienjarige Capablanca tijdens een simultaan?",
+    "answers": [
+      "Max Euwe",
+      "Bobby Fischer",
+      "Michail Botvinnik",
+      "Magnus Carlsen"
+    ],
+    "correct": 2,
+    "explanation": "Botvinnik versloeg Capablanca als veertienjarige tijdens een simultaan in Leningrad."
+  },
+  {
+    "id": "BS04-045",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Zwitserse schaakmeester experimenteerde uitgebreid met de openingszet g4?",
+    "answers": [
+      "Max Euwe",
+      "Paul Morphy",
+      "Bobby Fischer",
+      "Henri Grob"
+    ],
+    "correct": 3,
+    "explanation": "Grob onderzocht de ongewone openingszet g4, die naar hem werd genoemd."
+  },
+  {
+    "id": "BS04-046",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke ontwerper maakte de beroemde geometrische Bauhaus-schaakset?",
+    "answers": [
+      "Pablo Picasso",
+      "Josef Hartwig",
+      "Marcel Duchamp",
+      "Salvador Dalí"
+    ],
+    "correct": 1,
+    "explanation": "Hartwig ontwierp geometrische stukken waarvan de vorm verwijst naar hun bewegingsmogelijkheden."
+  },
+  {
+    "id": "BS04-047",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke fotograaf maakte de beroemde schaakfoto van Marcel Duchamp en Eve Babitz in Pasadena?",
+    "answers": [
+      "Richard Avedon",
+      "Julian Wasser",
+      "Robert Capa",
+      "Ansel Adams"
+    ],
+    "correct": 1,
+    "explanation": "Wasser fotografeerde Duchamp en Babitz tijdens een retrospectieve van Duchamps werk in Pasadena."
+  },
+  {
+    "id": "BS04-048",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke Engelse uitspraak van Hans Niemann werd een meme tijdens de Sinquefield Cup?",
+    "answers": [
+      "The chess speaks for itself",
+      "Never play f3",
+      "Checkmate is overrated",
+      "Trust the engine"
+    ],
+    "correct": 0,
+    "explanation": "Niemann gebruikte deze uitspraak in een interview tijdens het toernooi."
+  },
+  {
+    "id": "BS04-049",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Hoe reageerde Magnus Carlsen in zijn online partij tegen Hans Niemann tijdens de Julius Baer Generation Cup?",
+    "answers": [
+      "Hij speelde zonder dame",
+      "Hij gaf na één eigen zet op",
+      "Hij won door een patval",
+      "Hij bood na twintig zetten remise aan"
+    ],
+    "correct": 1,
+    "explanation": "Carlsen gaf met zwart op nadat hij één zet had gespeeld; het was een opvallend protest."
+  },
+  {
+    "id": "BS04-050",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke studie rondde Paul Morphy af voordat hij zijn beroemde Europese schaakreis maakte?",
+    "answers": [
+      "Wiskunde",
+      "Rechten",
+      "Geneeskunde",
+      "Architectuur"
+    ],
+    "correct": 1,
+    "explanation": "Morphy behaalde een graad in de rechten voordat hij naar Europa reisde."
+  },
+  {
+    "id": "BS04-051",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat was er bijzonder aan de tegenstander van Garry Kasparov in zijn internetpartij Kasparov versus the World?",
+    "answers": [
+      "Een geblinddoekte grootmeester",
+      "Een schaakcomputer zonder openingsboek",
+      "Een publiek dat over zetten stemde",
+      "Een team van uitsluitend kinderen"
+    ],
+    "correct": 2,
+    "explanation": "Kasparov speelde tegen internetgebruikers die gezamenlijk hun zetten kozen."
+  },
+  {
+    "id": "BS04-052",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke jonge schaker staat centraal in de film Searching for Bobby Fischer?",
+    "answers": [
+      "Fabiano Caruana",
+      "Joshua Waitzkin",
+      "Jeff Sarwer",
+      "Samuel Reshevsky"
+    ],
+    "correct": 1,
+    "explanation": "De film volgt Waitzkin en zijn ontwikkeling als schaaktalent, niet het leven van Fischer."
+  },
+  {
+    "id": "BS04-053",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat deed de Amerikaanse meester Frank Marshall met de gouden munten die volgens de beroemde legende na zijn dameoffer op het bord belandden?",
+    "answers": [
+      "Hij kocht er een schaakclub mee",
+      "Hij schonk ze aan zijn tegenstander",
+      "Hij liet ze omsmelten tot een trofee",
+      "Het is onzeker of er überhaupt munten op het bord belandden"
+    ],
+    "correct": 3,
+    "explanation": "De muntenregen na zijn zet Dg3 tegen Levitski is een bekende maar niet overtuigend bevestigde legende."
+  },
+  {
+    "id": "BS04-054",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat voor beroep had de vader van de schaakzussen Polgár?",
+    "answers": [
+      "Architect",
+      "Tandarts",
+      "Pedagoog",
+      "Piloot"
+    ],
+    "correct": 2,
+    "explanation": "László Polgár ontwikkelde een onderwijsaanpak waarmee hij zijn dochters intensief opleidde."
+  },
+  {
+    "id": "BS04-056",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Wat betekent het als Eric Rosen in een verloren stelling op stalemate hoopt?",
+    "answers": [
+      "Hij wil een illegale zet uitlokken",
+      "Hij probeert pat te bereiken",
+      "Hij wil eeuwig schaak geven",
+      "Hij probeert een pion te promoveren"
+    ],
+    "correct": 1,
+    "explanation": "Pat levert remise op, zelfs als de tegenstander veel meer materiaal heeft."
+  },
+  {
+    "id": "BS04-057",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke rol speelde grootmeester Joel Benjamin bij IBM's Deep Blue?",
+    "answers": [
+      "Hij was uitsluitend wedstrijdarbiter",
+      "Hij was de stem van de computer",
+      "Hij ontwierp de behuizing",
+      "Hij hielp als schaakexpert"
+    ],
+    "correct": 3,
+    "explanation": "Benjamin hielp het team met schaakkennis en het testen van de computer."
+  },
+  {
+    "id": "BS04-058",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat voor soort dier is de naamgever van het openingssysteem dat grootmeester Simon Williams onder de naam Black Lion behandelt?",
+    "answers": [
+      "Een panter",
+      "Een tijger",
+      "Een leeuw",
+      "Een wolf"
+    ],
+    "correct": 2,
+    "explanation": "De Black Lion is een scherpe zwarte openingsopzet met onder meer d6 en e5."
+  },
+  {
+    "id": "BS04-059",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke beroemde schaker speelde de witte stukken in de Operapartij tegen twee edellieden die samen overlegden?",
+    "answers": [
+      "Johannes Zukertort",
+      "Paul Morphy",
+      "Wilhelm Steinitz",
+      "Adolf Anderssen"
+    ],
+    "correct": 1,
+    "explanation": "Morphy versloeg de hertog van Brunswijk en graaf Isouard in een beroemde aanvalspartij."
+  },
+  {
+    "id": "BS04-060",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke beroemde schaker was de naamgever van de schaakclub in Manhattan die nog altijd zijn achternaam draagt?",
+    "answers": [
+      "Samuel Reshevsky",
+      "Isaac Kashdan",
+      "Frank Marshall",
+      "Reuben Fine"
+    ],
+    "correct": 2,
+    "explanation": "De Marshall Chess Club werd opgericht door Frank Marshall."
+  },
+  {
+    "id": "BS04-061",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker schreef het boek The Complete Chess Workout met honderden tactische oefeningen?",
+    "answers": [
+      "Jacob Aagaard",
+      "John Nunn",
+      "Simon Williams",
+      "Richard Palliser"
+    ],
+    "correct": 3,
+    "explanation": "Palliser verzamelde tactische oefeningen voor praktische training."
+  },
+  {
+    "id": "BS04-063",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat is de overeenkomst tussen de grootmeesters John Nunn en Jonathan Mestel buiten het schaken?",
+    "answers": [
+      "Beiden waren huisarts",
+      "Beiden waren concertviolist",
+      "Beiden waren beroepsvoetballer",
+      "Beiden zijn gepromoveerd in de wiskunde"
+    ],
+    "correct": 3,
+    "explanation": "Nunn en Mestel hebben beiden een doctoraat in de wiskunde."
+  },
+  {
+    "id": "BS04-064",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke Nederlandse schaker schreef het boek De koning, een verzameling schaakstukken in literaire zin?",
+    "answers": [
+      "Jan Timman",
+      "Jan Hein Donner",
+      "Genna Sosonko",
+      "Hans Ree"
+    ],
+    "correct": 1,
+    "explanation": "De koning bundelt de scherpe en vaak geestige schaakstukken van Donner."
+  },
+  {
+    "id": "BS04-065",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaker schreef het boek Russian Silhouettes over mensen uit de Sovjet-schaakwereld?",
+    "answers": [
+      "Genna Sosonko",
+      "Boris Gelfand",
+      "Sergej Karjakin",
+      "Alexander Khalifman"
+    ],
+    "correct": 0,
+    "explanation": "Sosonko beschrijft de persoonlijkheden achter de schaakpartijen."
+  },
+  {
+    "id": "BS04-066",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wat voor werk deed de Britse schaakauteur David Pritchard met zijn Encyclopedia of Chess Variants?",
+    "answers": [
+      "Hij rangschikte wereldkampioenen",
+      "Hij vertaalde schaakboeken naar het Latijn",
+      "Hij verzamelde alternatieve schaakregels",
+      "Hij verzamelde uitsluitend eindspelstudies"
+    ],
+    "correct": 2,
+    "explanation": "Pritchard beschreef honderden varianten van het gewone schaakspel."
+  },
+  {
+    "id": "BS04-067",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke bekende schaker schreef het boek Chess Bitch over vrouwen in de schaakwereld?",
+    "answers": [
+      "Judit Polgár",
+      "Jennifer Shahade",
+      "Anna Rudolf",
+      "Susan Polgár"
+    ],
+    "correct": 1,
+    "explanation": "Shahade beschrijft ervaringen van vrouwen in de schaakwereld."
+  },
+  {
+    "id": "BS04-068",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester schreef het boek The Art of the Middle Game samen met Paul Keres?",
+    "answers": [
+      "Efim Geller",
+      "Alexander Kotov",
+      "David Bronstein",
+      "Isaac Boleslavski"
+    ],
+    "correct": 1,
+    "explanation": "Kotov en Keres behandelden uiteenlopende aspecten van het middenspel."
+  },
+  {
+    "id": "BS04-069",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke grootmeester schreef een boek met de opvallende titel Think Like a Grandmaster?",
+    "answers": [
+      "Alexander Kotov",
+      "Lev Polugajevski",
+      "Salo Flohr",
+      "Vasili Smyslov"
+    ],
+    "correct": 0,
+    "explanation": "Kotov bespreekt onder meer het systematisch berekenen van varianten."
+  },
+  {
+    "id": "BS04-070",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakauteur schreef The Complete Chess Addict samen met Mike Fox?",
+    "answers": [
+      "Richard James",
+      "Daniel King",
+      "Raymond Keene",
+      "John Nunn"
+    ],
+    "correct": 0,
+    "explanation": "James en Fox verzamelden opmerkelijke schaakverhalen en curiositeiten."
+  },
+  {
+    "id": "BS04-071",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Britse grootmeester schreef een boek met de titel The Most Amazing Chess Moves of All Time?",
+    "answers": [
+      "Chris Ward",
+      "Simon Williams",
+      "Neil McDonald",
+      "John Emms"
+    ],
+    "correct": 3,
+    "explanation": "Emms verzamelde opmerkelijke zetten en combinaties."
+  },
+  {
+    "id": "BS04-072",
+    "category": "beroemde_schakers",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Wat deed de Amerikaanse grootmeester Robert Byrne naast het spelen van schaakpartijen voor The New York Times?",
+    "answers": [
+      "Hij schreef schaakcolumns",
+      "Hij schreef filmrecensies",
+      "Hij tekende politieke cartoons",
+      "Hij recenseerde restaurants"
+    ],
+    "correct": 0,
+    "explanation": "Byrne was jarenlang schaakcolumnist van de krant."
+  },
+  {
+    "id": "BS04-073",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker was de broer van grootmeester Robert Byrne?",
+    "answers": [
+      "William Byrne",
+      "Donald Byrne",
+      "Larry Byrne",
+      "James Byrne"
+    ],
+    "correct": 1,
+    "explanation": "Donald Byrne was internationaal meester en de tegenstander van Fischer in diens beroemde Game of the Century."
+  },
+  {
+    "id": "BS04-074",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakster schreef Play Like a Girl! met tactische voorbeelden uit partijen van vrouwen?",
+    "answers": [
+      "Jennifer Shahade",
+      "Pia Cramling",
+      "Hou Yifan",
+      "Anna Muzychuk"
+    ],
+    "correct": 0,
+    "explanation": "Shahade verzamelde combinaties van vrouwelijke spelers."
+  },
+  {
+    "id": "BS04-076",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmeester won de beroemde Evergreen-partij met een combinatie waarin hij zijn dame offerde?",
+    "answers": [
+      "Wilhelm Steinitz",
+      "Paul Morphy",
+      "Louis Paulsen",
+      "Adolf Anderssen"
+    ],
+    "correct": 3,
+    "explanation": "Anderssen versloeg Jean Dufresne met een spectaculaire mataanval."
+  },
+  {
+    "id": "BS04-077",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker schreef het boek The Amateur's Mind over typische denkfouten van clubspelers?",
+    "answers": [
+      "Bruce Pandolfini",
+      "Jeremy Silman",
+      "Dan Heisman",
+      "Mark Dvoretski"
+    ],
+    "correct": 1,
+    "explanation": "Silman bespreekt hoe amateurs naar stellingen kijken en welke denkfouten ze maken."
+  },
+  {
+    "id": "BS04-078",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester is bekend om zijn analyses van het Najdorf-systeem en schreef het boek The Sicilian Labyrinth?",
+    "answers": [
+      "Viktor Kortsjnoj",
+      "Lev Polugajevski",
+      "Boris Gelfand",
+      "Miguel Najdorf"
+    ],
+    "correct": 1,
+    "explanation": "Polugajevski onderzocht de ingewikkelde Siciliaanse stellingen tot in groot detail."
+  },
+  {
+    "id": "BS04-080",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde schaakmeester was ook componist van Franse komische opera's?",
+    "answers": [
+      "François-André Danican Philidor",
+      "Louis de La Bourdonnais",
+      "Alexandre Deschapelles",
+      "Pierre Saint-Amant"
+    ],
+    "correct": 0,
+    "explanation": "Philidor was in zijn eigen tijd ook een succesvolle operacomponist."
+  },
+  {
+    "id": "BS04-081",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Franse schaakmeester werkte als wijnhandelaar en speelde een beroemde match tegen Staunton?",
+    "answers": [
+      "Lionel Kieseritzky",
+      "Jules Arnous de Rivière",
+      "Louis Paulsen",
+      "Pierre Saint-Amant"
+    ],
+    "correct": 3,
+    "explanation": "Saint-Amant combineerde zijn schaakactiviteiten met een loopbaan in de wijnhandel."
+  },
+  {
+    "id": "BS04-082",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker was ook bekend als organisator van het schaaktoernooi in Baden-Baden en als sterke speler uit de negentiende eeuw?",
+    "answers": [
+      "Siegbert Tarrasch",
+      "Richard Réti",
+      "Akiba Rubinstein",
+      "Ignatz von Kolisch"
+    ],
+    "correct": 3,
+    "explanation": "Kolisch werd een vermogend bankier en ondersteunde schaakactiviteiten."
+  },
+  {
+    "id": "BS04-083",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde schaakliefhebber componeerde het ballet Romeo en Julia?",
+    "answers": [
+      "Igor Stravinsky",
+      "Sergej Prokofjev",
+      "Dmitri Sjostakovitsj",
+      "Pjotr Tsjaikovski"
+    ],
+    "correct": 1,
+    "explanation": "Prokofjev was een enthousiaste schaker en speelde onder meer tegen Capablanca."
+  },
+  {
+    "id": "BS04-084",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaaktrainer schreef het boek The Improving Chess Thinker?",
+    "answers": [
+      "Jeremy Silman",
+      "Jacob Aagaard",
+      "Dan Heisman",
+      "John Nunn"
+    ],
+    "correct": 2,
+    "explanation": "Heisman analyseert hoe spelers van verschillende niveaus nadenken."
+  },
+  {
+    "id": "BS04-085",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke Britse schaakmeester gaf zijn naam aan het standaardmodel schaakstukken, hoewel hij ze niet zelf ontwierp?",
+    "answers": [
+      "Howard Staunton",
+      "Amos Burn",
+      "Henry Bird",
+      "Joseph Blackburne"
+    ],
+    "correct": 0,
+    "explanation": "Staunton promootte het ontwerp van Nathaniel Cooke, dat zijn naam kreeg."
+  },
+  {
+    "id": "BS04-086",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaakmeester schreef The Chess Mysteries of Sherlock Holmes?",
+    "answers": [
+      "Raymond Smullyan",
+      "Tim Krabbé",
+      "Pal Benko",
+      "John Nunn"
+    ],
+    "correct": 0,
+    "explanation": "Smullyan gebruikte Sherlock Holmes voor logische schaakraadsels over de voorgeschiedenis van stellingen."
+  },
+  {
+    "id": "BS04-087",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke beroemde schaker gaf zijn naam aan een opening met 1.b3?",
+    "answers": [
+      "Bent Larsen",
+      "Ulf Andersson",
+      "Boris Spasski",
+      "Jan Timman"
+    ],
+    "correct": 0,
+    "explanation": "De Larsen-opening ontwikkelt de dameloper via b2."
+  },
+  {
+    "id": "BS04-088",
+    "category": "beroemde_schakers",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaakauteur schreef The Chess Mysteries of the Arabian Knights?",
+    "answers": [
+      "Tim Krabbé",
+      "Irving Chernev",
+      "Raymond Smullyan",
+      "Fred Reinfeld"
+    ],
+    "correct": 2,
+    "explanation": "Smullyan combineerde retrograde schaakanalyse met een verhalende setting."
+  },
+  {
+    "id": "BS04-089",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke schaker schreef het boek The Joys of Chess onder de oorspronkelijke titel Schach kurios?",
+    "answers": [
+      "Tim Krabbé",
+      "Murray Chandler",
+      "John Nunn",
+      "Christian Hesse"
+    ],
+    "correct": 3,
+    "explanation": "Wiskundige Hesse verzamelde merkwaardige schaakstellingen en verhalen."
+  },
+  {
+    "id": "BS04-090",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Welke grootmeester schreef het boek How to Beat Your Dad at Chess?",
+    "answers": [
+      "Simon Williams",
+      "Daniel King",
+      "John Nunn",
+      "Murray Chandler"
+    ],
+    "correct": 3,
+    "explanation": "Chandler legt veelvoorkomende matpatronen uit; het boek is uiteraard ook bruikbaar tegen moeders."
+  },
+  {
+    "id": "BS04-092",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke schaaklegende werd in de film The Luzhin Defence vertolkt door John Turturro?",
+    "answers": [
+      "Bobby Fischer",
+      "De fictieve schaker Aleksandr Loezjin",
+      "Richard Réti",
+      "Akiba Rubinstein"
+    ],
+    "correct": 1,
+    "explanation": "Loezjin is een romanpersonage van Vladimir Nabokov, geen historische grootmeester."
+  },
+  {
+    "id": "BS04-095",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester schreef het boek Zurich International Chess Tournament over het kandidatentoernooi in Zürich?",
+    "answers": [
+      "David Bronstein",
+      "Miguel Najdorf",
+      "Samuel Reshevsky",
+      "Max Euwe"
+    ],
+    "correct": 0,
+    "explanation": "Bronsteins toernooiboek is beroemd vanwege zijn uitleg van de ideeën achter de zetten."
+  },
+  {
+    "id": "BS04-096",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Wie schreef het boek The Art of Attack in Chess?",
+    "answers": [
+      "Vladimir Vuković",
+      "Rashid Nezjmetdinov",
+      "Rudolf Spielmann",
+      "Michail Tal"
+    ],
+    "correct": 0,
+    "explanation": "Vuković beschreef aanvalspatronen tegen de koning; hij was internationaal meester."
+  },
+  {
+    "id": "BS04-097",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker schreef het boek The Art of Sacrifice in Chess?",
+    "answers": [
+      "Alexei Shirov",
+      "Paul Keres",
+      "Michail Tal",
+      "Rudolf Spielmann"
+    ],
+    "correct": 3,
+    "explanation": "Spielmann onderzocht verschillende soorten offers en hun achterliggende ideeën."
+  },
+  {
+    "id": "BS04-098",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke schaker schreef het boek The Game of Chess onder de Duitse titel Das Schachspiel?",
+    "answers": [
+      "Adolf Anderssen",
+      "Emanuel Lasker",
+      "Siegbert Tarrasch",
+      "Wilhelm Steinitz"
+    ],
+    "correct": 2,
+    "explanation": "Tarrasch schreef een systematische inleiding tot het schaakspel."
+  },
+  {
+    "id": "BS04-099",
+    "category": "literatuur_cultuur",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Welke grootmeester schreef het boek Chess Duels niet, maar wel het boek Chess: The Art of Logical Thinking?",
+    "answers": [
+      "John Nunn",
+      "Yasser Seirawan",
+      "Neil McDonald",
+      "Daniel King"
+    ],
+    "correct": 2,
+    "explanation": "McDonald behandelt de gedachtegang achter zetten in complete partijen."
+  },
+  {
+    "id": "BS04-100",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke internationaal meester schreef het boek Secrets of Modern Chess Strategy?",
+    "answers": [
+      "John Nunn",
+      "Jacob Aagaard",
+      "John Watson",
+      "Jonathan Rowson"
+    ],
+    "correct": 2,
+    "explanation": "Watson is internationaal meester en onderzocht hoe moderne spelers klassieke regels flexibel toepassen."
+  },
+  {
+    "id": "SK-COM-001",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Welke zin volgt in het vaste afsluitnummer van Schaakkanaal op “Tempo is goed, zet me vrij”?",
+    "answers": [
+      "Een paard is een paard, dat maakt me blij",
+      "Een pion is een pion, daar blijft het bij",
+      "De koning staat veilig aan mijn zij",
+      "Nog één zet en de partij is voorbij"
+    ],
+    "correct": 1,
+    "explanation": "Een pion is een pion, daar blijft het bij! Deze tekst klinkt in het nummer van Ananas waarmee de livestreams worden afgesloten."
   },
   {
     "id": "K500-OP001",
