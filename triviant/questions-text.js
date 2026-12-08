@@ -3,1561 +3,1501 @@ window.TRIVIANT_TEXT = [
     "id": "K500-OP001",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Siciliaanse verdediging",
-      "Caro-Kann",
-      "Schotse opening",
-      "Engelse opening"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Siciliaanse verdediging. Zetten: e4 c5.",
     "final": false,
-    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2"
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Pf3 Pc6 3.Lc4?",
+    "answers": [
+      "Grünfeld",
+      "Spaans",
+      "Italiaans",
+      "Koningsgambiet"
+    ],
+    "correct": 2,
+    "explanation": "Italiaanse loper richt zich op f7."
   },
   {
     "id": "K500-OP002",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Scandinavische verdediging",
-      "Franse verdediging",
-      "Weense opening",
-      "Larsenopening"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Franse verdediging. Zetten: e4 e6.",
     "final": false,
-    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Pf3 Pc6 3.Lb5?",
+    "answers": [
+      "Koningsgambiet",
+      "Loperspel",
+      "Dame-Indisch",
+      "Spaans"
+    ],
+    "correct": 3,
+    "explanation": "De loper zet druk op het paard op c6."
   },
   {
     "id": "K500-OP003",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Pf3 Pc6 3.d4?",
     "answers": [
-      "Alekhineverdediging",
-      "Koningsgambiet",
-      "Caro-Kann",
-      "Birdopening"
+      "Weens",
+      "Italiaans",
+      "Schots",
+      "Spaans"
     ],
     "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Caro-Kann. Zetten: e4 c6.",
-    "final": false,
-    "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    "explanation": "Wit opent vroeg het centrum."
   },
   {
     "id": "K500-OP004",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Pircverdediging",
-      "Damegambiet",
-      "Sokolskyopening",
-      "Scandinavische verdediging"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Scandinavische verdediging. Zetten: e4 d5.",
     "final": false,
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2"
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Pc3?",
+    "answers": [
+      "Philidor",
+      "Hollands",
+      "Weens",
+      "Nimzo-Indisch"
+    ],
+    "correct": 2,
+    "explanation": "Wit ontwikkelt eerst het damepaard."
   },
   {
     "id": "K500-OP005",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Alekhineverdediging",
-      "Italiaanse opening",
-      "Slavische verdediging",
-      "Benoniverdediging"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Alekhineverdediging. Zetten: e4 Pf6.",
     "final": false,
-    "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2"
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.f4?",
+    "answers": [
+      "Frans",
+      "Engels",
+      "Budapestgambiet",
+      "Koningsgambiet"
+    ],
+    "correct": 3,
+    "explanation": "Wit biedt de f-pion aan."
   },
   {
     "id": "K500-OP006",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Lc4?",
     "answers": [
-      "Spaanse opening",
-      "Pircverdediging",
-      "Hollandse verdediging",
-      "Benko-gambiet"
+      "Frans",
+      "Loperspel",
+      "Koningsgambiet",
+      "Scandinavisch"
     ],
     "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Pircverdediging. Zetten: e4 d6 d4 Pf6 Pc3 g6.",
-    "final": false,
-    "fen": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+    "explanation": "Wit ontwikkelt de koningsloper direct."
   },
   {
     "id": "K500-OP007",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Schotse opening",
-      "Engelse opening",
-      "Italiaanse opening",
-      "Budapestgambiet"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Italiaanse opening. Zetten: e4 e5 Pf3 Pc6 Lc4.",
     "final": false,
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Pf3 Pf6?",
+    "answers": [
+      "Russisch",
+      "Weens",
+      "Schots",
+      "Pirc"
+    ],
+    "correct": 0,
+    "explanation": "Zwart valt e4 direct aan."
   },
   {
     "id": "K500-OP008",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Weense opening",
-      "Larsenopening",
-      "Nimzo-Indisch",
-      "Spaanse opening"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Spaanse opening. Zetten: e4 e5 Pf3 Pc6 Lb5.",
     "final": false,
-    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+    "question": "Welke opening wordt ingeleid door 1.e4 e5 2.Pf3 d6?",
+    "answers": [
+      "Budapestgambiet",
+      "Philidor",
+      "Spaans",
+      "Dame-Indisch"
+    ],
+    "correct": 1,
+    "explanation": "Zwart ondersteunt e5 met d6."
   },
   {
     "id": "K500-OP009",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.e4 c5?",
     "answers": [
-      "Schotse opening",
-      "Koningsgambiet",
-      "Birdopening",
-      "Dame-Indisch"
+      "Siciliaans",
+      "Pirc",
+      "Hollands",
+      "Schots"
     ],
     "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Schotse opening. Zetten: e4 e5 Pf3 Pc6 d4.",
-    "final": false,
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 3"
+    "explanation": "Zwart bestrijdt d4 vanaf de flank."
   },
   {
     "id": "K500-OP010",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Damegambiet",
-      "Weense opening",
-      "Sokolskyopening",
-      "Bogo-Indisch"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Weense opening. Zetten: e4 e5 Pc3.",
     "final": false,
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2"
+    "question": "Welke opening wordt ingeleid door 1.e4 e6?",
+    "answers": [
+      "Engels",
+      "Russisch",
+      "Nimzo-Indisch",
+      "Frans"
+    ],
+    "correct": 3,
+    "explanation": "Zwart bereidt d5 voor."
   },
   {
     "id": "K500-OP011",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.e4 c6?",
     "answers": [
-      "Slavische verdediging",
-      "Benoniverdediging",
-      "Koningsgambiet",
-      "Grünfeldverdediging"
+      "Frans",
+      "Schots",
+      "Caro-Kann",
+      "Bogo-Indisch"
     ],
     "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Koningsgambiet. Zetten: e4 e5 f4.",
-    "final": false,
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2"
+    "explanation": "Zwart bereidt d5 voor met de c-pion."
   },
   {
     "id": "K500-OP012",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.e4 d5?",
     "answers": [
-      "Hollandse verdediging",
-      "Benko-gambiet",
-      "Konings-Indisch",
+      "Grünfeld",
+      "Siciliaans",
+      "Scandinavisch",
       "Damegambiet"
     ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Damegambiet. Zetten: d4 d5 c4.",
-    "final": false,
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2"
+    "correct": 2,
+    "explanation": "Zwart valt e4 onmiddellijk aan."
   },
   {
     "id": "K500-OP013",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Slavische verdediging",
-      "Engelse opening",
-      "Budapestgambiet",
-      "Catalaanse opening"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Slavische verdediging. Zetten: d4 d5 c4 c6.",
     "final": false,
-    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3"
+    "question": "Welke opening wordt ingeleid door 1.e4 Pf6?",
+    "answers": [
+      "Scandinavisch",
+      "Alekhine",
+      "Konings-Indisch",
+      "Russisch"
+    ],
+    "correct": 1,
+    "explanation": "Zwart lokt witte centrumpionnen naar voren."
   },
   {
     "id": "K500-OP014",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Larsenopening",
-      "Hollandse verdediging",
-      "Nimzo-Indisch",
-      "Trompowsky-aanval"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Hollandse verdediging. Zetten: d4 f5.",
     "final": false,
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6 0 2"
+    "question": "Welke opening wordt ingeleid door 1.e4 d6 2.d4 Pf6 3.Pc3 g6?",
+    "answers": [
+      "Grünfeld",
+      "Loperspel",
+      "Pirc",
+      "Réti"
+    ],
+    "correct": 2,
+    "explanation": "Zwart bereidt een koningsfianchetto voor."
   },
   {
     "id": "K500-OP015",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Birdopening",
-      "Dame-Indisch",
-      "Engelse opening",
-      "Torre-aanval"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Engelse opening. Zetten: c4.",
     "final": false,
-    "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3 0 1"
+    "question": "Welke opening wordt ingeleid door 1.e4 g6?",
+    "answers": [
+      "Modern",
+      "Grünfeld",
+      "Siciliaans",
+      "Alekhine"
+    ],
+    "correct": 0,
+    "explanation": "Zwart stelt directe centrumbezetting uit."
   },
   {
     "id": "K500-OP016",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Sokolskyopening",
-      "Bogo-Indisch",
-      "Veresovopening",
-      "Larsenopening"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Larsenopening. Zetten: b3.",
     "final": false,
-    "fen": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1"
+    "question": "Welke opening wordt ingeleid door 1.d4 d5 2.c4?",
+    "answers": [
+      "Bogo-Indisch",
+      "Spaans",
+      "Damegambiet",
+      "Benko-gambiet"
+    ],
+    "correct": 2,
+    "explanation": "Wit zet de d5-pion onder druk."
   },
   {
     "id": "K500-OP017",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 d5 2.c4 c6?",
     "answers": [
-      "Birdopening",
-      "Benoniverdediging",
-      "Grünfeldverdediging",
-      "Siciliaanse verdediging"
+      "Slavisch",
+      "Schots",
+      "Siciliaans",
+      "Alekhine"
     ],
     "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Birdopening. Zetten: f4.",
-    "final": false,
-    "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1"
+    "explanation": "Zwart ondersteunt d5 met de c-pion."
   },
   {
     "id": "K500-OP018",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Benko-gambiet",
-      "Sokolskyopening",
-      "Konings-Indisch",
-      "Franse verdediging"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Sokolskyopening. Zetten: b4.",
     "final": false,
-    "fen": "rnbqkbnr/pppppppp/8/8/1P6/8/P1PPPPPP/RNBQKBNR b KQkq b3 0 1"
+    "question": "Welke opening wordt ingeleid door 1.d4 d5 2.c4 dxc4?",
+    "answers": [
+      "Aangenomen damegambiet",
+      "Russisch",
+      "Grünfeld",
+      "Damegambiet"
+    ],
+    "correct": 0,
+    "explanation": "Zwart neemt de aangeboden c-pion."
   },
   {
     "id": "K500-OP019",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke zwarte eerste zet leidt na 1.e4 tot de Caro-Kann?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 f5?",
     "answers": [
-      "c6",
-      "e6",
-      "c5",
-      "d6"
+      "Hollands",
+      "Koningsgambiet",
+      "Philidor",
+      "Siciliaans"
     ],
     "correct": 0,
-    "explanation": "De kenmerkende zet is c6.",
-    "final": false
+    "explanation": "Zwart controleert e4 met de f-pion."
   },
   {
     "id": "K500-OP020",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Wat is het belangrijkste directe doel van 1.e4?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.c4?",
     "answers": [
-      "De koning direct veiligstellen",
-      "Centrumruimte innemen en lijnen openen voor dame en loper",
-      "Een vrijpion maken",
-      "De damevleugel blokkeren"
+      "Larsen",
+      "Alekhine",
+      "Engels",
+      "Hollands"
     ],
-    "correct": 1,
-    "explanation": "De e-pion opent diagonalen en bezet het centrum.",
-    "final": false
+    "correct": 2,
+    "explanation": "Wit controleert d5 vanaf de flank."
   },
   {
     "id": "K500-OP021",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke witte eerste zet kenmerkt de Engelse opening?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.Pf3 d5 2.c4?",
     "answers": [
-      "d4",
-      "b3",
-      "c4",
-      "f4"
+      "Slavisch",
+      "Damegambiet",
+      "Schots",
+      "Réti"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is c4.",
-    "final": false
+    "correct": 3,
+    "explanation": "Wit valt d5 vanaf de flank aan."
   },
   {
     "id": "K500-OP022",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Waarom ontwikkel je in de opening doorgaans eerst lichte stukken?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 g6 3.Pc3 d5?",
     "answers": [
-      "Ze zijn meer waard dan torens",
-      "Ze mogen niet later bewegen",
-      "Ze verhinderen iedere rokade",
-      "Ze kunnen snel centrumvelden beïnvloeden"
+      "Réti",
+      "Grünfeld",
+      "Loperspel",
+      "Budapestgambiet"
     ],
-    "correct": 3,
-    "explanation": "Paarden en lopers kunnen vroeg actief worden zonder de zware stukken bloot te stellen.",
-    "final": false
+    "correct": 1,
+    "explanation": "Zwart valt het witte centrum vroeg aan."
   },
   {
     "id": "K500-OP023",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke zet speelt wit in het Koningsgambiet na 1.e4 e5?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6?",
     "answers": [
-      "f4",
-      "d4",
-      "Pc3",
-      "Pf3"
+      "Alekhine",
+      "Konings-Indisch",
+      "Modern",
+      "Engels"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is f4.",
-    "final": false
+    "correct": 1,
+    "explanation": "Zwart laat wit een breed centrum opbouwen."
   },
   {
     "id": "K500-OP024",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Wat is een fianchetto?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 e6 3.Pc3 Lb4?",
     "answers": [
-      "Een paard naar de rand spelen",
-      "Een loper ontwikkelen naar b2, g2, b7 of g7 na een pionzet",
-      "Een toren verdubbelen",
-      "Een pion offeren op f7"
+      "Nimzo-Indisch",
+      "Grünfeld",
+      "Weens",
+      "Dame-Indisch"
     ],
-    "correct": 1,
-    "explanation": "De loper richt zich op een lange diagonaal.",
-    "final": false
+    "correct": 0,
+    "explanation": "Zwart pent het paard op c3."
   },
   {
     "id": "K500-OP025",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke zet kenmerkt het Damegambiet na 1.d4 d5?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 e6 3.Pf3 b6?",
     "answers": [
-      "e4",
-      "Pf3",
-      "c4",
-      "Lg5"
+      "Frans",
+      "Dame-Indisch",
+      "Pirc",
+      "Weens"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is c4.",
-    "final": false
+    "correct": 1,
+    "explanation": "Zwart bereidt een damevleugelfianchetto voor."
   },
   {
     "id": "K500-OP026",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Waarom is vroeg rokeren vaak nuttig?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 e6 3.Pf3 Lb4+?",
     "answers": [
-      "Een extra pion verkrijgen",
-      "De dame activeren zonder zet",
-      "De tegenstander schaak zetten",
-      "Koning veiliger maken en een toren ontwikkelen"
+      "Siciliaans",
+      "Bogo-Indisch",
+      "Larsen",
+      "Nimzo-Indisch"
     ],
-    "correct": 3,
-    "explanation": "Rokade combineert koningsveiligheid met torenontwikkeling.",
-    "final": false
+    "correct": 1,
+    "explanation": "Zwart geeft vroeg loperschaak."
   },
   {
     "id": "K500-OP027",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke zwarte eerste zet kenmerkt de Hollandse verdediging na 1.d4?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 e5?",
     "answers": [
-      "f5",
-      "c5",
-      "e5",
-      "g6"
+      "Réti",
+      "Frans",
+      "Budapestgambiet",
+      "Bird"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is f5.",
-    "final": false
+    "correct": 2,
+    "explanation": "Zwart biedt de e-pion aan."
   },
   {
     "id": "K500-OP028",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Wat betekent een gambiet?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.d4 Pf6 2.c4 c5 3.d5 b5?",
     "answers": [
-      "Altijd een dame ruilen",
-      "Materiaal aanbieden voor compensatie",
-      "Een opening zonder pionzetten",
-      "Een gedwongen remise"
+      "Aangenomen damegambiet",
+      "Dame-Indisch",
+      "Loperspel",
+      "Benko-gambiet"
     ],
-    "correct": 1,
-    "explanation": "Compensatie kan bestaan uit ontwikkeling, ruimte of initiatief.",
-    "final": false
+    "correct": 3,
+    "explanation": "Zwart offert een flankpion voor open lijnen."
   },
   {
     "id": "K500-OP029",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Welke witte zet kenmerkt de Weense opening na 1.e4 e5?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.f4?",
     "answers": [
-      "Pf3",
-      "Lc4",
-      "Pc3",
-      "d4"
+      "Weens",
+      "Bird",
+      "Damegambiet",
+      "Italiaans"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is Pc3.",
-    "final": false
+    "correct": 1,
+    "explanation": "Wit controleert e5 met de f-pion."
   },
   {
     "id": "K500-OP030",
     "category": "openingen",
     "difficulty": "makkelijk",
-    "question": "Waarom speelt zwart in het Frans vaak ...c5?",
+    "final": false,
+    "question": "Welke opening wordt ingeleid door 1.b3?",
     "answers": [
-      "Om de eigen loper op c8 in te sluiten",
-      "Om onmiddellijk kort te rokeren",
-      "Om de witte h-pion te blokkeren",
-      "Om de witte d4-pion en het centrum aan te vallen"
+      "Philidor",
+      "Spaans",
+      "Bird",
+      "Larsen"
     ],
     "correct": 3,
-    "explanation": "De zet ondermijnt de witte pionnenketen aan de basis.",
-    "final": false
+    "explanation": "Wit bereidt Lb2 voor."
   },
   {
     "id": "K500-OP031",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Italiaans?",
     "answers": [
-      "Deens gambiet",
-      "Tarraschverdediging",
-      "Najdorfvariant",
-      "Taimanovvariant"
+      "1.e4 e5 2.Pc3",
+      "1.d4 Pf6 2.c4 e6 3.Pf3 Lb4+",
+      "1.e4 e5 2.Pf3 Pc6 3.Lc4",
+      "1.d4 Pf6 2.c4 c5 3.d5 b5"
     ],
     "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Najdorfvariant. Zetten: e4 c5 Pf3 d6 d4 cxd4 Pxd4 Pf6 Pc3 a6.",
-    "final": false,
-    "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+    "explanation": "Italiaanse loper richt zich op f7."
   },
   {
     "id": "K500-OP032",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Lets gambiet",
-      "Aangenomen damegambiet",
-      "Kanvariant",
-      "Drakenvariant"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Drakenvariant. Zetten: e4 c5 Pf3 d6 d4 cxd4 Pxd4 Pf6 Pc3 g6.",
     "final": false,
-    "fen": "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+    "question": "Welke zettenreeks hoort bij de opening Spaans?",
+    "answers": [
+      "1.d4 f5",
+      "1.e4 e5 2.Pf3 Pf6",
+      "1.e4 e5 2.Pf3 Pc6 3.Lb5",
+      "1.e4 e6"
+    ],
+    "correct": 2,
+    "explanation": "De loper zet druk op het paard op c6."
   },
   {
     "id": "K500-OP033",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Schots?",
     "answers": [
-      "Scheveningenvariant",
-      "Olifantengambiet",
-      "Najdorfvariant",
-      "Alapinvariant"
+      "1.e4 e5 2.Pf3 Pc6 3.d4",
+      "1.e4 d6 2.d4 Pf6 3.Pc3 g6",
+      "1.d4 Pf6 2.c4 e6 3.Pc3 Lb4",
+      "1.e4 c6"
     ],
     "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Scheveningenvariant. Zetten: e4 c5 Pf3 d6 d4 cxd4 Pxd4 Pf6 Pc3 e6.",
-    "final": false,
-    "fen": "rnbqkb1r/pp3ppp/3ppn2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+    "explanation": "Wit opent vroeg het centrum."
   },
   {
     "id": "K500-OP034",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Englundgambiet",
-      "Sveshnikovvariant",
-      "Drakenvariant",
-      "Rossolimovariant"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Sveshnikovvariant. Zetten: e4 c5 Pf3 Pc6 d4 cxd4 Pxd4 Pf6 Pc3 e5.",
     "final": false,
-    "fen": "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq e6 0 6"
+    "question": "Welke zettenreeks hoort bij de opening Weens?",
+    "answers": [
+      "1.e4 e5 2.f4",
+      "1.e4 e5 2.Pf3 Pc6 3.d4",
+      "1.e4 e5 2.Pc3",
+      "1.e4 c5"
+    ],
+    "correct": 2,
+    "explanation": "Wit ontwikkelt eerst het damepaard."
   },
   {
     "id": "K500-OP035",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Albin-tegengambiet",
-      "Scheveningenvariant",
-      "Kalashnikovvariant",
-      "Moskouvariant"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Kalashnikovvariant. Zetten: e4 c5 Pf3 Pc6 d4 cxd4 Pxd4 e5.",
     "final": false,
-    "fen": "r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq e6 0 5"
+    "question": "Welke zettenreeks hoort bij de opening Koningsgambiet?",
+    "answers": [
+      "1.c4",
+      "1.e4 e5 2.Pf3 Pc6 3.Lc4",
+      "1.e4 c5",
+      "1.e4 e5 2.f4"
+    ],
+    "correct": 3,
+    "explanation": "Wit biedt de f-pion aan."
   },
   {
     "id": "K500-OP036",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Loperspel?",
     "answers": [
-      "Chigorinverdediging",
-      "Sveshnikovvariant",
-      "Gesloten Siciliaans",
-      "Taimanovvariant"
+      "1.e4 e5 2.Pf3 Pc6 3.d4",
+      "1.b3",
+      "1.e4 c5",
+      "1.e4 e5 2.Lc4"
     ],
     "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Taimanovvariant. Zetten: e4 c5 Pf3 e6 d4 cxd4 Pxd4 Pc6.",
-    "final": false,
-    "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
+    "explanation": "Wit ontwikkelt de koningsloper direct."
   },
   {
     "id": "K500-OP037",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Kanvariant",
-      "Tarraschverdediging",
-      "Kalashnikovvariant",
-      "Smith-Morra-gambiet"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Kanvariant. Zetten: e4 c5 Pf3 e6 d4 cxd4 Pxd4 a6.",
     "final": false,
-    "fen": "rnbqkbnr/1p1p1ppp/p3p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+    "question": "Welke zettenreeks hoort bij de opening Russisch?",
+    "answers": [
+      "1.d4 d5 2.c4 dxc4",
+      "1.e4 c5",
+      "1.e4 e5 2.Pf3 Pf6",
+      "1.e4 e6"
+    ],
+    "correct": 2,
+    "explanation": "Zwart valt e4 direct aan."
   },
   {
     "id": "K500-OP038",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Aangenomen damegambiet",
-      "Alapinvariant",
-      "Taimanovvariant",
-      "Versnelde Draak"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Alapinvariant. Zetten: e4 c5 c3.",
     "final": false,
-    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2"
+    "question": "Welke zettenreeks hoort bij de opening Philidor?",
+    "answers": [
+      "1.b3",
+      "1.d4 Pf6 2.c4 e6 3.Pf3 b6",
+      "1.e4 e5 2.Pf3 d6",
+      "1.c4"
+    ],
+    "correct": 2,
+    "explanation": "Zwart ondersteunt e5 met d6."
   },
   {
     "id": "K500-OP039",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Najdorfvariant",
-      "Kanvariant",
-      "Rossolimovariant",
-      "Winawervariant"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Rossolimovariant. Zetten: e4 c5 Pf3 Pc6 Lb5.",
     "final": false,
-    "fen": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+    "question": "Welke zettenreeks hoort bij de opening Siciliaans?",
+    "answers": [
+      "1.e4 g6",
+      "1.d4 Pf6 2.c4 e5",
+      "1.e4 e5 2.Pf3 Pf6",
+      "1.e4 c5"
+    ],
+    "correct": 3,
+    "explanation": "Zwart bestrijdt d4 vanaf de flank."
   },
   {
     "id": "K500-OP040",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Frans?",
     "answers": [
-      "Drakenvariant",
-      "Alapinvariant",
-      "Tarraschvariant van het Frans",
-      "Moskouvariant"
+      "1.e4 Pf6",
+      "1.d4 d5 2.c4",
+      "1.e4 g6",
+      "1.e4 e6"
     ],
     "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Moskouvariant. Zetten: e4 c5 Pf3 d6 Lb5+.",
-    "final": false,
-    "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3"
+    "explanation": "Zwart bereidt d5 voor."
   },
   {
     "id": "K500-OP041",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Gesloten Siciliaans",
-      "Scheveningenvariant",
-      "Rossolimovariant",
-      "Doorschuifvariant van het Frans"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Gesloten Siciliaans. Zetten: e4 c5 Pc3 Pc6 g3.",
     "final": false,
-    "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N3P1/PPPP1P1P/R1BQKBNR b KQkq - 0 3"
+    "question": "Welke zettenreeks hoort bij de opening Caro-Kann?",
+    "answers": [
+      "1.e4 e5 2.Pf3 Pc6 3.Lb5",
+      "1.d4 Pf6 2.c4 e6 3.Pf3 b6",
+      "1.e4 c6",
+      "1.e4 d6 2.d4 Pf6 3.Pc3 g6"
+    ],
+    "correct": 2,
+    "explanation": "Zwart bereidt d5 voor met de c-pion."
   },
   {
     "id": "K500-OP042",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Scandinavisch?",
     "answers": [
-      "Sveshnikovvariant",
-      "Smith-Morra-gambiet",
-      "Moskouvariant",
-      "Afruilvariant van het Frans"
+      "1.d4 f5",
+      "1.e4 d5",
+      "1.d4 d5 2.c4",
+      "1.e4 e5 2.Pf3 Pf6"
     ],
     "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Smith-Morra-gambiet. Zetten: e4 c5 d4 cxd4 c3.",
-    "final": false,
-    "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3"
+    "explanation": "Zwart valt e4 onmiddellijk aan."
   },
   {
     "id": "K500-OP043",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Kalashnikovvariant",
-      "Gesloten Siciliaans",
-      "Versnelde Draak",
-      "Klassieke Franse verdediging"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Versnelde Draak. Zetten: e4 c5 Pf3 Pc6 d4 cxd4 Pxd4 g6.",
     "final": false,
-    "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+    "question": "Welke zettenreeks hoort bij de opening Alekhine?",
+    "answers": [
+      "1.d4 d5 2.c4",
+      "1.e4 e5 2.Pf3 d6",
+      "1.e4 c5",
+      "1.e4 Pf6"
+    ],
+    "correct": 3,
+    "explanation": "Zwart lokt witte centrumpionnen naar voren."
   },
   {
     "id": "K500-OP044",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Pirc?",
     "answers": [
-      "Taimanovvariant",
-      "Smith-Morra-gambiet",
-      "Rubinsteinvariant van het Frans",
-      "Winawervariant"
+      "1.e4 e5 2.Pf3 Pc6 3.Lb5",
+      "1.d4 Pf6 2.c4 g6 3.Pc3 d5",
+      "1.d4 f5",
+      "1.e4 d6 2.d4 Pf6 3.Pc3 g6"
     ],
     "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Winawervariant. Zetten: e4 e6 d4 d5 Pc3 Lb4.",
-    "final": false,
-    "fen": "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+    "explanation": "Zwart bereidt een koningsfianchetto voor."
   },
   {
     "id": "K500-OP045",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Tarraschvariant van het Frans",
-      "Kanvariant",
-      "Versnelde Draak",
-      "Panovaanval"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Tarraschvariant van het Frans. Zetten: e4 e6 d4 d5 Pd2.",
     "final": false,
-    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq - 1 3"
+    "question": "Welke zettenreeks hoort bij de opening Modern?",
+    "answers": [
+      "1.e4 d6 2.d4 Pf6 3.Pc3 g6",
+      "1.e4 e5 2.Lc4",
+      "1.e4 g6",
+      "1.d4 d5 2.c4 c6"
+    ],
+    "correct": 2,
+    "explanation": "Zwart stelt directe centrumbezetting uit."
   },
   {
     "id": "K500-OP046",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Alapinvariant",
-      "Doorschuifvariant van het Frans",
-      "Winawervariant",
-      "Doorschuifvariant van de Caro-Kann"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Doorschuifvariant van het Frans. Zetten: e4 e6 d4 d5 e5.",
     "final": false,
-    "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3"
+    "question": "Welke zettenreeks hoort bij de opening Damegambiet?",
+    "answers": [
+      "1.e4 e5 2.Pf3 Pc6 3.Lb5",
+      "1.b3",
+      "1.d4 d5 2.c4",
+      "1.e4 e5 2.Lc4"
+    ],
+    "correct": 2,
+    "explanation": "Wit zet de d5-pion onder druk."
   },
   {
     "id": "K500-OP047",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Rossolimovariant",
-      "Tarraschvariant van het Frans",
-      "Afruilvariant van het Frans",
-      "Twee paardenvariant van de Caro-Kann"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Afruilvariant van het Frans. Zetten: e4 e6 d4 d5 exd5 exd5.",
     "final": false,
-    "fen": "rnbqkbnr/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+    "question": "Welke zettenreeks hoort bij de opening Slavisch?",
+    "answers": [
+      "1.d4 d5 2.c4 c6",
+      "1.e4 g6",
+      "1.e4 c5",
+      "1.d4 Pf6 2.c4 e5"
+    ],
+    "correct": 0,
+    "explanation": "Zwart ondersteunt d5 met de c-pion."
   },
   {
     "id": "K500-OP048",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Moskouvariant",
-      "Doorschuifvariant van het Frans",
-      "Berlijnse verdediging",
-      "Klassieke Franse verdediging"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Klassieke Franse verdediging. Zetten: e4 e6 d4 d5 Pc3 Pf6.",
     "final": false,
-    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+    "question": "Welke zettenreeks hoort bij de opening Aangenomen damegambiet?",
+    "answers": [
+      "1.e4 e6",
+      "1.e4 e5 2.Pf3 Pf6",
+      "1.d4 d5 2.c4 dxc4",
+      "1.e4 e5 2.f4"
+    ],
+    "correct": 2,
+    "explanation": "Zwart neemt de aangeboden c-pion."
   },
   {
     "id": "K500-OP049",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Rubinsteinvariant van het Frans",
-      "Gesloten Siciliaans",
-      "Afruilvariant van het Frans",
-      "Schliemannverdediging"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Rubinsteinvariant van het Frans. Zetten: e4 e6 d4 d5 Pc3 dxe4.",
     "final": false,
-    "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+    "question": "Welke zettenreeks hoort bij de opening Hollands?",
+    "answers": [
+      "1.e4 e5 2.Pf3 Pc6 3.Lb5",
+      "1.d4 Pf6 2.c4 e6 3.Pf3 b6",
+      "1.e4 c6",
+      "1.d4 f5"
+    ],
+    "correct": 3,
+    "explanation": "Zwart controleert e4 met de f-pion."
   },
   {
     "id": "K500-OP050",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Smith-Morra-gambiet",
-      "Panovaanval",
-      "Klassieke Franse verdediging",
-      "Marshallaanval"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Panovaanval. Zetten: e4 c6 d4 d5 exd5 cxd5 c4.",
     "final": false,
-    "fen": "rnbqkbnr/pp2pppp/8/3p4/2PP4/8/PP3PPP/RNBQKBNR b KQkq c3 0 4"
+    "question": "Welke zettenreeks hoort bij de opening Engels?",
+    "answers": [
+      "1.d4 d5 2.c4 c6",
+      "1.e4 e5 2.Lc4",
+      "1.f4",
+      "1.c4"
+    ],
+    "correct": 3,
+    "explanation": "Wit controleert d5 vanaf de flank."
   },
   {
     "id": "K500-OP051",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Versnelde Draak",
-      "Rubinsteinvariant van het Frans",
-      "Doorschuifvariant van de Caro-Kann",
-      "Afruilvariant van het Spaans"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Doorschuifvariant van de Caro-Kann. Zetten: e4 c6 d4 d5 e5.",
     "final": false,
-    "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3"
+    "question": "Welke zettenreeks hoort bij de opening Réti?",
+    "answers": [
+      "1.f4",
+      "1.e4 e5 2.Pf3 Pc6 3.d4",
+      "1.e4 e5 2.Lc4",
+      "1.Pf3 d5 2.c4"
+    ],
+    "correct": 3,
+    "explanation": "Wit valt d5 vanaf de flank aan."
   },
   {
     "id": "K500-OP052",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Winawervariant",
-      "Panovaanval",
-      "Petrovverdediging",
-      "Twee paardenvariant van de Caro-Kann"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Twee paardenvariant van de Caro-Kann. Zetten: e4 c6 Pc3 d5 Pf3.",
     "final": false,
-    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 1 3"
+    "question": "Welke zettenreeks hoort bij de opening Grünfeld?",
+    "answers": [
+      "1.b3",
+      "1.d4 Pf6 2.c4 g6 3.Pc3 d5",
+      "1.e4 e5 2.Pc3",
+      "1.e4 Pf6"
+    ],
+    "correct": 1,
+    "explanation": "Zwart valt het witte centrum vroeg aan."
   },
   {
     "id": "K500-OP053",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Berlijnse verdediging",
-      "Tarraschvariant van het Frans",
-      "Doorschuifvariant van de Caro-Kann",
-      "Philidorverdediging"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Berlijnse verdediging. Zetten: e4 e5 Pf3 Pc6 Lb5 Pf6.",
     "final": false,
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+    "question": "Welke zettenreeks hoort bij de opening Konings-Indisch?",
+    "answers": [
+      "1.e4 d6 2.d4 Pf6 3.Pc3 g6",
+      "1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6",
+      "1.c4",
+      "1.e4 e5 2.Pf3 Pc6 3.d4"
+    ],
+    "correct": 1,
+    "explanation": "Zwart laat wit een breed centrum opbouwen."
   },
   {
     "id": "K500-OP054",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Doorschuifvariant van het Frans",
-      "Schliemannverdediging",
-      "Twee paardenvariant van de Caro-Kann",
-      "Ponzianiopening"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Schliemannverdediging. Zetten: e4 e5 Pf3 Pc6 Lb5 f5.",
     "final": false,
-    "fen": "r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq f6 0 4"
+    "question": "Welke zettenreeks hoort bij de opening Nimzo-Indisch?",
+    "answers": [
+      "1.d4 Pf6 2.c4 e6 3.Pc3 Lb4",
+      "1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6",
+      "1.e4 c6",
+      "1.d4 Pf6 2.c4 g6 3.Pc3 d5"
+    ],
+    "correct": 0,
+    "explanation": "Zwart pent het paard op c3."
   },
   {
     "id": "K500-OP055",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet speelt zwart in de Scandinavische verdediging na 1.e4?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Dame-Indisch?",
     "answers": [
-      "d5",
-      "d6",
-      "Pf6",
-      "c6"
+      "1.d4 Pf6 2.c4 e6 3.Pf3 b6",
+      "1.Pf3 d5 2.c4",
+      "1.e4 e5 2.f4",
+      "1.d4 Pf6 2.c4 g6 3.Pc3 d5"
     ],
     "correct": 0,
-    "explanation": "De kenmerkende zet is d5.",
-    "final": false
+    "explanation": "Zwart bereidt een damevleugelfianchetto voor."
   },
   {
     "id": "K500-OP056",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Wat is een typisch doel van ...d5 in het Grünfeld?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Bogo-Indisch?",
     "answers": [
-      "De zwarte g7-loper opsluiten",
-      "Het witte pionnencentrum uitdagen",
-      "De witte koning tot rokade dwingen",
-      "De a-lijn openen"
+      "1.d4 Pf6 2.c4 e6 3.Pf3 b6",
+      "1.d4 Pf6 2.c4 e6 3.Pf3 Lb4+",
+      "1.e4 e5 2.Pf3 Pc6 3.d4",
+      "1.e4 e5 2.Pf3 Pc6 3.Lc4"
     ],
     "correct": 1,
-    "explanation": "Zwart bestrijdt het centrum met stukken en pionbreuken.",
-    "final": false
+    "explanation": "Zwart geeft vroeg loperschaak."
   },
   {
     "id": "K500-OP057",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet speelt wit in de Larsenopening?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Budapestgambiet?",
     "answers": [
-      "b4",
-      "g3",
-      "b3",
-      "c3"
+      "1.e4 e5 2.Pf3 Pf6",
+      "1.e4 e5 2.Pf3 Pc6 3.d4",
+      "1.d4 Pf6 2.c4 e5",
+      "1.d4 d5 2.c4 dxc4"
     ],
     "correct": 2,
-    "explanation": "De kenmerkende zet is b3.",
-    "final": false
+    "explanation": "Zwart biedt de e-pion aan."
   },
   {
     "id": "K500-OP058",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Waarom speelt wit vaak c4 in het Damegambiet?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Benko-gambiet?",
     "answers": [
-      "Om de eigen koning te beschermen",
-      "Om de f-lijn te openen",
-      "Om de zwarte h-pion aan te vallen",
-      "Om de zwarte d5-pion onder druk te zetten"
+      "1.e4 e5 2.Pf3 d6",
+      "1.d4 Pf6 2.c4 c5 3.d5 b5",
+      "1.b3",
+      "1.e4 e5 2.Pf3 Pc6 3.d4"
     ],
-    "correct": 3,
-    "explanation": "Wit probeert invloed op het centrum te vergroten.",
-    "final": false
+    "correct": 1,
+    "explanation": "Zwart offert een flankpion voor open lijnen."
   },
   {
     "id": "K500-OP059",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke vijfde zwarte zet kenmerkt de Najdorf na 1.e4 c5 2.Pf3 d6 3.d4 cxd4 4.Pxd4 Pf6 5.Pc3?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Bird?",
     "answers": [
-      "a6",
-      "g6",
-      "e6",
-      "Pc6"
+      "1.e4 g6",
+      "1.f4",
+      "1.d4 d5 2.c4 dxc4",
+      "1.d4 Pf6 2.c4 e5"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is a6.",
-    "final": false
+    "correct": 1,
+    "explanation": "Wit controleert e5 met de f-pion."
   },
   {
     "id": "K500-OP060",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Wat is een kenmerkend voordeel van de halfopen c-lijn voor zwart in het open Siciliaans?",
+    "final": false,
+    "question": "Welke zettenreeks hoort bij de opening Larsen?",
     "answers": [
-      "Een gegarandeerde koningsaanval",
-      "Druk op de witte damevleugel",
-      "Een extra pion",
-      "Een veilige zwarte koning zonder rokade"
+      "1.d4 Pf6 2.c4 g6 3.Pc3 d5",
+      "1.b3",
+      "1.d4 d5 2.c4 dxc4",
+      "1.d4 Pf6 2.c4 e5"
     ],
     "correct": 1,
-    "explanation": "De c-lijn biedt zwarte zware stukken een aanvalsroute.",
-    "final": false
+    "explanation": "Wit bereidt Lb2 voor."
   },
   {
     "id": "K500-OP061",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet kenmerkt de Alapin na 1.e4 c5?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 d6 3.d4 cxd4 4.Pxd4 Pf6 5.Pc3 a6?",
     "answers": [
-      "d4",
-      "Pc3",
-      "c3",
-      "Pf3"
+      "Sveshnikov",
+      "Draak",
+      "Kan",
+      "Najdorf"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is c3.",
-    "final": false
+    "correct": 3,
+    "explanation": "De kenmerkende zet in deze volgorde is a6."
   },
   {
     "id": "K500-OP062",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Waarom speelt wit in de Alapin vaak c3?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 d6 3.d4 cxd4 4.Pxd4 Pf6 5.Pc3 g6?",
     "answers": [
-      "Om de c-loper te ontwikkelen",
-      "Om kort te rokeren",
-      "Om de h-lijn te openen",
-      "Om d4 met een pion te ondersteunen"
+      "Draak",
+      "Rossolimo",
+      "Moskouvariant",
+      "Kan"
     ],
-    "correct": 3,
-    "explanation": "Wit bereidt een breed pionnencentrum voor.",
-    "final": false
+    "correct": 0,
+    "explanation": "De kenmerkende zet in deze volgorde is g6."
   },
   {
     "id": "K500-OP063",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet kenmerkt de Winawer na 1.e4 e6 2.d4 d5 3.Pc3?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 d6 3.d4 cxd4 4.Pxd4 Pf6 5.Pc3 e6?",
     "answers": [
-      "Lb4",
-      "Pf6",
-      "dxe4",
-      "c5"
+      "Kan",
+      "Scheveningen",
+      "Taimanov",
+      "Rossolimo"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is Lb4.",
-    "final": false
+    "correct": 1,
+    "explanation": "De kenmerkende zet in deze volgorde is e6."
   },
   {
     "id": "K500-OP064",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Wat is een typisch doel van de Maroczy-opstelling tegen de versnelde Draak?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 Pc6 3.d4 cxd4 4.Pxd4 Pf6 5.Pc3 e5?",
     "answers": [
-      "De eigen dame insluiten",
-      "Met pionnen op e4 en c4 het veld d5 beheersen",
-      "De f-lijn direct openen",
-      "De zwarte a-pion winnen"
+      "Draak",
+      "Rossolimo",
+      "Sveshnikov",
+      "Gesloten Siciliaans"
     ],
-    "correct": 1,
-    "explanation": "De pionnen beperken de bevrijdende zwarte ...d5-doorbraak.",
-    "final": false
+    "correct": 2,
+    "explanation": "De kenmerkende zet in deze volgorde is e5."
   },
   {
     "id": "K500-OP065",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet kenmerkt de Panov na 1.e4 c6 2.d4 d5 3.exd5 cxd5?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 e6 3.d4 cxd4 4.Pxd4 Pc6?",
     "answers": [
-      "Pf3",
-      "Ld3",
-      "c4",
-      "Pc3"
+      "Moskouvariant",
+      "Alapin",
+      "Taimanov",
+      "Scheveningen"
     ],
     "correct": 2,
-    "explanation": "De kenmerkende zet is c4.",
-    "final": false
+    "explanation": "De kenmerkende zet in deze volgorde is Pc6."
   },
   {
     "id": "K500-OP066",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Waarom offert zwart in het Benko-gambiet vaak een pion?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 e6 3.d4 cxd4 4.Pxd4 a6?",
     "answers": [
-      "Voor een gedwongen mat op f2",
-      "Om alle dames te ruilen",
-      "Om een gesloten damevleugel te krijgen",
-      "Voor langdurige druk langs de a- en b-lijn"
+      "Moskouvariant",
+      "Gesloten Siciliaans",
+      "Taimanov",
+      "Kan"
     ],
     "correct": 3,
-    "explanation": "Open lijnen en actieve stukken vormen de compensatie.",
-    "final": false
+    "explanation": "De kenmerkende zet in deze volgorde is a6."
   },
   {
     "id": "K500-OP067",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet kenmerkt de Berlijnse verdediging na 1.e4 e5 2.Pf3 Pc6 3.Lb5?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.c3?",
     "answers": [
-      "Pf6",
-      "a6",
-      "d6",
-      "f5"
+      "Scheveningen",
+      "Alapin",
+      "Gesloten Siciliaans",
+      "Najdorf"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is Pf6.",
-    "final": false
+    "correct": 1,
+    "explanation": "De kenmerkende zet in deze volgorde is c3."
   },
   {
     "id": "K500-OP068",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Wat is een typisch strategisch probleem van zwart in de Franse verdediging?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pc3 Pc6 3.g3?",
     "answers": [
-      "De g8-paardzet is illegaal",
-      "De loper op c8 kan beperkt zijn door de pionnenketen",
-      "De dame kan niet ontwikkelen",
-      "Zwart heeft altijd een geïsoleerde h-pion"
+      "Najdorf",
+      "Gesloten Siciliaans",
+      "Alapin",
+      "Scheveningen"
     ],
     "correct": 1,
-    "explanation": "De pionnen op e6 en d5 beperken vaak de witveldige loper.",
-    "final": false
+    "explanation": "De kenmerkende zet in deze volgorde is g3."
   },
   {
     "id": "K500-OP069",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Welke zet kenmerkt het Evansgambiet na 1.e4 e5 2.Pf3 Pc6 3.Lc4 Lc5?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 Pc6 3.Lb5?",
     "answers": [
-      "c3",
-      "d3",
-      "b4",
-      "O-O"
+      "Moskouvariant",
+      "Rossolimo",
+      "Sveshnikov",
+      "Kan"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is b4.",
-    "final": false
+    "correct": 1,
+    "explanation": "De kenmerkende zet in deze volgorde is Lb5."
   },
   {
     "id": "K500-OP070",
     "category": "openingen",
     "difficulty": "gemiddeld",
-    "question": "Waarom speelt wit in de Catalaan vaak g3 en Lg2?",
+    "final": false,
+    "question": "Welke variant begint met 1.e4 c5 2.Pf3 d6 3.Lb5+?",
     "answers": [
-      "Om de c-pion te verdedigen met de koning",
-      "Om de dame naar h5 te brengen",
-      "Om de e-pion altijd te offeren",
-      "Om druk uit te oefenen langs de lange diagonaal"
+      "Taimanov",
+      "Alapin",
+      "Moskouvariant",
+      "Kan"
     ],
-    "correct": 3,
-    "explanation": "De loper op g2 kan langdurig druk uitoefenen op de damevleugel.",
-    "final": false
+    "correct": 2,
+    "explanation": "De kenmerkende zet in deze volgorde is Lb5+."
   },
   {
     "id": "K500-OP071",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Sämischvariant van het Konings-Indisch",
-      "Fried Liver-aanval",
-      "Botvinnikvariant van het Semi-Slavisch",
-      "Chigorinvariant van het Spaans"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Botvinnikvariant van het Semi-Slavisch. Zetten: d4 d5 c4 c6 Pf3 Pf6 Pc3 e6 Lg5 dxc4.",
     "final": false,
-    "fen": "rnbqkb1r/pp3ppp/2p1pn2/6B1/2pP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 6"
+    "question": "Welke zet voltooit de zettenreeks van Winawer: 1.e4 e6 2.d4 d5 3.Pc3 ...?",
+    "answers": [
+      "Lb4",
+      "Lb5",
+      "d3",
+      "Pf3"
+    ],
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is Lb4 de kenmerkende zet."
   },
   {
     "id": "K500-OP072",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Averbakhvariant van het Konings-Indisch",
-      "Traxlervariant",
-      "Zaitsevvariant",
-      "Meranvariant"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Meranvariant. Zetten: d4 d5 c4 c6 Pf3 Pf6 Pc3 e6 e3 Pbd7 Ld3 dxc4 Lxc4 b5.",
     "final": false,
-    "fen": "r1bqkb1r/p2n1ppp/2p1pn2/1p6/2BP4/2N1PN2/PP3PPP/R1BQK2R w KQkq b6 0 8"
+    "question": "Welke zet voltooit de zettenreeks van Tarraschvariant Frans: 1.e4 e6 2.d4 d5 ...?",
+    "answers": [
+      "f4",
+      "Pd2",
+      "g3",
+      "d3"
+    ],
+    "correct": 1,
+    "explanation": "In deze bekende zettenvolgorde is Pd2 de kenmerkende zet."
   },
   {
     "id": "K500-OP073",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Cambridge Springs-verdediging",
-      "Petrosianvariant van het Konings-Indisch",
-      "Max Lange-aanval",
-      "Open Spaanse verdediging"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Cambridge Springs-verdediging. Zetten: d4 d5 c4 e6 Pc3 Pf6 Lg5 Pbd7 e3 c6 Pf3 Da5.",
     "final": false,
-    "fen": "r1b1kb1r/pp1n1ppp/2p1pn2/q2p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQkq - 2 7"
+    "question": "Welke zet voltooit de zettenreeks van Doorschuifvariant Frans: 1.e4 e6 2.d4 d5 ...?",
+    "answers": [
+      "Lg5",
+      "c4",
+      "f5",
+      "e5"
+    ],
+    "correct": 3,
+    "explanation": "In deze bekende zettenvolgorde is e5 de kenmerkende zet."
   },
   {
     "id": "K500-OP074",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Afruilvariant van het Grünfeld",
-      "Orthodoxe verdediging van het damegambiet",
-      "Steinitzverdediging van het Spaans",
-      "Göringgambiet"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Orthodoxe verdediging van het damegambiet. Zetten: d4 d5 c4 e6 Pc3 Pf6 Lg5 Le7 e3 O-O Pf3 Pbd7.",
     "final": false,
-    "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7"
+    "question": "Welke zet voltooit de zettenreeks van Ruilvariant Frans: 1.e4 e6 2.d4 d5 ...?",
+    "answers": [
+      "Pf3",
+      "c3",
+      "exd5",
+      "d3"
+    ],
+    "correct": 2,
+    "explanation": "In deze bekende zettenvolgorde is exd5 de kenmerkende zet."
   },
   {
     "id": "K500-OP075",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Russische variant van het Grünfeld",
-      "Archangelskvariant",
-      "Laskerverdediging van het damegambiet",
-      "Botvinnikvariant van het Semi-Slavisch"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Laskerverdediging van het damegambiet. Zetten: d4 d5 c4 e6 Pc3 Pf6 Lg5 Le7 e3 O-O Pf3 h6 Lh4 Pe4.",
     "final": false,
-    "fen": "rnbq1rk1/ppp1bpp1/4p2p/3p4/2PPn2B/2N1PN2/PP3PPP/R2QKB1R w KQ - 2 8"
+    "question": "Welke zet voltooit de zettenreeks van Klassiek Frans: 1.e4 e6 2.d4 d5 3.Pc3 ...?",
+    "answers": [
+      "Pf6",
+      "f4",
+      "Lb4",
+      "Pf3"
+    ],
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is Pf6 de kenmerkende zet."
   },
   {
     "id": "K500-OP076",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Fajarowiczvariant van het Budapestgambiet",
-      "Breyervariant",
-      "Meranvariant",
-      "Ragozinverdediging"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Ragozinverdediging. Zetten: d4 d5 c4 e6 Pc3 Pf6 Pf3 Lb4.",
     "final": false,
-    "fen": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5"
+    "question": "Welke zet voltooit de zettenreeks van Panov-aanval: 1.e4 c6 2.d4 d5 3.exd5 cxd5 ...?",
+    "answers": [
+      "c4",
+      "Lb5+",
+      "Pxe4",
+      "g6"
+    ],
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is c4 de kenmerkende zet."
   },
   {
     "id": "K500-OP077",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Weense variant van het damegambiet",
-      "Fried Liver-aanval",
-      "Chigorinvariant van het Spaans",
-      "Cambridge Springs-verdediging"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Weense variant van het damegambiet. Zetten: d4 d5 c4 e6 Pc3 Pf6 Pf3 dxc4.",
     "final": false,
-    "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5"
+    "question": "Welke zet voltooit de zettenreeks van Twee paarden Caro-Kann: 1.e4 c6 2.Pc3 d5 ...?",
+    "answers": [
+      "e5",
+      "f4",
+      "c3",
+      "Pf3"
+    ],
+    "correct": 3,
+    "explanation": "In deze bekende zettenvolgorde is Pf3 de kenmerkende zet."
   },
   {
     "id": "K500-OP078",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Traxlervariant",
-      "Westfaalse variant van het damegambiet",
-      "Zaitsevvariant",
-      "Orthodoxe verdediging van het damegambiet"
-    ],
-    "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Westfaalse variant van het damegambiet. Zetten: d4 d5 c4 e6 Pc3 Pf6 Lg5 Pbd7 Pf3 Lb4.",
     "final": false,
-    "fen": "r1bqk2r/pppn1ppp/4pn2/3p2B1/1bPP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 6 6"
+    "question": "Welke zet voltooit de zettenreeks van Doorschuifvariant Caro-Kann: 1.e4 c6 2.d4 d5 ...?",
+    "answers": [
+      "e6",
+      "Pd2",
+      "Pxe4",
+      "e5"
+    ],
+    "correct": 3,
+    "explanation": "In deze bekende zettenvolgorde is e5 de kenmerkende zet."
   },
   {
     "id": "K500-OP079",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Max Lange-aanval",
-      "Open Spaanse verdediging",
-      "Rubinsteinvariant van het Nimzo-Indisch",
-      "Laskerverdediging van het damegambiet"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Rubinsteinvariant van het Nimzo-Indisch. Zetten: d4 Pf6 c4 e6 Pc3 Lb4 e3.",
     "final": false,
-    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4"
+    "question": "Welke zet voltooit de zettenreeks van Fantasyvariant: 1.e4 c6 2.d4 d5 ...?",
+    "answers": [
+      "c3",
+      "f3",
+      "g3",
+      "b4"
+    ],
+    "correct": 1,
+    "explanation": "In deze bekende zettenvolgorde is f3 de kenmerkende zet."
   },
   {
     "id": "K500-OP080",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Steinitzverdediging van het Spaans",
-      "Göringgambiet",
-      "Ragozinverdediging",
-      "Sämischvariant van het Nimzo-Indisch"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Sämischvariant van het Nimzo-Indisch. Zetten: d4 Pf6 c4 e6 Pc3 Lb4 a3.",
     "final": false,
-    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq - 0 4"
+    "question": "Welke zet voltooit de zettenreeks van Berlijnse verdediging: 1.e4 e5 2.Pf3 Pc6 3.Lb5 ...?",
+    "answers": [
+      "Pf3",
+      "c5",
+      "Pf6",
+      "e6"
+    ],
+    "correct": 2,
+    "explanation": "In deze bekende zettenvolgorde is Pf6 de kenmerkende zet."
   },
   {
     "id": "K500-OP081",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Schliemann: 1.e4 e5 2.Pf3 Pc6 3.Lb5 ...?",
     "answers": [
-      "Klassieke variant van het Nimzo-Indisch",
-      "Archangelskvariant",
-      "Botvinnikvariant van het Semi-Slavisch",
-      "Weense variant van het damegambiet"
+      "f5",
+      "d6",
+      "e4",
+      "Lb4"
     ],
     "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Klassieke variant van het Nimzo-Indisch. Zetten: d4 Pf6 c4 e6 Pc3 Lb4 Dc2.",
-    "final": false,
-    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR b KQkq - 3 4"
+    "explanation": "In deze bekende zettenvolgorde is f5 de kenmerkende zet."
   },
   {
     "id": "K500-OP082",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Steinitzverdediging Spaans: 1.e4 e5 2.Pf3 Pc6 3.Lb5 ...?",
     "answers": [
-      "Breyervariant",
-      "Leningradvariant van het Nimzo-Indisch",
-      "Meranvariant",
-      "Westfaalse variant van het damegambiet"
+      "Lb5+",
+      "d6",
+      "b4",
+      "f4"
     ],
     "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Leningradvariant van het Nimzo-Indisch. Zetten: d4 Pf6 c4 e6 Pc3 Lb4 Lg5.",
-    "final": false,
-    "fen": "rnbqk2r/pppp1ppp/4pn2/6B1/1bPP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4"
+    "explanation": "In deze bekende zettenvolgorde is d6 de kenmerkende zet."
   },
   {
     "id": "K500-OP083",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Chigorinvariant van het Spaans",
-      "Cambridge Springs-verdediging",
-      "Fianchettovariant van het Konings-Indisch",
-      "Rubinsteinvariant van het Nimzo-Indisch"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Fianchettovariant van het Konings-Indisch. Zetten: d4 Pf6 c4 g6 Pf3 Lg7 g3.",
     "final": false,
-    "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4"
+    "question": "Welke zet voltooit de zettenreeks van Marshall-aanval: 1.e4 e5 2.Pf3 Pc6 3.Lb5 a6 4.La4 Pf6 5.O-O Le7 6.Te1 b5 7.Lb3 O-O 8.c3 ...?",
+    "answers": [
+      "d5",
+      "g3",
+      "e4",
+      "a6"
+    ],
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is d5 de kenmerkende zet."
   },
   {
     "id": "K500-OP084",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Zaitsevvariant",
-      "Orthodoxe verdediging van het damegambiet",
-      "Sämischvariant van het Nimzo-Indisch",
-      "Vierpionnenaanval van het Konings-Indisch"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Vierpionnenaanval van het Konings-Indisch. Zetten: d4 Pf6 c4 g6 Pc3 Lg7 e4 d6 f4.",
     "final": false,
-    "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq f3 0 5"
+    "question": "Welke zet voltooit de zettenreeks van Open Spaans: 1.e4 e5 2.Pf3 Pc6 3.Lb5 a6 4.La4 Pf6 5.O-O ...?",
+    "answers": [
+      "c3",
+      "Pxe4",
+      "f5",
+      "c5"
+    ],
+    "correct": 1,
+    "explanation": "In deze bekende zettenvolgorde is Pxe4 de kenmerkende zet."
   },
   {
     "id": "K500-OP085",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Sämischvariant van het Konings-Indisch",
-      "Open Spaanse verdediging",
-      "Laskerverdediging van het damegambiet",
-      "Klassieke variant van het Nimzo-Indisch"
-    ],
-    "correct": 0,
-    "explanation": "Deze zettenreeks is kenmerkend voor Sämischvariant van het Konings-Indisch. Zetten: d4 Pf6 c4 g6 Pc3 Lg7 e4 d6 f3.",
     "final": false,
-    "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq - 0 5"
+    "question": "Welke zet voltooit de zettenreeks van Evansgambiet: 1.e4 e5 2.Pf3 Pc6 3.Lc4 Lc5 ...?",
+    "answers": [
+      "Pf3",
+      "b4",
+      "d3",
+      "f4"
+    ],
+    "correct": 1,
+    "explanation": "In deze bekende zettenvolgorde is b4 de kenmerkende zet."
   },
   {
     "id": "K500-OP086",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Tweepaardenspel: 1.e4 e5 2.Pf3 Pc6 3.Lc4 ...?",
     "answers": [
-      "Göringgambiet",
-      "Averbakhvariant van het Konings-Indisch",
-      "Ragozinverdediging",
-      "Leningradvariant van het Nimzo-Indisch"
+      "exd5",
+      "Pf6",
+      "e6",
+      "b4"
     ],
     "correct": 1,
-    "explanation": "Deze zettenreeks is kenmerkend voor Averbakhvariant van het Konings-Indisch. Zetten: d4 Pf6 c4 g6 Pc3 Lg7 e4 d6 Le2 O-O Lg5.",
-    "final": false,
-    "fen": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP2BPPP/R2QK1NR b KQ - 3 6"
+    "explanation": "In deze bekende zettenvolgorde is Pf6 de kenmerkende zet."
   },
   {
     "id": "K500-OP087",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Botvinnikvariant van het Semi-Slavisch",
-      "Weense variant van het damegambiet",
-      "Petrosianvariant van het Konings-Indisch",
-      "Fianchettovariant van het Konings-Indisch"
-    ],
-    "correct": 2,
-    "explanation": "Deze zettenreeks is kenmerkend voor Petrosianvariant van het Konings-Indisch. Zetten: d4 Pf6 c4 g6 Pc3 Lg7 e4 d6 Pf3 O-O Le2 e5 d5.",
     "final": false,
-    "fen": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7"
+    "question": "Welke zet voltooit de zettenreeks van Giuoco Pianissimo: 1.e4 e5 2.Pf3 Pc6 3.Lc4 Lc5 ...?",
+    "answers": [
+      "d3",
+      "c5",
+      "a6",
+      "Pf3"
+    ],
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is d3 de kenmerkende zet."
   },
   {
     "id": "K500-OP088",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke opening of variant herken je in deze stelling?",
-    "answers": [
-      "Meranvariant",
-      "Westfaalse variant van het damegambiet",
-      "Vierpionnenaanval van het Konings-Indisch",
-      "Afruilvariant van het Grünfeld"
-    ],
-    "correct": 3,
-    "explanation": "Deze zettenreeks is kenmerkend voor Afruilvariant van het Grünfeld. Zetten: d4 Pf6 c4 g6 Pc3 d5 cxd5 Pxd5.",
     "final": false,
-    "fen": "rnbqkb1r/ppp1pp1p/6p1/3n4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5"
+    "question": "Welke zet voltooit de zettenreeks van Falkbeergambiet: 1.e4 e5 2.f4 ...?",
+    "answers": [
+      "d3",
+      "d5",
+      "f4",
+      "Pf3"
+    ],
+    "correct": 1,
+    "explanation": "In deze bekende zettenvolgorde is d5 de kenmerkende zet."
   },
   {
     "id": "K500-OP089",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke zet kenmerkt de Tarraschvariant van het Frans na 1.e4 e6 2.d4 d5?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Latvian gambiet: 1.e4 e5 2.Pf3 ...?",
     "answers": [
-      "Pd2",
-      "Pc3",
-      "e5",
-      "exd5"
+      "f3",
+      "a6",
+      "f5",
+      "Lb5+"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is Pd2.",
-    "final": false
+    "correct": 2,
+    "explanation": "In deze bekende zettenvolgorde is f5 de kenmerkende zet."
   },
   {
     "id": "K500-OP090",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Wat is een typisch zwart plan in gesloten Konings-Indische hoofdvarianten met ...e5 en d5 van wit?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Olifantengambiet: 1.e4 e5 2.Pf3 ...?",
     "answers": [
-      "De damevleugel volledig opgeven zonder compensatie",
-      "Een pionnenaanval op de koningsvleugel voorbereiden",
-      "Altijd onmiddellijk ...dxe4 spelen",
-      "De koning naar het centrum brengen"
+      "Pf6",
+      "a6",
+      "d5",
+      "f4"
     ],
-    "correct": 1,
-    "explanation": "De gesloten centrumstructuur maakt een aanval met ...f5 vaak mogelijk.",
-    "final": false
+    "correct": 2,
+    "explanation": "In deze bekende zettenvolgorde is d5 de kenmerkende zet."
   },
   {
     "id": "K500-OP091",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke zet kenmerkt het Albin-tegengambiet na 1.d4 d5 2.c4?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Albin-tegengambiet: 1.d4 d5 2.c4 ...?",
     "answers": [
-      "c6",
-      "e6",
-      "e5",
-      "dxc4"
+      "d5",
+      "Pf6",
+      "Lb5",
+      "e5"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is e5.",
-    "final": false
+    "correct": 3,
+    "explanation": "In deze bekende zettenvolgorde is e5 de kenmerkende zet."
   },
   {
     "id": "K500-OP092",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Waarom is ...d5 in de versnelde Draak vaak aantrekkelijker dan ...d6 gevolgd door ...d5?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Chigorinverdediging: 1.d4 d5 2.c4 ...?",
     "answers": [
-      "De zet geeft altijd schaak",
-      "De zwarte dame wint een pion",
-      "Wit mag dan niet en passant slaan",
-      "Zwart kan een tempo besparen"
+      "Pc6",
+      "e6",
+      "f3",
+      "Pf6"
     ],
-    "correct": 3,
-    "explanation": "De d-pion kan in één zet naar d5 als de stelling dat toelaat.",
-    "final": false
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is Pc6 de kenmerkende zet."
   },
   {
     "id": "K500-OP093",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke zet kenmerkt de Fajarowicz na 1.d4 Pf6 2.c4 e5 3.dxe5?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Tarraschverdediging: 1.d4 d5 2.c4 e6 3.Pc3 ...?",
     "answers": [
-      "Pe4",
-      "Pg4",
-      "Pg8",
-      "d6"
+      "Pc6",
+      "Pf6",
+      "f3",
+      "c5"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is Pe4.",
-    "final": false
+    "correct": 3,
+    "explanation": "In deze bekende zettenvolgorde is c5 de kenmerkende zet."
   },
   {
     "id": "K500-OP094",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Wat is een typisch idee van 3...Lb4 in het Nimzo-Indisch?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Catalaans: 1.d4 Pf6 2.c4 e6 ...?",
     "answers": [
-      "Een directe aanval op h2",
-      "Druk op Pc3 en invloed op e4",
-      "Een vrijpion op b4 maken",
-      "De eigen dame beschermen tegen schaak"
+      "Pf6",
+      "Pd2",
+      "g3",
+      "f4"
     ],
-    "correct": 1,
-    "explanation": "De loper bindt het paard en helpt de controle over e4.",
-    "final": false
+    "correct": 2,
+    "explanation": "In deze bekende zettenvolgorde is g3 de kenmerkende zet."
   },
   {
     "id": "K500-OP095",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke zet kenmerkt de Sämisch van het Konings-Indisch na 1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Sämisch Konings-Indisch: 1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6 ...?",
     "answers": [
-      "f4",
-      "Pf3",
       "f3",
-      "Le2"
+      "Lg5",
+      "d3",
+      "Pc6"
     ],
-    "correct": 2,
-    "explanation": "De kenmerkende zet is f3.",
-    "final": false
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is f3 de kenmerkende zet."
   },
   {
     "id": "K500-OP096",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Waarom kan zwart in de Berlijnse eindspelvariant vrijwillig het recht op rokade opgeven?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Vierpionnenaanval Konings-Indisch: 1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6 ...?",
     "answers": [
-      "De koning krijgt een extra zet",
-      "De torens mogen daarna alsnog rokeren",
-      "Wit verliest automatisch een pion",
-      "De dameruil vermindert het directe gevaar voor de koning"
+      "f4",
+      "g6",
+      "d3",
+      "e6"
     ],
-    "correct": 3,
-    "explanation": "Zonder dames is de centrale koning vaak minder kwetsbaar.",
-    "final": false
+    "correct": 0,
+    "explanation": "In deze bekende zettenvolgorde is f4 de kenmerkende zet."
   },
   {
     "id": "K500-OP097",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke zet kenmerkt de Leningradvariant van het Nimzo-Indisch na 1.d4 Pf6 2.c4 e6 3.Pc3 Lb4?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Averbakhvariant: 1.d4 Pf6 2.c4 g6 3.Pc3 Lg7 4.e4 d6 5.Le2 O-O ...?",
     "answers": [
+      "g3",
       "Lg5",
-      "Dc2",
-      "a3",
-      "e3"
+      "Pf3",
+      "d6"
     ],
-    "correct": 0,
-    "explanation": "De kenmerkende zet is Lg5.",
-    "final": false
+    "correct": 1,
+    "explanation": "In deze bekende zettenvolgorde is Lg5 de kenmerkende zet."
   },
   {
     "id": "K500-OP098",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Wat is een belangrijk positioneel doel van wit in de afruilvariant van het Damegambiet met Carlsbadstructuur?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Fianchettovariant Konings-Indisch: 1.d4 Pf6 2.c4 g6 3.Pf3 Lg7 ...?",
     "answers": [
-      "Een pionoffer op h7 als verplicht plan",
-      "Een minderheidsaanval op de damevleugel",
-      "Een permanente blokkade van de eigen b-pion",
-      "Een koningswandeling naar a1"
+      "exd5",
+      "g3",
+      "Pxe4",
+      "g6"
     ],
     "correct": 1,
-    "explanation": "Met b4-b5 kan wit zwaktes in de zwarte pionnenstructuur uitlokken.",
-    "final": false
+    "explanation": "In deze bekende zettenvolgorde is g3 de kenmerkende zet."
   },
   {
     "id": "K500-OP099",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Welke zet kenmerkt de Russische variant van het Grünfeld na 1.d4 Pf6 2.c4 g6 3.Pc3 d5 4.Pf3 Lg7?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Ruilvariant Grünfeld: 1.d4 Pf6 2.c4 g6 3.Pc3 d5 4.cxd5 Pxd5 ...?",
     "answers": [
-      "e3",
-      "Lg5",
-      "Db3",
-      "cxd5"
+      "Lb5+",
+      "Pxe4",
+      "e4",
+      "d3"
     ],
     "correct": 2,
-    "explanation": "De kenmerkende zet is Db3.",
-    "final": false
+    "explanation": "In deze bekende zettenvolgorde is e4 de kenmerkende zet."
   },
   {
     "id": "K500-OP100",
     "category": "openingen",
     "difficulty": "moeilijk",
-    "question": "Waarom kan een geïsoleerde damepion in het middenspel dynamische compensatie bieden?",
+    "final": false,
+    "question": "Welke zet voltooit de zettenreeks van Sokolsky: beginstelling ...?",
     "answers": [
-      "Hij kan nooit aangevallen worden",
-      "Hij telt als twee pionnen",
-      "Hij verhindert iedere dameruil",
-      "Ruimte en actieve stukken rond e5 en c5"
+      "Lb5+",
+      "e5",
+      "b4",
+      "c3"
     ],
-    "correct": 3,
-    "explanation": "De pion kan steunpunten en open lijnen opleveren, ondanks zijn structurele kwetsbaarheid.",
-    "final": false
+    "correct": 2,
+    "explanation": "In deze bekende zettenvolgorde is b4 de kenmerkende zet."
   },
   {
     "id": "K500-EG001",
