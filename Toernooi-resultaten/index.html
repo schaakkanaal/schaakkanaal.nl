@@ -179,4 +179,4 @@ import {mountBoardPicker} from "/board-style-picker.js?v=7";
 mountBoardPicker({settings:$("boardSettingsPopover"),theme:$("theme"),pieces:$("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchTournamentPieces(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
 $("period").onchange=loadPeriod;document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));$("events").onchange=()=>loadEvent($("events").value);
 try{events=(await get("/tournaments")).filter(e=>!e.excluded);$("events").replaceChildren(...events.map(e=>new Option(e.name+" · "+e.tournament_date,e.id)));renderArchive();if(events.length)loadEvent(events[0].id)}catch(e){$("status").textContent="Toernooigegevens niet bereikbaar. Controleer de API-verbinding."}
-</script><script src="/site-music-player.js?v=20261207-volume-3"></script><script src="/site-stats.js?v=20261201-music-time-1"></script></body></html>
+</script><script src="/site-music-player.js?v=20261208-contact-2"></script><script src="/site-stats.js?v=20261201-music-time-1"></script></body></html>
