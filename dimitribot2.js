@@ -183,14 +183,43 @@ async function getMaia() {
 // Mario: browser-local Fusion bridge.
 const FUSION_ORIGIN = "https://api.schaakkanaal.nl";
 let fusionSession = null;
+const fusionClosing = new Set();
+const botDebug = new URLSearchParams(location.search).get("debug") === "1";
+const botDebugEvents = [];
+function botDiag(event, details = {}) {
+    if (!botDebug) return;
+    const entry = {time:new Date().toISOString(),event,...details};
+    botDebugEvents.push(entry);
+    if (botDebugEvents.length > 500) botDebugEvents.shift();
+    console.info("[CommunityBots]",event,details);
+}
+if (botDebug) {
+    window.communityBotsDebug = {
+        snapshot:()=>({fusionActive:Number(!!fusionSession),fusionClosing:fusionClosing.size,events:botDebugEvents.slice()}),
+        clear:()=>{botDebugEvents.length=0;}
+    };
+}
 function stopMarioEngineSearch() {
     const session = fusionSession;
     if (!session) return;
     fusionSession = null;
     clearTimeout(session.timer);
     window.removeEventListener("message", session.listener);
+    fusionClosing.add(session);
+    botDiag("Fusion stop requested",{active:Number(!!fusionSession),closing:fusionClosing.size});
+    const finish = confirmed => {
+        clearTimeout(timeout);
+        window.removeEventListener("message",ack);
+        session.frame.remove();
+        fusionClosing.delete(session);
+        botDiag(confirmed?"Fusion stop acknowledged":"Fusion frame removed without acknowledgement",{active:Number(!!fusionSession),closing:fusionClosing.size});
+    };
+    const ack = event => {
+        if (event.origin===FUSION_ORIGIN && event.source===session.frame.contentWindow && event.data?.type==="fusion-stopped") finish(true);
+    };
+    window.addEventListener("message",ack);
+    const timeout=setTimeout(()=>finish(false),3000);
     session.frame.contentWindow?.postMessage({type:"fusion-stop"}, FUSION_ORIGIN);
-    session.frame.remove();
     const error = new Error("Mario-engine afgesloten");
     session.rejectReady(error);
     session.pending?.reject(error);
@@ -202,6 +231,8 @@ function getMarioEngine() {
     frame.title = "Fusion engine";
     const session = {frame, pending:null};
     fusionSession = session;
+    const started=performance.now();
+    botDiag("Fusion frame created",{active:1,closing:fusionClosing.size});
     session.ready = new Promise((resolve,reject) => {
         session.rejectReady = reject;
         session.listener = event => {
@@ -212,14 +243,19 @@ function getMarioEngine() {
                 frame.contentWindow.postMessage({type:"fusion-init",config:{}},FUSION_ORIGIN);
             } else if (type === "fusion-ready") {
                 clearTimeout(session.timer);
+                botDiag("Fusion ready",{ms:Math.round(performance.now()-started)});
                 resolve(session);
             } else if (type === "fusion-error") {
+                botDiag("Fusion error",{message:String(data)});
                 console.error("Mario Fusion:",data);
                 stopMarioEngineSearch();
+            } else if (type === "fusion-output") {
+                if (botDebug && typeof data==="string" && /^(info string|bestmove)/.test(data)) botDiag("Fusion output",{message:data.slice(0,1000)});
             } else if (type === "fusion-bestmove" && session.pending && data?.requestId === session.pending.id) {
                 const pending = session.pending;
                 session.pending = null;
                 clearTimeout(session.timer);
+                botDiag("Fusion move",{move:data.move,ms:Math.round(performance.now()-pending.started)});
                 pending.resolve(data.move);
             }
         };
@@ -235,7 +271,8 @@ async function requestMarioEngineMove(fen, requestId) {
     if (requestId !== botRequestId || fusionSession !== session) return null;
     if (session.pending) throw new Error("Mario-engine is bezet");
     return new Promise((resolve,reject)=>{
-        session.pending = {id:String(requestId),resolve,reject};
+        session.pending = {id:String(requestId),resolve,reject,started:performance.now()};
+        botDiag("Fusion move requested",{requestId});
         session.timer = setTimeout(()=>stopMarioEngineSearch(),30000);
         session.frame.contentWindow.postMessage({type:"fusion-move",fen,depth:5,requestId:String(requestId)},FUSION_ORIGIN);
     });
@@ -717,6 +754,7 @@ async function requestBotMove() {
                     playMoveSound(bookMove);
                     await board.setPosition(chess.fen(), true);
                     updateCheckMarker();
+                    botDiag("Opening book move",{bot:"mario",move:bookMove.san});
                     console.info("Mario: persoonlijke openingsboekzet", bookMove.san);
                     return;
                 }
@@ -1004,6 +1042,7 @@ function setBotAvatar(target, botId) {
 }
 
 function selectBot(id){
+ botDiag("Bot selected",{id});
  activeBot=BOT_CONFIGS[id];
  document.getElementById("bot-gallery").hidden=true;
  document.getElementById("bot-options").hidden=false;
