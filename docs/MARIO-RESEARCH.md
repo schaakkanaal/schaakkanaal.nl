@@ -474,3 +474,7 @@ Maia 3 + Stockfish 18 Lite + ACAS Fusion Aggressive, depth 5. UCI_Elo 1700, Enem
 Licentiepagina 1.0.6 (commit 0ec4d0dfdcd81f21ab55edd347300457e6431183) documenteert ACAS GPLv3, Maia3 upstream AGPLv3 en overige componenten. Exacte modelredistributierechten en corresponderende Stockfish-buildbron zijn nog niet volledig vastgesteld; AGPL-aanname is geen bewijs van toestemming. Vóór officiële lancering openstaande punten afhandelen. Eerst herstelpunt behouden, dan Elo-test, avatar en presentatie; daarna eventueel een beheeromgeving voor meerdere configureerbare bots.
 
 **Onderzoeksles:** controleer eerst origin, HTTP-status en Content-Type; test vervolgens de volledige browserketen. Een werkende losse POC is geen bewijs van werkende integratie. Vermijd wijzigingen aan bestaande bots en analysefunctionaliteit.
+
+## Elo-experiment — CommunityBots 2.3.58
+
+Dimitri bevestigde de VPS-wijziging in engine-bridge-v02.html: UCI_Elo en Enemy_Elo beide van 1700 naar 1400. Zichtbare rating blijft 1600; overige instellingen ongewijzigd. Vooraf is een kopie van de bridge met Elo 1700 in ~/backups gemaakt volgens de uitgevoerde instructie. De frontend gebruikt nu de bridge-URL met ?v=2.3.58; HTML en scriptcacheversie zijn verhoogd. Commits 1debf13c7f45e6d3b331307d6d76b290d12d553b en 142e3b15b4b830d8934d469089b1a25926bdff91. Praktijktest en effectieve speelsterkte nog niet vastgesteld. Later afzonderlijk experimenteren met Enemy_Elo, met identieke stellingen en overige instellingen constant.
