@@ -1,6 +1,8 @@
 # Mario-migratie — onderzoeksdossier
 
-Laatst bijgewerkt: 2026-12-04
+Laatst bijgewerkt: 2026-12-09
+
+Actuele conclusie: zie onderaan **Doorbraak — 9 december 2026**. De eerdere stappen zijn historisch onderzoek.
 
 ## Doel
 
@@ -408,3 +410,67 @@ Herinspectie van de actuele `main`-branch (niet de oudere VPS-kopie) leverde op:
 Op basis hiervan is een gecontroleerde herstelbranch aangemaakt: `mario-live-restore-20261204`. Voorgestelde wijziging op die branch: gebruik de aanwezige lokale same-origin Fusion-worker, maak de Mario-tegel zichtbaar, bump CommunityBots/cacheversie naar `2.3.46`, en actualiseer de CI-controles zodat ze de lokale worker- en Maia-afhankelijkheden controleren. Dit is nog geen live-deployment; eerst worden de branchwijzigingen en CI gecontroleerd.
 
 Belangrijke nuance: de 404 van `/acas-mario/` op het hoofddomein verklaart de huidige main-code niet rechtstreeks, omdat main niet langer dat pad gebruikt. De worker-/origin-hypothese uit eerdere notities moet daarom als achterhaald worden beschouwd voor de actuele GitHub-versie.
+
+
+## Doorbraak — 9 december 2026: iframe-bridge en WebGPU
+
+**Actuele status:** CommunityBots 2.3.57 werkt in diagnostische modus. Mario is nog niet officieel gelanceerd. De onderstaande bevindingen vervangen de eerdere open onderzoeksvragen; historische notities blijven behouden.
+
+### Architectuur en oplossing van de workerproblematiek
+
+GitHub Pages levert het hoofddomein; Nginx levert het API-domein. De directe worker-integratie bleek niet betrouwbaar. De gekozen oplossing is een verborgen iframe op de API-origin, met de module-worker en alle afhankelijkheden op diezelfde origin. De hoofdwebsite communiceert via postMessage; de browser doet het rekenwerk, de VPS serveert bestanden.
+
+- Bridge: /var/www/acas-mario/engine-bridge-v02.html
+- URL: https://api.schaakkanaal.nl/acas-mario/engine-bridge-v02.html
+- Worker: ./assets/engines/Fusion/fusionWorker.js (type module)
+- Frontend: dimitribot2.js en communitybots.html op main; oude VPS-werkkopie mario-site is niet de bron van waarheid.
+- Test: https://schaakkanaal.nl/communitybots.html?debug=1 (verborgen tegel, geen toegangsbeveiliging).
+- Bridge test v0.2: fusion-bridge-test-v02.html, commit 21a0b74368673a36564108eedbde92e7d8145b6e; twaalf legale halfzetten en afsluitbevestiging.
+- Frontend JS commit 1b980aeefedf92f729254e4cddc783b4322a15df; HTML commit 989b993359c3f83d9afbe06a08357bf7a2fcf58e.
+
+Protocol: bridge meldt fusion-bridge-ready (0.2); parent stuurt fusion-init met config; bridge meldt fusion-ready. fusion-move bevat FEN, depth en requestId; fusion-bestmove retourneert requestId en move. Origin en bronvenster worden gecontroleerd. De frontend valideert de zet en actuele stelling. fusion-stop beëindigt de worker; fusion-stopped bevestigt afsluiting. De frontend verwijdert het iframe na bevestiging of na drie seconden zonder bevestiging. Init-timeout 150 s, zet-timeout 30 s. De bridge wordt pas gestart wanneer het persoonlijke openingsboek geen zet meer heeft.
+
+### MIME-probleem: oorzaak, misleidende eerste test en definitieve fix
+
+De CPU-fallback werkte, maar WebGPU kon ort.webgpu.bundle.min.mjs niet als JavaScript-module laden: Nginx retourneerde application/octet-stream. In /etc/nginx/mime.types stond alleen js bij application/javascript; mjs ontbrak. De tweede types-definitie in nginx -T bleek uitsluitend bij /stockfish-full/ te horen en is bewust ongemoeid gelaten.
+
+Uitgevoerde wijziging op de VPS:
+
+```bash
+sudo cp /etc/nginx/mime.types /etc/nginx/mime.types.backup-20261209
+sudo sed -i 's/application\/javascript[[:space:]]*js;/application\/javascript                           js mjs;/' /etc/nginx/mime.types
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+De eerste onmiddellijke curl gaf nog het oude type. Waarschijnlijk was de controle te snel na reload; dit is niet onafhankelijk bewezen. Geen tweede configuratiewijziging uitgevoerd. Latere lokale én publieke controle gaven HTTP 200 en Content-Type: application/javascript:
+
+```bash
+curl -sI --resolve api.schaakkanaal.nl:443:127.0.0.1 https://api.schaakkanaal.nl/acas-mario/assets/engines/lc0/dist/ort.webgpu.bundle.min.mjs
+curl -sI https://api.schaakkanaal.nl/acas-mario/assets/engines/lc0/dist/ort.webgpu.bundle.min.mjs
+```
+
+CORS voor https://schaakkanaal.nl bleef behouden. Browser hard refresh en nieuwe partij bevestigden "Fusion: Maia 3 inference backend: webgpu". Windows powerPreference- en ONNX node-assignment-waarschuwingen bleven zichtbaar, maar blokkeerden de zetten niet. Geen verdere fix hiervoor nodig op basis van deze tests.
+
+### Praktijktests en beperkingen
+
+- CPU-test: 22/22 enginezetten uitgevoerd, twee initialisaties circa 3 seconden, afsluitbevestiging en wisselen naar Flippo.
+- GPU-test: 21/21 enginezetten uitgevoerd; initialisatie 5069 ms, eerste zet 1540 ms, volgende twintig zetten 104–155 ms (circa 124 ms gemiddeld). Verschillende partijen, geen gecontroleerde benchmark.
+- Stabiliteitstest: Mario GPU actief, drie zetten uitgevoerd, stop requested active=0 closing=1, stop acknowledged active=0 closing=0; Flippo tien zetten; Mario opnieuw gestart met WebGPU.
+- Logbestanden in de onderzoekschat: schaakkanaal.nl-1796816876767.log, schaakkanaal.nl-1796817567774.log, schaakkanaal.nl-1796818009723.log.
+- Diagnostiek: window.communityBotsDebug.snapshot() toont fusionActive, fusionClosing en events. Afsluitbevestiging bewijst niet zelfstandig dat alle GPU-resources zijn vrijgegeven. Volledige partij tot mat/remise, afzonderlijke rematch, snelle overlappende starts en langdurig geheugengebruik blijven te testen.
+
+### Werkende configuratie
+
+Maia 3 + Stockfish 18 Lite + ACAS Fusion Aggressive, depth 5. UCI_Elo 1700, Enemy_Elo 1700, zichtbaar 1600; Personality Strength 180, Stockfish Weight 10, Human Plausibility 85, Tactical Safety false, Max Centipawn Loss 150, Maia Temperature 160, Candidate Moves 24, MultiPV 1, Randomness 0, Personal Variation 20, Maia Wait 10000. Persoonlijk boek: 41.062 stellingen en 97.069 zetten. Dimitri ervaart de bot als sterk en agressief; 1400 intern is een toekomstig experiment, geen gemeten Elo of reeds uitgevoerde wijziging.
+
+### Herstelpunt
+
+- GitHub: backup/mario-stable-2.3.57, vanaf commit 989b993359c3f83d9afbe06a08357bf7a2fcf58e.
+- VPS: ~/backups/mario-stable-20261209.tar.gz, 147 MB, root-eigendom en modus 600; map modus 700.
+- Archief bevat var/www/acas-mario en etc/nginx. gzip -t geslaagd. Archief kan gevoelige configuratie bevatten: niet publiek delen. Geen extern herstelpunt of hersteltest bevestigd. Bij herstel eerst selectief uitpakken en vergelijken; niet blind alle Nginx-configuratie overschrijven.
+
+### Licenties en vervolg
+
+Licentiepagina 1.0.6 (commit 0ec4d0dfdcd81f21ab55edd347300457e6431183) documenteert ACAS GPLv3, Maia3 upstream AGPLv3 en overige componenten. Exacte modelredistributierechten en corresponderende Stockfish-buildbron zijn nog niet volledig vastgesteld; AGPL-aanname is geen bewijs van toestemming. Vóór officiële lancering openstaande punten afhandelen. Eerst herstelpunt behouden, dan Elo-test, avatar en presentatie; daarna eventueel een beheeromgeving voor meerdere configureerbare bots.
+
+**Onderzoeksles:** controleer eerst origin, HTTP-status en Content-Type; test vervolgens de volledige browserketen. Een werkende losse POC is geen bewijs van werkende integratie. Vermijd wijzigingen aan bestaande bots en analysefunctionaliteit.
