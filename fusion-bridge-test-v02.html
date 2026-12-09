@@ -1,0 +1,19 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><title>Fusion brugtest v0.2</title><body style="font:16px system-ui;max-width:850px;margin:40px auto;padding:16px"><h1>Fusion brugtest v0.2</h1><p id="status">Laden…</p><pre id="log" style="white-space:pre-wrap;max-height:500px;overflow:auto"></pre><script type="module">
+import {Chess} from 'https://api.schaakkanaal.nl/acas-mario/assets/engines/libraries/chessjs/chess.js';
+const origin='https://api.schaakkanaal.nl',frame=document.createElement('iframe'),status=document.querySelector('#status'),log=document.querySelector('#log');
+frame.hidden=true;
+const game=new Chess();let count=0,phase='bridge',timer;
+function note(s){log.textContent+=s+'\n';log.scrollTop=log.scrollHeight}
+function send(msg){frame.contentWindow.postMessage(msg,origin)}
+function fail(s){clearTimeout(timer);phase='failed';status.textContent='MISLUKT: '+s;note(s);send({type:'fusion-stop'})}
+function deadline(ms){clearTimeout(timer);timer=setTimeout(()=>fail('Timeout tijdens '+phase),ms)}
+function next(){if(game.game_over()||count>=12){phase='stop';deadline(10000);send({type:'fusion-stop'});return}phase='move';deadline(30000);send({type:'fusion-move',fen:game.fen(),depth:5,requestId:String(count)})}
+window.addEventListener('message',e=>{if(e.origin!==origin||e.source!==frame.contentWindow)return;const {type,data}=e.data||{};if(phase==='failed'||phase==='done')return;
+if(type==='fusion-error'){fail(String(data));return}
+if(type==='fusion-output'&&typeof data==='string'&&data.startsWith('info string Fusion:'))note(data);
+if(type==='fusion-bridge-ready'&&phase==='bridge'){phase='init';deadline(150000);send({type:'fusion-init',config:{}})}
+if(type==='fusion-ready'&&phase==='init'){note('Engine gereed');next()}
+if(type==='fusion-bestmove'&&phase==='move'){if(data.requestId!==String(count)){fail('Verkeerd aanvraagnummer');return}const m=data.move;let move;try{move=game.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]||'q'})}catch{}if(!move){fail('Ongeldige zet: '+m);return}count++;note(count+'. '+move.san+' ('+m+')');status.textContent=count+' geldige halve zetten';next()}
+if(type==='fusion-stopped'&&phase==='stop'){clearTimeout(timer);phase='done';status.textContent='GESLAAGD: '+count+' geldige halve zetten en engine afgesloten';note(game.pgn());frame.remove()}
+});deadline(20000);frame.src=origin+'/acas-mario/engine-bridge-v02.html';document.body.append(frame);
+</script></body></html>
