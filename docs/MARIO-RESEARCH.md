@@ -478,3 +478,7 @@ Licentiepagina 1.0.6 (commit 0ec4d0dfdcd81f21ab55edd347300457e6431183) documente
 ## Elo-experiment — CommunityBots 2.3.58
 
 Dimitri bevestigde de VPS-wijziging in engine-bridge-v02.html: UCI_Elo en Enemy_Elo beide van 1700 naar 1400. Zichtbare rating blijft 1600; overige instellingen ongewijzigd. Vooraf is een kopie van de bridge met Elo 1700 in ~/backups gemaakt volgens de uitgevoerde instructie. De frontend gebruikt nu de bridge-URL met ?v=2.3.58; HTML en scriptcacheversie zijn verhoogd. Commits 1debf13c7f45e6d3b331307d6d76b290d12d553b en 142e3b15b4b830d8934d469089b1a25926bdff91. Praktijktest en effectieve speelsterkte nog niet vastgesteld. Later afzonderlijk experimenteren met Enemy_Elo, met identieke stellingen en overige instellingen constant.
+
+## Publicatie — 2.3.59, 9 december 2026
+
+Dimitri keurde het speelgedrag met beide Elo-waarden 1400 goed: herkenbaar agressief, grote maar afstrafbare fouten. Geen objectieve ratingmeting. Originele goedgekeurde Mario en Manley-avatar hersteld uit communitybots.html op commit d338d11714341e3955dbf8b4e1f51c6f4bfe792d. Debugbeperking verwijderd, publieke tegel beschikbaar, frontendmetadata internalElo gecorrigeerd naar 1400. Bridgeconfiguratie en cache-URL 2.3.58 behouden. Publicatiecommits 4edc535ace9af76f9ce66cbd47667e95c66d5c55 en 0813f8d1036eb5cd4cc389fa466328267572a3b8. GitHub Pages browsercontrole nog nodig. Eerder beschreven open licentievragen blijven open; publicatie is geen bewijs van volledige licentiecompliance.
