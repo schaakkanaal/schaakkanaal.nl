@@ -1,0 +1,17 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><title>Fusion brugtest v0.1</title><body style="font:16px system-ui;max-width:800px;margin:40px auto;padding:16px"><h1>Fusion brugtest v0.1</h1><p id="status">Engine laden…</p><pre id="log" style="white-space:pre-wrap;overflow:auto;max-height:450px"></pre><script>
+const origin='https://api.schaakkanaal.nl';
+const frame=document.createElement('iframe');
+frame.hidden=true;
+const status=document.getElementById('status'), log=document.getElementById('log');
+let sent=false,finished=false;
+const timer=setTimeout(()=>{if(!finished)status.textContent='Timeout: geen geldige zet ontvangen binnen 150 seconden. Kopieer het log.'},150000);
+window.addEventListener('message',e=>{
+if(e.origin!==origin||e.source!==frame.contentWindow)return;
+const {type,data}=e.data||{};
+if(type==='fusion-output'||type==='fusion-error')log.textContent=(log.textContent+String(data)+'\n').slice(-20000);
+if(type==='fusion-error'){status.textContent='Enginefout: '+data;clearTimeout(timer);}
+if(type==='fusion-ready'&&!sent){sent=true;status.textContent='Engine gereed, testzet berekenen…';frame.contentWindow.postMessage({type:'fusion-test'},origin);}
+if(type==='fusion-output'&&typeof data==='string'&&data.startsWith('bestmove ')){finished=true;clearTimeout(timer);const move=data.split(/\s+/)[1];const legal=/^(?:[a-h]7[a-h][56]|[bg]8[acfh]6)$/.test(move)&&['a7a5','a7a6','b7b5','b7b6','c7c5','c7c6','d7d5','d7d6','e7e5','e7e6','f7f5','f7f6','g7g5','g7g6','h7h5','h7h6','b8a6','b8c6','g8f6','g8h6'].includes(move);status.textContent=legal?'GESLAAGD: '+move:'Geen geldige testzet: '+move;}
+});
+frame.src=origin+'/acas-mario/engine-bridge.html';document.body.append(frame);
+</script></body></html>
