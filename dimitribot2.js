@@ -43,7 +43,7 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 const BOT_CONFIGS = {
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
  flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
- mario:{id:"mario",name:"Mario",internalElo:1700,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"}
+ mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"}
 };
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
@@ -1057,7 +1057,7 @@ function selectBot(id){
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
-if (botDebug) { const card = document.getElementById("marioBotCard"); if (card) { card.hidden = false; card.style.removeProperty("display"); card.addEventListener("click",()=>selectBot("mario")); } }
+document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
