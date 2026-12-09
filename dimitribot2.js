@@ -261,7 +261,7 @@ function getMarioEngine() {
         };
         window.addEventListener("message",session.listener);
         session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
-        frame.src = FUSION_ORIGIN+"/acas-mario/engine-bridge-v02.html";
+        frame.src = FUSION_ORIGIN+"/acas-mario/engine-bridge-v02.html?v=2.3.58";
         document.body.append(frame);
     });
     return session.ready;
