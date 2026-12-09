@@ -180,138 +180,104 @@ async function getMaia() {
     return maiaLoadPromise;
 }
 
-// Mario gebruikt de reeds geteste ACAS Fusion-worker die op de VPS staat.
-const MARIO_ACAS_WORKER_URL = new URL("/assets/engines/Fusion/fusionWorker.js", document.baseURI);
-const MARIO_ACAS_OPTIONS = [
-    ["UCI_Elo", 1700], ["Enemy_Elo", 1700], ["Personality", "Aggressive"],
-    ["Personality Strength", 180], ["Stockfish Weight", 10],
-    ["Human Plausibility", 85], ["Tactical Safety", false],
-    ["Max Centipawn Loss", 150], ["Maia Temperature", 160],
-    ["Candidate Moves", 24], ["MultiPV", 1], ["Randomness", 0],
-    ["Personal Variation", 20], ["Maia Wait", 10000]
-];
-const MARIO_ACAS_DEPTH = 5;
-let marioWorker = null, marioEngineReadyPromise = null, marioSearchPending = null;
-let marioSearchResolve = null, marioSearchReject = null;
-
-function getMarioEngine() {
-    if (marioEngineReadyPromise) return marioEngineReadyPromise;
-    marioEngineReadyPromise = new Promise((resolve, reject) => {
-        let stage = "uci";
-        try {
-            marioWorker = new Worker(MARIO_ACAS_WORKER_URL, { type: "module" });
-            marioWorker.onmessage = event => {
-                if (event.data && typeof event.data === "object" && event.data.type === "fusion-error") {
-                    const error = new Error(`ACAS Fusion backendfout: ${event.data.message || "Onbekende fout"}`);
-                    if (event.data.stack) error.stack += `\n${event.data.stack}`;
-                    console.error("Mario ACAS Fusion backendfout:", error);
-                    marioEngineReadyPromise = null;
-                    const failedWorker = marioWorker;
-                    marioWorker = null;
-                    failedWorker?.terminate();
-                    if (stage !== "done") reject(error);
-                    if (marioSearchReject) {
-                        const fail = marioSearchReject;
-                        marioSearchResolve = null;
-                        marioSearchReject = null;
-                        marioSearchPending = null;
-                        fail(error);
-                    }
-                    return;
-                }
-                if (typeof event.data !== "string") return;
-                const line = event.data;
-                if (line === "uciok" && stage === "uci") {
-                    stage = "ready";
-                    for (const [name, value] of MARIO_ACAS_OPTIONS) marioWorker.postMessage(`setoption name ${name} value ${value}`);
-                    marioWorker.postMessage("isready");
-                    return;
-                }
-                if (line === "readyok" && stage === "ready") {
-                    stage = "done";
-                    console.info("Mario: ACAS Fusion, Maia 3 en Stockfish 18 Lite gereed");
-                    resolve(marioWorker);
-                    return;
-                }
-                if (line.startsWith("info string Fusion:")) {
-                    console.info("Mario ACAS:", line.replace("info string Fusion:", "").trim());
-                    return;
-                }
-                if (line.startsWith("bestmove ") && marioSearchResolve) {
-                    const finish = marioSearchResolve;
-                    marioSearchResolve = null;
-                    marioSearchReject = null;
-                    finish(line.split(/\s+/)[1] || "(none)");
-                }
-            };
-            marioWorker.onerror = event => {
-                const details = [
-                    event.message || "Onbekende workerfout",
-                    event.filename ? `Bestand: ${event.filename}` : "",
-                    event.lineno ? `Regel: ${event.lineno}` : "",
-                    event.colno ? `Kolom: ${event.colno}` : ""
-                ].filter(Boolean).join(" | ");
-                const error = new Error(`ACAS Fusion kon niet worden gestart. ${details}`);
-                marioEngineReadyPromise = null;
-                const failedWorker = marioWorker;
-                marioWorker = null;
-                failedWorker?.terminate();
-                if (stage !== "done") reject(error);
-                if (marioSearchReject) {
-                    const fail = marioSearchReject;
-                    marioSearchResolve = null;
-                    marioSearchReject = null;
-                    marioSearchPending = null;
-                    fail(error);
-                }
-                console.error("Mario ACAS-worker foutdetails:", {
-                    message: event.message,
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    error: event.error || null
-                });
-            };
-            marioWorker.postMessage("uci");
-        } catch (error) {
-            marioEngineReadyPromise = null;
-            marioWorker?.terminate();
-            marioWorker = null;
-            reject(error);
-        }
-    });
-    return marioEngineReadyPromise;
+// Mario: browser-local Fusion bridge.
+const FUSION_ORIGIN = "https://api.schaakkanaal.nl";
+let fusionSession = null;
+const fusionClosing = new Set();
+const botDebug = new URLSearchParams(location.search).get("debug") === "1";
+const botDebugEvents = [];
+function botDiag(event, details = {}) {
+    if (!botDebug) return;
+    const entry = {time:new Date().toISOString(),event,...details};
+    botDebugEvents.push(entry);
+    if (botDebugEvents.length > 500) botDebugEvents.shift();
+    console.info("[CommunityBots]",event,details);
 }
-
-async function requestMarioEngineMove(fen, requestId) {
-    const worker = await getMarioEngine();
-    if (requestId !== botRequestId) return null;
-    if (marioSearchPending) {
-        worker.postMessage("stop");
-        await marioSearchPending;
-        if (requestId !== botRequestId) return null;
-    }
-    const pending = new Promise((resolve, reject) => {
-        marioSearchResolve = resolve;
-        marioSearchReject = reject;
-    });
-    marioSearchPending = pending;
-    worker.postMessage(`position fen ${fen}`);
-    worker.postMessage(`go depth ${MARIO_ACAS_DEPTH}`);
-    try {
-        return await pending;
-    } finally {
-        if (marioSearchPending === pending) marioSearchPending = null;
-        if (!marioSearchPending) {
-            marioSearchResolve = null;
-            marioSearchReject = null;
-        }
-    }
+if (botDebug) {
+    window.communityBotsDebug = {
+        snapshot:()=>({fusionActive:Number(!!fusionSession),fusionClosing:fusionClosing.size,events:botDebugEvents.slice()}),
+        clear:()=>{botDebugEvents.length=0;}
+    };
 }
-
 function stopMarioEngineSearch() {
-    if (marioWorker && marioSearchResolve) marioWorker.postMessage("stop");
+    const session = fusionSession;
+    if (!session) return;
+    fusionSession = null;
+    clearTimeout(session.timer);
+    window.removeEventListener("message", session.listener);
+    fusionClosing.add(session);
+    botDiag("Fusion stop requested",{active:Number(!!fusionSession),closing:fusionClosing.size});
+    const finish = confirmed => {
+        clearTimeout(timeout);
+        window.removeEventListener("message",ack);
+        session.frame.remove();
+        fusionClosing.delete(session);
+        botDiag(confirmed?"Fusion stop acknowledged":"Fusion frame removed without acknowledgement",{active:Number(!!fusionSession),closing:fusionClosing.size});
+    };
+    const ack = event => {
+        if (event.origin===FUSION_ORIGIN && event.source===session.frame.contentWindow && event.data?.type==="fusion-stopped") finish(true);
+    };
+    window.addEventListener("message",ack);
+    const timeout=setTimeout(()=>finish(false),3000);
+    session.frame.contentWindow?.postMessage({type:"fusion-stop"}, FUSION_ORIGIN);
+    const error = new Error("Mario-engine afgesloten");
+    session.rejectReady(error);
+    session.pending?.reject(error);
 }
+function getMarioEngine() {
+    if (fusionSession) return fusionSession.ready;
+    const frame = document.createElement("iframe");
+    frame.hidden = true;
+    frame.title = "Fusion engine";
+    const session = {frame, pending:null};
+    fusionSession = session;
+    const started=performance.now();
+    botDiag("Fusion frame created",{active:1,closing:fusionClosing.size});
+    session.ready = new Promise((resolve,reject) => {
+        session.rejectReady = reject;
+        session.listener = event => {
+            if (fusionSession !== session || event.origin !== FUSION_ORIGIN || event.source !== frame.contentWindow) return;
+            const {type,data} = event.data || {};
+            if (type === "fusion-bridge-ready" && !session.initialized) {
+                session.initialized = true;
+                frame.contentWindow.postMessage({type:"fusion-init",config:{}},FUSION_ORIGIN);
+            } else if (type === "fusion-ready") {
+                clearTimeout(session.timer);
+                botDiag("Fusion ready",{ms:Math.round(performance.now()-started)});
+                resolve(session);
+            } else if (type === "fusion-error") {
+                botDiag("Fusion error",{message:String(data)});
+                console.error("Mario Fusion:",data);
+                stopMarioEngineSearch();
+            } else if (type === "fusion-output") {
+                if (botDebug && typeof data==="string" && /^(info string|bestmove)/.test(data)) botDiag("Fusion output",{message:data.slice(0,1000)});
+            } else if (type === "fusion-bestmove" && session.pending && data?.requestId === session.pending.id) {
+                const pending = session.pending;
+                session.pending = null;
+                clearTimeout(session.timer);
+                botDiag("Fusion move",{move:data.move,ms:Math.round(performance.now()-pending.started)});
+                pending.resolve(data.move);
+            }
+        };
+        window.addEventListener("message",session.listener);
+        session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
+        frame.src = FUSION_ORIGIN+"/acas-mario/engine-bridge-v02.html";
+        document.body.append(frame);
+    });
+    return session.ready;
+}
+async function requestMarioEngineMove(fen, requestId) {
+    const session = await getMarioEngine();
+    if (requestId !== botRequestId || fusionSession !== session) return null;
+    if (session.pending) throw new Error("Mario-engine is bezet");
+    return new Promise((resolve,reject)=>{
+        session.pending = {id:String(requestId),resolve,reject,started:performance.now()};
+        botDiag("Fusion move requested",{requestId});
+        session.timer = setTimeout(()=>stopMarioEngineSearch(),30000);
+        session.frame.contentWindow.postMessage({type:"fusion-move",fen,depth:5,requestId:String(requestId)},FUSION_ORIGIN);
+    });
+}
+window.addEventListener("pagehide",stopMarioEngineSearch);
 
 // chess.js blijft de enige bron voor de spelstelling en zetgeschiedenis.
 const chess = new Chess();
@@ -788,6 +754,7 @@ async function requestBotMove() {
                     playMoveSound(bookMove);
                     await board.setPosition(chess.fen(), true);
                     updateCheckMarker();
+                    botDiag("Opening book move",{bot:"mario",move:bookMove.san});
                     console.info("Mario: persoonlijke openingsboekzet", bookMove.san);
                     return;
                 }
@@ -1075,6 +1042,7 @@ function setBotAvatar(target, botId) {
 }
 
 function selectBot(id){
+ botDiag("Bot selected",{id});
  activeBot=BOT_CONFIGS[id];
  document.getElementById("bot-gallery").hidden=true;
  document.getElementById("bot-options").hidden=false;
@@ -1089,7 +1057,7 @@ function selectBot(id){
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
-// Mario is verwijderd; geen listener koppelen aan een niet-bestaande kaart.
+if (botDebug) { const card = document.getElementById("marioBotCard"); if (card) { card.hidden = false; card.style.removeProperty("display"); card.addEventListener("click",()=>selectBot("mario")); } }
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
