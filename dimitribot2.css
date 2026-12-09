@@ -1390,3 +1390,6 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 
 /* De overlay is een directe child van #board en schaalt daardoor mee met de resizer. */
 #board{position:relative}
+
+/* Mario avatar: fill the tile without distortion or letterboxing. */
+#marioBotCard .bot-image img, .selected-bot-avatar.mario-avatar img, .game-bot-avatar.mario-avatar img { display:block; width:100%; height:100%; object-fit:cover !important; object-position:center center !important; }
