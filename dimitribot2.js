@@ -48,7 +48,7 @@ const BOT_CONFIGS = {
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2100,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
  flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
  mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"},
- cassablanca:{id:"cassablanca",name:"Cassablanca",internalElo:1800,displayElo:2100,useOpeningBook:false,description:"De eindspelkunstenaar",pgnName:"Cassablanca",avatar:"C"}
+ cassablanca:{id:"cassablanca",name:"Cassablanca",internalElo:1800,displayElo:2200,useOpeningBook:false,description:"De eindspelkunstenaar",pgnName:"Cassablanca",avatar:"C"}
 };
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
