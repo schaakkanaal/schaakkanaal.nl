@@ -1416,3 +1416,32 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #fredBotCard .bot-image img,#celineBotCard .bot-image img,#victorBotCard .bot-image img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important}
 
 #isabelleBotCard .bot-image img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important}
+
+/* CommunityBots 3.0 – categorized opponent gallery */
+@media(min-width:901px){
+ .app:has(#bot-gallery:not([hidden])){width:min(1640px,calc(100% - 48px));max-width:1640px}
+ .workspace:has(#bot-gallery:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(350px, min(43%,560px));gap:clamp(58px,5vw,84px);align-items:start}
+ .side-panel:has(>#bot-gallery:not([hidden])){padding:16px;max-width:none;overflow-y:auto}
+}
+#bot-gallery:not([hidden]){display:flex;flex-direction:column;gap:12px;flex:0 0 auto;min-width:0}
+#bot-gallery h2{margin:2px 0 4px;font-size:21px;color:#f5f6f8}
+#bot-gallery .bot-category{padding:10px;border:1px solid #c6a15b45;border-radius:13px;background:linear-gradient(145deg,#17283a88,#0c172388)}
+#bot-gallery .category-heading{margin:0 0 9px}
+#bot-gallery .category-heading h3{display:flex;align-items:center;gap:7px;margin:0;color:#e5c27e;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+#bot-gallery .category-heading svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#bot-gallery .category-heading p{margin:4px 0 0;color:#aab8c7;font-size:11px;line-height:1.3}
+#bot-gallery .bot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bot-gallery button.bot-card{min-width:0;width:100%;padding:7px;gap:4px;box-sizing:border-box;border-radius:11px}
+#bot-gallery .bot-image{width:100%;height:auto;max-width:none;aspect-ratio:1.2;flex:none;border-radius:7px}
+#bot-gallery .bot-image img{object-fit:cover!important}
+#bot-gallery .bot-name{font-size:clamp(11px,1vw,15px);line-height:1.15;overflow-wrap:anywhere}
+#bot-gallery .bot-rating{color:#d8b66c;font-size:11px;font-weight:600;line-height:1.2}
+#bot-gallery button.bot-card:hover{transform:translateY(-1px);border-color:#d8b66c;box-shadow:0 0 14px #c6a15b35}
+#bot-gallery #flippoBotCard{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;padding:8px 10px}
+#bot-gallery #flippoBotCard .bot-image{width:68px;height:68px;flex:0 0 68px;aspect-ratio:1}
+#bot-gallery .flippo-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;align-items:flex-start}
+#bot-gallery .flippo-subtitle{font-size:11px;color:#aab8c7}
+#bot-gallery .flippo-arrow{font-size:24px;color:#d8b66c}
+.side-panel:has(>#bot-gallery:not([hidden]))>.new-analysis-button{flex:0 0 auto;margin-top:12px}
+@media(max-width:1100px){#bot-gallery .bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.workspace:has(#bot-gallery:not([hidden])){grid-template-columns:minmax(0,1fr)}.side-panel:has(>#bot-gallery:not([hidden])){height:auto;max-width:none;overflow:visible}}
