@@ -43,7 +43,8 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 const BOT_CONFIGS = {
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
  flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
- mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"}
+ mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"},
+ cassablanca:{id:"cassablanca",name:"Cassablanca",internalElo:1800,displayElo:1800,useOpeningBook:false,description:"De eindspelkunstenaar",pgnName:"Cassablanca",avatar:"C"}
 };
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
@@ -261,7 +262,7 @@ function getMarioEngine() {
         };
         window.addEventListener("message",session.listener);
         session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
-        frame.src = FUSION_ORIGIN+"/acas-mario/engine-bridge-v02.html?v=2.3.58";
+        frame.src = FUSION_ORIGIN+(activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
         document.body.append(frame);
     });
     return session.ready;
@@ -762,8 +763,8 @@ async function requestBotMove() {
             }
         }
 
-        if (activeBot.id === "mario") {
-            status.textContent = "Mario's Maia 3 + Stockfish 18 Lite wordt geladen…";
+        if (activeBot.id === "mario" || activeBot.id === "cassablanca") {
+            status.textContent = `${activeBot.name}: engine wordt geladen…`;
             const uci = await requestMarioEngineMove(fenAtRequest, requestId);
             if (requestId !== botRequestId) return;
             if (chess.fen() !== fenAtRequest) throw new Error("De stelling is tijdens het denken gewijzigd; Mario's zet is niet uitgevoerd.");
@@ -962,7 +963,7 @@ function startGame() {
     botThinking = false;
     pendingHumanMove = null;
     playerColor=document.getElementById("playerColor").value;
-    botElo=(activeBot.id==="dimitri" || activeBot.id==="mario")?activeBot.internalElo:(Number(document.getElementById("botStrength").value)||1500);
+    botElo=(activeBot.internalElo!==null)?activeBot.internalElo:(Number(document.getElementById("botStrength").value)||1500);
     orientation=playerColor==="w"?COLOR.white:COLOR.black;
     document.getElementById("gameBotName").textContent=activeBot.name;
     setBotAvatar(document.getElementById("gameBotAvatar"), activeBot.id);
@@ -1017,7 +1018,8 @@ refreshGamePanel();
 function setBotAvatar(target, botId) {
     target.replaceChildren();
     target.classList.toggle("flippo-avatar", botId === "flippo");
-    target.classList.toggle("mario-avatar", botId === "mario");
+    target.classList.toggle("mario-avatar", botId === "mario" || botId === "cassablanca");
+    if(botId==="cassablanca"){const img=document.createElement("img");img.src="cassablanca-avatar.jpg?v=2.3.64";img.alt="Cassablanca";target.append(img);return;}
     if (botId === "mario") {
         const source = document.querySelector("#marioBotCard .bot-image img");
         if (source) {
@@ -1041,6 +1043,21 @@ function setBotAvatar(target, botId) {
     }
 }
 
+const characterProfiles={
+ mario:{title:"De chaoskunstenaar",quote:"Ik haat symmetrie. Omarm de chaos.",bio:"Mario zoekt onbalans, initiatief en tactische kansen. Hij durft risico te nemen en maakt van rustige stellingen graag een gevecht.",values:[98,85,40,45,20,35]},
+ cassablanca:{title:"De eindspelkunstenaar · Bèta",quote:"Je hebt de opening gewonnen. Gefeliciteerd. Nu begint de partij.",bio:"Cassablanca verdedigt geduldig en ruilt graag stukken af. In de opening is hij kwetsbaar, maar naarmate het bord leger wordt, komt zijn ware talent naar boven. Zelfs met twee pionnen meer ben je nog lang niet veilig.",values:[15,45,85,98,95,90]}
+};
+function renderCharacter(id){
+ const el=document.getElementById("botCharacter"),p=characterProfiles[id];
+ el.hidden=!p;el.replaceChildren();
+ document.getElementById("bot-options").classList.toggle("has-character",!!p);
+ if(!p)return;
+ const axes=["Agressiviteit","Tactiek","Positioneel","Eindspel","Afruilen","Verdediging"];
+ const point=(i,r)=>[180+90*r*Math.sin(i*Math.PI/3),125-90*r*Math.cos(i*Math.PI/3)];
+ const poly=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
+ const coords=p.values.map((v,i)=>point(i,v/100).join(",")).join(" ");
+ el.innerHTML='<h3>'+p.title+'</h3><blockquote>“'+p.quote+'”</blockquote><p>'+p.bio+'</p><svg viewBox="0 0 360 250" role="img" aria-label="Indicatief speelkarakter: '+axes.map((a,i)=>a+' '+p.values[i]).join(", ")+'">'+[.2,.4,.6,.8,1].map(r=>'<polygon points="'+poly(r)+'" fill="none" stroke="#8293a8" stroke-opacity=".35"/>').join("")+axes.map((a,i)=>{const [x,y]=point(i,1),[tx,ty]=point(i,1.25);return '<line x1="180" y1="125" x2="'+x+'" y2="'+y+'" stroke="#8293a8" stroke-opacity=".35"/><text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" fill="currentColor" font-size="12">'+a+'</text>';}).join("")+'<polygon class="character-shape" points="'+coords+'" fill="#c6a15b" fill-opacity=".25" stroke="#d8b66c" stroke-width="2.5"/>'+p.values.map((v,i)=>{const [x,y]=point(i,v/100);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#d8b66c"/>';}).join("")+'</svg><small>Indicatief speelkarakter · geen gemeten statistieken</small>';
+}
 function selectBot(id){
  botDiag("Bot selected",{id});
  activeBot=BOT_CONFIGS[id];
@@ -1049,7 +1066,8 @@ function selectBot(id){
  document.getElementById("selectedBotName").textContent=activeBot.name;
  document.getElementById("selectedBotDescription").textContent="";
  setBotAvatar(document.getElementById("selectedBotAvatar"), id);
- const fixedStrength = id === "dimitri" || id === "mario";
+  renderCharacter(id);
+ const fixedStrength = activeBot.internalElo!==null;
  document.getElementById("botStrengthControl").hidden=fixedStrength;
  document.getElementById("botFixedStrength").hidden=!fixedStrength;
  document.querySelector("#botFixedStrength strong").textContent=`${activeBot.displayElo} Elo`;
@@ -1058,6 +1076,7 @@ function selectBot(id){
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
+document.getElementById("cassablancaBotCard").addEventListener("click",()=>selectBot("cassablanca"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
