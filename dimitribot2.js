@@ -711,6 +711,27 @@ async function waitMinimumThinkTime(startTime) {
     }
 }
 
+// Cassablanca: deliberately tiny repertoire, selected by exact move history.
+function chooseCassablancaBookMove() {
+    const h=chess.history();
+    const weighted=entries=>{
+        let roll=Math.random()*100;
+        for(const [move,weight] of entries){roll-=weight;if(roll<0)return move;}
+        return entries[entries.length-1][0];
+    };
+    const k=h.join(" ");
+    if(k==="")return weighted([["d4",45],["e4",30],["Nf3",15],["c4",10]]);
+    if(k==="e4")return weighted([["e5",35],["c6",30],["e6",25],["d6",10]]);
+    if(k==="d4")return weighted([["d5",70],["Nf6",30]]);
+    if(k==="e4 d6 d4")return "Nf6";
+    if(k==="e4 d6 d4 Nf6 Nc3")return "e5";
+    if(k==="d4 Nf6 c4")return Math.random()<1/3?"c5":"e6";
+    if(k==="d4 Nf6 c4 c5 d5")return "e6";
+    if(k==="d4 d5 c4")return Math.random()<4/7?"e6":"c6";
+    if(k==="d4 Nf6 c4 e6 Nc3")return "Bb4";
+    return null;
+}
+
 async function requestBotMove() {
     if (!gameStarted || botThinking || isGameOver() || chess.turn() === playerColor) return;
 
@@ -732,6 +753,19 @@ async function requestBotMove() {
                 const bookMove=chess.move(bookSan);
                 if(bookMove){playMoveSound(bookMove);await board.setPosition(chess.fen(),true);updateCheckMarker();return;}
                 console.warn("Boekzet ongeldig; Maia neemt over",bookSan);
+            }
+        }
+        if (activeBot.id === "cassablanca") {
+            const san=chooseCassablancaBookMove();
+            const legal=chess.moves({verbose:true}).find(m=>m.san===san);
+            if(legal){
+                await waitMinimumThinkTime(thinkingStartedAt);
+                if(requestId!==botRequestId)return;
+                const move=chess.move(legal.san);
+                playMoveSound(move);
+                await board.setPosition(chess.fen(),true);
+                updateCheckMarker();
+                return;
             }
         }
         if (activeBot.id === "mario") {
@@ -1044,6 +1078,7 @@ function setBotAvatar(target, botId) {
 }
 
 const characterProfiles={
+ flippo:{title:"Maia 3",quote:"Kies zelf je speelsterkte.",bio:"Flippo is een gewone Maia 3-bot zonder aangepaste persoonlijkheid. Kies zelf de gewenste rating.",values:null},
  dimitri:{title:"De positionele strateeg",quote:"Je hebt nog twintig legale zetten, maar geen enkele goede.",bio:"Dimitri speelt geduldig, houdt van gezonde pionnenstructuren en beperkt stap voor stap de mogelijkheden van zijn tegenstander. Hij bouwt druk op en probeert kleine voordelen in het eindspel te verzilveren.",values:[35,65,98,90,70,85]},
  mario:{title:"De chaoskunstenaar",quote:"Ik haat symmetrie. Omarm de chaos.",bio:"Mario zoekt onbalans, initiatief en tactische kansen. Hij durft risico te nemen en maakt van rustige stellingen graag een gevecht.",values:[98,85,40,45,20,35]},
  cassablanca:{title:"De eindspelkunstenaar",quote:"Je hebt de opening gewonnen. Gefeliciteerd. Nu begint de partij.",bio:"Cassablanca verdedigt geduldig en ruilt graag stukken af. In de opening is hij kwetsbaar, maar naarmate het bord leger wordt, komt zijn ware talent naar boven. Zelfs met twee pionnen meer ben je nog lang niet veilig.",values:[15,45,85,98,95,90]}
@@ -1053,6 +1088,7 @@ function renderCharacter(id){
  el.hidden=!p;el.replaceChildren();
  document.getElementById("bot-options").classList.toggle("has-character",!!p);
  if(!p)return;
+ if(!p.values){el.innerHTML='<h3>'+p.title+'</h3><p>'+p.bio+'</p>';return;}
  const axes=["Agressiviteit","Tactiek","Positioneel","Eindspel","Afruilen","Verdediging"];
  const point=(i,r)=>[180+90*r*Math.sin(i*Math.PI/3),125-90*r*Math.cos(i*Math.PI/3)];
  const poly=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
