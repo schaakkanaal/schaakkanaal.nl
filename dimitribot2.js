@@ -41,7 +41,7 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
- dimitri:{id:"dimitri",name:"Dimitri",internalElo:2300,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
+ dimitri:{id:"dimitri",name:"Dimitri",internalElo:2100,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
  flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
  mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"},
  cassablanca:{id:"cassablanca",name:"Cassablanca",internalElo:1800,displayElo:1800,useOpeningBook:false,description:"De eindspelkunstenaar",pgnName:"Cassablanca",avatar:"C"}
@@ -262,7 +262,7 @@ function getMarioEngine() {
         };
         window.addEventListener("message",session.listener);
         session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
-        frame.src = FUSION_ORIGIN+(activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
+        frame.src = FUSION_ORIGIN+(activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
         document.body.append(frame);
     });
     return session.ready;
@@ -763,7 +763,7 @@ async function requestBotMove() {
             }
         }
 
-        if (activeBot.id === "mario" || activeBot.id === "cassablanca") {
+        if (activeBot.id === "mario" || activeBot.id === "cassablanca" || activeBot.id === "dimitri") {
             status.textContent = `${activeBot.name}: engine wordt geladen…`;
             const uci = await requestMarioEngineMove(fenAtRequest, requestId);
             if (requestId !== botRequestId) return;
@@ -1044,8 +1044,9 @@ function setBotAvatar(target, botId) {
 }
 
 const characterProfiles={
+ dimitri:{title:"De positionele strateeg",quote:"Je hebt nog twintig legale zetten, maar geen enkele goede.",bio:"Dimitri speelt geduldig, houdt van gezonde pionnenstructuren en beperkt stap voor stap de mogelijkheden van zijn tegenstander. Hij bouwt druk op en probeert kleine voordelen in het eindspel te verzilveren.",values:[35,65,98,90,70,85]},
  mario:{title:"De chaoskunstenaar",quote:"Ik haat symmetrie. Omarm de chaos.",bio:"Mario zoekt onbalans, initiatief en tactische kansen. Hij durft risico te nemen en maakt van rustige stellingen graag een gevecht.",values:[98,85,40,45,20,35]},
- cassablanca:{title:"De eindspelkunstenaar · Bèta",quote:"Je hebt de opening gewonnen. Gefeliciteerd. Nu begint de partij.",bio:"Cassablanca verdedigt geduldig en ruilt graag stukken af. In de opening is hij kwetsbaar, maar naarmate het bord leger wordt, komt zijn ware talent naar boven. Zelfs met twee pionnen meer ben je nog lang niet veilig.",values:[15,45,85,98,95,90]}
+ cassablanca:{title:"De eindspelkunstenaar",quote:"Je hebt de opening gewonnen. Gefeliciteerd. Nu begint de partij.",bio:"Cassablanca verdedigt geduldig en ruilt graag stukken af. In de opening is hij kwetsbaar, maar naarmate het bord leger wordt, komt zijn ware talent naar boven. Zelfs met twee pionnen meer ben je nog lang niet veilig.",values:[15,45,85,98,95,90]}
 };
 function renderCharacter(id){
  const el=document.getElementById("botCharacter"),p=characterProfiles[id];
