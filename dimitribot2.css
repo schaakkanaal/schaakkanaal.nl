@@ -1399,3 +1399,15 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 
 /* CommunityBots character profiles */
 .bot-character[hidden]{display:none!important}.bot-character{margin:12px 0 18px;padding:14px;border:1px solid #c6a15b55;border-radius:12px;background:#101d30;color:#e3e9f2}.bot-character h3{margin:0 0 8px;color:#e5d4ad;font-size:1rem}.bot-character blockquote{margin:0 0 10px;color:#e5d4ad;font-style:italic;line-height:1.45}.bot-character p{font-size:.85rem;line-height:1.55;margin:0}.bot-character svg{display:block;width:100%;height:auto;margin:8px auto 0;max-width:380px;overflow:visible}.bot-character small{display:block;text-align:center;font-size:.7rem;opacity:.75}.has-character .selected-bot-avatar{width:88px;height:88px;flex:0 0 88px}.has-character .selected-bot-avatar img{width:100%;height:100%;object-fit:cover}.character-shape{animation:character-in .45s ease-out;transform-origin:180px 125px}@keyframes character-in{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.character-shape{animation:none}}
+
+/* v2.3.65 – full-bleed Cassablanca tile and independent profile scrolling. */
+#cassablancaBotCard .bot-image img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important}
+.side-panel:has(> #bot-options:not([hidden])){overflow:hidden}
+#bot-options:not([hidden]){display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
+#bot-options .bot-options-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 4px 4px 0}
+#bot-options .start-button{flex:0 0 auto;margin:12px 0 0}
+.side-panel:has(> #bot-options:not([hidden])) > .new-analysis-button{flex:0 0 auto;margin-top:12px}
+@media(max-width:900px){
+ .side-panel:has(> #bot-options:not([hidden])){overflow:visible}
+ #bot-options .bot-options-scroll{max-height: min(52vh,520px)}
+}
