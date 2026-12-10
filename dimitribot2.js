@@ -42,6 +42,7 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
  fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
+ isabelle:{id:"isabelle",name:"Isabelle",internalElo:1000,displayElo:1000,useOpeningBook:true,communityBookLimit:6,description:"",pgnName:"Isabelle",avatar:"I"},
  celine:{id:"celine",name:"Celine",internalElo:1500,displayElo:1500,useOpeningBook:true,communityBookLimit:8,description:"",pgnName:"Celine",avatar:"C"},
  victor:{id:"victor",name:"Victor",internalElo:2000,displayElo:2000,useOpeningBook:true,communityBookLimit:12,description:"",pgnName:"Victor",avatar:"V"},
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2100,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
@@ -1109,6 +1110,7 @@ function setBotAvatar(target, botId) {
 
 const characterProfiles={
  fred:{"title":"De eeuwige optimist","quote":"Een pion offeren? Ik was hem gewoon vergeten.","bio":"Fred speelt spontaan, ziet graag aanvalskansen en vergeet soms zijn eigen stukken te verdedigen.","values":[70,30,20,20,35,15]},
+ isabelle:{title:"De voorzichtige denker",quote:"Een goede verdediging is ook een vorm van aanval.",bio:"Isabelle ontwikkelt rustig haar stukken, houdt van veilige stellingen en neemt liever te weinig dan te veel risico. Soms laat ze daardoor mooie aanvalskansen liggen.",values:[25,40,60,45,70,80]},
  celine:{"title":"De creatieve clubschaker","quote":"Een beetje risico maakt het leven leuker.","bio":"Celine houdt van actieve stukken en initiatief. Ze ziet overal mogelijkheden en is soms iets te optimistisch.","values":[80,70,55,50,40,45]},
  victor:{"title":"De veelzijdige allrounder","quote":"Een goede stelling speelt zichzelf niet.","bio":"Victor speelt veelzijdig en evenwichtig, met een lichte voorkeur voor actief stukkenspel.","values":[65,75,80,75,60,75]},
  flippo:{title:"Maia 3",quote:"Kies zelf je speelsterkte.",bio:"Flippo is een gewone Maia 3-bot zonder aangepaste persoonlijkheid. Kies zelf de gewenste rating.",values:null},
@@ -1148,6 +1150,7 @@ document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot(
 document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
 document.getElementById("cassablancaBotCard").addEventListener("click",()=>selectBot("cassablanca"));
 document.getElementById("fredBotCard")?.addEventListener("click",()=>selectBot("fred"));
+document.getElementById("isabelleBotCard")?.addEventListener("click",()=>selectBot("isabelle"));
 document.getElementById("celineBotCard")?.addEventListener("click",()=>selectBot("celine"));
 document.getElementById("victorBotCard")?.addEventListener("click",()=>selectBot("victor"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
