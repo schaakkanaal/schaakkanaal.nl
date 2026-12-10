@@ -41,6 +41,9 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
+ fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
+ celine:{id:"celine",name:"Celine",internalElo:1500,displayElo:1500,useOpeningBook:true,communityBookLimit:8,description:"",pgnName:"Celine",avatar:"C"},
+ victor:{id:"victor",name:"Victor",internalElo:2000,displayElo:2000,useOpeningBook:true,communityBookLimit:12,description:"",pgnName:"Victor",avatar:"V"},
  dimitri:{id:"dimitri",name:"Dimitri",internalElo:2100,displayElo:2100,useOpeningBook:true,description:"",pgnName:"Dimitri",avatar:"D"},
  flippo:{id:"flippo",name:"Flippo",internalElo:null,displayElo:null,useOpeningBook:false,description:"",pgnName:"Flippo",avatar:"♞"},
  mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"},
@@ -262,7 +265,7 @@ function getMarioEngine() {
         };
         window.addEventListener("message",session.listener);
         session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
-        frame.src = FUSION_ORIGIN+(activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
+        frame.src = FUSION_ORIGIN+(activeBot.communityBookLimit?`/acas-mario/engine-bridge-${activeBot.id}.html?v=2.3.68`:activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
         document.body.append(frame);
     });
     return session.ready;
@@ -344,6 +347,21 @@ async function loadMarioOpeningBook() {
     return marioOpeningBookReady;
 }
 
+let communityBookPromise;
+function loadCommunityBook(){
+ if(!communityBookPromise) communityBookPromise=fetch(new URL("community-opening-book.json",document.baseURI)).then(r=>{if(!r.ok)throw Error("Opening book HTTP "+r.status);return r.json();}).then(d=>d.format==="schaakkanaal-community-opening-book-v1"?d.positions:null).catch(e=>{console.warn("Community openingsboek",e);communityBookPromise=null;return null;});
+ return communityBookPromise;
+}
+function chooseCommunityBookMove(positions){
+ const fen=chess.fen().split(" ");
+ if(Number(fen[5])>activeBot.communityBookLimit)return null;
+ const legal=new Set(chess.moves({verbose:true}).map(m=>m.from+m.to+(m.promotion||"")));
+ const entry=positions?.[fen.slice(0,4).join(" ")]||positions?.[[...fen.slice(0,3),"-"].join(" ")]||[];
+ const candidates=entry.filter(m=>legal.has(m[0])&&Number.isFinite(m[1])&&m[1]>0);
+ let roll=Math.random()*candidates.reduce((n,m)=>n+Math.pow(m[1],0.7),0);
+ for(const m of candidates){roll-=Math.pow(m[1],0.7);if(roll<0)return m[0];}
+ return null;
+}
 function chooseMarioOpeningBookMove() {
     if (!marioOpeningBook) return null;
     const positionKey = chess.fen().split(" ").slice(0, 4).join(" ");
@@ -797,7 +815,18 @@ async function requestBotMove() {
             }
         }
 
-        if (activeBot.id === "mario" || activeBot.id === "cassablanca" || activeBot.id === "dimitri") {
+        if(activeBot.communityBookLimit && Number(chess.fen().split(" ")[5])<=activeBot.communityBookLimit){
+            const positions=await loadCommunityBook();
+            if(requestId!==botRequestId)return;
+            const uci=chooseCommunityBookMove(positions);
+            if(uci){
+                await new Promise(resolve=>setTimeout(resolve,300));
+                if(requestId!==botRequestId)return;
+                const move=chess.move({from:uci.slice(0,2),to:uci.slice(2,4),...(uci.length===5?{promotion:uci[4]}:{})});
+                if(move){playMoveSound(move);await board.setPosition(chess.fen(),true);updateCheckMarker();botDiag("Opening book move",{bot:activeBot.id,move:move.san});return;}
+            }
+        }
+        if (activeBot.communityBookLimit || activeBot.id === "mario" || activeBot.id === "cassablanca" || activeBot.id === "dimitri") {
             status.textContent = `${activeBot.name}: engine wordt geladen…`;
             const uci = await requestMarioEngineMove(fenAtRequest, requestId);
             if (requestId !== botRequestId) return;
@@ -1052,7 +1081,8 @@ refreshGamePanel();
 function setBotAvatar(target, botId) {
     target.replaceChildren();
     target.classList.toggle("flippo-avatar", botId === "flippo");
-    target.classList.toggle("mario-avatar", botId === "mario" || botId === "cassablanca");
+    target.classList.toggle("mario-avatar", botId === "mario" || botId === "cassablanca" || !!BOT_CONFIGS[botId]?.communityBookLimit);
+    if(BOT_CONFIGS[botId]?.communityBookLimit){const img=document.createElement("img");img.src=BOT_CONFIGS[botId].name+".png";img.alt=BOT_CONFIGS[botId].name;target.append(img);return;}
     if(botId==="cassablanca"){const img=document.createElement("img");img.src="cassablanca-avatar.jpg?v=2.3.64";img.alt="Cassablanca";target.append(img);return;}
     if (botId === "mario") {
         const source = document.querySelector("#marioBotCard .bot-image img");
@@ -1078,6 +1108,9 @@ function setBotAvatar(target, botId) {
 }
 
 const characterProfiles={
+ fred:{"title":"De eeuwige optimist","quote":"Een pion offeren? Ik was hem gewoon vergeten.","bio":"Fred speelt spontaan, ziet graag aanvalskansen en vergeet soms zijn eigen stukken te verdedigen.","values":[70,30,20,20,35,15]},
+ celine:{"title":"De creatieve clubschaker","quote":"Een beetje risico maakt het leven leuker.","bio":"Celine houdt van actieve stukken en initiatief. Ze ziet overal mogelijkheden en is soms iets te optimistisch.","values":[80,70,55,50,40,45]},
+ victor:{"title":"De veelzijdige allrounder","quote":"Een goede stelling speelt zichzelf niet.","bio":"Victor speelt veelzijdig en evenwichtig, met een lichte voorkeur voor actief stukkenspel.","values":[65,75,80,75,60,75]},
  flippo:{title:"Maia 3",quote:"Kies zelf je speelsterkte.",bio:"Flippo is een gewone Maia 3-bot zonder aangepaste persoonlijkheid. Kies zelf de gewenste rating.",values:null},
  dimitri:{title:"De positionele strateeg",quote:"Je hebt nog twintig legale zetten, maar geen enkele goede.",bio:"Dimitri speelt geduldig, houdt van gezonde pionnenstructuren en beperkt stap voor stap de mogelijkheden van zijn tegenstander. Hij bouwt druk op en probeert kleine voordelen in het eindspel te verzilveren.",values:[35,65,98,90,70,85]},
  mario:{title:"De chaoskunstenaar",quote:"Ik haat symmetrie. Omarm de chaos.",bio:"Mario zoekt onbalans, initiatief en tactische kansen. Hij durft risico te nemen en maakt van rustige stellingen graag een gevecht.",values:[98,85,40,45,20,35]},
@@ -1114,6 +1147,9 @@ document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
 document.getElementById("cassablancaBotCard").addEventListener("click",()=>selectBot("cassablanca"));
+document.getElementById("fredBotCard")?.addEventListener("click",()=>selectBot("fred"));
+document.getElementById("celineBotCard")?.addEventListener("click",()=>selectBot("celine"));
+document.getElementById("victorBotCard")?.addEventListener("click",()=>selectBot("victor"));
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
