@@ -1414,3 +1414,5 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 
 /* CommunityBots v2.3.69: fill portrait tiles */
 #fredBotCard .bot-image img,#celineBotCard .bot-image img,#victorBotCard .bot-image img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important}
+
+#isabelleBotCard .bot-image img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important}
