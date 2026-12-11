@@ -60,7 +60,6 @@
     }
 
     if (eventName === "bot_detail_started" || eventName === "bot_detail_finished") {
-      if (!payload.developer_token) return;
       payload.bot_name = extra.bot_name;
       payload.game_id = extra.game_id;
       if (eventName === "bot_detail_finished") {
