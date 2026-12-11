@@ -51,7 +51,7 @@
     } catch { return; }
 
     if (
-      eventName === "music_listen_time" &&
+      (eventName === "music_listen_time" || eventName === "page_active_time") &&
       Number.isInteger(extra.duration_seconds) &&
       extra.duration_seconds >= 1 &&
       extra.duration_seconds <= 300
@@ -73,4 +73,38 @@
 
   window.SchaakkanaalStats = { track };
   track("page_view");
+
+  try {
+    if (!localStorage.getItem("schaakkanaal_stats_developer")) return;
+    let lastActivity = performance.now();
+    let previous = lastActivity;
+    let active = 0;
+    function tick() {
+      const now = performance.now();
+      const elapsed = now - previous;
+      previous = now;
+      if (document.visibilityState === "visible" && document.hasFocus() &&
+          now - lastActivity <= 120000 && elapsed <= 2000) {
+        active += elapsed;
+      }
+      if (active >= 30000) flush();
+    }
+    function flush() {
+      const seconds = Math.min(30, Math.floor(active / 1000));
+      active = 0;
+      if (seconds > 0) track("page_active_time", {duration_seconds: seconds});
+    }
+    for (const event of ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"]) {
+      window.addEventListener(event, () => { lastActivity = performance.now(); }, {passive:true});
+    }
+    document.addEventListener("visibilitychange", () => {
+      previous = performance.now();
+      if (document.hidden) flush();
+    });
+    window.addEventListener("blur", () => { previous = performance.now(); flush(); });
+    window.addEventListener("focus", () => { previous = lastActivity = performance.now(); });
+    window.addEventListener("pagehide", flush);
+    setInterval(tick, 1000);
+  } catch {}
+
 })();
