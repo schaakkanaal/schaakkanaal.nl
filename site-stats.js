@@ -29,6 +29,11 @@
       page: window.location.pathname
     };
 
+    try {
+      const token = localStorage.getItem("schaakkanaal_stats_developer");
+      if (token) payload.developer_token = token;
+    } catch { return; }
+
     if (
       eventName === "music_listen_time" &&
       Number.isInteger(extra.duration_seconds) &&
