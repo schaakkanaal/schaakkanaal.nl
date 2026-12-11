@@ -20,6 +20,9 @@
   const visitorId = getVisitorId();
 
   function track(eventName, extra = {}) {
+    try {
+      if (localStorage.getItem("schaakkanaal_stats_disabled") === "1") return;
+    } catch { return; }
     const payload = {
       event: eventName,
       visitor_id: visitorId,
