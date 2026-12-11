@@ -487,6 +487,8 @@ function updateGameStatus() {
         return;
     }
     if (isGameOver() || gameFinished) {
+        const result = getPgnResult();
+        if (result !== "*") finishStatsGame(result === "1/2-1/2" ? "draw" : result === (playerColor === "w" ? "1-0" : "0-1") ? "win" : "loss");
         if (chess.isGameOver() && !gameFinished) chess.header("Result", getPgnResult());
         if (!endSoundPlayed) { playSound(endSound); endSoundPlayed = true; }
         if (activeBot.id==="dimitri" && chess.isCheckmate() && chess.turn() !== playerColor) {
@@ -1021,7 +1023,19 @@ async function switchPieceSet(nextSet) {
     }
 }
 
+let statsGame = null;
+function finishStatsGame(result) {
+    if (!statsGame) return;
+    const g = statsGame;
+    statsGame = null;
+    const extra = {bot_name:g.bot_name, game_id:g.game_id, game_result:result,
+        duration_seconds:Math.min(86400,Math.max(0,Math.round((performance.now()-g.started)/1000)))};
+    window.SchaakkanaalStats?.track("bot_detail_finished", extra);
+}
+window.addEventListener("pagehide", e => { if (!e.persisted) finishStatsGame("abandoned"); });
+
 function startGame() {
+    finishStatsGame("abandoned");
     botRequestId++;
     stopMarioEngineSearch();
     botThinking = false;
@@ -1042,6 +1056,13 @@ function startGame() {
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
     gameStarted = true;
     window.SchaakkanaalStats?.track("bot_game_started");
+    try {
+        if (localStorage.getItem("schaakkanaal_stats_developer") &&
+            localStorage.getItem("schaakkanaal_stats_disabled") !== "1") {
+            statsGame = {bot_name:activeBot.name, game_id:crypto.randomUUID(), started:performance.now()};
+            window.SchaakkanaalStats?.track("bot_detail_started", statsGame);
+        }
+    } catch {}
     chess.reset();
     setGameHeaders();
     document.getElementById("bot-gallery").hidden = true;
@@ -1060,6 +1081,7 @@ function returnToBotGallery() {
 }
 
 function resetToStartingPosition() {
+    finishStatsGame("abandoned");
     botRequestId++;
     stopMarioEngineSearch();
     botThinking = false;
