@@ -18,6 +18,18 @@
   }
 
   const visitorId = getVisitorId();
+  function developerVisitorId() {
+    const key = "schaakkanaal_stats_dev_v2";
+    const now = Date.now();
+    let record;
+    try { record = JSON.parse(localStorage.getItem(key)); } catch {}
+    if (!record || typeof record.id !== "string" ||
+        !Number.isFinite(record.expires) || record.expires <= now) {
+      record = { id: crypto.randomUUID(), expires: now + 90 * 86400000 };
+      localStorage.setItem(key, JSON.stringify(record));
+    }
+    return record.id;
+  }
 
   function track(eventName, extra = {}) {
     try {
@@ -31,7 +43,11 @@
 
     try {
       const token = localStorage.getItem("schaakkanaal_stats_developer");
-      if (token) payload.developer_token = token;
+      if (token) {
+        payload.developer_token = token;
+        payload.visitor_id = developerVisitorId();
+        payload.measurement_version = 2;
+      }
     } catch { return; }
 
     if (
