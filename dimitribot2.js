@@ -1057,8 +1057,7 @@ function startGame() {
     gameStarted = true;
     window.SchaakkanaalStats?.track("bot_game_started");
     try {
-        if (localStorage.getItem("schaakkanaal_stats_developer") &&
-            localStorage.getItem("schaakkanaal_stats_disabled") !== "1") {
+        if (localStorage.getItem("schaakkanaal_stats_disabled") !== "1") {
             statsGame = {bot_name:activeBot.name, game_id:crypto.randomUUID(), started:performance.now()};
             window.SchaakkanaalStats?.track("bot_detail_started", statsGame);
         }
