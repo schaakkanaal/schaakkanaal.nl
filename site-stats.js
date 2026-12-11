@@ -59,7 +59,17 @@
       payload.duration_seconds = extra.duration_seconds;
     }
 
-    fetch(API_URL, {
+    if (eventName === "bot_detail_started" || eventName === "bot_detail_finished") {
+      if (!payload.developer_token) return;
+      payload.bot_name = extra.bot_name;
+      payload.game_id = extra.game_id;
+      if (eventName === "bot_detail_finished") {
+        payload.game_result = extra.game_result;
+        payload.duration_seconds = extra.duration_seconds;
+      }
+    }
+
+    return fetch(API_URL, {
       method: "POST",
       mode: "cors",
       credentials: "omit",
