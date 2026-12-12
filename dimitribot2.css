@@ -1467,3 +1467,15 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #game-panel .game-player-info{align-items:center;text-align:center}
 #game-panel .game-player-info strong{font-size:19px}
 @media(max-width:900px){#game-panel .game-bot-avatar{width:min(100%,210px)}#bot-options .bot-options-scroll{max-height:min(45vh,480px)}}
+
+/* 3.0.19.1: wider profile and game panels */
+@media(min-width:1200px){
+.app:has(#bot-options:not([hidden]),#game-panel:not([hidden])){width:min(1640px,calc(100% - 48px));max-width:1640px}
+.workspace:has(#bot-options:not([hidden]),#game-panel:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(420px,min(36%,540px));gap:clamp(24px,3vw,48px)}
+}
+#bot-options .selected-bot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px}
+#bot-options .selected-bot-avatar{width:min(100%,180px,22vh);height:auto;aspect-ratio:1;flex:none}
+#bot-options .selected-bot strong{font-size:20px;display:block}
+#bot-options .selected-bot-elo{display:block;color:#d8b66c;font-size:13px;margin-top:4px}
+#bot-options .bot-character svg{max-width:250px}
+@media(min-width:1200px) and (min-height:850px){#bot-options .bot-character{margin:8px 0;padding:10px}#bot-options .bot-character svg{max-width:220px}#bot-options .selected-bot-avatar{width:160px}}
