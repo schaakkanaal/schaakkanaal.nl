@@ -1523,3 +1523,6 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 
 /* 3.0.23 experimental premove glow */
 #board-wrap .board .square.premove-glow{fill:#c95858!important;fill-opacity:.78;stroke:#e78b8b;stroke-opacity:.35;stroke-width:1px}
+
+/* 3.0.23.1 visual-only premove preview */
+#board-wrap .premove-ghost{opacity:.30;pointer-events:none}
