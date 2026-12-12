@@ -1236,6 +1236,8 @@ function startGame() {
 
 function returnToBotGallery() {
     document.getElementById("bot-options").hidden = true;
+    resetToStartingPosition();
+    document.getElementById("returnToGameBtn").hidden = true;
     document.getElementById("bot-gallery").hidden = false;
     status.textContent = "Kies een tegenstander";
 }
@@ -1252,6 +1254,7 @@ function resetToStartingPosition() {
     endSoundPlayed = false;
     botMateAnimationPlayed = false;
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
+    reviewIndex=null; promotionPending=false; ++reviewRenderToken;
     chess.reset();
     orientation = COLOR.white;
     build();
