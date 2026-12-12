@@ -1218,6 +1218,7 @@ function selectBot(id){
  document.getElementById("bot-gallery").hidden=true;
  document.getElementById("bot-options").hidden=false;
  document.getElementById("selectedBotName").textContent=activeBot.name;
+ document.getElementById("selectedBotElo").textContent=activeBot.displayElo==null?"Instelbare Elo":`${activeBot.displayElo} Elo`;
  document.getElementById("selectedBotDescription").textContent="";
  setBotAvatar(document.getElementById("selectedBotAvatar"), id);
   renderCharacter(id);
