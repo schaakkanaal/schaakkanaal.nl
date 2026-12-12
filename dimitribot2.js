@@ -51,6 +51,7 @@ const BOT_CONFIGS = {
  boris:{"id":"boris","name":"Boris","internalElo":1700,"displayElo":1700,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Boris","avatar":"B"},
  igor:{"id":"igor","name":"Igor","internalElo":1900,"displayElo":1900,"useOpeningBook":true,"communityBookLimit":6,"description":"","pgnName":"Igor","avatar":"I"},
  viktorija:{"id":"viktorija","name":"Viktorija","internalElo":2300,"displayElo":2300,"useOpeningBook":true,"communityBookLimit":7,"description":"","pgnName":"Viktorija","avatar":"V"},
+ queenie:{id:"queenie",name:"Queenie",internalElo:1400,displayElo:1400,useOpeningBook:true,communityBookLimit:1,description:"",pgnName:"Queenie",avatar:"Q"},
  romeo:{id:"romeo",name:"Romeo",internalElo:1300,displayElo:1300,useOpeningBook:true,communityBookLimit:10,openingBookFile:"romeo-opening-book.json",description:"",pgnName:"Romeo",avatar:"R"},
  frederik:{id:"frederik",name:"Frederik",internalElo:1800,displayElo:1800,useOpeningBook:true,communityBookLimit:15,openingBookFile:"frederik-opening-book.json",description:"",pgnName:"Frederik",avatar:"F"},
  fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
@@ -1153,6 +1154,7 @@ const characterProfiles={
  boris:{"title":"De pionnenmaarschalk","quote":"Een pion die stilstaat, is een pion die niets doet.","bio":"Boris houdt van ruimte, oprukkende pionnen en een tegenstander die steeds minder bewegingsvrijheid heeft. Achteruitgaan staat niet in zijn woordenboek.","values":[95,70,80,55,25,40]},
  igor:{"title":"De onneembare vesting","quote":"Aanvallen? Waarom? Jij moet toch winnen?","bio":"Igor heeft alle tijd van de wereld. Hij bouwt zijn verdediging zorgvuldig op en wacht geduldig totdat zijn tegenstander zichzelf in de problemen brengt.","values":[15,65,85,75,60,98]},
  viktorija:{"title":"De tactische roofvogel","quote":"Weet je zeker dat die pion gedekt staat?","bio":"Viktorija ziet combinaties waar anderen alleen maar stukken zien. Ze voelt zich uitstekend thuis in ingewikkelde stellingen. Een rustige partij vindt ze eigenlijk maar zonde van haar tijd.","values":[85,98,70,75,40,70]},
+ queenie:{"title":"De dame op avontuur","quote":"Waarom zou ik mijn sterkste stuk thuislaten?","bio":"Queenie vertrouwt blind op haar dame. Waar andere schakers rustig hun paarden en lopers ontwikkelen, stuurt zij haar dame het liefst direct op avontuur. Soms briljant, soms volkomen onverantwoord.","values":[90,85,35,65,15,45]},
  romeo:{"title":"De romantische gambietspeler","quote":"Een pion is een kleine prijs voor een beetje romantiek.","bio":"Romeo offert graag materiaal voor initiatief en avontuur. Hij houdt van open lijnen, snelle aanvallen en verrassende gambieten. Overleef je zijn aanval, dan liggen er kansen in het eindspel.","values":[95,80,40,30,15,35]},
  frederik:{"title":"De klassieke meester","quote":"Beheers het centrum, ontwikkel je stukken en de rest volgt vanzelf.","bio":"Frederik gelooft in klassieke openingsprincipes, gezonde stellingen en actief stukspel. Hij kent zijn theorie, maar vertrouwt daarna op zijn positionele inzicht.","values":[45,65,90,60,55,80]},
  fred:{"title":"De eeuwige optimist","quote":"Een pion offeren? Ik was hem gewoon vergeten.","bio":"Fred speelt spontaan, ziet graag aanvalskansen en vergeet soms zijn eigen stukken te verdedigen.","values":[70,30,20,20,35,15]},
@@ -1205,6 +1207,7 @@ document.getElementById("henkBotCard")?.addEventListener("click",()=>selectBot("
 document.getElementById("borisBotCard")?.addEventListener("click",()=>selectBot("boris"));
 document.getElementById("igorBotCard")?.addEventListener("click",()=>selectBot("igor"));
 document.getElementById("viktorijaBotCard")?.addEventListener("click",()=>selectBot("viktorija"));
+document.getElementById("queenieBotCard")?.addEventListener("click",()=>selectBot("queenie"));
 document.getElementById("romeoBotCard")?.addEventListener("click",()=>selectBot("romeo"));
 document.getElementById("frederikBotCard")?.addEventListener("click",()=>selectBot("frederik"));
 document.getElementById("fredBotCard")?.addEventListener("click",()=>selectBot("fred"));
