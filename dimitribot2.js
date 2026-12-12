@@ -279,7 +279,7 @@ function getMarioEngine() {
         };
         window.addEventListener("message",session.listener);
         session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
-        frame.src = FUSION_ORIGIN+(activeBot.communityBookLimit?`/acas-mario/engine-bridge-${activeBot.id}.html?v=${activeBot.id==="queenie"?"queenie-v2-20261212":"2.3.68"}`:activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
+        frame.src = FUSION_ORIGIN+(activeBot.communityBookLimit?`/acas-mario/engine-bridge-${activeBot.id}.html?v=${activeBot.id==="queenie"?"queenie-clean-v3-20261212":"2.3.68"}`:activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
         document.body.append(frame);
     });
     return session.ready;
@@ -829,6 +829,30 @@ async function requestBotMove() {
                     return;
                 }
                 console.warn("Mario-openingsboek bevatte een ongeldige zet; ACAS Fusion neemt over.", bookUci);
+            }
+        }
+
+        // Queenie's opening signature is independent of the shared engine.
+        if (activeBot.id === "queenie") {
+            const fullmove = Number(fenAtRequest.split(" ")[5]);
+            const home = fenAtRequest.split(" ")[1] === "w" ? "d1" : "d8";
+            const alreadyDeveloped = chess.history({verbose:true}).some(m =>
+                m.color === fenAtRequest.split(" ")[1] && m.piece === "q" && m.from === home);
+            if (fullmove >= 2 && fullmove <= 5 && !alreadyDeveloped) {
+                const candidates = chess.moves({verbose:true}).filter(m => m.piece === "q" && m.from === home);
+                if (candidates.length) {
+                    const chosen = candidates[Math.floor(Math.random()*candidates.length)];
+                    await waitMinimumThinkTime(thinkingStartedAt);
+                    if (requestId !== botRequestId || chess.fen() !== fenAtRequest) return;
+                    const move = chess.move({from:chosen.from,to:chosen.to});
+                    if (move) {
+                        playMoveSound(move);
+                        await board.setPosition(chess.fen(),true);
+                        updateCheckMarker();
+                        botDiag("Queenie queen development",{move:move.san});
+                        return;
+                    }
+                }
             }
         }
 
