@@ -1015,6 +1015,25 @@ function paintPremove(){
  for(const square of [queuedPremove?.from??premoveOrigin,queuedPremove?.to]){
   if(square)wrap.querySelector('.board [data-square="'+square+'"]')?.classList.add("premove-glow");
  }
+ // Pure SVG preview, independent of chess.js and board position.
+ for(const ghost of wrap.querySelectorAll(".premove-ghost"))ghost.remove();
+ if(!queuedPremove)return;
+ const target=wrap.querySelector('.board [data-square="'+queuedPremove.to+'"]');
+ const piece=chess.get(queuedPremove.from);
+ if(!target||!piece||!target.ownerSVGElement)return;
+ const bounds=target.getBBox();
+ const ns="http://www.w3.org/2000/svg";
+ const ghost=document.createElementNS(ns,"svg");
+ ghost.setAttribute("class","premove-ghost");
+ ghost.setAttribute("x",bounds.x);ghost.setAttribute("y",bounds.y);
+ ghost.setAttribute("width",bounds.width);ghost.setAttribute("height",bounds.height);
+ ghost.setAttribute("viewBox","0 0 40 40");
+ ghost.setAttribute("aria-hidden","true");
+ const use=document.createElementNS(ns,"use");
+ const id="#"+piece.color+piece.type;
+ use.setAttribute("href",id);use.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",id);
+ ghost.append(use);
+ target.parentNode.append(ghost);
 }
 function clearPremove(){queuedPremove=null;premoveOrigin=null;premovePointer=null;paintPremove();}
 function canQueuePremove(){return gameStarted&&!gameFinished&&!isGameOver()&&reviewIndex===null&&botThinking&&chess.turn()!==playerColor;}
