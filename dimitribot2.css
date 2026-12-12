@@ -1516,3 +1516,7 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #board-wrap .material-strip svg{width:clamp(12px,1.3vw,20px);height:20px;flex:0 1 20px;min-width:0;overflow:visible;filter:drop-shadow(0 0 1px #e9d8b7)}
 #board-wrap .material-score{color:#e5bd75;font-size:13px;font-weight:700;margin-left:5px}
 .board-panel:has(.material-strip:not([hidden])){padding-top:28px;padding-bottom:28px}
+
+/* 3.0.22.1: readable captured pieces on dark background */
+#board-wrap .material-strip svg{width:24px;height:24px;flex:0 1 24px;filter:drop-shadow(0 0 1px #fff4dc) drop-shadow(0 0 1px #fff4dc)}
+#board-wrap .material-score{font-size:15px}
