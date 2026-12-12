@@ -1210,7 +1210,7 @@ function renderCharacter(id){
  const point=(i,r)=>[180+90*r*Math.sin(i*Math.PI/3),125-90*r*Math.cos(i*Math.PI/3)];
  const poly=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
  const coords=p.values.map((v,i)=>point(i,v/100).join(",")).join(" ");
- el.innerHTML='<h3>'+p.title+'</h3><blockquote>“'+p.quote+'”</blockquote><p>'+p.bio+'</p><svg viewBox="0 0 360 250" role="img" aria-label="Indicatief speelkarakter: '+axes.map((a,i)=>a+' '+p.values[i]).join(", ")+'">'+[.2,.4,.6,.8,1].map(r=>'<polygon points="'+poly(r)+'" fill="none" stroke="#8293a8" stroke-opacity=".35"/>').join("")+axes.map((a,i)=>{const [x,y]=point(i,1),[tx,ty]=point(i,1.25);return '<line x1="180" y1="125" x2="'+x+'" y2="'+y+'" stroke="#8293a8" stroke-opacity=".35"/><text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" fill="currentColor" font-size="12">'+a+'</text>';}).join("")+'<polygon class="character-shape" points="'+coords+'" fill="#c6a15b" fill-opacity=".25" stroke="#d8b66c" stroke-width="2.5"/>'+p.values.map((v,i)=>{const [x,y]=point(i,v/100);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#d8b66c"/>';}).join("")+'</svg><small>Indicatief speelkarakter · geen gemeten statistieken</small>';
+ el.innerHTML='<div class="character-copy"><h3>'+p.title+'</h3><blockquote>“'+p.quote+'”</blockquote><p>'+p.bio+'</p></div><div class="character-chart"><svg viewBox="0 0 360 250" role="img" aria-label="Indicatief speelkarakter: '+axes.map((a,i)=>a+' '+p.values[i]).join(", ")+'">'+[.2,.4,.6,.8,1].map(r=>'<polygon points="'+poly(r)+'" fill="none" stroke="#8293a8" stroke-opacity=".35"/>').join("")+axes.map((a,i)=>{const [x,y]=point(i,1),[tx,ty]=point(i,1.25);return '<line x1="180" y1="125" x2="'+x+'" y2="'+y+'" stroke="#8293a8" stroke-opacity=".35"/><text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" fill="currentColor" font-size="17">'+a+'</text>';}).join("")+'<polygon class="character-shape" points="'+coords+'" fill="#c6a15b" fill-opacity=".25" stroke="#d8b66c" stroke-width="2.5"/>'+p.values.map((v,i)=>{const [x,y]=point(i,v/100);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#d8b66c"/>';}).join("")+'</svg><small>Indicatief speelkarakter · geen gemeten statistieken</small></div>';
 }
 function selectBot(id){
  botDiag("Bot selected",{id});
@@ -1224,8 +1224,8 @@ function selectBot(id){
   renderCharacter(id);
  const fixedStrength = activeBot.internalElo!==null;
  document.getElementById("botStrengthControl").hidden=fixedStrength;
- document.getElementById("botFixedStrength").hidden=!fixedStrength;
- document.querySelector("#botFixedStrength strong").textContent=`${activeBot.displayElo} Elo`;
+ document.getElementById("bot-options").classList.toggle("fixed-bot",fixedStrength);
+ document.querySelector("#bot-options .bot-options-scroll").scrollTop=0;
  syncColorChoice();
  if (!gameStarted || gameFinished || chess.isGameOver()) { orientation=document.getElementById("playerColor").value==="w"?COLOR.white:COLOR.black; board.setOrientation(orientation); }
  status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
