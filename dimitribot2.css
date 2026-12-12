@@ -1526,3 +1526,6 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 
 /* 3.0.23.1 visual-only premove preview */
 #board-wrap .premove-ghost{opacity:.30;pointer-events:none}
+
+/* 3.0.23.2 hide the destination piece only during preview */
+#board-wrap .premove-covered{visibility:hidden!important}
