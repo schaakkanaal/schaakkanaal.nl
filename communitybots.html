@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/arrows.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css">
-    <link rel="stylesheet" href="dimitribot2.css?v=3.0.19.2">
+    <link rel="stylesheet" href="dimitribot2.css?v=3.0.19.3">
     <link rel="stylesheet" href="site-music-player.css">
     <style>
         .brand-heading .home-logo-link {
@@ -121,7 +121,7 @@
                     
                     <div id="botStrengthControl"><label for="botStrength">Speelsterkte</label><select id="botStrength"><option value="800">800</option><option value="1000">1000</option><option value="1200">1200</option><option value="1500" selected>1500</option><option value="1700">1700</option><option value="1900">1900</option><option value="2100">2100</option></select></div>
                     
-                    <label class="check-row" for="showEvaluation"><input id="showEvaluation" type="checkbox"><span>Evaluatiebalk tonen</span></label>
+                    <label class="check-row" for="showEvaluation" hidden><input id="showEvaluation" type="checkbox"><span>Evaluatiebalk tonen</span></label>
                     <p id="evaluationNote" class="feature-note" hidden>De evaluatiebalk is voorbereid; de enginekoppeling volgt in een volgende stap.</p>
                 </div>
                 </div>
@@ -161,12 +161,12 @@
             </a>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v3.0.19.2</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v3.0.19.3</span></footer>
 
 </main>
 <script src="site-music-player.js?v=20261208-contact-2"></script>
 <script src="/site-stats.js?v=20261211-bot-stats-2"></script>
 
-<script type="module" src="dimitribot2.js?v=3.0.19.2"></script>
+<script type="module" src="dimitribot2.js?v=3.0.19.3"></script>
 </body>
 </html>
