@@ -1225,6 +1225,8 @@ function selectBot(id){
  document.getElementById("botStrengthControl").hidden=fixedStrength;
  document.getElementById("botFixedStrength").hidden=!fixedStrength;
  document.querySelector("#botFixedStrength strong").textContent=`${activeBot.displayElo} Elo`;
+ syncColorChoice();
+ if (!gameStarted || gameFinished || chess.isGameOver()) { orientation=document.getElementById("playerColor").value==="w"?COLOR.white:COLOR.black; board.setOrientation(orientation); }
  status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
@@ -1255,6 +1257,18 @@ document.getElementById("backToSettingsBtn").addEventListener("click", showGameS
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
 document.getElementById("previousMoveBtn").addEventListener("click", () => showReviewPosition(-1));
 document.getElementById("nextMoveBtn").addEventListener("click", () => showReviewPosition(1));
+function syncColorChoice() {
+ const value=document.getElementById("playerColor").value;
+ document.querySelectorAll("[data-player-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playerColor===value)));
+}
+document.querySelectorAll("[data-player-color]").forEach(button=>button.addEventListener("click",()=>{
+ document.getElementById("playerColor").value=button.dataset.playerColor;
+ syncColorChoice();
+ if (!gameStarted || gameFinished || chess.isGameOver()) {
+  orientation=button.dataset.playerColor==="w"?COLOR.white:COLOR.black;
+  board.setOrientation(orientation);
+ }
+}));
 document.getElementById("startGameBtn").addEventListener("click", startGame);
 document.getElementById("resignBtn").addEventListener("click", resignGame);
 document.getElementById("restartBtn").addEventListener("click", restartGame);
