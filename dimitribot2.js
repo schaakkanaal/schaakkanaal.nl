@@ -1016,6 +1016,7 @@ function paintPremove(){
   if(square)wrap.querySelector('.board [data-square="'+square+'"]')?.classList.add("premove-glow");
  }
  // Pure SVG preview, independent of chess.js and board position.
+ for(const hidden of wrap.querySelectorAll(".premove-covered"))hidden.classList.remove("premove-covered");
  for(const ghost of wrap.querySelectorAll(".premove-ghost"))ghost.remove();
  if(!queuedPremove)return;
  const target=wrap.querySelector('.board [data-square="'+queuedPremove.to+'"]');
@@ -1034,6 +1035,10 @@ function paintPremove(){
  use.setAttribute("href",id);use.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",id);
  ghost.append(use);
  target.parentNode.append(ghost);
+ // Hide only the rendered piece at the destination, never the game state.
+ for(const rendered of wrap.querySelectorAll(`.pieces [data-square="${queuedPremove.to}"], .piece[data-square="${queuedPremove.to}"]`)){
+  rendered.classList.add("premove-covered");
+ }
 }
 function clearPremove(){queuedPremove=null;premoveOrigin=null;premovePointer=null;paintPremove();}
 function canQueuePremove(){return gameStarted&&!gameFinished&&!isGameOver()&&reviewIndex===null&&botThinking&&chess.turn()!==playerColor;}
