@@ -41,6 +41,12 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
+ bob:{"id":"bob","name":"Bob","internalElo":700,"displayElo":700,"useOpeningBook":true,"communityBookLimit":4,"description":"","pgnName":"Bob","avatar":"B"},
+ sophie:{"id":"sophie","name":"Sophie","internalElo":900,"displayElo":900,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Sophie","avatar":"S"},
+ luna:{"id":"luna","name":"Luna","internalElo":1200,"displayElo":1200,"useOpeningBook":true,"communityBookLimit":7,"description":"","pgnName":"Luna","avatar":"L"},
+ arthur:{"id":"arthur","name":"Arthur","internalElo":1600,"displayElo":1600,"useOpeningBook":true,"communityBookLimit":9,"description":"","pgnName":"Arthur","avatar":"A"},
+ helena:{"id":"helena","name":"Helena","internalElo":2100,"displayElo":2100,"useOpeningBook":true,"communityBookLimit":12,"description":"","pgnName":"Helena","avatar":"H"},
+ magnusson:{"id":"magnusson","name":"Magnusson","internalElo":2400,"displayElo":2400,"useOpeningBook":true,"communityBookLimit":16,"description":"","pgnName":"Magnusson","avatar":"M"},
  fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
  isabelle:{id:"isabelle",name:"Isabelle",internalElo:1000,displayElo:1000,useOpeningBook:true,communityBookLimit:6,description:"",pgnName:"Isabelle",avatar:"I"},
  celine:{id:"celine",name:"Celine",internalElo:1500,displayElo:1500,useOpeningBook:true,communityBookLimit:8,description:"",pgnName:"Celine",avatar:"C"},
@@ -1130,6 +1136,12 @@ function setBotAvatar(target, botId) {
 }
 
 const characterProfiles={
+ bob:{"title":"De enthousiaste beginner","quote":"Gewoon lekker schaken!","bio":"Bob is nog niet zo lang aan het schaken, maar speelt met ontzettend veel plezier. Hij ontdekt iedere partij weer iets nieuws. Soms zelfs dat zijn dame al drie zetten aangevallen staat.","values":[60,55,45,45,50,45]},
+ sophie:{"title":"De rustige denker","quote":"Eerst denken, dan zetten.","bio":"Sophie houdt van overzichtelijke stellingen en neemt liever geen onnodige risico's. Ze verliest liever een pion dan haar geduld.","values":[45,50,60,55,55,60]},
+ luna:{"title":"De nieuwsgierige ontdekker","quote":"Wat zou er gebeuren als ik dit speel?","bio":"Voor Luna is iedere schaakpartij een experiment. Ze probeert graag nieuwe ideeën uit. Of die ideeën ook goed zijn, ontdekt ze meestal tijdens de partij.","values":[55,65,55,50,45,50]},
+ arthur:{"title":"De praktische clubschaker","quote":"Waarom moeilijk doen als het makkelijk kan?","bio":"Arthur is een typische clubschaker. Een kop koffie, een schaakbord en een gezellige tegenstander. Hij houdt van logisch schaak en heeft weinig behoefte aan ingewikkelde theorie.","values":[55,60,65,60,65,55]},
+ helena:{"title":"De beheerste concurrent","quote":"Geduld is ook een wapen.","bio":"Helena speelt beheerst en laat zich niet snel uit haar concentratie brengen. Ze heeft geen uitgesproken specialiteit, maar is op vrijwel alle onderdelen van het schaken gevaarlijk.","values":[65,70,75,70,60,75]},
+ magnusson:{"title":"De complete schaker","quote":"Elke stelling biedt mogelijkheden.","bio":"Magnusson heeft jarenlang gewerkt aan alle aspecten van zijn spel. Hij hoeft niet spectaculair te winnen. Een klein voordeeltje op zet twaalf is voor hem soms al voldoende.","values":[80,85,90,90,85,85]},
  fred:{"title":"De eeuwige optimist","quote":"Een pion offeren? Ik was hem gewoon vergeten.","bio":"Fred speelt spontaan, ziet graag aanvalskansen en vergeet soms zijn eigen stukken te verdedigen.","values":[70,30,20,20,35,15]},
  isabelle:{title:"De voorzichtige denker",quote:"Een goede verdediging is ook een vorm van aanval.",bio:"Isabelle ontwikkelt rustig haar stukken, houdt van veilige stellingen en neemt liever te weinig dan te veel risico. Soms laat ze daardoor mooie aanvalskansen liggen.",values:[25,40,60,45,70,80]},
  celine:{"title":"De creatieve clubschaker","quote":"Een beetje risico maakt het leven leuker.","bio":"Celine houdt van actieve stukken en initiatief. Ze ziet overal mogelijkheden en is soms iets te optimistisch.","values":[80,70,55,50,40,45]},
@@ -1170,6 +1182,12 @@ document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
 document.getElementById("cassablancaBotCard").addEventListener("click",()=>selectBot("cassablanca"));
+document.getElementById("bobBotCard")?.addEventListener("click",()=>selectBot("bob"));
+document.getElementById("sophieBotCard")?.addEventListener("click",()=>selectBot("sophie"));
+document.getElementById("lunaBotCard")?.addEventListener("click",()=>selectBot("luna"));
+document.getElementById("arthurBotCard")?.addEventListener("click",()=>selectBot("arthur"));
+document.getElementById("helenaBotCard")?.addEventListener("click",()=>selectBot("helena"));
+document.getElementById("magnussonBotCard")?.addEventListener("click",()=>selectBot("magnusson"));
 document.getElementById("fredBotCard")?.addEventListener("click",()=>selectBot("fred"));
 document.getElementById("isabelleBotCard")?.addEventListener("click",()=>selectBot("isabelle"));
 document.getElementById("celineBotCard")?.addEventListener("click",()=>selectBot("celine"));
