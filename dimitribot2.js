@@ -635,6 +635,7 @@ function refreshReviewControls(){
  document.getElementById("move-navigation-position").textContent=reviewIndex===null?"Live · "+total:index+" / "+total;
 }
 function showReviewPosition(direction) {
+    clearPremove();
  if(!gameStarted || pendingHumanMove || promotionPending) return;
  const history=chess.history({verbose:true}), total=history.length;
  const index=Math.max(0,Math.min((reviewIndex??total)+direction,total));
@@ -657,6 +658,7 @@ function renderLiveBotMove(){
  return board.setPosition(chess.fen(),true);
 }
 function showGameSettings() {
+    clearPremove();
     document.getElementById("game-panel").hidden = true;
     document.getElementById("bot-options").hidden = false;
     document.getElementById("returnToGameBtn").hidden = false;
@@ -676,6 +678,7 @@ function setGameHeaders() {
 }
 
 function resignGame() {
+    clearPremove();
     if (!gameStarted || gameFinished || chess.isGameOver()) return;
     const result = playerColor === "w" ? "0-1" : "1-0";
     gameFinished = true;
@@ -759,6 +762,7 @@ function updateCheckMarker() {
     if (!board) return;
     ensureCheckGlowGradient();
     board.removeMarkers(CHECK_MARKER);
+    paintPremove();
     const position=reviewIndex===null?chess:new Chess(getReviewPositions()[reviewIndex]);
     if (!position.isCheck()) return;
     const checkedColor = position.turn();
@@ -977,6 +981,7 @@ async function requestBotMove() {
         if (requestId === botRequestId) {
             botThinking = false;
             updateGameStatus();
+            executePremove();
         }
     }
 }
@@ -1003,6 +1008,48 @@ function handlePromotion(event) {
     return true;
 }
 
+// Experimental single premove. Never mutate the game before the bot finishes.
+let queuedPremove=null, premoveOrigin=null, premovePointer=null;
+function paintPremove(){
+ for(const square of wrap.querySelectorAll(".premove-glow"))square.classList.remove("premove-glow");
+ for(const square of [queuedPremove?.from??premoveOrigin,queuedPremove?.to]){
+  if(square)wrap.querySelector('.board [data-square="'+square+'"]')?.classList.add("premove-glow");
+ }
+}
+function clearPremove(){queuedPremove=null;premoveOrigin=null;premovePointer=null;paintPremove();}
+function canQueuePremove(){return gameStarted&&!gameFinished&&!isGameOver()&&reviewIndex===null&&botThinking&&chess.turn()!==playerColor;}
+function premoveSquare(event){return document.elementFromPoint(event.clientX,event.clientY)?.closest("[data-square]")?.getAttribute("data-square");}
+el.addEventListener("pointerdown",event=>{
+ if(event.button===2){clearPremove();return;}
+ if(event.button!==0||!canQueuePremove())return;
+ const square=premoveSquare(event);
+ if(!square)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const piece=chess.get(square);
+ if(premoveOrigin&&square!==premoveOrigin){
+  queuedPremove={from:premoveOrigin,to:square};premoveOrigin=null;paintPremove();return;
+ }
+ clearPremove();
+ if(piece?.color===playerColor){premoveOrigin=square;premovePointer=event.pointerId;paintPremove();}
+},true);
+window.addEventListener("pointerup",event=>{
+ if(premovePointer!==event.pointerId)return;
+ premovePointer=null;
+ if(!canQueuePremove()){clearPremove();return;}
+ const square=premoveSquare(event);
+ if(square&&premoveOrigin&&square!==premoveOrigin){
+  queuedPremove={from:premoveOrigin,to:square};premoveOrigin=null;paintPremove();
+ }
+},true);
+window.addEventListener("pointercancel",clearPremove);
+function executePremove(){
+ const move=queuedPremove;clearPremove();
+ if(!move||!gameStarted||gameFinished||isGameOver()||reviewIndex!==null||chess.turn()!==playerColor)return;
+ const legal=chess.moves({square:move.from,verbose:true}).find(m=>m.to===move.to&&(!m.promotion||m.promotion==="q"));
+ if(!legal)return;
+ const played=chess.move({from:legal.from,to:legal.to,...(legal.promotion?{promotion:legal.promotion}:{})});
+ if(played){playMoveSound(played);syncPosition(true).then(afterHumanMove).catch(console.error);}
+}
 function inputHandler(event) {
     if (!gameStarted || reviewIndex!==null) return false;
     // De engine krijgt exclusief de beurt; invoer van de speler wordt dan geweigerd.
@@ -1051,6 +1098,7 @@ function inputHandler(event) {
 }
 
 function build() {
+    clearPremove();
     clearOrigin();
     if (board) board.destroy();
     board = new Chessboard(el, {
@@ -1122,6 +1170,7 @@ function finishStatsGame(result) {
 window.addEventListener("pagehide", e => { if (!e.persisted) finishStatsGame("abandoned"); });
 
 function startGame() {
+    clearPremove();
     finishStatsGame("abandoned");
     botRequestId++;
     stopMarioEngineSearch();
@@ -1168,6 +1217,7 @@ function returnToBotGallery() {
 }
 
 function resetToStartingPosition() {
+    clearPremove();
     finishStatsGame("abandoned");
     botRequestId++;
     stopMarioEngineSearch();
