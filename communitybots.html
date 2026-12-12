@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/arrows.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css">
-    <link rel="stylesheet" href="dimitribot2.css?v=3.0.20">
+    <link rel="stylesheet" href="dimitribot2.css?v=3.0.21">
     <link rel="stylesheet" href="site-music-player.css">
     <style>
         .brand-heading .home-logo-link {
@@ -150,9 +150,11 @@
                 <button type="button" id="downloadPgnBtn" class="secondary download-pgn-button" disabled>↓&nbsp; DOWNLOAD PGN</button>
                 <p id="pgn-help" class="pgn-help">Na afloop kun je de volledige partij downloaden.</p>
                 <div id="move-navigation" class="move-navigation" hidden aria-label="Zetnavigatie">
+                    <button type="button" id="firstMoveBtn" class="secondary move-nav-button" aria-label="Beginstelling" title="Beginstelling">|←</button>
                     <button type="button" id="previousMoveBtn" class="secondary move-nav-button" aria-label="Vorige zet" title="Vorige zet">←</button>
                     <span id="move-navigation-position" class="move-navigation-position">1 / 1</span>
                     <button type="button" id="nextMoveBtn" class="secondary move-nav-button" aria-label="Volgende zet" title="Volgende zet">→</button>
+                    <button type="button" id="liveMoveBtn" class="secondary move-nav-button" aria-label="Actuele stelling" title="Actuele stelling">Live</button>
                 </div>
             </section>
             <div class="status" hidden><div class="eyebrow">STATUS</div><strong id="status">Kies een tegenstander en start een partij</strong></div>
@@ -161,12 +163,12 @@
             </a>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v3.0.20</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v3.0.21</span></footer>
 
 </main>
 <script src="site-music-player.js?v=20261208-contact-2"></script>
 <script src="/site-stats.js?v=20261211-bot-stats-2"></script>
 
-<script type="module" src="dimitribot2.js?v=3.0.20"></script>
+<script type="module" src="dimitribot2.js?v=3.0.21"></script>
 </body>
 </html>
