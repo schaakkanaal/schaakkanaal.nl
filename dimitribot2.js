@@ -839,7 +839,13 @@ async function requestBotMove() {
             const alreadyDeveloped = chess.history({verbose:true}).some(m =>
                 m.color === fenAtRequest.split(" ")[1] && m.piece === "q" && m.from === home);
             if (fullmove >= 2 && fullmove <= 5 && !alreadyDeveloped) {
-                const candidates = chess.moves({verbose:true}).filter(m => m.piece === "q" && m.from === home);
+                const candidates = chess.moves({verbose:true}).filter(m => {
+                    if (m.piece !== "q" || m.from !== home) return false;
+                    const trial = new Chess(fenAtRequest);
+                    trial.move({from:m.from,to:m.to});
+                    // Never deliberately leave the queen immediately capturable.
+                    return !trial.moves({verbose:true}).some(reply => reply.to === m.to && reply.captured === "q");
+                });
                 if (candidates.length) {
                     const chosen = candidates[Math.floor(Math.random()*candidates.length)];
                     await waitMinimumThinkTime(thinkingStartedAt);
