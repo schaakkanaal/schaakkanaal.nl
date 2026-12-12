@@ -51,6 +51,7 @@ const BOT_CONFIGS = {
  boris:{"id":"boris","name":"Boris","internalElo":1700,"displayElo":1700,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Boris","avatar":"B"},
  igor:{"id":"igor","name":"Igor","internalElo":1900,"displayElo":1900,"useOpeningBook":true,"communityBookLimit":6,"description":"","pgnName":"Igor","avatar":"I"},
  viktorija:{"id":"viktorija","name":"Viktorija","internalElo":2300,"displayElo":2300,"useOpeningBook":true,"communityBookLimit":7,"description":"","pgnName":"Viktorija","avatar":"V"},
+ frederik:{id:"frederik",name:"Frederik",internalElo:1800,displayElo:1800,useOpeningBook:true,communityBookLimit:15,openingBookFile:"frederik-opening-book.json",description:"",pgnName:"Frederik",avatar:"F"},
  fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
  isabelle:{id:"isabelle",name:"Isabelle",internalElo:1000,displayElo:1000,useOpeningBook:true,communityBookLimit:6,description:"",pgnName:"Isabelle",avatar:"I"},
  celine:{id:"celine",name:"Celine",internalElo:1500,displayElo:1500,useOpeningBook:true,communityBookLimit:8,description:"",pgnName:"Celine",avatar:"C"},
@@ -358,10 +359,11 @@ async function loadMarioOpeningBook() {
     return marioOpeningBookReady;
 }
 
-let communityBookPromise;
+const communityBookPromises = new Map();
 function loadCommunityBook(){
- if(!communityBookPromise) communityBookPromise=fetch(new URL("community-opening-book.json",document.baseURI)).then(r=>{if(!r.ok)throw Error("Opening book HTTP "+r.status);return r.json();}).then(d=>d.format==="schaakkanaal-community-opening-book-v1"?d.positions:null).catch(e=>{console.warn("Community openingsboek",e);communityBookPromise=null;return null;});
- return communityBookPromise;
+ const file=activeBot.openingBookFile||"community-opening-book.json";
+ if(!communityBookPromises.has(file)) communityBookPromises.set(file,fetch(new URL(file,document.baseURI)).then(r=>{if(!r.ok)throw Error("Opening book HTTP "+r.status);return r.json();}).then(d=>d.format==="schaakkanaal-community-opening-book-v1"?d.positions:null).catch(e=>{console.warn("Community openingsboek",e);communityBookPromises.delete(file);return null;}));
+ return communityBookPromises.get(file);
 }
 function chooseCommunityBookMove(positions){
  const fen=chess.fen().split(" ");
@@ -1150,6 +1152,7 @@ const characterProfiles={
  boris:{"title":"De pionnenmaarschalk","quote":"Een pion die stilstaat, is een pion die niets doet.","bio":"Boris houdt van ruimte, oprukkende pionnen en een tegenstander die steeds minder bewegingsvrijheid heeft. Achteruitgaan staat niet in zijn woordenboek.","values":[95,70,80,55,25,40]},
  igor:{"title":"De onneembare vesting","quote":"Aanvallen? Waarom? Jij moet toch winnen?","bio":"Igor heeft alle tijd van de wereld. Hij bouwt zijn verdediging zorgvuldig op en wacht geduldig totdat zijn tegenstander zichzelf in de problemen brengt.","values":[15,65,85,75,60,98]},
  viktorija:{"title":"De tactische roofvogel","quote":"Weet je zeker dat die pion gedekt staat?","bio":"Viktorija ziet combinaties waar anderen alleen maar stukken zien. Ze voelt zich uitstekend thuis in ingewikkelde stellingen. Een rustige partij vindt ze eigenlijk maar zonde van haar tijd.","values":[85,98,70,75,40,70]},
+ frederik:{"title":"De klassieke meester","quote":"Beheers het centrum, ontwikkel je stukken en de rest volgt vanzelf.","bio":"Frederik gelooft in klassieke openingsprincipes, gezonde stellingen en actief stukspel. Hij kent zijn theorie, maar vertrouwt daarna op zijn positionele inzicht.","values":[45,65,90,60,55,80]},
  fred:{"title":"De eeuwige optimist","quote":"Een pion offeren? Ik was hem gewoon vergeten.","bio":"Fred speelt spontaan, ziet graag aanvalskansen en vergeet soms zijn eigen stukken te verdedigen.","values":[70,30,20,20,35,15]},
  isabelle:{title:"De voorzichtige denker",quote:"Een goede verdediging is ook een vorm van aanval.",bio:"Isabelle ontwikkelt rustig haar stukken, houdt van veilige stellingen en neemt liever te weinig dan te veel risico. Soms laat ze daardoor mooie aanvalskansen liggen.",values:[25,40,60,45,70,80]},
  celine:{"title":"De creatieve clubschaker","quote":"Een beetje risico maakt het leven leuker.","bio":"Celine houdt van actieve stukken en initiatief. Ze ziet overal mogelijkheden en is soms iets te optimistisch.","values":[80,70,55,50,40,45]},
@@ -1200,6 +1203,7 @@ document.getElementById("henkBotCard")?.addEventListener("click",()=>selectBot("
 document.getElementById("borisBotCard")?.addEventListener("click",()=>selectBot("boris"));
 document.getElementById("igorBotCard")?.addEventListener("click",()=>selectBot("igor"));
 document.getElementById("viktorijaBotCard")?.addEventListener("click",()=>selectBot("viktorija"));
+document.getElementById("frederikBotCard")?.addEventListener("click",()=>selectBot("frederik"));
 document.getElementById("fredBotCard")?.addEventListener("click",()=>selectBot("fred"));
 document.getElementById("isabelleBotCard")?.addEventListener("click",()=>selectBot("isabelle"));
 document.getElementById("celineBotCard")?.addEventListener("click",()=>selectBot("celine"));
