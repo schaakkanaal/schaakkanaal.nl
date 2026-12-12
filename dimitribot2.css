@@ -1445,3 +1445,12 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 .side-panel:has(>#bot-gallery:not([hidden]))>.new-analysis-button{flex:0 0 auto;margin-top:12px}
 @media(max-width:1100px){#bot-gallery .bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.workspace:has(#bot-gallery:not([hidden])){grid-template-columns:minmax(0,1fr)}.side-panel:has(>#bot-gallery:not([hidden])){height:auto;max-width:none;overflow:visible}}
+
+/* 3.0.18: responsive gallery, uncropped portraits */
+#bot-gallery .bot-category{container-type:inline-size}
+#bot-gallery .bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:340px){#bot-gallery .bot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:490px){#bot-gallery .bot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#bot-gallery .bot-card .bot-image{aspect-ratio:1;overflow:hidden}
+#bot-gallery .bot-card .bot-image img{object-fit:contain!important;object-position:center!important}
+@media(min-width:1500px){.workspace:has(#bot-gallery:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(520px,min(43%,620px))}}
