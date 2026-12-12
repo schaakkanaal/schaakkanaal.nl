@@ -1520,3 +1520,6 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 /* 3.0.22.1: readable captured pieces on dark background */
 #board-wrap .material-strip svg{width:24px;height:24px;flex:0 1 24px;filter:drop-shadow(0 0 1px #fff4dc) drop-shadow(0 0 1px #fff4dc)}
 #board-wrap .material-score{font-size:15px}
+
+/* 3.0.23 experimental premove glow */
+#board-wrap .board .square.premove-glow{fill:#c95858!important;fill-opacity:.78;stroke:#e78b8b;stroke-opacity:.35;stroke-width:1px}
