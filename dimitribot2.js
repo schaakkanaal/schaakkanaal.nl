@@ -574,23 +574,14 @@ function refreshGamePanel() {
     const moves = chess.history();
     const pgn = chess.pgn({ maxWidth: 38, newline: "\n" });
     const navigation = document.getElementById("move-navigation");
-    const isReviewAvailable = finished && moves.length > 0;
+    const isReviewAvailable = moves.length > 0;
     navigation.hidden = !isReviewAvailable;
-    if (isReviewAvailable) {
-        const positions = getReviewPositions();
-        if (reviewIndex === null) reviewIndex = positions.length - 1;
-        reviewIndex = Math.max(0, Math.min(reviewIndex, positions.length - 1));
-        document.getElementById("previousMoveBtn").disabled = reviewIndex <= 0;
-        document.getElementById("nextMoveBtn").disabled = reviewIndex >= positions.length - 1;
-        document.getElementById("move-navigation-position").textContent = `${reviewIndex} / ${positions.length - 1}`;
-    } else {
-        reviewIndex = null;
-    }
+    refreshReviewControls();
     document.getElementById("returnToGameBtn").hidden = !gameStarted;
     document.getElementById("pgn-display").textContent = pgn || "De zetten verschijnen hier automatisch…";
     document.getElementById("pgn-move-count").textContent = `${moves.length} ${moves.length === 1 ? "zet" : "zetten"}`;
     document.getElementById("downloadPgnBtn").disabled = !finished;
-    document.getElementById("analyzePgnBtn").disabled = !isReviewAvailable;
+    document.getElementById("analyzePgnBtn").disabled = !finished || !isReviewAvailable;
     document.getElementById("pgn-help").textContent = finished
         ? "Analyseer de partij direct op Schaakkanaal of download het PGN-bestand."
         : "De notatie wordt automatisch bijgewerkt. Analyseren en downloaden kan na afloop.";
@@ -606,31 +597,36 @@ function getReviewPositions() {
     return positions;
 }
 
-function showReviewPosition(direction) {
-    if (!gameStarted || !(gameFinished || chess.isGameOver())) return;
-    const positions = getReviewPositions();
-    if (!positions.length) return;
-    if (reviewIndex === null) reviewIndex = positions.length - 1;
-    reviewIndex = Math.max(0, Math.min(reviewIndex + direction, positions.length - 1));
-    const replay = new Chess();
-    const history = chess.history({ verbose: true });
-    for (let i = 0; i < reviewIndex; i++) {
-        const move = history[i];
-        replay.move({ from: move.from, to: move.to, ...(move.promotion ? { promotion: move.promotion } : {}) });
-    }
-    if (direction !== 0 && reviewIndex > 0) playMoveSound(history[reviewIndex - 1], replay);
-    board.setPosition(positions[reviewIndex], true).then(() => {
-        board.removeMarkers(CHECK_MARKER);
-        if (replay.isCheck()) {
-            const king = replay.board().flat().find(piece => piece && piece.type === "k" && piece.color === replay.turn());
-            if (king) board.addMarker(CHECK_MARKER, king.square);
-        }
-    });
-    document.getElementById("previousMoveBtn").disabled = reviewIndex <= 0;
-    document.getElementById("nextMoveBtn").disabled = reviewIndex >= positions.length - 1;
-    document.getElementById("move-navigation-position").textContent = `${reviewIndex} / ${positions.length - 1}`;
+function refreshReviewControls(){
+ const total=chess.history().length, index=reviewIndex??total;
+ document.getElementById("firstMoveBtn").disabled=index===0;
+ document.getElementById("previousMoveBtn").disabled=index===0;
+ document.getElementById("nextMoveBtn").disabled=index>=total;
+ document.getElementById("liveMoveBtn").disabled=reviewIndex===null;
+ document.getElementById("move-navigation-position").textContent=reviewIndex===null?"Live · "+total:index+" / "+total;
 }
-
+function showReviewPosition(direction) {
+ if(!gameStarted || pendingHumanMove || promotionPending) return;
+ const history=chess.history({verbose:true}), total=history.length;
+ const index=Math.max(0,Math.min((reviewIndex??total)+direction,total));
+ if(index===(reviewIndex??total) && direction!==Infinity)return;
+ reviewIndex=index===total?null:index;
+ const replay=new Chess();
+ for(let i=0;i<index;i++){const m=history[i];replay.move({from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})});}
+ if(index>0 && direction!==Infinity)playMoveSound(history[index-1],replay);
+ const target=board, token=++reviewRenderToken;
+ target.setPosition(replay.fen(),false).then(()=>{
+  if(target!==board||token!==reviewRenderToken)return;
+  updateCheckMarker();
+ });
+ refreshReviewControls();
+}
+let reviewRenderToken=0;
+let promotionPending=false;
+function renderLiveBotMove(){
+ if(reviewIndex!==null)return Promise.resolve();
+ return board.setPosition(chess.fen(),true);
+}
 function showGameSettings() {
     document.getElementById("game-panel").hidden = true;
     document.getElementById("bot-options").hidden = false;
@@ -638,6 +634,7 @@ function showGameSettings() {
 }
 
 function showGameAgain() {
+    reviewIndex=null; ++reviewRenderToken;
     document.getElementById("bot-options").hidden = true;
     document.getElementById("game-panel").hidden = false;
     board.setPosition(chess.fen(), true).then(() => updateCheckMarker());
@@ -733,9 +730,10 @@ function updateCheckMarker() {
     if (!board) return;
     ensureCheckGlowGradient();
     board.removeMarkers(CHECK_MARKER);
-    if (!chess.isCheck()) return;
-    const checkedColor = chess.turn();
-    const king = chess.board().flat().find(piece => piece && piece.type === "k" && piece.color === checkedColor);
+    const position=reviewIndex===null?chess:new Chess(getReviewPositions()[reviewIndex]);
+    if (!position.isCheck()) return;
+    const checkedColor = position.turn();
+    const king = position.board().flat().find(piece => piece && piece.type === "k" && piece.color === checkedColor);
     if (king) board.addMarker(CHECK_MARKER, king.square);
 }
 
@@ -800,7 +798,7 @@ async function requestBotMove() {
                 await waitMinimumThinkTime(thinkingStartedAt);
                 if(requestId!==botRequestId)return;
                 const bookMove=chess.move(bookSan);
-                if(bookMove){playMoveSound(bookMove);await board.setPosition(chess.fen(),true);updateCheckMarker();return;}
+                if(bookMove){playMoveSound(bookMove);await renderLiveBotMove();updateCheckMarker();return;}
                 console.warn("Boekzet ongeldig; Maia neemt over",bookSan);
             }
         }
@@ -812,7 +810,7 @@ async function requestBotMove() {
                 if(requestId!==botRequestId)return;
                 const move=chess.move(legal.san);
                 playMoveSound(move);
-                await board.setPosition(chess.fen(),true);
+                await renderLiveBotMove();
                 updateCheckMarker();
                 return;
             }
@@ -836,7 +834,7 @@ async function requestBotMove() {
                 });
                 if (bookMove) {
                     playMoveSound(bookMove);
-                    await board.setPosition(chess.fen(), true);
+                    await renderLiveBotMove();
                     updateCheckMarker();
                     botDiag("Opening book move",{bot:"mario",move:bookMove.san});
                     console.info("Mario: persoonlijke openingsboekzet", bookMove.san);
@@ -867,7 +865,7 @@ async function requestBotMove() {
                     const move = chess.move({from:chosen.from,to:chosen.to});
                     if (move) {
                         playMoveSound(move);
-                        await board.setPosition(chess.fen(),true);
+                        await renderLiveBotMove();
                         updateCheckMarker();
                         botDiag("Queenie queen development",{move:move.san});
                         return;
@@ -884,7 +882,7 @@ async function requestBotMove() {
                 await new Promise(resolve=>setTimeout(resolve,300));
                 if(requestId!==botRequestId)return;
                 const move=chess.move({from:uci.slice(0,2),to:uci.slice(2,4),...(uci.length===5?{promotion:uci[4]}:{})});
-                if(move){playMoveSound(move);await board.setPosition(chess.fen(),true);updateCheckMarker();botDiag("Opening book move",{bot:activeBot.id,move:move.san});return;}
+                if(move){playMoveSound(move);await renderLiveBotMove();updateCheckMarker();botDiag("Opening book move",{bot:activeBot.id,move:move.san});return;}
             }
         }
         if (activeBot.communityBookLimit || activeBot.id === "mario" || activeBot.id === "cassablanca" || activeBot.id === "dimitri") {
@@ -898,7 +896,7 @@ async function requestBotMove() {
             const marioMove = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), ...(uci.length === 5 ? { promotion: uci[4] } : {}) });
             if (!marioMove) throw new Error(`ACAS Fusion gaf een ongeldige zet: ${uci}`);
             playMoveSound(marioMove);
-            await board.setPosition(chess.fen(), true);
+            await renderLiveBotMove();
             updateCheckMarker();
             console.info("Mario: ACAS-zet uitgevoerd", marioMove.san);
             return;
@@ -938,7 +936,7 @@ async function requestBotMove() {
         if (!engineMove) throw new Error(`Maia gaf een ongeldige zet: ${uci}`);
         playMoveSound(engineMove);
 
-        await board.setPosition(chess.fen(), true);
+        await renderLiveBotMove();
         updateCheckMarker();
         console.info("DimitriBot: Maia-zet uitgevoerd", engineMove.san, result);
     } catch (error) {
@@ -960,7 +958,9 @@ function handlePromotion(event) {
     if (!promotions.length) return false;
 
     const movingColor = chess.turn() === "w" ? COLOR.white : COLOR.black;
+    promotionPending=true;
     event.chessboard.showPromotionDialog(event.squareTo, movingColor, result => {
+        promotionPending=false;
         if (result.type === PROMOTION_DIALOG_RESULT_TYPE.pieceSelected) {
             const promotion = result.piece.charAt(1);
             const move = chess.move({ from: event.squareFrom, to: event.squareTo, promotion });
@@ -975,7 +975,7 @@ function handlePromotion(event) {
 }
 
 function inputHandler(event) {
-    if (!gameStarted) return false;
+    if (!gameStarted || reviewIndex!==null) return false;
     // De engine krijgt exclusief de beurt; invoer van de speler wordt dan geweigerd.
     if (botThinking || chess.turn() !== playerColor || isGameOver()) return false;
     if (event.type === INPUT_EVENT_TYPE.movingOverSquare) return;
@@ -1025,7 +1025,7 @@ function build() {
     clearOrigin();
     if (board) board.destroy();
     board = new Chessboard(el, {
-        position: chess.fen(),
+        position: reviewIndex===null?chess.fen():getReviewPositions()[reviewIndex],
         orientation,
         assetsUrl,
         assetsCache: true,
@@ -1120,6 +1120,7 @@ function startGame() {
             window.SchaakkanaalStats?.track("bot_detail_started", statsGame);
         }
     } catch {}
+    reviewIndex=null; promotionPending=false; ++reviewRenderToken;
     chess.reset();
     setGameHeaders();
     document.getElementById("bot-gallery").hidden = true;
@@ -1268,6 +1269,12 @@ document.getElementById("victorBotCard")?.addEventListener("click",()=>selectBot
 document.getElementById("backToBotsBtn").addEventListener("click", returnToBotGallery);
 document.getElementById("backToSettingsBtn").addEventListener("click", showGameSettings);
 document.getElementById("returnToGameBtn").addEventListener("click", showGameAgain);
+document.getElementById("firstMoveBtn").addEventListener("click",()=>showReviewPosition(-Infinity));
+document.getElementById("liveMoveBtn").addEventListener("click",()=>showReviewPosition(Infinity));
+document.addEventListener("keydown",event=>{
+ if(!gameStarted || document.getElementById("game-panel").hidden || !document.getElementById("gameResultModal").hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
+ if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();showReviewPosition(event.key==="ArrowLeft"?-1:1);}
+});
 document.getElementById("previousMoveBtn").addEventListener("click", () => showReviewPosition(-1));
 document.getElementById("nextMoveBtn").addEventListener("click", () => showReviewPosition(1));
 function syncColorChoice() {
