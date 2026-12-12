@@ -279,7 +279,7 @@ function getMarioEngine() {
         };
         window.addEventListener("message",session.listener);
         session.timer = setTimeout(()=>stopMarioEngineSearch(),150000);
-        frame.src = FUSION_ORIGIN+(activeBot.communityBookLimit?`/acas-mario/engine-bridge-${activeBot.id}.html?v=2.3.68`:activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
+        frame.src = FUSION_ORIGIN+(activeBot.communityBookLimit?`/acas-mario/engine-bridge-${activeBot.id}.html?v=${activeBot.id==="queenie"?"queenie-v2-20261212":"2.3.68"}`:activeBot.id==="dimitri"?"/acas-mario/engine-bridge-dimitri.html?v=2.3.66":activeBot.id==="cassablanca"?"/acas-mario/engine-bridge-cassablanca.html?v=2.3.64":"/acas-mario/engine-bridge-v02.html?v=2.3.58");
         document.body.append(frame);
     });
     return session.ready;
