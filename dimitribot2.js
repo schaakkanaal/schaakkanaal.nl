@@ -544,7 +544,35 @@ function getPgnResult() {
     return "*";
 }
 
+function refreshMaterial(){
+ const top=document.getElementById("material-top"), bottom=document.getElementById("material-bottom");
+ top.hidden=bottom.hidden=!gameStarted;
+ if(!gameStarted){top.replaceChildren();bottom.replaceChildren();return;}
+ const history=chess.history({verbose:true}).slice(0,reviewIndex??undefined);
+ const replay=new Chess(), captured={w:[],b:[]}, values={p:1,n:3,b:3,r:5,q:9,k:0};
+ for(const m of history){
+  if(m.captured)captured[m.color].push((m.color==="w"?"b":"w")+m.captured);
+  replay.move({from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})});
+ }
+ const totals={w:0,b:0};
+ for(const p of replay.board().flat())if(p)totals[p.color]+=values[p.type];
+ const ns="http://www.w3.org/2000/svg";
+ for(const [node,color] of [[bottom,orientation===COLOR.white?"w":"b"],[top,orientation===COLOR.white?"b":"w"]]){
+  const fragment=document.createDocumentFragment();
+  for(const id of captured[color].sort((a,b)=>"pnbrqk".indexOf(a[1])-"pnbrqk".indexOf(b[1]))){
+   const svg=document.createElementNS(ns,"svg"),use=document.createElementNS(ns,"use");
+   svg.setAttribute("viewBox","0 0 40 40");svg.setAttribute("aria-hidden","true");
+   use.setAttribute("href","#"+id);use.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","#"+id);
+   svg.append(use);fragment.append(svg);
+  }
+  const diff=totals[color]-totals[color==="w"?"b":"w"];
+  if(diff!==0){const score=document.createElement("span");score.className="material-score";score.textContent=(diff>0?"+":"")+diff;fragment.append(score);}
+  node.replaceChildren(fragment);
+  node.setAttribute("aria-label",(color==="w"?"Wit":"Zwart")+": "+captured[color].length+" geslagen stukken, materiaal "+diff);
+ }
+}
 function refreshGamePanel() {
+    refreshMaterial();
     const panel = document.getElementById("game-panel");
     if (!panel) return;
     const active = gameStarted;
@@ -598,6 +626,7 @@ function getReviewPositions() {
 }
 
 function refreshReviewControls(){
+ refreshMaterial();
  const total=chess.history().length, index=reviewIndex??total;
  document.getElementById("firstMoveBtn").disabled=index===0;
  document.getElementById("previousMoveBtn").disabled=index===0;
@@ -1240,7 +1269,7 @@ function selectBot(id){
  document.getElementById("bot-options").classList.toggle("fixed-bot",fixedStrength);
  document.querySelector("#bot-options .bot-options-scroll").scrollTop=0;
  syncColorChoice();
- if (!gameStarted || gameFinished || chess.isGameOver()) { orientation=document.getElementById("playerColor").value==="w"?COLOR.white:COLOR.black; board.setOrientation(orientation); }
+ if (!gameStarted || gameFinished || chess.isGameOver()) { orientation=document.getElementById("playerColor").value==="w"?COLOR.white:COLOR.black; board.setOrientation(orientation); refreshMaterial(); }
  status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
 }
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
@@ -1286,7 +1315,7 @@ document.querySelectorAll("[data-player-color]").forEach(button=>button.addEvent
  syncColorChoice();
  if (!gameStarted || gameFinished || chess.isGameOver()) {
   orientation=button.dataset.playerColor==="w"?COLOR.white:COLOR.black;
-  board.setOrientation(orientation);
+  board.setOrientation(orientation); refreshMaterial();
  }
 }));
 document.getElementById("startGameBtn").addEventListener("click", startGame);
@@ -1314,7 +1343,7 @@ document.getElementById("newAnalysisButton").addEventListener("click", event => 
 });
 document.getElementById("flipBtn").addEventListener("click", () => {
     orientation = orientation === COLOR.white ? COLOR.black : COLOR.white;
-    board.setOrientation(orientation);
+    board.setOrientation(orientation); refreshMaterial();
 });
 document.getElementById("theme").addEventListener("change", event => {
     theme = event.target.value;
