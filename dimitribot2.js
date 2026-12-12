@@ -838,7 +838,7 @@ async function requestBotMove() {
             const home = fenAtRequest.split(" ")[1] === "w" ? "d1" : "d8";
             const alreadyDeveloped = chess.history({verbose:true}).some(m =>
                 m.color === fenAtRequest.split(" ")[1] && m.piece === "q" && m.from === home);
-            if (fullmove >= 2 && fullmove <= 5 && !alreadyDeveloped) {
+            if (fullmove >= 2 && !alreadyDeveloped) {
                 const candidates = chess.moves({verbose:true}).filter(m => {
                     if (m.piece !== "q" || m.from !== home) return false;
                     const trial = new Chess(fenAtRequest);
