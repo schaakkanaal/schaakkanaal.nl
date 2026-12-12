@@ -1496,3 +1496,9 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #bot-options .bot-character blockquote{font-size:13px;margin-bottom:6px}
 #bot-options .bot-options-scroll{padding-right:0}
 }
+
+/* 3.0.19.3: more room for character profile */
+#bot-options label[for="showEvaluation"],#bot-options #evaluationNote{display:none!important}
+#bot-options .bot-character p,#bot-options .bot-character blockquote{font-size:14px;line-height:1.45}
+#bot-options .bot-character h3{font-size:17px}
+@media(min-width:1200px){#bot-options .bot-character:has(.character-chart){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:12px 8px}#bot-options .character-chart svg{width:100%;max-width:none}#bot-options.fixed-bot .game-settings{display:none}}
