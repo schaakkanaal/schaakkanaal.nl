@@ -1479,3 +1479,20 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #bot-options .selected-bot-elo{display:block;color:#d8b66c;font-size:13px;margin-top:4px}
 #bot-options .bot-character svg{max-width:250px}
 @media(min-width:1200px) and (min-height:850px){#bot-options .bot-character{margin:8px 0;padding:10px}#bot-options .bot-character svg{max-width:220px}#bot-options .selected-bot-avatar{width:160px}}
+
+/* 3.0.19.2: compact profile, readable radar */
+#bot-options .fixed-strength[hidden],#bot-options #botStrengthControl[hidden]{display:none!important}
+#bot-options.fixed-bot .game-settings>.eyebrow{display:none}
+#bot-options.fixed-bot .game-settings{padding:4px 0;margin:0;border:0}
+#bot-options .character-chart svg{max-width:340px;width:100%}
+#bot-options .bot-character{margin:8px 0;padding:10px}
+#bot-options .selected-bot{padding:6px;gap:4px}
+#bot-options .selected-bot-avatar{width:min(100%,180px,23vh)}
+@media(min-width:1200px){
+#bot-options .bot-character:has(.character-chart){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:8px}
+#bot-options .character-chart svg{margin:0 auto;max-width:none}
+#bot-options .character-chart small{font-size:10px}
+#bot-options .bot-character p{font-size:13px;line-height:1.4}
+#bot-options .bot-character blockquote{font-size:13px;margin-bottom:6px}
+#bot-options .bot-options-scroll{padding-right:0}
+}
