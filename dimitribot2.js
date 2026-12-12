@@ -47,6 +47,10 @@ const BOT_CONFIGS = {
  arthur:{"id":"arthur","name":"Arthur","internalElo":1600,"displayElo":1600,"useOpeningBook":true,"communityBookLimit":9,"description":"","pgnName":"Arthur","avatar":"A"},
  helena:{"id":"helena","name":"Helena","internalElo":2100,"displayElo":2100,"useOpeningBook":true,"communityBookLimit":12,"description":"","pgnName":"Helena","avatar":"H"},
  magnusson:{"id":"magnusson","name":"Magnusson","internalElo":2400,"displayElo":2400,"useOpeningBook":true,"communityBookLimit":16,"description":"","pgnName":"Magnusson","avatar":"M"},
+ henk:{"id":"henk","name":"Henk","internalElo":1100,"displayElo":1100,"useOpeningBook":true,"communityBookLimit":4,"description":"","pgnName":"Henk","avatar":"H"},
+ boris:{"id":"boris","name":"Boris","internalElo":1700,"displayElo":1700,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Boris","avatar":"B"},
+ igor:{"id":"igor","name":"Igor","internalElo":1900,"displayElo":1900,"useOpeningBook":true,"communityBookLimit":6,"description":"","pgnName":"Igor","avatar":"I"},
+ viktorija:{"id":"viktorija","name":"Viktorija","internalElo":2300,"displayElo":2300,"useOpeningBook":true,"communityBookLimit":7,"description":"","pgnName":"Viktorija","avatar":"V"},
  fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
  isabelle:{id:"isabelle",name:"Isabelle",internalElo:1000,displayElo:1000,useOpeningBook:true,communityBookLimit:6,description:"",pgnName:"Isabelle",avatar:"I"},
  celine:{id:"celine",name:"Celine",internalElo:1500,displayElo:1500,useOpeningBook:true,communityBookLimit:8,description:"",pgnName:"Celine",avatar:"C"},
@@ -1142,6 +1146,10 @@ const characterProfiles={
  arthur:{"title":"De praktische clubschaker","quote":"Waarom moeilijk doen als het makkelijk kan?","bio":"Arthur is een typische clubschaker. Een kop koffie, een schaakbord en een gezellige tegenstander. Hij houdt van logisch schaak en heeft weinig behoefte aan ingewikkelde theorie.","values":[55,60,65,60,65,55]},
  helena:{"title":"De beheerste concurrent","quote":"Geduld is ook een wapen.","bio":"Helena speelt beheerst en laat zich niet snel uit haar concentratie brengen. Ze heeft geen uitgesproken specialiteit, maar is op vrijwel alle onderdelen van het schaken gevaarlijk.","values":[65,70,75,70,60,75]},
  magnusson:{"title":"De complete schaker","quote":"Elke stelling biedt mogelijkheden.","bio":"Magnusson heeft jarenlang gewerkt aan alle aspecten van zijn spel. Hij hoeft niet spectaculair te winnen. Een klein voordeeltje op zet twaalf is voor hem soms al voldoende.","values":[80,85,90,90,85,85]},
+ henk:{"title":"De kampioen van de afruil","quote":"Met minder stukken kun je ook minder stukken verliezen.","bio":"Henk komt al tientallen jaren op de schaakclub. Van ingewikkelde stellingen moet hij niets hebben. Het liefst ruilt hij alles af, zodat hij rustig zijn kopje koffie kan opdrinken tijdens het eindspel.","values":[25,40,55,75,98,65]},
+ boris:{"title":"De pionnenmaarschalk","quote":"Een pion die stilstaat, is een pion die niets doet.","bio":"Boris houdt van ruimte, oprukkende pionnen en een tegenstander die steeds minder bewegingsvrijheid heeft. Achteruitgaan staat niet in zijn woordenboek.","values":[95,70,80,55,25,40]},
+ igor:{"title":"De onneembare vesting","quote":"Aanvallen? Waarom? Jij moet toch winnen?","bio":"Igor heeft alle tijd van de wereld. Hij bouwt zijn verdediging zorgvuldig op en wacht geduldig totdat zijn tegenstander zichzelf in de problemen brengt.","values":[15,65,85,75,60,98]},
+ viktorija:{"title":"De tactische roofvogel","quote":"Weet je zeker dat die pion gedekt staat?","bio":"Viktorija ziet combinaties waar anderen alleen maar stukken zien. Ze voelt zich uitstekend thuis in ingewikkelde stellingen. Een rustige partij vindt ze eigenlijk maar zonde van haar tijd.","values":[85,98,70,75,40,70]},
  fred:{"title":"De eeuwige optimist","quote":"Een pion offeren? Ik was hem gewoon vergeten.","bio":"Fred speelt spontaan, ziet graag aanvalskansen en vergeet soms zijn eigen stukken te verdedigen.","values":[70,30,20,20,35,15]},
  isabelle:{title:"De voorzichtige denker",quote:"Een goede verdediging is ook een vorm van aanval.",bio:"Isabelle ontwikkelt rustig haar stukken, houdt van veilige stellingen en neemt liever te weinig dan te veel risico. Soms laat ze daardoor mooie aanvalskansen liggen.",values:[25,40,60,45,70,80]},
  celine:{"title":"De creatieve clubschaker","quote":"Een beetje risico maakt het leven leuker.","bio":"Celine houdt van actieve stukken en initiatief. Ze ziet overal mogelijkheden en is soms iets te optimistisch.","values":[80,70,55,50,40,45]},
@@ -1188,6 +1196,10 @@ document.getElementById("lunaBotCard")?.addEventListener("click",()=>selectBot("
 document.getElementById("arthurBotCard")?.addEventListener("click",()=>selectBot("arthur"));
 document.getElementById("helenaBotCard")?.addEventListener("click",()=>selectBot("helena"));
 document.getElementById("magnussonBotCard")?.addEventListener("click",()=>selectBot("magnusson"));
+document.getElementById("henkBotCard")?.addEventListener("click",()=>selectBot("henk"));
+document.getElementById("borisBotCard")?.addEventListener("click",()=>selectBot("boris"));
+document.getElementById("igorBotCard")?.addEventListener("click",()=>selectBot("igor"));
+document.getElementById("viktorijaBotCard")?.addEventListener("click",()=>selectBot("viktorija"));
 document.getElementById("fredBotCard")?.addEventListener("click",()=>selectBot("fred"));
 document.getElementById("isabelleBotCard")?.addEventListener("click",()=>selectBot("isabelle"));
 document.getElementById("celineBotCard")?.addEventListener("click",()=>selectBot("celine"));
