@@ -51,7 +51,7 @@ const BOT_CONFIGS = {
  boris:{"id":"boris","name":"Boris","internalElo":1700,"displayElo":1700,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Boris","avatar":"B"},
  igor:{"id":"igor","name":"Igor","internalElo":1900,"displayElo":1900,"useOpeningBook":true,"communityBookLimit":6,"description":"","pgnName":"Igor","avatar":"I"},
  viktorija:{"id":"viktorija","name":"Viktorija","internalElo":2300,"displayElo":2300,"useOpeningBook":true,"communityBookLimit":7,"description":"","pgnName":"Viktorija","avatar":"V"},
- queenie:{id:"queenie",name:"Queenie",internalElo:1400,displayElo:1400,useOpeningBook:true,communityBookLimit:1,description:"",pgnName:"Queenie",avatar:"Q"},
+ queenie:{id:"queenie",name:"Queenie",internalElo:1400,displayElo:1400,useOpeningBook:false,communityBookLimit:1,description:"",pgnName:"Queenie",avatar:"Q"},
  romeo:{id:"romeo",name:"Romeo",internalElo:1300,displayElo:1300,useOpeningBook:true,communityBookLimit:10,openingBookFile:"romeo-opening-book.json",description:"",pgnName:"Romeo",avatar:"R"},
  frederik:{id:"frederik",name:"Frederik",internalElo:1800,displayElo:1800,useOpeningBook:true,communityBookLimit:15,openingBookFile:"frederik-opening-book.json",description:"",pgnName:"Frederik",avatar:"F"},
  fred:{id:"fred",name:"Fred",internalElo:600,displayElo:600,useOpeningBook:true,communityBookLimit:4,description:"",pgnName:"Fred",avatar:"F"},
@@ -832,7 +832,7 @@ async function requestBotMove() {
             }
         }
 
-        if(activeBot.communityBookLimit && Number(chess.fen().split(" ")[5])<=activeBot.communityBookLimit){
+        if(activeBot.useOpeningBook && activeBot.communityBookLimit && Number(chess.fen().split(" ")[5])<=activeBot.communityBookLimit){
             const positions=await loadCommunityBook();
             if(requestId!==botRequestId)return;
             const uci=chooseCommunityBookMove(positions);
