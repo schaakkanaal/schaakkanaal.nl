@@ -65,6 +65,18 @@ const BOT_CONFIGS = {
  mario:{id:"mario",name:"Mario",internalElo:1400,displayElo:1600,useOpeningBook:true,description:"Agressieve speelstijl · Maia 3 + Stockfish 18 Lite",pgnName:"Mario",avatar:"M"},
  cassablanca:{id:"cassablanca",name:"Cassablanca",internalElo:1800,displayElo:2200,useOpeningBook:false,description:"De eindspelkunstenaar",pgnName:"Cassablanca",avatar:"C"}
 };
+// Keep character cards ordered by their public rating.
+const characterGrid=document.querySelector(".category-characters .bot-grid");
+if(characterGrid){
+ const cards=Array.from(characterGrid.querySelectorAll("button.bot-card"));
+ const rating=card=>BOT_CONFIGS[card.id.replace(/BotCard$/,"")]?.displayElo ?? Infinity;
+ cards.sort((a,b)=>rating(a)-rating(b));
+ for(const card of cards){
+  const elo=rating(card), label=card.querySelector(".bot-rating");
+  if(label && Number.isFinite(elo))label.textContent=elo+" Elo";
+  characterGrid.appendChild(card);
+ }
+}
 let activeBot=BOT_CONFIGS.dimitri;
 let botElo=activeBot.internalElo;
 let gameStarted = false;
