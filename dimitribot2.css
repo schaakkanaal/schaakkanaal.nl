@@ -1502,3 +1502,8 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #bot-options .bot-character p,#bot-options .bot-character blockquote{font-size:14px;line-height:1.45}
 #bot-options .bot-character h3{font-size:17px}
 @media(min-width:1200px){#bot-options .bot-character:has(.character-chart){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:12px 8px}#bot-options .character-chart svg{width:100%;max-width:none}#bot-options.fixed-bot .game-settings{display:none}}
+
+/* 3.0.21 live move navigation */
+#move-navigation:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+#move-navigation .move-nav-button{min-width:36px;width:auto;padding:7px 10px}
+#liveMoveBtn:not(:disabled){color:#f5d28f;border-color:#c6a15b}
