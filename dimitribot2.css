@@ -1507,3 +1507,12 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #move-navigation:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0}
 #move-navigation .move-nav-button{min-width:36px;width:auto;padding:7px 10px}
 #liveMoveBtn:not(:disabled){color:#f5d28f;border-color:#c6a15b}
+
+/* 3.0.22 captured material, anchored to the board */
+#board-wrap .material-strip[hidden]{display:none!important}
+#board-wrap .material-strip{position:absolute;right:0;display:flex;align-items:center;justify-content:flex-end;gap:1px;max-width:100%;height:24px;pointer-events:none;z-index:2;white-space:nowrap}
+#board-wrap .material-top{bottom:100%;margin-bottom:2px}
+#board-wrap .material-bottom{top:100%;margin-top:2px}
+#board-wrap .material-strip svg{width:clamp(12px,1.3vw,20px);height:20px;flex:0 1 20px;min-width:0;overflow:visible;filter:drop-shadow(0 0 1px #e9d8b7)}
+#board-wrap .material-score{color:#e5bd75;font-size:13px;font-weight:700;margin-left:5px}
+.board-panel:has(.material-strip:not([hidden])){padding-top:28px;padding-bottom:28px}
