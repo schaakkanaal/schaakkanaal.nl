@@ -58,6 +58,12 @@ const TRANSFER_KEY = "schaakkanaal-analysis-pgn";
 const assetsUrl = "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/";
 const SOUND_SETTING_KEY = "schaakkanaal-sound-enabled";
 let soundEnabled = localStorage.getItem(SOUND_SETTING_KEY) !== "false";
+const shadowToggle=document.getElementById("pieceShadowToggle");
+const shadowKey="schaakkanaal-piece-shadow-enabled";
+try{shadowToggle.checked=localStorage.getItem(shadowKey)!=="false"}catch{shadowToggle.checked=true}
+function applyPieceShadow(){document.getElementById("board").classList.toggle("piece-shadow",shadowToggle.checked)}
+shadowToggle.addEventListener("change",()=>{applyPieceShadow();try{localStorage.setItem(shadowKey,String(shadowToggle.checked))}catch{}});
+applyPieceShadow();
 const soundToggle = document.getElementById("soundToggle");
 soundToggle.checked = soundEnabled;
 const REVIEW_MARKERS_SETTING_KEY = "schaakkanaal-review-markers-enabled";
@@ -325,7 +331,7 @@ function buildBoard() {
       aspectRatio: 1,
       showCoordinates: coordinateMode !== "off",
       borderType: BORDER_TYPE.frame,
-      pieces: { file: new URL(`../pieces/${pieces}.svg`, document.baseURI).href }
+      pieces: { file: new URL(`../pieces/png/${pieces}.svg`, document.baseURI).href }
     },
     extensions: [
       { class: Markers },
@@ -762,7 +768,7 @@ let pieceLoadNumber = 0;
 async function switchPieceSet(nextSet) {
   if (!allowedPieceSets.has(nextSet)) return;
   const requestNumber = ++pieceLoadNumber;
-  const spriteUrl = new URL(`../pieces/${nextSet}.svg`, document.baseURI).href;
+  const spriteUrl = new URL(`../pieces/png/${nextSet}.svg`, document.baseURI).href;
   setStatus(`${nextSet} wordt geladen…`);
   try {
     const response = await fetch(spriteUrl, { cache: "no-store" });

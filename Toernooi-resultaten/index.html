@@ -99,7 +99,7 @@ body.home-page{min-height:100vh;background:radial-gradient(ellipse at 50% 100%,#
 
 <link rel="canonical" href="https://schaakkanaal.nl/Toernooi-resultaten/index.html">
 <meta name="description" content="Ontdek onze online schaaktoernooien, resultaten, klassementen en schaakrecords in de Hall of Fame.">
-</head><body class="home-page"><header class="home-header">
+<style>#board.piece-shadow .cm-chessboard .piece{filter:drop-shadow(0.5px 1px 0.6px rgba(0,0,0,.18))}</style><style>.sound-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}.sound-switch{position:relative;display:inline-block;width:42px;height:24px;flex:none}.sound-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.sound-slider{position:absolute;inset:0;border-radius:20px;background:#354958;pointer-events:none}.sound-slider:before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .15s}.sound-switch input:checked+.sound-slider{background:#bd9135}.sound-switch input:checked+.sound-slider:before{transform:translateX(18px)}.sound-switch input:focus-visible+.sound-slider{outline:2px solid white}</style></head><body class="home-page"><header class="home-header">
 <a class="brand" href="/index.html" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" alt="Schaakkanaal"><span>Schaakkanaal</span></a>
 <nav class="home-nav" aria-label="Hoofdnavigatie"><a href="/index.html">Home</a><a href="/analyse/">Analyse</a><a href="/communitybots.html">Bots</a><a class="current" href="/Toernooi-resultaten/index.html">🏆 Toernooien</a><a href="/muziek.html">Muziek</a></nav>
 <div id="siteMusicPlayerSlot"></div>
@@ -107,7 +107,7 @@ body.home-page{min-height:100vh;background:radial-gradient(ellipse at 50% 100%,#
 </header>
 <main><p>Speel mee met onze wekelijkse online schaaktoernooien, live uitgezonden op YouTube. Bekijk de uitslagen, ontdek jouw positie in het klassement en speel bijzondere schaakpartijen opnieuw na.</p><nav class="tabs" id="tabs"><button data-tab="event" class="active">Toernooi</button><button data-tab="month">Maandklassement</button><button data-tab="year">Jaarklassement</button><button data-tab="fame">Hall of Fame</button><button data-tab="archive">Toernooiarchief</button><button data-tab="rules">Reglement</button></nav><div id="status" class="status" role="status"></div><section id="event" class="layout"><aside class="pane"><h2><span>🏆</span>Toernooi</h2><select id="events" aria-label="Toernooi kiezen"></select><h3>Rondes</h3><div id="rounds" class="controls"></div><h3 id="gameTitle">Partijen</h3><div id="games" class="scroll"></div></aside><section class="pane"><div id="players" class="players">Kies een partij</div><div class="boardrow"><div id="board"></div><div><div class="pgnhead">PGN <button id="copyPgn" title="Kopieer PGN" aria-label="Kopieer PGN"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button><span id="copyNotice" role="status" hidden></span></div><div id="moves" class="moves"></div></div></div><div class="controls"><button id="first" aria-label="Begin">|◀</button><button id="prev" aria-label="Vorige zet">◀</button><button id="next" aria-label="Volgende zet">▶</button><button id="last" aria-label="Einde">▶|</button><button id="flip" aria-label="Bord draaien">↻</button><div class="settings-anchor"><button id="boardSettingsToggle" class="icon-button settings-toggle" type="button" aria-label="Bordinstellingen" title="Bordinstellingen" aria-expanded="false" aria-controls="boardSettingsPopover">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M5.99 5.99l1.42 1.42m9.18 9.18 1.42 1.42m0-12.02-1.42 1.42m-9.18 9.18-1.42 1.42"/><circle cx="12" cy="12" r="3.2"/><path d="M19.2 8.4a7.8 7.8 0 0 1 0 7.2M4.8 15.6a7.8 7.8 0 0 1 0-7.2"/></svg>
-            </button><div id="boardSettingsPopover" class="settings-popover" hidden><label for="theme">Bordthema</label><select id="theme">
+            </button><div id="boardSettingsPopover" class="settings-popover" hidden><div class="sound-setting"><label for="pieceShadowToggle">Stukschaduw</label><label class="sound-switch" aria-label="Stukschaduw aan of uit"><input type="checkbox" id="pieceShadowToggle" checked><span class="sound-slider"></span></label></div><label for="theme">Bordthema</label><select id="theme">
                 <option value="classic-wood" selected>Klassiek hout</option><option value="tournament">Toernooi</option><option value="anthracite">Antraciet</option><option value="ocean">Oceaan</option><option value="lavender">Lavendel</option><option value="minimalist">Minimalistisch</option><option value="mahogany">Mahonie</option><option value="night">Nacht</option><option value="wood2">Wood 2</option><option value="maple">Maple</option><option value="maple2">Maple 2</option><option value="canvas">Canvas</option><option value="green-plastic">Green Plastic</option><option value="bordeaux">Bordeaux</option>
               </select><label for="pieceSet">Schaakstukken</label><select id="pieceSet">
                 <option value="staunty">Staunty</option><option value="alpha">Alpha</option><option value="anarchy">Anarchy</option><option value="cardinal">Cardinal</option><option value="cburnett" selected>CBurnett</option><option value="chicago">Chicago</option><option value="fantasy">Fantasy</option><option value="governor_bw">Governor BW</option><option value="livius">Livius</option><option value="signature">Signature</option><option value="merida">Merida</option>
@@ -116,7 +116,13 @@ import {Chessboard,COLOR,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-ches
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 const $=id=>document.getElementById(id),api="https://api.schaakkanaal.nl",esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const get=async(path,json=true)=>{const r=await fetch(api+path);if(!r.ok)throw Error("Gegevens niet beschikbaar");return json?r.json():r.text()};
-let board=new Chessboard($("board"),{position:new Chess().fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{cssClass:"default",showCoordinates:true,borderType:BORDER_TYPE.none,pieces:{file:location.origin+"/pieces/cburnett.svg"}}});
+const shadowToggle=document.getElementById("pieceShadowToggle");
+const shadowKey="schaakkanaal-piece-shadow-enabled";
+try{shadowToggle.checked=localStorage.getItem(shadowKey)!=="false"}catch{shadowToggle.checked=true}
+function applyPieceShadow(){document.getElementById("board").classList.toggle("piece-shadow",shadowToggle.checked)}
+shadowToggle.addEventListener("change",()=>{applyPieceShadow();try{localStorage.setItem(shadowKey,String(shadowToggle.checked))}catch{}});
+applyPieceShadow();
+let board=new Chessboard($("board"),{position:new Chess().fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{cssClass:"default",showCoordinates:true,borderType:BORDER_TYPE.none,pieces:{file:location.origin+"/pieces/png/cburnett.svg"}}});
 let events=[],games=[],results=[],selected=null,positions=[],history=[],ply=0,round="",filter="",player="",mode="month",periodData=null,periodFilter="",token=0,periodToken=0,orientation=COLOR.white;
 const groups=[["","Alle"],["1800+","1800+"],["1500-1799","1500–1799"],["1000-1499","1000–1499"],["0-999","0–999"]];
 function buttons(id,active,fn){$(id).replaceChildren(...groups.map(([key,label])=>{let b=document.createElement("button");b.textContent=label;b.classList.toggle("active",key===active);b.onclick=()=>fn(key);return b}))}
@@ -131,7 +137,7 @@ try{const savedTheme=localStorage.getItem("schaakkanaal-board-theme");if(Array.f
 async function switchTournamentPieces(nextSet){
   if(!Array.from($("pieceSet").options).some(o=>o.value===nextSet))return;
   const request=++pieceLoadNumber;
-  const spriteUrl=location.origin+"/pieces/"+nextSet+".svg";
+  const spriteUrl=location.origin+"/pieces/png/"+nextSet+".svg";
   try{
     const response=await fetch(spriteUrl,{cache:"no-store"});
     if(!response.ok)throw Error("HTTP "+response.status);
