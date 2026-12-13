@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'pieces/png/elegance/*.png'
+      - 'pieces/png/elegance flat/*.png'
       - '.github/workflows/elegance-sprite.yml'
   workflow_dispatch:
 permissions:
@@ -19,21 +20,22 @@ jobs:
           import base64
           root=Path('pieces/png')
           ids=["wp","wn","wb","wr","wq","wk","bp","bn","bb","br","bq","bk"]
-          parts=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40">']
-          for id in ids:
-              data=base64.b64encode((root/'elegance'/f'{id}.png').read_bytes()).decode()
-              parts.append(f'<g id="{id}"><image width="40" height="40" xlink:href="data:image/png;base64,{data}"/></g>')
-          parts.append('</svg>')
-          (root/'elegance.svg').write_text(''.join(parts))
+          for folder, name in [('elegance','elegance'),('elegance flat','elegance-flat')]:
+              parts=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40">']
+              for id in ids:
+                  data=base64.b64encode((root/folder/f'{id}.png').read_bytes()).decode()
+                  parts.append(f'<g id="{id}"><image width="40" height="40" xlink:href="data:image/png;base64,{data}"/></g>')
+              parts.append('</svg>')
+              (root/f'{name}.svg').write_text(''.join(parts))
           PY
       - name: Commit sprite and atelier
         run: |
           python - <<'PY'
           from pathlib import Path
           p=Path('test-bordatelier.html')
-          p.write_text(p.read_text())
+          p.write_text(p.read_text().replace('Bordatelier · v8','Bordatelier · v9').replace("'elegance cburnett", "'elegance elegance-flat cburnett").replace('new Option(s,s)', "new Option(s==='elegance-flat'?'Elegance Flat':s,s)"))
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pieces/png/elegance.svg test-bordatelier.html
+          git add pieces/png/elegance.svg pieces/png/elegance-flat.svg test-bordatelier.html
           git diff --cached --quiet || (git commit -m "Publish Elegance PNG sprite in atelier" && git push)
