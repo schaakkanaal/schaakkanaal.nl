@@ -41,7 +41,7 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
- tiemo:{"id":"tiemo","name":"Tie_Zz - Tiemo","internalElo":2000,"displayElo":2000,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"tie_zz-opening-book.json","bookExponent":1,"avatarFile":"Tiemo.png","description":"Moderator","pgnName":"Tie_Zz - Tiemo","avatar":"T"},
+ tiemo:{"id":"tiemo","name":"Tiemo","internalElo":2000,"displayElo":2000,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"tie_zz-opening-book.json","bookExponent":1,"avatarFile":"Tiemo.png","description":"Moderator","pgnName":"Tiemo","avatar":"T"},
  rens:{"id":"rens","name":"Snertensoep - Rens","internalElo":1800,"displayElo":1800,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"snertensoep-opening-book.json","bookExponent":1,"avatarFile":"Snertensoep.png","description":"Moderator","pgnName":"Snertensoep - Rens","avatar":"S"},
 
  bob:{"id":"bob","name":"Bob","internalElo":700,"displayElo":700,"useOpeningBook":true,"communityBookLimit":4,"description":"","pgnName":"Bob","avatar":"B"},
