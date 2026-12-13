@@ -4,6 +4,7 @@ on:
     paths:
       - 'pieces/png/elegance/*.png'
       - 'pieces/png/elegance flat/*.png'
+      - 'pieces/png/Harbard/*.png'
       - '.github/workflows/elegance-sprite.yml'
   workflow_dispatch:
 permissions:
@@ -20,7 +21,7 @@ jobs:
           import base64
           root=Path('pieces/png')
           ids=["wp","wn","wb","wr","wq","wk","bp","bn","bb","br","bq","bk"]
-          for folder, name in [('elegance','elegance'),('elegance flat','elegance-flat')]:
+          for folder, name in [('elegance','elegance'),('elegance flat','elegance-flat'),('Harbard','harbard')]:
               parts=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40">']
               for id in ids:
                   data=base64.b64encode((root/folder/f'{id}.png').read_bytes()).decode()
@@ -33,9 +34,9 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           p=Path('test-bordatelier.html')
-          p.write_text(p.read_text().replace('Bordatelier · v8','Bordatelier · v9').replace("'elegance cburnett", "'elegance elegance-flat cburnett").replace('new Option(s,s)', "new Option(s==='elegance-flat'?'Elegance Flat':s,s)"))
+          p.write_text(p.read_text().replace('Bordatelier · v9','Bordatelier · v10').replace("'elegance elegance-flat cburnett", "'harbard elegance elegance-flat cburnett").replace("s==='elegance-flat'?'Elegance Flat':s", "s==='harbard'?'Harbard':s==='elegance-flat'?'Elegance Flat':s"))
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pieces/png/elegance.svg pieces/png/elegance-flat.svg test-bordatelier.html
-          git diff --cached --quiet || (git commit -m "Publish Elegance PNG sprite in atelier" && git push)
+          git add pieces/png/elegance.svg pieces/png/elegance-flat.svg pieces/png/harbard.svg test-bordatelier.html
+          git diff --cached --quiet || (git commit -m "Publish Harbard PNG sprite in atelier" && git push)
