@@ -1,0 +1,24 @@
+name: Generate PNG chess pieces
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/generate-piece-png.py'
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cairosvg
+      - run: python scripts/generate-piece-png.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pieces/png
+          git diff --cached --quiet || git commit -m "Generate 512px PNG chess piece assets"
+          git push
