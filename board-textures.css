@@ -72,3 +72,24 @@
 #board-wrap, .analysis-app #board-wrap{background:var(--sk-outer-frame,#bd946d)!important;border-color:color-mix(in srgb,var(--sk-outer-frame,#bd946d) 80%,white)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--sk-outer-frame,#bd946d) 35%,transparent),0 0 24px color-mix(in srgb,var(--sk-outer-frame,#bd946d) 28%,transparent),0 22px 48px rgba(0,0,0,.46)!important}
 #board-wrap #board-resize-handle,.analysis-app #board-wrap #board-resize-handle{border-color:color-mix(in srgb,var(--sk-outer-frame,#bd946d) 65%,white)!important}
 #board-wrap .cm-chessboard .board .border,.analysis-app #board-wrap #board .cm-chessboard .board .border{stroke:var(--board-frame-line,var(--sk-outer-frame,#bd946d))!important}
+
+.theme-emerald .cm-chessboard .board .square.white,.theme-emerald .cm-chessboard .board .square.black{fill:url(#sk-texture-emerald)!important}
+#board-wrap.theme-emerald,#board.theme-emerald{--board-frame-fill:#e3e5d6;--board-frame-line:#548574;--sk-outer-frame:#548574}
+.theme-emerald .cm-chessboard .board .border,.theme-emerald .cm-chessboard .board .border-inner{fill:#e3e5d6!important;stroke:#548574!important}
+.theme-emerald .cm-chessboard .coordinate{fill:#548574!important}
+.theme-slate .cm-chessboard .board .square.white,.theme-slate .cm-chessboard .board .square.black{fill:url(#sk-texture-slate)!important}
+#board-wrap.theme-slate,#board.theme-slate{--board-frame-fill:#d9dcdf;--board-frame-line:#858e97;--sk-outer-frame:#858e97}
+.theme-slate .cm-chessboard .board .border,.theme-slate .cm-chessboard .board .border-inner{fill:#d9dcdf!important;stroke:#858e97!important}
+.theme-slate .cm-chessboard .coordinate{fill:#858e97!important}
+.theme-botanical .cm-chessboard .board .square.white,.theme-botanical .cm-chessboard .board .square.black{fill:url(#sk-texture-botanical)!important}
+#board-wrap.theme-botanical,#board.theme-botanical{--board-frame-fill:#eee8d7;--board-frame-line:#9ba88a;--sk-outer-frame:#9ba88a}
+.theme-botanical .cm-chessboard .board .border,.theme-botanical .cm-chessboard .board .border-inner{fill:#eee8d7!important;stroke:#9ba88a!important}
+.theme-botanical .cm-chessboard .coordinate{fill:#9ba88a!important}
+.theme-ruby .cm-chessboard .board .square.white,.theme-ruby .cm-chessboard .board .square.black{fill:url(#sk-texture-ruby)!important}
+#board-wrap.theme-ruby,#board.theme-ruby{--board-frame-fill:#f0dfd6;--board-frame-line:#b36b70;--sk-outer-frame:#b36b70}
+.theme-ruby .cm-chessboard .board .border,.theme-ruby .cm-chessboard .board .border-inner{fill:#f0dfd6!important;stroke:#b36b70!important}
+.theme-ruby .cm-chessboard .coordinate{fill:#b36b70!important}
+.theme-royal-blue .cm-chessboard .board .square.white,.theme-royal-blue .cm-chessboard .board .square.black{fill:url(#sk-texture-royal-blue)!important}
+#board-wrap.theme-royal-blue,#board.theme-royal-blue{--board-frame-fill:#e5e2d5;--board-frame-line:#647fa9;--sk-outer-frame:#647fa9}
+.theme-royal-blue .cm-chessboard .board .border,.theme-royal-blue .cm-chessboard .board .border-inner{fill:#e5e2d5!important;stroke:#647fa9!important}
+.theme-royal-blue .cm-chessboard .coordinate{fill:#647fa9!important}

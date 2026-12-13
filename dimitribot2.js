@@ -1155,7 +1155,7 @@ function build() {
 }
 
 function applyTheme() {
-    wrap.classList.remove("theme-classic-wood", "theme-tournament", "theme-anthracite", "theme-ocean", "theme-lavender", "theme-minimalist", "theme-mahogany", "theme-night","theme-wood2","theme-maple","theme-maple2","theme-canvas","theme-green-plastic","theme-bordeaux","theme-ice-classic","theme-ice-soft","theme-walnut-deluxe","theme-smoked-oak","theme-natural-wood");
+    wrap.classList.remove("theme-classic-wood", "theme-tournament", "theme-anthracite", "theme-ocean", "theme-lavender", "theme-minimalist", "theme-mahogany", "theme-night","theme-wood2","theme-maple","theme-maple2","theme-canvas","theme-green-plastic","theme-bordeaux","theme-ice-classic","theme-ice-soft","theme-walnut-deluxe","theme-smoked-oak","theme-natural-wood","theme-emerald","theme-slate","theme-botanical","theme-ruby","theme-royal-blue");
     wrap.classList.add(`theme-${theme}`);
 }
 
@@ -1579,5 +1579,5 @@ if (resizeHandle) {
     resizeHandle.addEventListener("pointercancel", finishResize);
 }
 
-import {mountBoardPicker} from "/board-style-picker.js?v=8";
+import {mountBoardPicker} from "/board-style-picker.js?v=9";
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});

@@ -127,7 +127,7 @@ let activeSearchFen = null;
 let pendingEngineFen = null;
 let engineSearchInProgress = false;
 let engineStopRequested = false;
-const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night","wood2","maple","maple2","canvas","green-plastic","bordeaux","ice-classic","ice-soft","walnut-deluxe","smoked-oak","natural-wood"]);
+const allowedThemes = new Set(["classic-wood","tournament","anthracite","ocean","lavender","minimalist","mahogany","night","wood2","maple","maple2","canvas","green-plastic","bordeaux","ice-classic","ice-soft","walnut-deluxe","smoked-oak","natural-wood","emerald","slate","botanical","ruby","royal-blue"]);
 const allowedPieceSets = new Set(["staunty","alpha","anarchy","cardinal","cburnett","chicago","fantasy","governor_bw","livius","signature","merida"]);
 const pieceIds = ["bp","bn","bb","br","bq","bk","wp","wn","wb","wr","wq","wk"];
 const incomingStyle = new URLSearchParams(window.location.search);
@@ -797,7 +797,7 @@ async function switchPieceSet(nextSet) {
 
 function applyTheme() {
   const wrap = document.getElementById("board-wrap");
-  wrap.classList.remove("theme-classic-wood","theme-tournament","theme-anthracite","theme-ocean","theme-lavender","theme-minimalist","theme-mahogany","theme-night","theme-wood2","theme-maple","theme-maple2","theme-canvas","theme-green-plastic","theme-bordeaux","theme-ice-classic","theme-ice-soft","theme-walnut-deluxe","theme-smoked-oak","theme-natural-wood");
+  wrap.classList.remove("theme-classic-wood","theme-tournament","theme-anthracite","theme-ocean","theme-lavender","theme-minimalist","theme-mahogany","theme-night","theme-wood2","theme-maple","theme-maple2","theme-canvas","theme-green-plastic","theme-bordeaux","theme-ice-classic","theme-ice-soft","theme-walnut-deluxe","theme-smoked-oak","theme-natural-wood","theme-emerald","theme-slate","theme-botanical","theme-ruby","theme-royal-blue");
   wrap.classList.add(`theme-${theme}`);
 }
 
@@ -1137,5 +1137,5 @@ boardElement.addEventListener("click", event => {
   }
 });
 
-import {mountBoardPicker} from "/board-style-picker.js?v=8";
+import {mountBoardPicker} from "/board-style-picker.js?v=9";
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
