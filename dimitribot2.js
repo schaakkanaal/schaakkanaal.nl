@@ -41,6 +41,9 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
+ tiemo:{"id":"tiemo","name":"Tie_Zz - Tiemo","internalElo":2000,"displayElo":2000,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"tie_zz-opening-book.json","bookExponent":1,"avatarFile":"Tiemo.png","description":"Moderator","pgnName":"Tie_Zz - Tiemo","avatar":"T"},
+ rens:{"id":"rens","name":"Snertensoep - Rens","internalElo":1800,"displayElo":1800,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"snertensoep-opening-book.json","bookExponent":1,"avatarFile":"Snertensoep.png","description":"Moderator","pgnName":"Snertensoep - Rens","avatar":"S"},
+
  bob:{"id":"bob","name":"Bob","internalElo":700,"displayElo":700,"useOpeningBook":true,"communityBookLimit":4,"description":"","pgnName":"Bob","avatar":"B"},
  sophie:{"id":"sophie","name":"Sophie","internalElo":900,"displayElo":900,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Sophie","avatar":"S"},
  luna:{"id":"luna","name":"Luna","internalElo":1200,"displayElo":1200,"useOpeningBook":true,"communityBookLimit":7,"description":"","pgnName":"Luna","avatar":"L"},
@@ -393,8 +396,8 @@ function chooseCommunityBookMove(positions){
  const legal=new Set(chess.moves({verbose:true}).map(m=>m.from+m.to+(m.promotion||"")));
  const entry=positions?.[fen.slice(0,4).join(" ")]||positions?.[[...fen.slice(0,3),"-"].join(" ")]||[];
  const candidates=entry.filter(m=>legal.has(m[0])&&Number.isFinite(m[1])&&m[1]>0);
- let roll=Math.random()*candidates.reduce((n,m)=>n+Math.pow(m[1],0.7),0);
- for(const m of candidates){roll-=Math.pow(m[1],0.7);if(roll<0)return m[0];}
+ let roll=Math.random()*candidates.reduce((n,m)=>n+Math.pow(m[1],activeBot.bookExponent??0.7),0);
+ for(const m of candidates){roll-=Math.pow(m[1],activeBot.bookExponent??0.7);if(roll<0)return m[0];}
  return null;
 }
 function chooseMarioOpeningBookMove() {
@@ -1275,7 +1278,7 @@ function setBotAvatar(target, botId) {
     target.replaceChildren();
     target.classList.toggle("flippo-avatar", botId === "flippo");
     target.classList.toggle("mario-avatar", botId === "mario" || botId === "cassablanca" || !!BOT_CONFIGS[botId]?.communityBookLimit);
-    if(BOT_CONFIGS[botId]?.communityBookLimit){const img=document.createElement("img");img.src=BOT_CONFIGS[botId].name+".png";img.alt=BOT_CONFIGS[botId].name;target.append(img);return;}
+    if(BOT_CONFIGS[botId]?.communityBookLimit){const img=document.createElement("img");img.src=BOT_CONFIGS[botId].avatarFile||BOT_CONFIGS[botId].name+".png";img.alt=BOT_CONFIGS[botId].name;target.append(img);return;}
     if(botId==="cassablanca"){const img=document.createElement("img");img.src="cassablanca-avatar.jpg?v=2.3.64";img.alt="Cassablanca";target.append(img);return;}
     if (botId === "mario") {
         const source = document.querySelector("#marioBotCard .bot-image img");
@@ -1301,6 +1304,9 @@ function setBotAvatar(target, botId) {
 }
 
 const characterProfiles={
+ tiemo:{"title":"Moderator","quote":"","bio":"Tiemo opent graag met 1.e4. Zijn bot combineert actief tactisch spel met een relatief sterk eindspel.","values":[70,80,60,80,60,60]},
+ rens:{"title":"Moderator","quote":"","bio":"Rens opent graag met 1.Pf3. Zijn bot combineert tactische mogelijkheden met positioneel inzicht en verdediging.","values":[70,80,70,60,50,70]},
+
  bob:{"title":"De enthousiaste beginner","quote":"Gewoon lekker schaken!","bio":"Bob is nog niet zo lang aan het schaken, maar speelt met ontzettend veel plezier. Hij ontdekt iedere partij weer iets nieuws. Soms zelfs dat zijn dame al drie zetten aangevallen staat.","values":[60,55,45,45,50,45]},
  sophie:{"title":"De rustige denker","quote":"Eerst denken, dan zetten.","bio":"Sophie houdt van overzichtelijke stellingen en neemt liever geen onnodige risico's. Ze verliest liever een pion dan haar geduld.","values":[45,50,60,55,55,60]},
  luna:{"title":"De nieuwsgierige ontdekker","quote":"Wat zou er gebeuren als ik dit speel?","bio":"Voor Luna is iedere schaakpartij een experiment. Ze probeert graag nieuwe ideeën uit. Of die ideeën ook goed zijn, ontdekt ze meestal tijdens de partij.","values":[55,65,55,50,45,50]},
@@ -1335,7 +1341,7 @@ function renderCharacter(id){
  const point=(i,r)=>[180+90*r*Math.sin(i*Math.PI/3),125-90*r*Math.cos(i*Math.PI/3)];
  const poly=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
  const coords=p.values.map((v,i)=>point(i,v/100).join(",")).join(" ");
- el.innerHTML='<div class="character-copy"><h3>'+p.title+'</h3><blockquote>“'+p.quote+'”</blockquote><p>'+p.bio+'</p></div><div class="character-chart"><svg viewBox="0 0 360 250" role="img" aria-label="Indicatief speelkarakter: '+axes.map((a,i)=>a+' '+p.values[i]).join(", ")+'">'+[.2,.4,.6,.8,1].map(r=>'<polygon points="'+poly(r)+'" fill="none" stroke="#8293a8" stroke-opacity=".35"/>').join("")+axes.map((a,i)=>{const [x,y]=point(i,1),[tx,ty]=point(i,1.25);return '<line x1="180" y1="125" x2="'+x+'" y2="'+y+'" stroke="#8293a8" stroke-opacity=".35"/><text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" fill="currentColor" font-size="17">'+a+'</text>';}).join("")+'<polygon class="character-shape" points="'+coords+'" fill="#c6a15b" fill-opacity=".25" stroke="#d8b66c" stroke-width="2.5"/>'+p.values.map((v,i)=>{const [x,y]=point(i,v/100);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#d8b66c"/>';}).join("")+'</svg></div>';
+ el.innerHTML='<div class="character-copy"><h3>'+p.title+'</h3>'+(p.quote?'<blockquote>“'+p.quote+'”</blockquote>':'')+'<p>'+p.bio+'</p></div><div class="character-chart"><svg viewBox="0 0 360 250" role="img" aria-label="Indicatief speelkarakter: '+axes.map((a,i)=>a+' '+p.values[i]).join(", ")+'">'+[.2,.4,.6,.8,1].map(r=>'<polygon points="'+poly(r)+'" fill="none" stroke="#8293a8" stroke-opacity=".35"/>').join("")+axes.map((a,i)=>{const [x,y]=point(i,1),[tx,ty]=point(i,1.25);return '<line x1="180" y1="125" x2="'+x+'" y2="'+y+'" stroke="#8293a8" stroke-opacity=".35"/><text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" fill="currentColor" font-size="17">'+a+'</text>';}).join("")+'<polygon class="character-shape" points="'+coords+'" fill="#c6a15b" fill-opacity=".25" stroke="#d8b66c" stroke-width="2.5"/>'+p.values.map((v,i)=>{const [x,y]=point(i,v/100);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#d8b66c"/>';}).join("")+'</svg></div>';
 }
 function selectBot(id){
  botDiag("Bot selected",{id});
@@ -1355,6 +1361,8 @@ function selectBot(id){
  if (!gameStarted || gameFinished || chess.isGameOver()) { orientation=document.getElementById("playerColor").value==="w"?COLOR.white:COLOR.black; board.setOrientation(orientation); refreshMaterial(); }
  status.textContent=`${activeBot.name} geselecteerd – stel je partij in`;
 }
+document.getElementById("tiemoBotCard").addEventListener("click",()=>selectBot("tiemo"));
+document.getElementById("rensBotCard").addEventListener("click",()=>selectBot("rens"));
 document.getElementById("dimitriBotCard").addEventListener("click",()=>selectBot("dimitri"));
 document.getElementById("flippoBotCard").addEventListener("click",()=>selectBot("flippo"));
 document.getElementById("marioBotCard").addEventListener("click",()=>selectBot("mario"));
