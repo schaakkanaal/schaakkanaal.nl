@@ -1,0 +1,35 @@
+name: IndexNow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+permissions:
+  contents: read
+  deployments: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for successful GitHub Pages deployment of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            ids=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&environment=github-pages" --jq '.[].id')
+            for id in $ids; do
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state')
+              if [ "$state" = success ]; then exit 0; fi
+            done
+            sleep 15
+          done
+          echo "No successful Pages deployment found for this commit"
+          exit 1
+      - name: Notify IndexNow
+        run: python3 scripts/indexnow.py
