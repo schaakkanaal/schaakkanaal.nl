@@ -1075,6 +1075,9 @@ function executePremove(){
  if(played){playMoveSound(played);syncPosition(true).then(afterHumanMove).catch(console.error);}
 }
 function inputHandler(event) {
+    if (event.type === INPUT_EVENT_TYPE.moveInputStarted || event.type === INPUT_EVENT_TYPE.moveInputFinished || event.type === INPUT_EVENT_TYPE.moveInputCanceled) {
+        document.querySelectorAll(".cm-chessboard .piece-lifted").forEach(piece => piece.classList.remove("piece-lifted"));
+    }
     if (!gameStarted || reviewIndex!==null) return false;
     // De engine krijgt exclusief de beurt; invoer van de speler wordt dan geweigerd.
     if (botThinking || chess.turn() !== playerColor || isGameOver()) return false;
@@ -1088,7 +1091,12 @@ function inputHandler(event) {
         const legalMoves = chess.moves({ square: event.squareFrom, verbose: true });
 
         // Mogelijke zetten blijven intern beschikbaar, maar worden niet op het bord gemarkeerd.
-        return legalMoves.length > 0;
+        const allowed = legalMoves.length > 0;
+        if (allowed) {
+            const piece = document.querySelector('.cm-chessboard .piece[data-square="' + event.squareFrom + '"]');
+            if (piece) piece.classList.add("piece-lifted");
+        }
+        return allowed;
     }
 
     if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
