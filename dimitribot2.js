@@ -42,7 +42,7 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
  tiemo:{"id":"tiemo","name":"Tiemo","internalElo":2000,"displayElo":2000,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"tie_zz-opening-book.json","bookExponent":1,"avatarFile":"Tiemo.png","description":"Moderator","pgnName":"Tiemo","avatar":"T"},
- rens:{"id":"rens","name":"Snertensoep - Rens","internalElo":1800,"displayElo":1800,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"snertensoep-opening-book.json","bookExponent":1,"avatarFile":"Snertensoep.png","description":"Moderator","pgnName":"Snertensoep - Rens","avatar":"S"},
+ rens:{"id":"rens","name":"Rens","internalElo":1800,"displayElo":1800,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"snertensoep-opening-book.json","bookExponent":1,"avatarFile":"Snertensoep.png","description":"Moderator","pgnName":"Rens","avatar":"S"},
 
  bob:{"id":"bob","name":"Bob","internalElo":700,"displayElo":700,"useOpeningBook":true,"communityBookLimit":4,"description":"","pgnName":"Bob","avatar":"B"},
  sophie:{"id":"sophie","name":"Sophie","internalElo":900,"displayElo":900,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Sophie","avatar":"S"},
