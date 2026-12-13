@@ -31,7 +31,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           p=Path('test-bordatelier.html')
-          p.write_text(p.read_text().replace('Bordatelier · v5','Bordatelier · v6').replace('/pieces/elegance.svg?v=1','/pieces/png/elegance.svg?v=2'))
+          p.write_text(p.read_text())
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
