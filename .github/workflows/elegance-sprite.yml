@@ -1,0 +1,39 @@
+name: Build Elegance PNG sprite
+on:
+  push:
+    paths:
+      - 'pieces/png/elegance/*.png'
+      - '.github/workflows/elegance-sprite.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Embed original PNGs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64
+          root=Path('pieces/png')
+          ids=["wp","wn","wb","wr","wq","wk","bp","bn","bb","br","bq","bk"]
+          parts=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40">']
+          for id in ids:
+              data=base64.b64encode((root/'elegance'/f'{id}.png').read_bytes()).decode()
+              parts.append(f'<g id="{id}"><image width="40" height="40" xlink:href="data:image/png;base64,{data}"/></g>')
+          parts.append('</svg>')
+          (root/'elegance.svg').write_text(''.join(parts))
+          PY
+      - name: Commit sprite and atelier
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('test-bordatelier.html')
+          p.write_text(p.read_text().replace('Bordatelier · v5','Bordatelier · v6').replace('/pieces/elegance.svg?v=1','/pieces/png/elegance.svg?v=2'))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pieces/png/elegance.svg test-bordatelier.html
+          git diff --cached --quiet || (git commit -m "Publish Elegance PNG sprite in atelier" && git push)
