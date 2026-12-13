@@ -94,6 +94,12 @@ const checkSound = new Audio(new URL("check.mp3", document.baseURI).href);
 const castleSound = new Audio(new URL("castle.mp3", document.baseURI).href);
 const SOUND_SETTING_KEY = "schaakkanaal-sound-enabled";
 let soundEnabled = localStorage.getItem(SOUND_SETTING_KEY) !== "false";
+const shadowToggle = document.getElementById("pieceShadowToggle");
+const shadowKey = "schaakkanaal-piece-shadow-enabled";
+try { shadowToggle.checked = localStorage.getItem(shadowKey) !== "false"; } catch { shadowToggle.checked = true; }
+function applyPieceShadow() { document.getElementById("board-wrap").classList.toggle("piece-shadow", shadowToggle.checked); }
+shadowToggle.addEventListener("change", () => { applyPieceShadow(); try { localStorage.setItem(shadowKey, String(shadowToggle.checked)); } catch {} });
+applyPieceShadow();
 const soundToggle = document.getElementById("soundToggle");
 soundToggle.checked = soundEnabled;
 soundToggle.addEventListener("change", () => {
@@ -1134,7 +1140,7 @@ function build() {
             aspectRatio: 1,
             showCoordinates: coordinateMode !== "off",
             borderType: BORDER_TYPE.frame,
-            pieces: { file: new URL(`pieces/${pieces}.svg`, document.baseURI).href }
+            pieces: { file: new URL(`pieces/png/${pieces}.svg`, document.baseURI).href }
         },
         extensions: [
             { class: Markers },
@@ -1155,7 +1161,7 @@ function applyTheme() {
 
 async function switchPieceSet(nextSet) {
     const requestNumber = ++pieceLoadNumber;
-    const spriteUrl = new URL(`pieces/${nextSet}.svg`, document.baseURI).href;
+    const spriteUrl = new URL(`pieces/png/${nextSet}.svg`, document.baseURI).href;
     status.textContent = `${nextSet} wordt geladen…`;
     try {
         const response = await fetch(spriteUrl, { cache: "no-store" });

@@ -44,7 +44,7 @@
 
 <link rel="canonical" href="https://schaakkanaal.nl/communitybots.html">
 <meta name="description" content="Iedere tegenstander heeft zijn eigen verhaal, speelstijl en persoonlijkheid. Kies jouw uitdaging en ontdek onze communitybots.">
-</head>
+<style>#board-wrap.piece-shadow .cm-chessboard .piece{filter:drop-shadow(0.5px 1px 0.6px rgba(0,0,0,.18))}</style></head>
 <body>
 <main class="app">
     <header class="topbar">
@@ -76,7 +76,11 @@
                     <span class="sound-slider"></span>
                 </label>
             </div>
-                        <label for="theme">Bordthema</label>
+                        <div class="sound-setting">
+<label for="pieceShadowToggle">Stukschaduw</label>
+<label class="sound-switch" aria-label="Stukschaduw aan of uit"><input type="checkbox" id="pieceShadowToggle" checked><span class="sound-slider"></span></label>
+</div>
+<label for="theme">Bordthema</label>
                         <select id="theme">
                             <option value="classic-wood" selected>Klassiek hout</option><option value="tournament">Toernooi</option><option value="anthracite">Antraciet</option><option value="ocean">Oceaan</option><option value="lavender">Lavendel</option><option value="minimalist">Minimalistisch</option><option value="mahogany">Mahonie</option><option value="night">Nacht</option><option value="wood2">Wood 2</option><option value="maple">Maple</option><option value="maple2">Maple 2</option><option value="canvas">Canvas</option><option value="green-plastic">Green Plastic</option><option value="bordeaux">Bordeaux</option>
                         </select>
@@ -168,12 +172,12 @@
             </a>
         </aside>
     </section>
-    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v3.0.23.9</span></footer>
+    <footer>Schaakkanaal · CommunityBots <span class="version-tag">v3.0.24.0</span></footer>
 
 </main>
 <script src="site-music-player.js?v=20261208-contact-2"></script>
 <script src="/site-stats.js?v=20261211-bot-stats-2"></script>
 
-<script type="module" src="dimitribot2.js?v=restore1"></script>
+<script type="module" src="dimitribot2.js?v=3.0.24.0"></script>
 </body>
 </html>
