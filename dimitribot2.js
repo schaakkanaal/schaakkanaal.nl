@@ -1093,7 +1093,7 @@ function inputHandler(event) {
         // Mogelijke zetten blijven intern beschikbaar, maar worden niet op het bord gemarkeerd.
         const allowed = legalMoves.length > 0;
         if (allowed) {
-            const piece = document.querySelector('.cm-chessboard .piece[data-square="' + event.squareFrom + '"]');
+            const piece = document.querySelector('.cm-chessboard .pieces g[data-square="' + event.squareFrom + '"]');
             if (piece) piece.classList.add("piece-lifted");
         }
         return allowed;
