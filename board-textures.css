@@ -33,3 +33,23 @@
 #board-wrap.theme-bordeaux .cm-chessboard .board .border,#board.theme-bordeaux .cm-chessboard .board .border{fill:#f0d9ce!important;stroke:#91434d!important}
 #board-wrap.theme-bordeaux .cm-chessboard .board .border-inner,#board.theme-bordeaux .cm-chessboard .board .border-inner{fill:#f0d9ce!important;stroke:#91434d!important}
 #board-wrap.theme-bordeaux .cm-chessboard .coordinate,#board.theme-bordeaux .cm-chessboard .coordinate{fill:#91434d!important}
+.theme-ice-classic .cm-chessboard .board .square.white,.theme-ice-classic .cm-chessboard .board .square.black{fill:url(#sk-texture-ice-classic)!important}
+#board-wrap.theme-ice-classic,#board.theme-ice-classic{--board-frame-fill:#dcecf1;--board-frame-line:#709db5}
+.theme-ice-classic .cm-chessboard .board .border,.theme-ice-classic .cm-chessboard .board .border-inner{fill:#dcecf1!important;stroke:#709db5!important}
+.theme-ice-classic .cm-chessboard .coordinate{fill:#709db5!important}
+.theme-ice-soft .cm-chessboard .board .square.white,.theme-ice-soft .cm-chessboard .board .square.black{fill:url(#sk-texture-ice-soft)!important}
+#board-wrap.theme-ice-soft,#board.theme-ice-soft{--board-frame-fill:#e4eaeb;--board-frame-line:#9db6c2}
+.theme-ice-soft .cm-chessboard .board .border,.theme-ice-soft .cm-chessboard .board .border-inner{fill:#e4eaeb!important;stroke:#9db6c2!important}
+.theme-ice-soft .cm-chessboard .coordinate{fill:#9db6c2!important}
+.theme-walnut-deluxe .cm-chessboard .board .square.white,.theme-walnut-deluxe .cm-chessboard .board .square.black{fill:url(#sk-texture-walnut-deluxe)!important}
+#board-wrap.theme-walnut-deluxe,#board.theme-walnut-deluxe{--board-frame-fill:#e0be8f;--board-frame-line:#754c30}
+.theme-walnut-deluxe .cm-chessboard .board .border,.theme-walnut-deluxe .cm-chessboard .board .border-inner{fill:#e0be8f!important;stroke:#754c30!important}
+.theme-walnut-deluxe .cm-chessboard .coordinate{fill:#754c30!important}
+.theme-smoked-oak .cm-chessboard .board .square.white,.theme-smoked-oak .cm-chessboard .board .square.black{fill:url(#sk-texture-smoked-oak)!important}
+#board-wrap.theme-smoked-oak,#board.theme-smoked-oak{--board-frame-fill:#cfc2ae;--board-frame-line:#706557}
+.theme-smoked-oak .cm-chessboard .board .border,.theme-smoked-oak .cm-chessboard .board .border-inner{fill:#cfc2ae!important;stroke:#706557!important}
+.theme-smoked-oak .cm-chessboard .coordinate{fill:#706557!important}
+.theme-natural-wood .cm-chessboard .board .square.white,.theme-natural-wood .cm-chessboard .board .square.black{fill:url(#sk-texture-natural-wood)!important}
+#board-wrap.theme-natural-wood,#board.theme-natural-wood{--board-frame-fill:#e5d0ae;--board-frame-line:#aa845b}
+.theme-natural-wood .cm-chessboard .board .border,.theme-natural-wood .cm-chessboard .board .border-inner{fill:#e5d0ae!important;stroke:#aa845b!important}
+.theme-natural-wood .cm-chessboard .coordinate{fill:#aa845b!important}
