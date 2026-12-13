@@ -41,8 +41,8 @@ const CHECK_MARKER = { class: "marker-check-glow", slice: "markerSquare" };
 // Maia-3 draait volledig in de browser van de bezoeker. Het 5M-model wordt
 // pas geladen wanneer het openingsboek geen bruikbare zet meer heeft.
 const BOT_CONFIGS = {
- tiemo:{"id":"tiemo","name":"Tiemo","internalElo":2000,"displayElo":2000,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"tie_zz-opening-book.json","bookExponent":1,"avatarFile":"Tiemo.png","description":"Moderator","pgnName":"Tiemo","avatar":"T","title":"De dynamische tacticus","quote":"Geef mijn stukken de ruimte en de tactiek volgt vanzelf.","bio":"Tiemo opent bij voorkeur met 1.e4 en houdt van dynamische stellingen. Zijn speelstijl kenmerkt zich door tactische scherpte, actief stukkenspel en een solide eindspel."},
- rens:{"id":"rens","name":"Rens","internalElo":1800,"displayElo":1800,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"snertensoep-opening-book.json","bookExponent":1,"avatarFile":"Snertensoep.png","description":"Moderator","pgnName":"Rens","avatar":"S","title":"De tactische strateeg","quote":"Waarom beginnen met een pion als je ook een paard hebt?","bio":"Rens, ook wel bekend als Snertensoep, speelt ontzettend graag 1.Pf3. Hij is altijd op zoek naar leuke tactiekjes en combineert dat met positioneel spel. In het eindspel valt er voor Rens nog wat winst te behalen."},
+ tiemo:{"id":"tiemo","name":"Tiemo","internalElo":2000,"displayElo":2000,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"tie_zz-opening-book.json","bookExponent":1,"avatarFile":"Tiemo.png","description":"Moderator","pgnName":"Tiemo","avatar":"T"},
+ rens:{"id":"rens","name":"Rens","internalElo":1800,"displayElo":1800,"useOpeningBook":true,"communityBookLimit":10,"openingBookFile":"snertensoep-opening-book.json","bookExponent":1,"avatarFile":"Snertensoep.png","description":"Moderator","pgnName":"Rens","avatar":"S"},
 
  bob:{"id":"bob","name":"Bob","internalElo":700,"displayElo":700,"useOpeningBook":true,"communityBookLimit":4,"description":"","pgnName":"Bob","avatar":"B"},
  sophie:{"id":"sophie","name":"Sophie","internalElo":900,"displayElo":900,"useOpeningBook":true,"communityBookLimit":5,"description":"","pgnName":"Sophie","avatar":"S"},
@@ -1304,8 +1304,8 @@ function setBotAvatar(target, botId) {
 }
 
 const characterProfiles={
- tiemo:{"title":"Moderator","quote":"","bio":"Tiemo opent graag met 1.e4. Zijn bot combineert actief tactisch spel met een relatief sterk eindspel.","values":[70,80,60,80,60,60]},
- rens:{"title":"Moderator","quote":"","bio":"Rens opent graag met 1.Pf3. Zijn bot combineert tactische mogelijkheden met positioneel inzicht en verdediging.","values":[70,80,70,60,50,70]},
+ tiemo:{"title":"De dynamische tacticus","quote":"Geef mijn stukken de ruimte en de tactiek volgt vanzelf.","bio":"Tiemo opent bij voorkeur met 1.e4 en houdt van dynamische stellingen. Zijn speelstijl kenmerkt zich door tactische scherpte, actief stukkenspel en een solide eindspel.","values":[70,80,60,80,60,60]},
+ rens:{"title":"De tactische strateeg","quote":"Waarom beginnen met een pion als je ook een paard hebt?","bio":"Rens, ook wel bekend als Snertensoep, speelt ontzettend graag 1.Pf3. Hij is altijd op zoek naar leuke tactiekjes en combineert dat met positioneel spel. In het eindspel valt er voor Rens nog wat winst te behalen.","values":[70,80,70,60,50,70]},
 
  bob:{"title":"De enthousiaste beginner","quote":"Gewoon lekker schaken!","bio":"Bob is nog niet zo lang aan het schaken, maar speelt met ontzettend veel plezier. Hij ontdekt iedere partij weer iets nieuws. Soms zelfs dat zijn dame al drie zetten aangevallen staat.","values":[60,55,45,45,50,45]},
  sophie:{"title":"De rustige denker","quote":"Eerst denken, dan zetten.","bio":"Sophie houdt van overzichtelijke stellingen en neemt liever geen onnodige risico's. Ze verliest liever een pion dan haar geduld.","values":[45,50,60,55,55,60]},
