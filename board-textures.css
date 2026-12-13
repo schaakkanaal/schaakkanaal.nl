@@ -53,3 +53,22 @@
 #board-wrap.theme-natural-wood,#board.theme-natural-wood{--board-frame-fill:#e5d0ae;--board-frame-line:#aa845b}
 .theme-natural-wood .cm-chessboard .board .border,.theme-natural-wood .cm-chessboard .board .border-inner{fill:#e5d0ae!important;stroke:#aa845b!important}
 .theme-natural-wood .cm-chessboard .coordinate{fill:#aa845b!important}
+/* Theme-matched outer frame, no gold accent. */
+#board-wrap.theme-classic-wood,#board.theme-classic-wood{--sk-outer-frame:#bd946d}
+#board-wrap.theme-tournament,#board.theme-tournament{--sk-outer-frame:#587b5e}
+#board-wrap.theme-anthracite,#board.theme-anthracite{--sk-outer-frame:#565c64}
+#board-wrap.theme-ocean,#board.theme-ocean{--sk-outer-frame:#568bb2}
+#board-wrap.theme-lavender,#board.theme-lavender{--sk-outer-frame:#927da9}
+#board-wrap.theme-minimalist,#board.theme-minimalist{--sk-outer-frame:#b9b9b3}
+#board-wrap.theme-mahogany,#board.theme-mahogany{--sk-outer-frame:#795b46}
+#board-wrap.theme-night,#board.theme-night{--sk-outer-frame:#303c42}
+#board-wrap.theme-maple,#board.theme-maple{--sk-outer-frame:#b88756}
+#board-wrap.theme-bordeaux,#board.theme-bordeaux{--sk-outer-frame:#91434d}
+#board-wrap.theme-ice-classic,#board.theme-ice-classic{--sk-outer-frame:#749bac}
+#board-wrap.theme-ice-soft,#board.theme-ice-soft{--sk-outer-frame:#a0b6bf}
+#board-wrap.theme-walnut-deluxe,#board.theme-walnut-deluxe{--sk-outer-frame:#80583c}
+#board-wrap.theme-smoked-oak,#board.theme-smoked-oak{--sk-outer-frame:#81776a}
+#board-wrap.theme-natural-wood,#board.theme-natural-wood{--sk-outer-frame:#b28b60}
+#board-wrap, .analysis-app #board-wrap{background:var(--sk-outer-frame,#bd946d)!important;border-color:color-mix(in srgb,var(--sk-outer-frame,#bd946d) 80%,white)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--sk-outer-frame,#bd946d) 35%,transparent),0 0 24px color-mix(in srgb,var(--sk-outer-frame,#bd946d) 28%,transparent),0 22px 48px rgba(0,0,0,.46)!important}
+#board-wrap #board-resize-handle,.analysis-app #board-wrap #board-resize-handle{border-color:color-mix(in srgb,var(--sk-outer-frame,#bd946d) 65%,white)!important}
+#board-wrap .cm-chessboard .board .border,.analysis-app #board-wrap #board .cm-chessboard .board .border{stroke:var(--board-frame-line,var(--sk-outer-frame,#bd946d))!important}
