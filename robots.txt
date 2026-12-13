@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schaakkanaal.nl/sitemap.xml
