@@ -561,19 +561,11 @@ function applyUserMove(moveData) {
 }
 
 function handleBoardInput(event) {
-    if (event.type === INPUT_EVENT_TYPE.moveInputStarted || event.type === INPUT_EVENT_TYPE.moveInputFinished || event.type === INPUT_EVENT_TYPE.moveInputCanceled) {
-        document.querySelectorAll(".cm-chessboard .piece-lifted").forEach(piece => piece.classList.remove("piece-lifted"));
-    }
   if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
     boardMoveInProgress = true;
     pendingHumanMove = null;
     const position = new Chess(positions[currentPly]);
-    const allowed = position.moves({ square: event.squareFrom, verbose: true }).length > 0;
-        if (allowed) {
-            const piece = document.querySelector('.cm-chessboard .pieces g[data-square="' + event.squareFrom + '"]');
-            if (piece) piece.classList.add("piece-lifted");
-        }
-        return allowed;
+    return position.moves({ square: event.squareFrom, verbose: true }).length > 0;
   }
   if (event.type === INPUT_EVENT_TYPE.movingOverSquare) return;
   if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
