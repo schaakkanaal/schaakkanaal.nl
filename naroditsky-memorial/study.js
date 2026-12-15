@@ -47,7 +47,7 @@ function updateMode(){
  const motif=motifModeActive(),study=mode==="study";more.hidden=!study||!selectedEntry;if(more.hidden)more.open=false;
  $("searchMode").setAttribute("aria-pressed",String(mode==="search"));$("motifMode").setAttribute("aria-pressed",String(motif));$("studyMode").setAttribute("aria-pressed",String(study));
  $("findPosition").hidden=!study;$("followVideo").hidden=!study||$("followVideo").disabled;$("reset").hidden=!study||studyHistory.length===positions.length&&studyHistory.every((fen,i)=>fen===positions[i]);
- bottom.hidden=motif;actions.hidden=motif;motifTools.hidden=!motif;$("motifColor").hidden=!motifFilterActive();$("engine").disabled=motif;document.querySelector(".eval").classList.toggle("motif-inactive",motif);$("board").classList.toggle("motif-editing",motif);
+ bottom.hidden=motif;actions.hidden=motif;motifTools.hidden=!motif;$("motifColor").hidden=!motifFilterActive();$("engine").disabled=motif;document.querySelector(".engine-off-hint").textContent=motif?"Open een passende partij om de engine te gebruiken.":"Zet de engine aan voor live evaluatie en de drie beste zetten.";document.querySelector(".eval").classList.toggle("motif-inactive",motif);$("board").classList.toggle("motif-editing",motif);
  document.querySelector(".position-hint").textContent=motif?"Plaats de gewenste stukken; alle andere velden zijn vrij.":mode==="search"?"Speel zetten om partijen met deze stelling te vinden.":"Speel de partij na of onderzoek zelf varianten.";
  $("gameTitle").textContent=motif?"Motief zoeken · gedeeltelijke stelling":mode==="search"?"Zoekmodus · vrije bordstelling":(selectedEntry||demo).title;
 }
