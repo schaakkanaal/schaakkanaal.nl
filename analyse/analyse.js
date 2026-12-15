@@ -900,7 +900,7 @@ function updateEvaluationBar(scoreText) {
   // Niet-lineaire, symmetrische schaal: kleine voordelen blijven zichtbaar,
   // terwijl een grote voorsprong (zoals -5.00) vrijwel de hele balk inneemt.
   const clamped = Math.max(-10,Math.min(10,numeric));
-  const whitePercent = 100 / (1 + Math.pow(10, -clamped / 4));
+  const whitePercent = isMate ? (numeric > 0 ? 100 : 0) : 100 / (1 + Math.pow(10, -clamped / 4));
   evaluationBarWhite.style.height = whitePercent + "%";
   evaluationBar.classList.toggle("orientation-black", orientation === COLOR.black);
   evaluationBarLabels.classList.toggle("orientation-black", orientation === COLOR.black);
@@ -919,7 +919,12 @@ function setEngineState(message, error = false) {
 }
 function formatEngineScore(line, fen) {
   const mate = line.match(/\bscore mate (-?\d+)/);
-  if (mate) return `#${mate[1]}`;
+  if (mate) {
+    const blackToMove = new Chess(fen).turn() === "b";
+    const distance = Number(mate[1]);
+    if (distance === 0) return blackToMove ? "#0" : "#-0";
+    return `#${distance * (blackToMove ? -1 : 1)}`;
+  }
   const cp = line.match(/\bscore cp (-?\d+)/);
   if (!cp) return "—";
   let value = Number(cp[1]) / 100;
