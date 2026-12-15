@@ -1226,8 +1226,8 @@ logo.onload=drawShareCard;
 shareDialog.addEventListener("input",drawShareCard);cardPanel.querySelector("select").onchange=drawShareCard;
 cardPanel.querySelector("#sharePng").onclick=()=>{try{checkedSharePgn();drawShareCard();cardCanvas.toBlob(blob=>{if(!blob){shareStatus.textContent="Export mislukt.";return;}const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="schaakkanaal-prestatiekaart.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);shareStatus.textContent="Prestatiekaart gedownload.";});}catch(e){shareStatus.textContent=e.message;}};
 function shareTab(mode){cardPanel.hidden=mode!=="card";left.hidden=mode==="gif";shareText.hidden=mode==="card";pgnLabel.hidden=mode==="card";fields.hidden=mode==="pgn";for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));}
-for(const [mode,label] of [["card","Prestatiekaart"],["link","Partijlink"],["pgn","PGN / FEN"]]){const b=document.createElement("button");b.type="button";b.className="secondary";b.dataset.mode=mode;b.textContent=label;b.onclick=()=>shareTab(mode);tabs.append(b);}
-for(const id of ["shareAnalysisBtn","shareReviewBtn"]){const b=document.getElementById(id);if(b)b.onclick=()=>{openShare();shareReviewedSignature=reviewHasResult?lastReviewedShareSignature:null;shareTab(id==="shareReviewBtn"?"card":"link");drawShareCard();};}
+for(const [mode,label] of [["card","Delen"],["pgn","PGN / FEN"]]){const b=document.createElement("button");b.type="button";b.className="secondary";b.dataset.mode=mode;b.textContent=label;b.onclick=()=>shareTab(mode);tabs.append(b);}
+for(const id of ["shareAnalysisBtn","shareReviewBtn"]){const b=document.getElementById(id);if(b)b.onclick=()=>{openShare();shareReviewedSignature=reviewHasResult?lastReviewedShareSignature:null;shareTab("card");drawShareCard();};}
 
 for(const input of Object.values(shareInputs)){input.style.cssText+=";background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:6px;padding:8px;font:inherit;min-height:34px";}
 const shareCss=document.createElement("style");shareCss.textContent='dialog button[aria-pressed="true"]{border-color:#b78a40!important;color:#e3c18b!important;background:#293b4b!important}';document.head.append(shareCss);
@@ -1241,7 +1241,7 @@ cardCanvas.before(classicPreview);
 cardPanel.querySelector("select").hidden=true;
 cardPanel.querySelector("p").textContent="Deel de link in Discord. De ontvanger kan de partij direct openen.";
 const shareCardButton=cardPanel.querySelector("#sharePng");
-shareCardButton.textContent="Prestatiekaart delen";
+shareCardButton.textContent="Kopieer partijlink";
 cardCanvas.hidden=true;
 function shareCardParams(){
  const valid=shareReviewedSignature && shareSignature(shareText.value)===shareReviewedSignature;
@@ -1330,7 +1330,8 @@ for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id
 const actionRow=shortLinkButton.parentElement;
 function syncShareActions(){
  const mode=tabs.querySelector('[aria-pressed="true"]')?.dataset.mode;
- shortLinkButton.hidden=mode!=="link";
+ shortLinkButton.hidden=true;
+ shareNotice.hidden=mode==="pgn";
  for(const id of ["shareCopy","shareDownload","shareFen"])shareDialog.querySelector("#"+id).hidden=mode!=="pgn";
  actionRow.hidden=mode==="card";actionRow.style.display=mode==="card"?"none":"flex";
 }
@@ -1387,3 +1388,5 @@ function updateReviewGraph(){
  g.cursor.style.display=g.dot.style.display=i<0?"none":"";
  if(i>=0)g.display(i);else{g.score.textContent="—";g.detail.textContent="Zijvariant";}
 }
+
+shareText.style.cssText+=";background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:8px;padding:12px;line-height:1.5;box-sizing:border-box;width:100%;";
