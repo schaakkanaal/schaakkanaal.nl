@@ -19,7 +19,15 @@
 
 <link rel="canonical" href="https://schaakkanaal.nl/analyse/index.html">
 <meta name="description" content="Analyseer je schaakpartijen en ontdek je nauwkeurigheid, fouten en gemiste kansen met een gratis uitgebreid analyserapport.">
-<style>#board.piece-shadow .cm-chessboard .piece{filter:drop-shadow(0.5px 1px 0.6px rgba(0,0,0,.18))}</style></head>
+<style>#board.piece-shadow .cm-chessboard .piece{filter:drop-shadow(0.5px 1px 0.6px rgba(0,0,0,.18))}</style><style>
+.analysis-app .review-results.is-complete .review-classification-head{display:none!important}
+.analysis-app .review-results.is-complete .review-metrics{align-items:end;column-gap:8px}
+.analysis-app .review-results.is-complete .review-metric{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;padding:0!important;border:0!important;background:none!important;transform:none!important;min-width:0}
+.analysis-app .review-results.is-complete .review-metric span{display:block!important;width:100%;overflow-wrap:anywhere;text-align:center;font-size:10px;line-height:1.2}
+.analysis-app .review-results.is-complete .review-player-rating{font-size:10px;color:#aabaca;line-height:1.2}
+.analysis-app .review-results.is-complete .review-metric strong{box-sizing:border-box;width:100%;padding:5px 1px!important;font-size:18px;white-space:nowrap;text-align:center}
+@media(max-width:600px){.analysis-app .review-results.is-complete .review-metrics{column-gap:6px}.analysis-app .review-results.is-complete .review-metric strong{font-size:16px}}
+</style></head>
 <body>
 <main class="app analysis-app">
   <header class="topbar">
@@ -195,10 +203,10 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.77</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.78</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261208-contact-2"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script type="module" src="analyse.js?v=0.2.77"></script>
+<script type="module" src="analyse.js?v=0.2.78"></script>
 </body>
 </html>
