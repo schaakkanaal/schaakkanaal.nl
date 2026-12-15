@@ -196,7 +196,9 @@ const reviewController = createPartyReviewController(({ message, progress }) => 
   reviewProgressElement.setAttribute("aria-valuenow", String(Math.round(progress)));
 });
 
+let lastReviewedShareSignature = null;
 function renderPartyReview(report) {
+  lastReviewedShareSignature = shareSignature(document.getElementById("pgnInput").value);
   document.getElementById("reviewWhiteAccuracy").textContent =
     report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1);
   document.getElementById("reviewBlackAccuracy").textContent =
@@ -1160,7 +1162,7 @@ function openShare(){
  shareText.value=document.getElementById("pgnInput").value.trim()||chess.pgn();
  syncShareFields();shareStatus.textContent="";shareDialog.showModal();
 }
-async function shareCopy(value){try{await navigator.clipboard.writeText(value);shareStatus.textContent="Gekopieerd.";}catch{shareStatus.textContent="Kopiëren mislukt. Selecteer de tekst handmatig.";}}
+async function shareCopy(value){try{await navigator.clipboard.writeText(value);shareStatus.textContent="✓ Succesvol gekopieerd. Klaar om te delen!";}catch{shareStatus.textContent="Kopiëren mislukt. Selecteer de tekst handmatig.";}}
 function checkedSharePgn(){const p=shareText.value.trim();if(!p)throw new Error("Geen PGN beschikbaar.");const c=new Chess();c.loadPgn(p);return p;}
 shareDialog.querySelector("#shareCopy").onclick=()=>{try{shareCopy(checkedSharePgn());}catch(e){shareStatus.textContent=e.message;}};
 shareDialog.querySelector("#shareFen").onclick=()=>shareCopy(positions[currentPly]||chess.fen());
@@ -1168,3 +1170,40 @@ shareDialog.querySelector("#shareDownload").onclick=()=>{try{const u=URL.createO
 shareDialog.querySelector("#shareLink").onclick=async()=>{try{const p=checkedSharePgn();const bytes=new TextEncoder().encode(p);const compressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let binary="";for(const b of compressed)binary+=String.fromCharCode(b);const url=new URL(location.pathname,location.origin);url.hash="game="+btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");if(url.href.length>8000)throw new Error("Deze partijlink is te lang. Deel de PGN als bestand.");await shareCopy(url.href);}catch(e){shareStatus.textContent=e.message;}};
 for(const [id,anchor,full] of [["shareAnalysisBtn","resetAnalysisBtn",false],["shareReviewBtn","reviewClassificationRows",true]]){const target=document.getElementById(anchor);if(!target)continue;const b=document.createElement("button");b.id=id;b.type="button";b.className=full?"primary full-button":"secondary";b.textContent=full?"↗ Deel je partij":"↗ Delen";b.style.cssText=full?"width:100%;margin-top:14px":"color:#e3c18b;border-color:#b78a40";b.onclick=openShare;target.insertAdjacentElement("afterend",b);}
 (async()=>{if(!location.hash.startsWith("#game="))return;try{const encoded=location.hash.slice(6);if(encoded.length>8000)throw new Error("Partijlink te lang.");const raw=atob(encoded.replace(/-/g,"+").replace(/_/g,"/"));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();let total=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>250000){await reader.cancel();throw new Error("PGN te groot.");}chunks.push(value);}const pgn=await new Blob(chunks).text();if(loadPgn(pgn,"Gedeelde partij"))showPgnEditor();}catch(e){setStatus("Gedeelde partij kon niet worden geopend: "+e.message,true);}})();
+
+/* Local performance card */
+const cardPanel=document.createElement("section");
+cardPanel.style.cssText="min-width:0";
+cardPanel.innerHTML='<label>Voorvertoning prestatiekaart</label><select id="shareCardStyle"><option value="classic">Klassiek</option><option value="board">Met schaakbord</option></select><canvas id="shareCanvas" width="1200" height="630" style="width:100%;height:auto;border-radius:10px;margin:10px 0"></canvas><button type="button" class="primary" id="sharePng">Download prestatiekaart (PNG)</button><p style="font-size:12px">De persoonlijke klikbare linkpreview volgt later. Je kunt nu de afbeelding en partijlink afzonderlijk delen.</p>';
+const shareLayout=document.createElement("div");shareLayout.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px";
+const fields=shareDialog.querySelector("#shareFields");const pgnLabel=shareDialog.querySelector('label[for="sharePgn"]');const left=document.createElement("div");
+fields.before(shareLayout);left.append(fields,pgnLabel,shareText);shareLayout.append(left,cardPanel);
+shareDialog.style.width="min(980px,92vw)";
+const tabs=document.createElement("div");tabs.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0";
+shareLayout.before(tabs);
+const cardCanvas=cardPanel.querySelector("canvas"),ctx=cardCanvas.getContext("2d");
+const logo=new Image();logo.src="/logowit.png";
+let shareReviewedSignature=null;
+function shareSignature(pgn){try{const c=new Chess();c.loadPgn(pgn);const h=c.history({verbose:true});return (h[0]?.before||c.fen())+"|"+h.map(m=>m.from+m.to+(m.promotion||"")).join(" ");}catch{return null;}}
+function drawShareCard(){
+ const signature=shareSignature(shareText.value);
+ const valid=signature&&signature===shareReviewedSignature;
+ const w=valid?document.getElementById("reviewWhiteAccuracy").textContent:"—",b=valid?document.getElementById("reviewBlackAccuracy").textContent:"—";
+ const boardMode=cardPanel.querySelector("select").value==="board";
+ const g=ctx.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#101e2c");g.addColorStop(1,"#24394c");ctx.fillStyle=g;ctx.fillRect(0,0,1200,630);
+ ctx.strokeStyle="#b78a40";ctx.lineWidth=3;ctx.strokeRect(22,22,1156,586);
+ function txt(t,x,y,size,color="#edf2f7",max=500){ctx.font="600 "+size+"px system-ui";ctx.fillStyle=color;ctx.textAlign="center";ctx.fillText(String(t),x,y,max);}
+ txt(valid?"PARTIJREVIEW":"SCHAAKPARTIJ",600,88,32,"#e3c18b");
+ const xs=boardMode?[180,1020]:[300,900];
+ for(const [i,tag,score] of [[0,"White",w],[1,"Black",b]]){const x=xs[i];txt(shareInputs[tag].value|| (i?"Zwart":"Wit"),x,boardMode?190:205,36,"#edf2f7",boardMode?290:470);txt(shareInputs[tag+"Elo"].value||"",x,boardMode?230:250,24,"#b4c3d0");txt(score==="—"?score:score+"%",x,boardMode?325:370,boardMode?66:100,i?"#edf2f7":"#a6d68a");txt(valid?"Nauwkeurigheid":i?"Zwart":"Wit",x,boardMode?365:420,22,"#b4c3d0");}
+ if(boardMode){try{const c=new Chess(positions[currentPly]||chess.fen());const glyph={p:"♟",n:"♞",b:"♝",r:"♜",q:"♛",k:"♚"};c.board().forEach((row,y)=>row.forEach((p,x)=>{const a=440+x*40,d=125+y*40;ctx.fillStyle=(x+y)%2?"#b98d68":"#efdbb5";ctx.fillRect(a,d,40,40);if(p){ctx.font="35px serif";ctx.textAlign="center";ctx.fillStyle=p.color==="w"?"#fff":"#171717";ctx.strokeStyle="#171717";ctx.lineWidth=1;ctx.strokeText(glyph[p.type],a+20,d+32);ctx.fillText(glyph[p.type],a+20,d+32);}}));}catch{}}
+ txt(shareInputs.Result.value||"*",600,boardMode?490:310,40,"#e3c18b");
+ txt("Schaakkanaal.nl",600,565,24,"#e3c18b");
+ if(logo.complete&&logo.naturalWidth){const h=45,ww=h*logo.naturalWidth/logo.naturalHeight;ctx.drawImage(logo,48,535,ww,h);}
+}
+logo.onload=drawShareCard;
+shareDialog.addEventListener("input",drawShareCard);cardPanel.querySelector("select").onchange=drawShareCard;
+cardPanel.querySelector("#sharePng").onclick=()=>{try{checkedSharePgn();drawShareCard();cardCanvas.toBlob(blob=>{if(!blob){shareStatus.textContent="Export mislukt.";return;}const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="schaakkanaal-prestatiekaart.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);shareStatus.textContent="Prestatiekaart gedownload.";});}catch(e){shareStatus.textContent=e.message;}};
+function shareTab(mode){cardPanel.hidden=mode!=="card";left.hidden=mode==="gif";shareText.hidden=mode==="card";pgnLabel.hidden=mode==="card";fields.hidden=mode==="pgn";for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));}
+for(const [mode,label] of [["card","Prestatiekaart"],["link","Partijlink"],["pgn","PGN / FEN"]]){const b=document.createElement("button");b.type="button";b.className="secondary";b.dataset.mode=mode;b.textContent=label;b.onclick=()=>shareTab(mode);tabs.append(b);}
+for(const id of ["shareAnalysisBtn","shareReviewBtn"]){const b=document.getElementById(id);if(b)b.onclick=()=>{openShare();shareReviewedSignature=reviewHasResult?lastReviewedShareSignature:null;shareTab(id==="shareReviewBtn"?"card":"link");drawShareCard();};}
