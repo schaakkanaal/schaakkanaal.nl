@@ -1226,7 +1226,7 @@ logo.onload=drawShareCard;
 shareDialog.addEventListener("input",drawShareCard);cardPanel.querySelector("select").onchange=drawShareCard;
 cardPanel.querySelector("#sharePng").onclick=()=>{try{checkedSharePgn();drawShareCard();cardCanvas.toBlob(blob=>{if(!blob){shareStatus.textContent="Export mislukt.";return;}const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="schaakkanaal-prestatiekaart.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);shareStatus.textContent="Prestatiekaart gedownload.";});}catch(e){shareStatus.textContent=e.message;}};
 function shareTab(mode){cardPanel.hidden=mode!=="card";left.hidden=mode==="gif";shareText.hidden=mode==="card";pgnLabel.hidden=mode==="card";fields.hidden=mode==="pgn";for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));}
-for(const [mode,label] of [["card","Delen"],["pgn","PGN / FEN"]]){const b=document.createElement("button");b.type="button";b.className="secondary";b.dataset.mode=mode;b.textContent=label;b.onclick=()=>shareTab(mode);tabs.append(b);}
+for(const [mode,label] of [["card","Delen"],["pgn","PGN / FEN"],["gif","GIF maken"]]){const b=document.createElement("button");b.type="button";b.className="secondary";b.dataset.mode=mode;b.textContent=label;b.onclick=()=>shareTab(mode);tabs.append(b);}
 for(const id of ["shareAnalysisBtn","shareReviewBtn"]){const b=document.getElementById(id);if(b)b.onclick=()=>{openShare();shareReviewedSignature=reviewHasResult?lastReviewedShareSignature:null;shareTab("card");drawShareCard();};}
 
 for(const input of Object.values(shareInputs)){input.style.cssText+=";background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:6px;padding:8px;font:inherit;min-height:34px";}
@@ -1333,7 +1333,7 @@ function syncShareActions(){
  shortLinkButton.hidden=true;
  shareNotice.hidden=mode==="pgn";
  for(const id of ["shareCopy","shareDownload","shareFen"])shareDialog.querySelector("#"+id).hidden=mode!=="pgn";
- actionRow.hidden=mode==="card";actionRow.style.display=mode==="card"?"none":"flex";
+ actionRow.hidden=mode!=="pgn";actionRow.style.display=mode==="pgn"?"flex":"none";shareNotice.hidden=mode!=="card";
 }
 tabs.addEventListener("click",syncShareActions);
 for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",syncShareActions);
@@ -1390,3 +1390,14 @@ function updateReviewGraph(){
 }
 
 shareText.style.cssText+=";background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:8px;padding:12px;line-height:1.5;box-sizing:border-box;width:100%;";
+
+let gifUI=null;
+function syncGifTab(){
+ const active=tabs.querySelector('[aria-pressed="true"]')?.dataset.mode==="gif";
+ if(!active){gifUI?.stop();if(gifUI)gifUI.panel.hidden=true;return;}
+ if(!gifUI){import("./gif-maker.js?v=1").then(m=>{if(!gifUI)gifUI=m.createGifMaker({Chess,dialog:shareDialog,anchor:shareLayout,themeOptions:document.getElementById("theme"),pieceOptions:document.getElementById("pieceSet")});syncGifTab();}).catch(e=>shareStatus.textContent=e.message);return;}
+ gifUI.panel.hidden=false;gifUI.load(shareText.value,theme,pieces,orientation,Object.fromEntries(Object.entries(shareInputs).map(([k,v])=>[k,v.value])));
+}
+tabs.addEventListener("click",syncGifTab);
+shareDialog.addEventListener("close",()=>gifUI?.stop());
+for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",syncGifTab);
