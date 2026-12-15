@@ -1,0 +1,3 @@
+import { GIFEncoder, quantize, applyPalette } from "https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm";
+let gif;
+self.onmessage=({data:d})=>{try{if(d.type==="start"){gif=GIFEncoder();self.postMessage({ok:true});}else if(d.type==="frame"){const rgba=new Uint8Array(d.buffer);const palette=quantize(rgba,256);gif.writeFrame(applyPalette(rgba,palette),d.width,d.height,{palette,delay:d.delay,repeat:d.loop?0:-1});self.postMessage({ok:true});}else if(d.type==="finish"){gif.finish();const bytes=gif.bytes();self.postMessage({buffer:bytes.buffer},[bytes.buffer]);}}catch(e){self.postMessage({error:e.message});}};
