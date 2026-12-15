@@ -48,6 +48,7 @@ export function createPartyReviewController(onProgress = () => {}) {
       progress("De beginstelling wordt geanalyseerd…",0);
       const initial=await evaluate(replay.fen(),depth);
       let whiteCp=replay.turn()==="w"?initial.score:-initial.score; // The initial position is represented by Lichess Cp.initial inside calculateGameAccuracy; this array must contain post-move evaluations only.
+      const initialWhiteCp=whiteCp;
       const analysisStarted=performance.now();
       for(let i=0;i<history.length;i++){
         const move=history[i];replay.move({from:move.from,to:move.to,...(move.promotion?{promotion:move.promotion}:{})});
@@ -63,7 +64,7 @@ export function createPartyReviewController(onProgress = () => {}) {
       const analysis=performance.now()-analysisStarted;
       const accuracy=calculateGameAccuracy({whiteCentipawnsAfterMoves,startColor});
       progress("Partijreview afgerond.",100);
-      return {rows,accuracy,depth,startup,analysis,average:analysis/(history.length+1),moveCount:history.length,labels,formatTime};
+      return {rows,initialWhiteCp,accuracy,depth,startup,analysis,average:analysis/(history.length+1),moveCount:history.length,labels,formatTime};
     }finally{stopWorker();running=false;}
   }
   return {review,stop:stopWorker,get running(){return running;}};
