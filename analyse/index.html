@@ -44,6 +44,12 @@
 #reviewResults.is-complete .review-classification-value{text-align:center;font-size:13px}
 #reviewResults.is-complete .review-classification-symbol{justify-self:center;width:22px;height:22px;font-size:12px}
 #reviewResults.is-complete .review-classifications{margin-top:12px;padding-top:8px;border-top:1px solid #34495c}
+</style><style>
+#reviewResults.is-complete .review-metrics{align-items:stretch!important}
+#reviewResults.is-complete .review-metric{display:grid!important;grid-template-rows:minmax(30px,auto) 14px auto;align-content:end;align-items:end;justify-items:center;gap:3px!important;min-width:0}
+#reviewResults.is-complete .review-metric > span{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important;text-align:center;font-size:11px!important;align-self:end}
+#reviewResults.is-complete .review-metric > small{grid-row:2;align-self:center}
+#reviewResults.is-complete .review-metric > strong{grid-row:3;align-self:end;font-size:clamp(20px,1.8vw,25px)!important;line-height:1.2;padding:8px 1px!important;box-sizing:border-box;width:100%}
 </style></head>
 <body>
 <main class="app analysis-app">
@@ -220,10 +226,10 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.81</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.82</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261208-contact-2"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script type="module" src="analyse.js?v=0.2.81"></script>
+<script type="module" src="analyse.js?v=0.2.82"></script>
 </body>
 </html>
