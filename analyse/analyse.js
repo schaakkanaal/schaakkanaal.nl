@@ -1167,7 +1167,7 @@ function checkedSharePgn(){const p=shareText.value.trim();if(!p)throw new Error(
 shareDialog.querySelector("#shareCopy").onclick=()=>{try{shareCopy(checkedSharePgn());}catch(e){shareStatus.textContent=e.message;}};
 shareDialog.querySelector("#shareFen").onclick=()=>shareCopy(positions[currentPly]||chess.fen());
 shareDialog.querySelector("#shareDownload").onclick=()=>{try{const u=URL.createObjectURL(new Blob([checkedSharePgn()],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=u;a.download="partij.pgn";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}catch(e){shareStatus.textContent=e.message;}};
-shareDialog.querySelector("#shareLink").onclick=async()=>{try{const p=checkedSharePgn();const bytes=new TextEncoder().encode(p);const compressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let binary="";for(const b of compressed)binary+=String.fromCharCode(b);const url=new URL(location.pathname,location.origin);url.hash="game="+btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");if(url.href.length>8000)throw new Error("Deze partijlink is te lang. Deel de PGN als bestand.");await shareCopy(url.href);}catch(e){shareStatus.textContent=e.message;}};
+shareDialog.querySelector("#shareLink").onclick=async()=>{try{const p=checkedSharePgn();const bytes=new TextEncoder().encode(p);const compressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let binary="";for(const b of compressed)binary+=String.fromCharCode(b);const url=new URL(location.pathname,location.origin);url.hash="game="+btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/,"");if(url.href.length>8000)throw new Error("Deze partijlink is te lang. Deel de PGN als bestand.");await shareCopy(url.href);}catch(e){shareStatus.textContent=e.message;}};
 for(const [id,anchor,full] of [["shareAnalysisBtn","resetAnalysisBtn",false],["shareReviewBtn","reviewClassificationRows",true]]){const target=document.getElementById(anchor);if(!target)continue;const b=document.createElement("button");b.id=id;b.type="button";b.className=full?"primary full-button":"secondary";b.textContent=full?"↗ Deel je partij":"↗ Delen";b.style.cssText=full?"width:100%;margin-top:14px":"color:#e3c18b;border-color:#b78a40";b.onclick=openShare;target.insertAdjacentElement("afterend",b);}
 (async()=>{if(!location.hash.startsWith("#game="))return;try{const encoded=location.hash.slice(6);if(encoded.length>8000)throw new Error("Partijlink te lang.");const raw=atob(encoded.replace(/-/g,"+").replace(/_/g,"/"));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();let total=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>250000){await reader.cancel();throw new Error("PGN te groot.");}chunks.push(value);}const pgn=await new Blob(chunks).text();if(loadPgn(pgn,"Gedeelde partij"))showPgnEditor();}catch(e){setStatus("Gedeelde partij kon niet worden geopend: "+e.message,true);}})();
 
@@ -1210,3 +1210,46 @@ for(const id of ["shareAnalysisBtn","shareReviewBtn"]){const b=document.getEleme
 
 for(const input of Object.values(shareInputs)){input.style.cssText+=";background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:6px;padding:8px;font:inherit;min-height:34px";}
 const shareCss=document.createElement("style");shareCss.textContent='dialog button[aria-pressed="true"]{border-color:#b78a40!important;color:#e3c18b!important;background:#293b4b!important}';document.head.append(shareCss);
+
+/* Clickable classic performance card, v0.2.76 */
+const shareApi="https://api.schaakkanaal.nl/share/";
+const classicPreview=document.createElement("img");
+classicPreview.alt="Prestatiekaart";
+classicPreview.style.cssText="width:100%;height:auto;border-radius:10px;margin:10px 0";
+cardCanvas.before(classicPreview);
+cardPanel.querySelector("select").hidden=true;
+cardPanel.querySelector("p").textContent="Deel de link in Discord. De ontvanger kan de partij direct openen.";
+const shareCardButton=cardPanel.querySelector("#sharePng");
+shareCardButton.textContent="Prestatiekaart delen";
+cardCanvas.hidden=true;
+function shareCardParams(){
+ const valid=shareReviewedSignature && shareSignature(shareText.value)===shareReviewedSignature;
+ const p=new URLSearchParams();
+ for(const [k,t] of Object.entries({white:"White",black:"Black",we:"WhiteElo",be:"BlackElo",result:"Result"}))p.set(k,shareInputs[t].value.slice(0,k==="white"||k==="black"?60:10));
+ if(valid)for(const [k,id] of [["wa","reviewWhiteAccuracy"],["ba","reviewBlackAccuracy"]])p.set(k,document.getElementById(id).textContent.trim().replace("%","").replace(",","."));
+ return p;
+}
+let previewTimer;
+function refreshClassicPreview(){
+ clearTimeout(previewTimer);
+ if(cardPanel.hidden||!shareDialog.open)return;
+ previewTimer=setTimeout(()=>{classicPreview.src=shareApi+"card.png?"+shareCardParams();},350);
+}
+shareDialog.addEventListener("input",refreshClassicPreview);
+tabs.addEventListener("click",refreshClassicPreview);
+for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",refreshClassicPreview);
+shareCardButton.onclick=async()=>{
+ try{
+ const pgn=checkedSharePgn();
+ const params=shareCardParams();
+ const bytes=new TextEncoder().encode(pgn);
+ if(bytes.length>250000)throw new Error("PGN te groot.");
+ const compressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+ let binary="";for(const b of compressed)binary+=String.fromCharCode(b);
+ const game=btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/,"");
+ params.set("game",game);
+ const url=shareApi+"?"+params;
+ if(game.length>7000||url.length>8000)throw new Error("Deze partijlink is te lang. Deel de PGN als bestand.");
+ await shareCopy(url);
+ }catch(e){shareStatus.textContent=e.message;}
+};
