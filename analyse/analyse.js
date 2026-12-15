@@ -1139,3 +1139,32 @@ boardElement.addEventListener("click", event => {
 
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
+
+
+/* Stateless party sharing, v0.2.74 */
+const shareDialog = document.createElement("dialog");
+shareDialog.style.cssText="width:min(580px,92vw);max-height:85vh;overflow:auto;background:#172838;color:#edf2f7;border:1px solid #536478;border-radius:14px;padding:22px;box-shadow:0 12px 60px #0009";
+shareDialog.innerHTML=`<form method="dialog" style="float:right"><button class="secondary" aria-label="Sluiten">×</button></form><h2>Partij delen</h2><p>Pas de PGN aan voordat je deze deelt. Er wordt niets opgeslagen op de server.</p><div id="shareFields" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div><label for="sharePgn">PGN-notatie</label><textarea id="sharePgn" rows="9" style="width:100%;box-sizing:border-box"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button type="button" class="primary" id="shareLink">Kopieer partijlink</button><button type="button" class="secondary" id="shareCopy">Kopieer PGN</button><button type="button" class="secondary" id="shareDownload">Download PGN</button><button type="button" class="secondary" id="shareFen">Kopieer FEN</button></div><p id="shareStatus" role="status" aria-live="polite"></p>`;
+document.body.append(shareDialog);
+const shareText=shareDialog.querySelector("#sharePgn"), shareStatus=shareDialog.querySelector("#shareStatus");
+const shareTags={White:"Wit",Black:"Zwart",WhiteElo:"Rating wit",BlackElo:"Rating zwart",Event:"Evenement",Date:"Datum",Result:"Resultaat"};
+const shareInputs={};
+for(const [tag,label] of Object.entries(shareTags)){
+ const el=document.createElement("label");el.textContent=label;
+ const input=document.createElement("input");input.style.cssText="display:block;width:100%;box-sizing:border-box;margin:4px 0 8px";el.append(input);shareDialog.querySelector("#shareFields").append(el);shareInputs[tag]=input;
+ input.addEventListener("input",()=>{const value=input.value.replace(/["\\\r\n]/g," ");const re=new RegExp('^\\['+tag+' "[^"]*"\\]','m');const line="["+tag+' "'+value+'"]';shareText.value=re.test(shareText.value)?shareText.value.replace(re,()=>line):line+"\n"+shareText.value;});
+}
+function syncShareFields(){for(const [tag,input] of Object.entries(shareInputs)){const line=shareText.value.split("\n").find(x=>x.startsWith("["+tag+' "'));input.value=line?line.slice(tag.length+3,-2):"";}}
+shareText.addEventListener("input",syncShareFields);
+function openShare(){
+ shareText.value=document.getElementById("pgnInput").value.trim()||chess.pgn();
+ syncShareFields();shareStatus.textContent="";shareDialog.showModal();
+}
+async function shareCopy(value){try{await navigator.clipboard.writeText(value);shareStatus.textContent="Gekopieerd.";}catch{shareStatus.textContent="Kopiëren mislukt. Selecteer de tekst handmatig.";}}
+function checkedSharePgn(){const p=shareText.value.trim();if(!p)throw new Error("Geen PGN beschikbaar.");const c=new Chess();c.loadPgn(p);return p;}
+shareDialog.querySelector("#shareCopy").onclick=()=>{try{shareCopy(checkedSharePgn());}catch(e){shareStatus.textContent=e.message;}};
+shareDialog.querySelector("#shareFen").onclick=()=>shareCopy(positions[currentPly]||chess.fen());
+shareDialog.querySelector("#shareDownload").onclick=()=>{try{const u=URL.createObjectURL(new Blob([checkedSharePgn()],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=u;a.download="partij.pgn";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}catch(e){shareStatus.textContent=e.message;}};
+shareDialog.querySelector("#shareLink").onclick=async()=>{try{const p=checkedSharePgn();const bytes=new TextEncoder().encode(p);const compressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let binary="";for(const b of compressed)binary+=String.fromCharCode(b);const url=new URL(location.pathname,location.origin);url.hash="game="+btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");if(url.href.length>8000)throw new Error("Deze partijlink is te lang. Deel de PGN als bestand.");await shareCopy(url.href);}catch(e){shareStatus.textContent=e.message;}};
+for(const [id,anchor,full] of [["shareAnalysisBtn","resetAnalysisBtn",false],["shareReviewBtn","reviewClassificationRows",true]]){const target=document.getElementById(anchor);if(!target)continue;const b=document.createElement("button");b.id=id;b.type="button";b.className=full?"primary full-button":"secondary";b.textContent=full?"↗ Deel je partij":"↗ Delen";b.style.cssText=full?"width:100%;margin-top:14px":"color:#e3c18b;border-color:#b78a40";b.onclick=openShare;target.insertAdjacentElement("afterend",b);}
+(async()=>{if(!location.hash.startsWith("#game="))return;try{const encoded=location.hash.slice(6);if(encoded.length>8000)throw new Error("Partijlink te lang.");const raw=atob(encoded.replace(/-/g,"+").replace(/_/g,"/"));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();let total=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>250000){await reader.cancel();throw new Error("PGN te groot.");}chunks.push(value);}const pgn=await new Blob(chunks).text();if(loadPgn(pgn,"Gedeelde partij"))showPgnEditor();}catch(e){setStatus("Gedeelde partij kon niet worden geopend: "+e.message,true);}})();
