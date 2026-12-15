@@ -27,6 +27,23 @@
 .analysis-app .review-results.is-complete .review-player-rating{font-size:10px;color:#aabaca;line-height:1.2}
 .analysis-app .review-results.is-complete .review-metric strong{box-sizing:border-box;width:100%;padding:5px 1px!important;font-size:18px;white-space:nowrap;text-align:center}
 @media(max-width:600px){.analysis-app .review-results.is-complete .review-metrics{column-gap:6px}.analysis-app .review-results.is-complete .review-metric strong{font-size:16px}}
+</style><style>
+#reviewResults.is-complete{padding:10px!important;border:0!important;background:transparent!important}
+#reviewSummary{padding:0!important}
+#reviewGraph{margin:8px 0 16px;padding-bottom:10px;border-bottom:1px solid #34495c}
+.review-graph-heading{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.review-graph-heading span{color:#e3c18b;font-variant-numeric:tabular-nums}
+#reviewGraph svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.review-graph-detail{font-size:11px;color:#b4c3d0;text-align:center;min-height:16px}
+#reviewResults.is-complete .review-metrics,#reviewResults.is-complete .review-classification-row{display:grid!important;grid-template-columns:minmax(76px,1.5fr) minmax(0,1fr) 26px minmax(0,1fr)!important;gap:4px!important;align-items:center}
+#reviewResults.is-complete .review-metric:first-child{grid-column:2}
+#reviewResults.is-complete .review-metric:last-child{grid-column:4}
+#reviewResults.is-complete .review-metric span{font-size:12px!important;font-weight:600;overflow-wrap:anywhere}
+#reviewResults.is-complete .review-metric strong{font-size:21px!important;padding:7px 1px!important;width:100%}
+#reviewResults.is-complete .review-classification-row{min-height:29px;font-size:12px}
+#reviewResults.is-complete .review-classification-value{text-align:center;font-size:13px}
+#reviewResults.is-complete .review-classification-symbol{justify-self:center;width:22px;height:22px;font-size:12px}
+#reviewResults.is-complete .review-classifications{margin-top:12px;padding-top:8px;border-top:1px solid #34495c}
 </style></head>
 <body>
 <main class="app analysis-app">
@@ -203,10 +220,10 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.79</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.80</span></footer>
 </main>
 <script src="../site-music-player.js?v=20261208-contact-2"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script type="module" src="analyse.js?v=0.2.79"></script>
+<script type="module" src="analyse.js?v=0.2.80"></script>
 </body>
 </html>
