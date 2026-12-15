@@ -4,7 +4,7 @@ import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import { createOpeningRecognizer } from "./openings/opening-recognizer.js?v=0.1.0";
-import { createPartyReviewController } from "./review/party-review.js?v=0.1.2";
+import { createPartyReviewController } from "./review/party-review.js?v=0.1.3";
 
 const boardElement = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
@@ -197,6 +197,7 @@ const reviewController = createPartyReviewController(({ message, progress }) => 
 });
 
 let lastReviewedShareSignature = null;
+let reviewGraph = null;
 function renderPartyReview(report) {
   lastReviewedShareSignature = shareSignature(document.getElementById("pgnInput").value);
   try {
@@ -267,6 +268,7 @@ function renderPartyReview(report) {
     target.append(item);
   }
 
+  buildReviewGraph(report);
   reviewSummaryElement.hidden = false;
   reviewResultsElement.classList.add("is-complete");
   reviewHasResult = true;
@@ -311,6 +313,7 @@ async function startPartyReview() {
     const report = await reviewController.review(pgn, 16);
     const resultViewWasOpen = !reviewResultsElement.hidden;
     renderPartyReview(report);
+    selectVariationNode(variationRoot, false);
     reviewImportCard.classList.remove("is-reviewing");
     reviewCompleted = true;
     window.SchaakkanaalStats?.track("analysis_completed");
@@ -531,6 +534,7 @@ function showPosition(ply, withSound = false) {
   moveListElement.querySelectorAll(".analysis-move-button").forEach(button => {
     button.classList.toggle("active", Number(button.dataset.nodeId) === activeNode.id);
   });
+  updateReviewGraph();
   if (engineEnabled) requestEngineAnalysis(fen);
 }
 
@@ -1342,3 +1346,44 @@ const shareStatusObserver=new MutationObserver(()=>{
  input.before(row);row.append(input,copy);
 });
 shareStatusObserver.observe(shareStatus,{childList:true});
+
+function buildReviewGraph(report){
+ const root=variationRoot,nodes=[root,...getMainlinePath()];
+ const values=[report.initialWhiteCp,...report.rows.map(r=>r.whiteCp)];
+ if(values.some(v=>!Number.isFinite(v)))return;
+ document.getElementById("reviewGraph")?.remove();
+ const panel=document.createElement("section");panel.id="reviewGraph";
+ panel.innerHTML='<div class="review-graph-heading"><strong>Partijverloop</strong><span></span></div><svg viewBox="0 0 320 112" role="slider" tabindex="0" aria-label="Partijverloop, gebruik pijltjestoetsen" aria-valuemin="0"></svg><div class="review-graph-detail"></div>';
+ reviewSummaryElement.prepend(panel);
+ const svg=panel.querySelector("svg"), detail=panel.querySelector(".review-graph-detail"),score=panel.querySelector(".review-graph-heading span");
+ const ns="http://www.w3.org/2000/svg";
+ const el=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e;};
+ const x=i=>4+312*i/(values.length-1),y=v=>50-46*Math.tanh(v/300);
+ el("rect",{x:4,y:4,width:312,height:92,rx:4,fill:"#10151c"});
+ for(const h of [27,73])el("line",{x1:4,x2:316,y1:h,y2:h,stroke:"#536477",opacity:".25"});
+ el("path",{d:"M4 96 L"+values.map((v,i)=>x(i)+" "+y(v)).join(" L")+" L316 96 Z",fill:"#eae6dc"});
+ el("line",{x1:4,x2:316,y1:50,y2:50,stroke:"#8795a4","stroke-dasharray":"3 3"});
+ el("polyline",{points:values.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:"#c7a364","stroke-width":1.3});
+ report.rows.forEach((r,i)=>{const c={inaccuracy:"#e7c04e",mistake:"#e6a25d",blunder:"#e36e6e"}[r.classification];if(c)el("circle",{cx:x(i+1),cy:y(values[i+1]),r:2.5,fill:c,stroke:"#172838","stroke-width":.6});});
+ for(let j=0;j<=4;j++){const i=Math.round(j*(values.length-1)/4);const t=el("text",{x:x(i),y:109,fill:"#aabaca","font-size":9,"text-anchor":j===0?"start":j===4?"end":"middle"});t.textContent=i===0?"0":Math.ceil(i/2);}
+ const cursor=el("line",{y1:4,y2:96,stroke:"#c7a364","stroke-width":1.5});
+ const dot=el("circle",{r:3.5,fill:"#c7a364",stroke:"#fff"});
+ const format=v=>Math.abs(v)>=10000?(v>0?"+M":"−M"):(v>0?"+":"")+(v/100).toFixed(2);
+ const label=i=>i===0?"Beginstelling":report.rows[i-1].move;
+ const display=i=>{cursor.setAttribute("x1",x(i));cursor.setAttribute("x2",x(i));dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(values[i]));score.textContent=format(values[i]);detail.textContent=label(i)+" · "+format(values[i]);svg.setAttribute("aria-valuenow",i);svg.setAttribute("aria-valuetext",detail.textContent);};
+ const at=e=>{const b=svg.getBoundingClientRect();return Math.max(0,Math.min(values.length-1,Math.round(((e.clientX-b.left)/b.width*320-4)/312*(values.length-1))));};
+ svg.setAttribute("aria-valuemax",values.length-1);
+ svg.addEventListener("pointermove",e=>{const i=at(e);detail.textContent=label(i)+" · "+format(values[i]);});
+ svg.addEventListener("pointerleave",updateReviewGraph);
+ svg.addEventListener("click",e=>{if(variationRoot===root)selectVariationNode(nodes[at(e)],false);});
+ svg.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)||variationRoot!==root)return;e.preventDefault();const i=Math.max(0,nodes.indexOf(activeNode));selectVariationNode(nodes[e.key==="Home"?0:e.key==="End"?nodes.length-1:Math.max(0,Math.min(nodes.length-1,i+(e.key==="ArrowRight"?1:-1)))],false);});
+ reviewGraph={root,nodes,display,panel,detail,cursor,dot,score};updateReviewGraph();
+}
+function updateReviewGraph(){
+ if(!reviewGraph)return;
+ const g=reviewGraph;
+ if(g.root!==variationRoot){g.panel.remove();reviewGraph=null;return;}
+ const i=g.nodes.indexOf(activeNode);
+ g.cursor.style.display=g.dot.style.display=i<0?"none":"";
+ if(i>=0)g.display(i);else{g.score.textContent="—";g.detail.textContent="Zijvariant";}
+}
