@@ -1284,3 +1284,61 @@ const shareNotice=document.createElement("p");
 shareNotice.style.cssText="font-size:12px;color:#b4c3d0";
 shareNotice.textContent="Bij het maken van een deellink wordt je partij opgeslagen. Maximaal 50.000 gedeelde partijen worden bewaard; de oudste links kunnen vervallen.";
 shareStatus.before(shareNotice);
+
+/* Share dialog redesign v0.2.79 */
+const shareDesign=document.createElement("style");
+shareDesign.textContent=`
+dialog:has(#shareFields){padding:26px!important;color-scheme:dark}
+#shareFields{gap:14px!important}
+#shareFields .share-player{background:#101e2c;border:1px solid #34495c;border-radius:12px;padding:14px;min-width:0}
+#shareFields label{display:block;color:#b4c3d0;font-size:12px}
+#shareFields input{margin:6px 0 12px!important;padding:10px!important;min-height:40px!important;font-size:14px!important;border-radius:8px!important}
+#shareFields input:focus{outline:2px solid #c7a364;outline-offset:1px}
+#shareFields .share-player-title{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:14px;color:#edf2f7}
+#shareFields .share-player-title i{width:13px;height:13px;border-radius:3px;border:1px solid #8394a5}
+.share-modern-tabs{border-bottom:1px solid #415366;gap:18px!important;margin-bottom:20px!important}
+.share-modern-tabs button{background:transparent!important;border:0!important;border-radius:0!important;padding:10px 4px!important;color:#aabaca!important}
+.share-modern-tabs button[aria-pressed=true]{background:transparent!important;border-bottom:2px solid #c7a364!important;color:#e3c18b!important}
+#sharePng,#shareLink{width:100%;min-height:42px}
+#shareStatus input{background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:8px;padding:10px;box-sizing:border-box;font:inherit}
+#shareStatus .share-copy-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+#shareStatus .share-copy-row input{flex:1;min-width:0;margin:0!important}
+`;
+document.head.append(shareDesign);
+tabs.classList.add("share-modern-tabs");
+for(const [tag,title,color] of [["White","Wit","#f0ede5"],["Black","Zwart","#10151c"]]){
+ const group=document.createElement("section");group.className="share-player";
+ const heading=document.createElement("div");heading.className="share-player-title";
+ const square=document.createElement("i");square.style.background=color;heading.append(square,document.createTextNode(title));
+ const name=shareInputs[tag].parentElement,rating=shareInputs[tag+"Elo"].parentElement;
+ name.firstChild.textContent="Spelersnaam";rating.firstChild.textContent="Rating";
+ group.append(heading,name,rating);fields.append(group);
+}
+fields.append(shareInputs.Event.parentElement,shareInputs.Date.parentElement);
+shareInputs.Result.parentElement.hidden=true;
+const dateOriginal=shareInputs.Date;
+const datePicker=document.createElement("input");datePicker.type="date";datePicker.setAttribute("aria-label","Partijdatum");datePicker.style.cssText=dateOriginal.style.cssText;
+dateOriginal.hidden=true;dateOriginal.style.display="none";dateOriginal.after(datePicker);
+function syncShareDate(){const v=dateOriginal.value;datePicker.value=/^\d{4}\.\d{2}\.\d{2}$/.test(v)?v.replaceAll(".","-"):"";}
+datePicker.addEventListener("input",()=>{dateOriginal.value=datePicker.value?datePicker.value.replaceAll("-","."):"????.??.??";dateOriginal.dispatchEvent(new Event("input",{bubbles:true}));});
+shareText.addEventListener("input",syncShareDate);
+for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",syncShareDate);
+const actionRow=shortLinkButton.parentElement;
+function syncShareActions(){
+ const mode=tabs.querySelector('[aria-pressed="true"]')?.dataset.mode;
+ shortLinkButton.hidden=mode!=="link";
+ for(const id of ["shareCopy","shareDownload","shareFen"])shareDialog.querySelector("#"+id).hidden=mode!=="pgn";
+ actionRow.hidden=mode==="card";actionRow.style.display=mode==="card"?"none":"flex";
+}
+tabs.addEventListener("click",syncShareActions);
+for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",syncShareActions);
+cardPanel.querySelector("p").textContent="Deel je prestatiekaart via Discord, WhatsApp of andere platforms.";
+const shareStatusObserver=new MutationObserver(()=>{
+ const input=shareStatus.querySelector(":scope > input");
+ if(!input)return;
+ const row=document.createElement("div");row.className="share-copy-row";
+ const copy=document.createElement("button");copy.type="button";copy.className="secondary";copy.textContent="Kopiëren";
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(input.value);copy.textContent="Gekopieerd ✓";}catch{input.select();}};
+ input.before(row);row.append(input,copy);
+});
+shareStatusObserver.observe(shareStatus,{childList:true});
