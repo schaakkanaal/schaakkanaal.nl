@@ -313,7 +313,7 @@ async function startPartyReview() {
     const report = await reviewController.review(pgn, 16);
     const resultViewWasOpen = !reviewResultsElement.hidden;
     renderPartyReview(report);
-    selectVariationNode(variationRoot, false);
+    showMainlinePosition(0, false);
     reviewImportCard.classList.remove("is-reviewing");
     reviewCompleted = true;
     window.SchaakkanaalStats?.track("analysis_completed");
@@ -395,6 +395,12 @@ function rebuildPositions() {
 }
 
 function selectVariationNode(node, withSound = true) {
+  const mainline = getMainlinePath();
+  const mainlineIndex = node === variationRoot ? 0 : mainline.indexOf(node) + 1;
+  if (node === variationRoot || mainlineIndex > 0) {
+    showMainlinePosition(mainlineIndex, withSound);
+    return;
+  }
   const path = [];
   for (let current = node; current && current !== variationRoot; current = current.parent) path.unshift(current);
   activePathNodes = path;
@@ -1376,7 +1382,7 @@ function buildReviewGraph(report){
  svg.setAttribute("aria-valuemax",values.length-1);
  svg.addEventListener("pointermove",e=>{const i=at(e);detail.textContent=label(i)+" · "+format(values[i]);});
  svg.addEventListener("pointerleave",updateReviewGraph);
- svg.addEventListener("click",e=>{if(variationRoot===root)selectVariationNode(nodes[at(e)],false);});
+ svg.addEventListener("click",e=>{if(variationRoot===root)showMainlinePosition(at(e),false);});
  svg.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)||variationRoot!==root)return;e.preventDefault();const i=Math.max(0,nodes.indexOf(activeNode));selectVariationNode(nodes[e.key==="Home"?0:e.key==="End"?nodes.length-1:Math.max(0,Math.min(nodes.length-1,i+(e.key==="ArrowRight"?1:-1)))],false);});
  reviewGraph={root,nodes,display,panel,detail,cursor,dot,score};updateReviewGraph();
 }
