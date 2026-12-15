@@ -1395,7 +1395,7 @@ let gifUI=null;
 function syncGifTab(){
  const active=tabs.querySelector('[aria-pressed="true"]')?.dataset.mode==="gif";
  if(!active){gifUI?.stop();if(gifUI)gifUI.panel.hidden=true;return;}
- if(!gifUI){import("./gif-maker.js?v=2").then(m=>{if(!gifUI)gifUI=m.createGifMaker({Chess,dialog:shareDialog,anchor:shareLayout,themeOptions:document.getElementById("theme"),pieceOptions:document.getElementById("pieceSet")});syncGifTab();}).catch(e=>shareStatus.textContent=e.message);return;}
+ if(!gifUI){import("./gif-maker.js?v=3").then(m=>{if(!gifUI)gifUI=m.createGifMaker({Chess,dialog:shareDialog,anchor:shareLayout,themeOptions:document.getElementById("theme"),pieceOptions:document.getElementById("pieceSet")});syncGifTab();}).catch(e=>shareStatus.textContent=e.message);return;}
  gifUI.panel.hidden=false;gifUI.load(shareText.value,theme,pieces,orientation,Object.fromEntries(Object.entries(shareInputs).map(([k,v])=>[k,v.value])));
 }
 tabs.addEventListener("click",syncGifTab);
