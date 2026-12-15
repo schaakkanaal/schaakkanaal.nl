@@ -199,6 +199,23 @@ const reviewController = createPartyReviewController(({ message, progress }) => 
 let lastReviewedShareSignature = null;
 function renderPartyReview(report) {
   lastReviewedShareSignature = shareSignature(document.getElementById("pgnInput").value);
+  try {
+    const reviewed = new Chess();
+    reviewed.loadPgn(document.getElementById("pgnInput").value);
+    const tags = reviewed.getHeaders();
+    for(const [color,tag] of [["White","Wit"],["Black","Zwart"]]){
+      const score=document.getElementById("review"+color+"Accuracy");
+      const metric=score.parentElement;
+      const name=metric.querySelector("span");
+      name.textContent=tags[color]&&tags[color]!=="?"?tags[color]:tag;
+      let rating=metric.querySelector(".review-player-rating");
+      if(!rating){rating=document.createElement("small");rating.className="review-player-rating";name.after(rating);}
+      rating.textContent=tags[color+"Elo"]&&tags[color+"Elo"]!=="?"?tags[color+"Elo"]:"";
+      rating.hidden=!rating.textContent;
+      score.style.cssText="display:block;border-radius:8px;padding:8px;background:"+(color==="White"?"#f0ede5;color:#20252b":"#10151c;color:#f0ede5")+";border:2px solid "+((color==="White"&&tags.Result==="1-0")||(color==="Black"&&tags.Result==="0-1")?"#c7a364":"#526477");
+    }
+  } catch(error){console.warn("Review spelersgegevens:",error);}
+
   document.getElementById("reviewWhiteAccuracy").textContent =
     report.accuracy.byColor.w === null ? "—" : report.accuracy.byColor.w.toFixed(1);
   document.getElementById("reviewBlackAccuracy").textContent =
@@ -1238,7 +1255,10 @@ function refreshClassicPreview(){
 shareDialog.addEventListener("input",refreshClassicPreview);
 tabs.addEventListener("click",refreshClassicPreview);
 for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",refreshClassicPreview);
-shareCardButton.onclick=async()=>{
+async function createShortShare(button){
+ if(button.disabled)return;
+ button.disabled=true;
+ shareStatus.textContent="Deellink maken…";
  try{
  const pgn=checkedSharePgn();
  const params=shareCardParams();
@@ -1247,9 +1267,20 @@ shareCardButton.onclick=async()=>{
  const compressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
  let binary="";for(const b of compressed)binary+=String.fromCharCode(b);
  const game=btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/,"");
- params.set("game",game);
- const url=shareApi+"?"+params;
- if(game.length>7000||url.length>8000)throw new Error("Deze partijlink is te lang. Deel de PGN als bestand.");
+ if(game.length>7000)throw new Error("Deze partij is te groot. Deel de PGN als bestand.");
+ const response=await fetch("https://share.schaakkanaal.nl/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...Object.fromEntries(params),game})});
+ if(!response.ok)throw new Error(response.status===429?"Even wachten en opnieuw proberen.":"Deellink maken mislukt ("+response.status+").");
+ const {url}=await response.json();
+ if(typeof url!=="string"||!/^https:\/\/share\.schaakkanaal\.nl\/[A-Za-z0-9]{8}$/.test(url))throw new Error("Ongeldige deellink.");
  await shareCopy(url);
- }catch(e){shareStatus.textContent=e.message;}
-};
+ const link=document.createElement("input");link.readOnly=true;link.value=url;link.style.cssText="width:100%;margin-top:8px";link.onclick=()=>link.select();shareStatus.append(document.createElement("br"),link);
+ }catch(e){shareStatus.textContent=e.message;}finally{button.disabled=false;}
+}
+shareCardButton.onclick=()=>createShortShare(shareCardButton);
+const shortLinkButton=shareDialog.querySelector("#shareLink");
+shortLinkButton.onclick=()=>createShortShare(shortLinkButton);
+cardPanel.querySelector("p").textContent="Deel je kaart via Discord, WhatsApp of andere platforms. Oudere links kunnen vervallen zodra de opslaglimiet is bereikt.";
+const shareNotice=document.createElement("p");
+shareNotice.style.cssText="font-size:12px;color:#b4c3d0";
+shareNotice.textContent="Bij het maken van een deellink wordt je partij opgeslagen. Maximaal 50.000 gedeelde partijen worden bewaard; de oudste links kunnen vervallen.";
+shareStatus.before(shareNotice);
