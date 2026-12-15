@@ -1195,11 +1195,11 @@ function drawShareCard(){
  function txt(t,x,y,size,color="#edf2f7",max=500){ctx.font="600 "+size+"px system-ui";ctx.fillStyle=color;ctx.textAlign="center";ctx.fillText(String(t),x,y,max);}
  txt(valid?"PARTIJREVIEW":"SCHAAKPARTIJ",600,88,32,"#e3c18b");
  const xs=boardMode?[180,1020]:[300,900];
- for(const [i,tag,score] of [[0,"White",w],[1,"Black",b]]){const x=xs[i];txt(shareInputs[tag].value|| (i?"Zwart":"Wit"),x,boardMode?190:205,36,"#edf2f7",boardMode?290:470);txt(shareInputs[tag+"Elo"].value||"",x,boardMode?230:250,24,"#b4c3d0");txt(score==="—"?score:score+"%",x,boardMode?325:370,boardMode?66:100,i?"#edf2f7":"#a6d68a");txt(valid?"Nauwkeurigheid":i?"Zwart":"Wit",x,boardMode?365:420,22,"#b4c3d0");}
+ for(const [i,tag,score] of [[0,"White",w],[1,"Black",b]]){const x=xs[i];txt(shareInputs[tag].value|| (i?"Zwart":"Wit"),x,boardMode?190:205,36,"#edf2f7",boardMode?290:470);txt(shareInputs[tag+"Elo"].value||"",x,boardMode?230:250,24,"#b4c3d0");const bw=boardMode?260:350,bh=boardMode?100:145,by=boardMode?245:260;ctx.beginPath();ctx.roundRect(x-bw/2,by,bw,bh,18);ctx.fillStyle="#101e2c";ctx.fill();ctx.strokeStyle="#526477";ctx.lineWidth=2;ctx.stroke();txt(score==="—"?score:score+"%",x,boardMode?325:370,boardMode?66:100,i?"#edf2f7":"#a6d68a");txt(valid?"Nauwkeurigheid":i?"Zwart":"Wit",x,boardMode?375:440,22,"#b4c3d0");}
  if(boardMode){try{const c=new Chess(positions[currentPly]||chess.fen());const glyph={p:"♟",n:"♞",b:"♝",r:"♜",q:"♛",k:"♚"};c.board().forEach((row,y)=>row.forEach((p,x)=>{const a=440+x*40,d=125+y*40;ctx.fillStyle=(x+y)%2?"#b98d68":"#efdbb5";ctx.fillRect(a,d,40,40);if(p){ctx.font="35px serif";ctx.textAlign="center";ctx.fillStyle=p.color==="w"?"#fff":"#171717";ctx.strokeStyle="#171717";ctx.lineWidth=1;ctx.strokeText(glyph[p.type],a+20,d+32);ctx.fillText(glyph[p.type],a+20,d+32);}}));}catch{}}
  txt(shareInputs.Result.value||"*",600,boardMode?490:310,40,"#e3c18b");
  txt("Schaakkanaal.nl",600,565,24,"#e3c18b");
- if(logo.complete&&logo.naturalWidth){const h=45,ww=h*logo.naturalWidth/logo.naturalHeight;ctx.drawImage(logo,48,535,ww,h);}
+ if(logo.complete&&logo.naturalWidth){const h=85,ww=h*logo.naturalWidth/logo.naturalHeight;ctx.drawImage(logo,48,510,ww,h);}
 }
 logo.onload=drawShareCard;
 shareDialog.addEventListener("input",drawShareCard);cardPanel.querySelector("select").onchange=drawShareCard;
@@ -1207,3 +1207,6 @@ cardPanel.querySelector("#sharePng").onclick=()=>{try{checkedSharePgn();drawShar
 function shareTab(mode){cardPanel.hidden=mode!=="card";left.hidden=mode==="gif";shareText.hidden=mode==="card";pgnLabel.hidden=mode==="card";fields.hidden=mode==="pgn";for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));}
 for(const [mode,label] of [["card","Prestatiekaart"],["link","Partijlink"],["pgn","PGN / FEN"]]){const b=document.createElement("button");b.type="button";b.className="secondary";b.dataset.mode=mode;b.textContent=label;b.onclick=()=>shareTab(mode);tabs.append(b);}
 for(const id of ["shareAnalysisBtn","shareReviewBtn"]){const b=document.getElementById(id);if(b)b.onclick=()=>{openShare();shareReviewedSignature=reviewHasResult?lastReviewedShareSignature:null;shareTab(id==="shareReviewBtn"?"card":"link");drawShareCard();};}
+
+for(const input of Object.values(shareInputs)){input.style.cssText+=";background:#101e2c;color:#edf2f7;border:1px solid #536478;border-radius:6px;padding:8px;font:inherit;min-height:34px";}
+const shareCss=document.createElement("style");shareCss.textContent='dialog button[aria-pressed="true"]{border-color:#b78a40!important;color:#e3c18b!important;background:#293b4b!important}';document.head.append(shareCss);
