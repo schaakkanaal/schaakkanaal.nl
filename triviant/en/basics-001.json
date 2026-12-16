@@ -1,0 +1,257 @@
+[
+  {
+    "id": "K500-EG003",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many single-square pawn moves does a white pawn on c2 still need to promote, without capturing?",
+    "answers": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "correct": 0,
+    "explanation": "The pawn must move from rank 2 to rank 8, a total of six steps."
+  },
+  {
+    "id": "K500-EG035",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "A black passed pawn stands on e2. How many single-square moves are needed to promote without opposition?",
+    "answers": [
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "Black promotes on rank 1, so 2 − 1 = 1."
+  },
+  {
+    "id": "K500-EG078",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "What is the minimum number of moves a king on c3 needs to reach h8 on an empty board?",
+    "answers": [
+      "5",
+      "7",
+      "6",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "A king can move diagonally; the greater of the rank and file distances is five."
+  },
+  {
+    "id": "K500-AK001",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many squares are on a chessboard?",
+    "answers": [
+      "64",
+      "6",
+      "2",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "A board has eight ranks and eight files."
+  },
+  {
+    "id": "K500-AK002",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many pieces, including pawns, does White start with?",
+    "answers": [
+      "16",
+      "4",
+      "64",
+      "32"
+    ],
+    "correct": 0,
+    "explanation": "White starts with eight pawns and eight other pieces."
+  },
+  {
+    "id": "K500-AK003",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many kings are on the board at the start?",
+    "answers": [
+      "6",
+      "16",
+      "8",
+      "2"
+    ],
+    "correct": 3,
+    "explanation": "Each player has one king."
+  },
+  {
+    "id": "K500-AK004",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many pawns does each player start with?",
+    "answers": [
+      "4",
+      "8",
+      "6",
+      "32"
+    ],
+    "correct": 1,
+    "explanation": "Each player starts with eight pawns."
+  },
+  {
+    "id": "K500-AK006",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many rooks are on the board at the start?",
+    "answers": [
+      "8",
+      "2",
+      "4",
+      "64"
+    ],
+    "correct": 2,
+    "explanation": "Each player has two rooks."
+  },
+  {
+    "id": "K500-AK007",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many squares are on the diagonal from a1 to h8?",
+    "answers": [
+      "6",
+      "32",
+      "2",
+      "8"
+    ],
+    "correct": 3,
+    "explanation": "The long diagonal contains eight squares."
+  },
+  {
+    "id": "K500-AK008",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many dark squares are on the board?",
+    "answers": [
+      "2",
+      "64",
+      "32",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "Half of the 64 squares are dark."
+  },
+  {
+    "id": "K500-AK009",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many knights does White start with?",
+    "answers": [
+      "6",
+      "32",
+      "2",
+      "8"
+    ],
+    "correct": 2,
+    "explanation": "White has a knight on b1 and g1."
+  },
+  {
+    "id": "K500-AK010",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "How many different types of chess pieces are there, including pawns?",
+    "answers": [
+      "64",
+      "4",
+      "32",
+      "6"
+    ],
+    "correct": 3,
+    "explanation": "King, queen, rook, bishop, knight and pawn."
+  },
+  {
+    "id": "K500-AK011",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece jumps over other pieces?",
+    "answers": [
+      "Knight",
+      "Pawn",
+      "Bishop",
+      "King"
+    ],
+    "correct": 0,
+    "explanation": "A knight can jump regardless of intervening pieces."
+  },
+  {
+    "id": "K500-AK012",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece moves only diagonally?",
+    "answers": [
+      "Bishop",
+      "Rook",
+      "Queen",
+      "King"
+    ],
+    "correct": 0,
+    "explanation": "A bishop stays on squares of the same color."
+  },
+  {
+    "id": "K500-AK013",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece moves only horizontally or vertically?",
+    "answers": [
+      "Queen",
+      "Rook",
+      "Pawn",
+      "King"
+    ],
+    "correct": 1,
+    "explanation": "A rook moves along ranks and files."
+  },
+  {
+    "id": "K500-AK014",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece combines the movement of a rook and a bishop?",
+    "answers": [
+      "King",
+      "Pawn",
+      "Rook",
+      "Queen"
+    ],
+    "correct": 3,
+    "explanation": "The queen can move in straight lines and diagonally."
+  },
+  {
+    "id": "K500-AK015",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece may never be captured in a legal game?",
+    "answers": [
+      "Bishop",
+      "King",
+      "Queen",
+      "Knight"
+    ],
+    "correct": 1,
+    "explanation": "The game ends at checkmate, before the king is captured."
+  }
+]
