@@ -1436,7 +1436,7 @@ footer{color:#8293a5;text-align:center;margin-top:18px;padding:8px}
 #bot-gallery .bot-image img{object-fit:cover!important}
 #bot-gallery .bot-name{font-size:clamp(11px,1vw,15px);line-height:1.15;overflow-wrap:anywhere}
 #bot-gallery .bot-rating{color:#d8b66c;font-size:11px;font-weight:600;line-height:1.2}
-#bot-gallery button.bot-card:hover{transform:translateY(-1px);border-color:#d8b66c;box-shadow:0 0 14px #c6a15b35}
+#bot-gallery button.bot-card:hover{transform:translateY(-1px);border:1px solid #d8b66c;box-shadow:0 0 14px #c6a15b35}
 #bot-gallery #flippoBotCard{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;padding:8px 10px}
 #bot-gallery #flippoBotCard .bot-image{width:68px;height:68px;flex:0 0 68px;aspect-ratio:1}
 #bot-gallery .flippo-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;align-items:flex-start}
