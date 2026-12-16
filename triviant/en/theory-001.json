@@ -1,0 +1,452 @@
+[
+  {
+    "id": "K500-ST001",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A piece cannot move, or has difficulty moving, because a more valuable piece stands behind it?",
+    "answers": [
+      "central control",
+      "pin",
+      "king safety",
+      "initiative"
+    ],
+    "correct": 1,
+    "explanation": "A piece cannot move, or has difficulty moving, because a more valuable piece stands behind it."
+  },
+  {
+    "id": "K500-ST002",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: One piece attacks two targets simultaneously?",
+    "answers": [
+      "intermediate move",
+      "fork",
+      "central control",
+      "pawn chain"
+    ],
+    "correct": 1,
+    "explanation": "One piece attacks two targets simultaneously."
+  },
+  {
+    "id": "K500-ST003",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A piece uncovers another piece's line of attack?",
+    "answers": [
+      "passed pawn",
+      "bishop pair",
+      "discovered attack",
+      "space advantage"
+    ],
+    "correct": 2,
+    "explanation": "A piece uncovers another piece's line of attack."
+  },
+  {
+    "id": "K500-ST004",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A defender has too many duties at once?",
+    "answers": [
+      "isolated pawn",
+      "overloading",
+      "semi-open file",
+      "passed pawn"
+    ],
+    "correct": 1,
+    "explanation": "A defender has too many duties at once."
+  },
+  {
+    "id": "K500-ST005",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A defender is lured away from its duty?",
+    "answers": [
+      "deflection",
+      "simplification",
+      "intermediate move",
+      "semi-open file"
+    ],
+    "correct": 0,
+    "explanation": "A defender is lured away from its duty."
+  },
+  {
+    "id": "K500-ST006",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: An enemy piece is forced onto an unfavorable square?",
+    "answers": [
+      "initiative",
+      "doubled pawn",
+      "open file",
+      "decoy"
+    ],
+    "correct": 3,
+    "explanation": "An enemy piece is forced onto an unfavorable square."
+  },
+  {
+    "id": "K500-ST007",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: An unexpected move is played before an anticipated recapture?",
+    "answers": [
+      "semi-open file",
+      "intermediate move",
+      "outpost",
+      "overloading"
+    ],
+    "correct": 1,
+    "explanation": "An unexpected move is played before an anticipated recapture."
+  },
+  {
+    "id": "K500-ST008",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: An opponent's plan is prevented in advance?",
+    "answers": [
+      "simplification",
+      "prophylaxis",
+      "initiative",
+      "minority attack"
+    ],
+    "correct": 1,
+    "explanation": "An opponent's plan is prevented in advance."
+  },
+  {
+    "id": "K500-ST009",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A piece stops an enemy pawn by standing in front of it?",
+    "answers": [
+      "blockade",
+      "intermediate move",
+      "pawn break",
+      "isolated pawn"
+    ],
+    "correct": 0,
+    "explanation": "A piece stops an enemy pawn by standing in front of it."
+  },
+  {
+    "id": "K500-ST010",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A safe square for a piece that cannot be driven away by enemy pawns?",
+    "answers": [
+      "central control",
+      "outpost",
+      "intermediate move",
+      "fork"
+    ],
+    "correct": 1,
+    "explanation": "A safe square for a piece that cannot be driven away by enemy pawns."
+  },
+  {
+    "id": "K500-ST011",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A vertical file with no pawns?",
+    "answers": [
+      "outpost",
+      "backward pawn",
+      "open file",
+      "weak square"
+    ],
+    "correct": 2,
+    "explanation": "A vertical file with no pawns."
+  },
+  {
+    "id": "K500-ST012",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A file with no friendly pawn but with an enemy pawn?",
+    "answers": [
+      "fianchetto",
+      "semi-open file",
+      "bad bishop",
+      "space advantage"
+    ],
+    "correct": 1,
+    "explanation": "A file with no friendly pawn but with an enemy pawn."
+  },
+  {
+    "id": "K500-ST013",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A pawn with no friendly pawns on adjacent files?",
+    "answers": [
+      "outpost",
+      "minority attack",
+      "isolated pawn",
+      "pin"
+    ],
+    "correct": 2,
+    "explanation": "A pawn with no friendly pawns on adjacent files."
+  },
+  {
+    "id": "K500-ST014",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: Two friendly pawns on the same file?",
+    "answers": [
+      "king safety",
+      "backward pawn",
+      "overloading",
+      "doubled pawn"
+    ],
+    "correct": 3,
+    "explanation": "Two friendly pawns on the same file."
+  },
+  {
+    "id": "K500-ST015",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A pawn with no enemy pawns that can stop it on its own or adjacent files?",
+    "answers": [
+      "passed pawn",
+      "outpost",
+      "pawn chain",
+      "lead in development"
+    ],
+    "correct": 0,
+    "explanation": "A pawn with no enemy pawns that can stop it on its own or adjacent files."
+  },
+  {
+    "id": "K500-ST016",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A pawn that cannot advance safely and cannot be supported by neighboring pawns?",
+    "answers": [
+      "prophylaxis",
+      "backward pawn",
+      "passed pawn",
+      "pawn chain"
+    ],
+    "correct": 1,
+    "explanation": "A pawn that cannot advance safely and cannot be supported by neighboring pawns."
+  },
+  {
+    "id": "K500-ST017",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: Pawns that protect one another diagonally?",
+    "answers": [
+      "pawn break",
+      "exchange sacrifice",
+      "pawn chain",
+      "bad bishop"
+    ],
+    "correct": 2,
+    "explanation": "Pawns that protect one another diagonally."
+  },
+  {
+    "id": "K500-ST018",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A pawn move that attacks an enemy pawn structure?",
+    "answers": [
+      "pawn break",
+      "fianchetto",
+      "central control",
+      "simplification"
+    ],
+    "correct": 0,
+    "explanation": "A pawn move that attacks an enemy pawn structure."
+  },
+  {
+    "id": "K500-ST019",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A smaller group of pawns attacks a larger group of pawns?",
+    "answers": [
+      "minority attack",
+      "king safety",
+      "outpost",
+      "pin"
+    ],
+    "correct": 0,
+    "explanation": "A smaller group of pawns attacks a larger group of pawns."
+  },
+  {
+    "id": "K500-ST020",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A player has both bishops?",
+    "answers": [
+      "bishop pair",
+      "deflection",
+      "simplification",
+      "passed pawn"
+    ],
+    "correct": 0,
+    "explanation": "A player has both bishops."
+  },
+  {
+    "id": "K500-ST021",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A bishop is restricted by friendly pawns on squares of its own color?",
+    "answers": [
+      "central control",
+      "bad bishop",
+      "pawn break",
+      "isolated pawn"
+    ],
+    "correct": 1,
+    "explanation": "A bishop is restricted by friendly pawns on squares of its own color."
+  },
+  {
+    "id": "K500-ST022",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A player controls more useful squares?",
+    "answers": [
+      "prophylaxis",
+      "lead in development",
+      "space advantage",
+      "minority attack"
+    ],
+    "correct": 2,
+    "explanation": "A player controls more useful squares."
+  },
+  {
+    "id": "K500-ST023",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A player creates threats that the opponent must respond to?",
+    "answers": [
+      "initiative",
+      "fork",
+      "open file",
+      "exchange sacrifice"
+    ],
+    "correct": 0,
+    "explanation": "A player creates threats that the opponent must respond to."
+  },
+  {
+    "id": "K500-ST024",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: More pieces have been brought effectively into play?",
+    "answers": [
+      "space advantage",
+      "lead in development",
+      "fianchetto",
+      "isolated pawn"
+    ],
+    "correct": 1,
+    "explanation": "More pieces have been brought effectively into play."
+  },
+  {
+    "id": "K500-ST025",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A rook is given up for a minor piece?",
+    "answers": [
+      "minority attack",
+      "deflection",
+      "exchange sacrifice",
+      "pawn chain"
+    ],
+    "correct": 2,
+    "explanation": "A rook is given up for a minor piece."
+  },
+  {
+    "id": "K500-ST026",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: Influence over the central squares?",
+    "answers": [
+      "overloading",
+      "passed pawn",
+      "pawn chain",
+      "central control"
+    ],
+    "correct": 3,
+    "explanation": "Influence over the central squares."
+  },
+  {
+    "id": "K500-ST027",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A bishop is developed on the long diagonal?",
+    "answers": [
+      "simplification",
+      "bad bishop",
+      "fianchetto",
+      "doubled pawn"
+    ],
+    "correct": 2,
+    "explanation": "A bishop is developed on the long diagonal."
+  },
+  {
+    "id": "K500-ST028",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: The king is protected against immediate threats?",
+    "answers": [
+      "central control",
+      "king safety",
+      "blockade",
+      "open file"
+    ],
+    "correct": 1,
+    "explanation": "The king is protected against immediate threats."
+  },
+  {
+    "id": "K500-ST029",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: Pieces are exchanged to make the position easier to understand?",
+    "answers": [
+      "simplification",
+      "open file",
+      "king safety",
+      "space advantage"
+    ],
+    "correct": 0,
+    "explanation": "Pieces are exchanged to make the position easier to understand."
+  },
+  {
+    "id": "K500-ST030",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which term matches this description: A square cannot easily be defended by friendly pawns?",
+    "answers": [
+      "pawn break",
+      "king safety",
+      "fork",
+      "weak square"
+    ],
+    "correct": 3,
+    "explanation": "A square cannot easily be defended by friendly pawns."
+  }
+]
