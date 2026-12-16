@@ -3,8 +3,8 @@
   const API="https://api.schaakkanaal.nl/memorial-api";
   const $=id=>document.getElementById(id);
   const t=value=>window.memorialI18n?.t(value)||value;
-  const book=$("memorialGuestbook"), form=$("tributeForm"), list=$("tributeList"), status=$("tributeStatus"), more=$("tributeMore");
-  if(!book||!form)return;
+  const book=$("memorialGuestbook"), form=$("tributeForm"), list=$("tributeList"), status=$("tributeStatus"), more=$("tributeMore"), compose=$("tributeCompose");
+  if(!book||!form||!compose)return;
   const preview=new URLSearchParams(location.search).get("guestbook-preview")==="1";
   let previewState="loading",banner=null;
   function previewNotice(){
@@ -21,13 +21,13 @@
     banner=document.createElement("p");banner.className="muted";banner.dataset.noTranslate="";
     banner.style.cssText="text-align:center;border:1px solid #9c8050;border-radius:8px;padding:12px;color:#e5c28e";
     book.querySelector(".tribute-heading").after(banner);previewNotice();
-    book.hidden=false;form.querySelectorAll("input,textarea,button").forEach(x=>x.disabled=true);
+    book.hidden=false;form.querySelectorAll("input,textarea,button[type=submit]").forEach(x=>x.disabled=true);
   }
 
   const key="memorial-tribute-keys-v1";
   let keys={};if(!preview)try{keys=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
   const persist=()=>{try{localStorage.setItem(key,JSON.stringify(keys));return true;}catch{return false;}};
-  let entries=[],founder={},cursor=null,enabled=!preview,loading=false,editing=null,pendingToken=null,privateEntry=null;
+  let entries=[],founder={},cursor=null,enabled=!preview,loading=false,saving=false,composerOpen=false,editing=null,pendingToken=null,privateEntry=null;
   const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,"0")).join("");
   const message=code=>({invalid:"Vul een bericht in van maximaal 1.000 tekens, zonder links.",closed:"Er worden tijdelijk geen nieuwe berichten aangenomen.",not_found:"Bericht is niet gevonden of je bewerksleutel is ongeldig.",forbidden:"Bericht is niet gevonden of je bewerksleutel is ongeldig.",rate:"Even te veel verzoeken. Probeer het straks opnieuw."})[code]||"Er ging iets mis. Probeer het opnieuw.";
   function notice(value){status.textContent=t(value);}
@@ -64,25 +64,42 @@
     }
     return article;
   }
+  function canCompose(){return preview?previewState==="ready":enabled||!!editing;}
+  function updateComposer(){
+    form.hidden=!composerOpen;
+    compose.textContent=t(composerOpen?"Formulier sluiten":"Laat een eerbetoon achter");
+    compose.setAttribute("aria-expanded",String(composerOpen));
+    compose.disabled=saving||(!composerOpen&&!canCompose());
+    $("tributeSubmit").disabled=preview||saving||(!enabled&&!editing);
+    $("tributeCancel").disabled=saving;
+    $("tributeClosed").hidden=preview||enabled||!!editing;
+  }
+  function showComposer(open,focus=false){
+    composerOpen=open;updateComposer();
+    if(focus){
+      if(open&&!preview)form.elements.name.focus({preventScroll:true});
+      else if(!open&&!compose.disabled)compose.focus({preventScroll:true});
+    }
+  }
+  compose.onclick=()=>{if(!saving&&(composerOpen||canCompose()))showComposer(!composerOpen,true);};
   function render(){
     previewNotice();
     renderFounder();list.replaceChildren();if(privateEntry&&!entries.some(x=>x.id===privateEntry.id))list.append(card(privateEntry));
     for(const entry of entries)list.append(card(entry));
     if(!entries.length&&!privateEntry&&(!preview||previewState==="ready"))list.append(el("p",t("Nog geen eerbetuigingen. Wees de eerste die een herinnering deelt."),"muted"));
     more.hidden=!cursor;more.disabled=loading;
-    $("tributeSubmit").disabled=preview||(!enabled&&!editing);
-    $("tributeClosed").hidden=preview||enabled||!!editing;
+    updateComposer();
   }
   async function load(append=false){
     if(loading)return;loading=true;more.disabled=true;
     try{const data=await req("/tributes"+(append&&cursor?"?before="+encodeURIComponent(cursor):""));const old=append?entries:[];entries=[...old,...data.items.filter(x=>!old.some(e=>e.id===x.id))];cursor=data.next;founder=data.founder||{};enabled=!preview&&!!data.enabled;if(preview)previewState="ready";book.hidden=false;render();
-    }catch{if(preview){previewState="denied";previewNotice();}else if(!book.hidden)notice("De berichten konden niet worden geladen.");}
+    }catch{if(preview){previewState="denied";previewNotice();updateComposer();}else if(!book.hidden)notice("De berichten konden niet worden geladen.");}
     finally{loading=false;more.disabled=false;}
   }
-  function beginEdit(item){editing=item.id;form.elements.name.value=item.name;form.elements.country.value=item.country;form.elements.message.value=item.message;$("tributeSubmit").textContent=t("Opslaan");$("tributeCancel").hidden=false;render();form.scrollIntoView({behavior:"smooth",block:"center"});form.elements.message.focus();}
-  function reset(){editing=null;pendingToken=null;form.reset();$("tributeSubmit").textContent=t("Plaats je bericht");$("tributeCancel").hidden=true;}
+  function beginEdit(item){if(saving||preview)return;editing=item.id;form.elements.name.value=item.name;form.elements.country.value=item.country;form.elements.message.value=item.message;$("tributeSubmit").textContent=t("Opslaan");showComposer(true);render();form.scrollIntoView({behavior:"smooth",block:"center"});form.elements.message.focus();}
+  function reset(){editing=null;pendingToken=null;form.reset();$("tributeSubmit").textContent=t("Plaats je bericht");showComposer(false,!saving);}
   async function remove(item){
-    if(!confirm(t("Wil je je bericht definitief verwijderen?")))return;
+    if(saving||preview||!confirm(t("Wil je je bericht definitief verwijderen?")))return;
     try{await req("/tributes/"+item.id,{method:"DELETE",token:keys[item.id]});delete keys[item.id];persist();entries=entries.filter(x=>x.id!==item.id);if(privateEntry?.id===item.id)privateEntry=null;if(editing===item.id)reset();render();notice("Bericht verwijderd.");}catch(e){notice(message(e.message));}
   }
   async function copyLink(item){
@@ -90,16 +107,16 @@
     try{await navigator.clipboard.writeText(url.href);notice("Bewerklink gekopieerd. Bewaar deze privé.");}catch{prompt(t("Bewerklink"),url.href);}
   }
   form.addEventListener("submit",async e=>{
-    e.preventDefault();if(preview||!form.reportValidity()||(!enabled&&!editing)||$("tributeSubmit").disabled)return;
+    e.preventDefault();if(preview||saving||!composerOpen||!form.reportValidity()||(!enabled&&!editing)||$("tributeSubmit").disabled)return;
     const data={name:form.elements.name.value,country:form.elements.country.value,message:form.elements.message.value,website:form.elements.website.value};
-    $("tributeSubmit").disabled=true;
+    saving=true;updateComposer();
     try{
       if(editing){const item=await req("/tributes/"+editing,{method:"PATCH",token:keys[editing],data});entries=entries.map(x=>x.id===item.id?item:x);if(privateEntry?.id===item.id)privateEntry=item;reset();notice("Bericht aangepast.");}
       else{pendingToken||=token();data.token=pendingToken;const item=await req("/tributes",{method:"POST",data});keys[item.id]=pendingToken;const saved=persist();entries=[item,...entries.filter(x=>x.id!==item.id)];reset();notice("Bericht geplaatst.");if(!saved)privateEntry=item;}
       render();
-    }catch(error){notice(message(error.message));}finally{$("tributeSubmit").disabled=!enabled&&!editing;}
+    }catch(error){notice(message(error.message));}finally{saving=false;updateComposer();if(!composerOpen&&!compose.disabled)compose.focus({preventScroll:true});}
   });
-  $("tributeCancel").onclick=()=>{reset();render();};more.onclick=()=>load(true);
+  $("tributeCancel").onclick=()=>{if(!saving){reset();render();}};more.onclick=()=>load(true);
   document.addEventListener("memorial-language-change",render);
   async function editLink(){
     const match=location.hash.match(/^#tribute-edit=([a-f0-9]{32})\.([a-f0-9]{64})$/);
