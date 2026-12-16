@@ -1,0 +1,12 @@
+/* Shared language preference across Schaakkanaal. */
+[data-site-language]{display:inline-flex;flex:0 0 auto;align-items:center;gap:2px;padding:3px;border:1px solid rgba(202,177,116,.42);border-radius:8px;background:#0d2030;align-self:center;white-space:nowrap;line-height:1}
+[data-site-language] button{box-sizing:border-box;min-width:31px;height:29px;padding:0 5px;border:0;border-radius:4px;background:transparent;color:#c7d4df;font:600 11px/1 Arial,sans-serif;cursor:pointer;box-shadow:none;transform:none}
+[data-site-language] button[aria-pressed="true"]{background:#d6b77c;color:#14202b}
+[data-site-language] button:hover{color:#fff}
+[data-site-language] button[aria-pressed="true"]:hover{color:#14202b}
+[data-site-language] button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.site-language-standalone{display:flex;justify-content:flex-end;margin-bottom:12px}
+#siteLanguageQuizNotice{color:#d6b77c;font-size:.88rem;line-height:1.55;border:1px solid rgba(202,177,116,.36);border-radius:8px;padding:10px 12px;margin:12px 0}
+#siteLanguageQuizNotice[hidden]{display:none}
+@media(max-width:1050px){.home-header:has([data-site-language]){flex-wrap:wrap}.home-header:has([data-site-language]) .home-nav{order:3;flex:1 0 100%;justify-content:center;margin:0}}
+@media(max-width:760px){.topbar:has([data-site-language]),.music-header-main:has([data-site-language]){flex-wrap:wrap}.home-header:has([data-site-language]) .home-nav{justify-content:flex-start}}

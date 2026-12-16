@@ -20,7 +20,7 @@
   ];
   const en = new Map(pairs), nl = new Map(pairs.map(([a,b])=>[b,a]));
   const pref = new URLSearchParams(location.search).get("lang");
-  let saved;try{saved=localStorage.getItem("memorial-language")}catch{}
+  let saved;try{saved=localStorage.getItem("schaakkanaal-language")||localStorage.getItem("memorial-language")}catch{}
   let language = ["nl","en"].includes(pref)?pref:["nl","en"].includes(saved)?saved:((navigator.languages?.[0]||navigator.language||"en").toLowerCase().startsWith("nl")?"nl":"en");
   function translate(raw,lang=language){
     if(typeof raw!=="string")return raw;
@@ -54,9 +54,10 @@
     for(const child of node.childNodes)visit(child);
   }
   function apply(){document.documentElement.lang=language;for(const b of document.querySelectorAll("[data-memorial-lang]"))b.setAttribute("aria-pressed",String(b.dataset.memorialLang===language));visit(document.body);}
-  function set(lang){if(!["nl","en"].includes(lang))return;language=lang;try{localStorage.setItem("memorial-language",lang)}catch{}apply();document.dispatchEvent(new CustomEvent("memorial-language-change",{detail:lang}));}
+  function set(lang){if(!["nl","en"].includes(lang))return;language=lang;try{localStorage.setItem("memorial-language",lang);localStorage.setItem("schaakkanaal-language",lang)}catch{}apply();document.dispatchEvent(new CustomEvent("memorial-language-change",{detail:lang}));}
   window.memorialI18n={t:translate,get lang(){return language},set};
   function init(){
+    if(["nl","en"].includes(pref))try{localStorage.setItem("schaakkanaal-language",language)}catch{}
     document.querySelectorAll("[data-memorial-lang]").forEach(b=>b.onclick=()=>set(b.dataset.memorialLang));
     apply();
     const observer=new MutationObserver(records=>{for(const r of records){if(r.type==="characterData")visit(r.target);else if(r.type==="attributes")visit(r.target);else for(const node of r.addedNodes)visit(node);}});
