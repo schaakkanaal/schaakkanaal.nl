@@ -45,6 +45,7 @@
         if (busy) return;
         busy = true;
         $("more").disabled = true;
+        $("filter").disabled = true;
         try {
             const q = new URLSearchParams({filter: $("filter").value});
             if (append && cursor) q.set("before", cursor);
@@ -59,12 +60,26 @@
                 settingsLoaded = true;
             }
             const count = $("counts"); count.replaceChildren();
-            for (const [k, label] of [["all", "Echte berichten"], ["new", "Nieuw"], ["reviewed", "Gecontroleerd"], ["hidden", "Verborgen"], ["test", "Test"]]) {
-                const c = node("div"); c.append(node("strong", String(d.counts[k])), node("span", label)); count.append(c);
+            const testing = $("filter").value === "test" && d.test_counts;
+            const metrics = testing ? [
+                [d.counts.all, "Echte berichten"],
+                [d.test_counts.new, "Nieuw (test)"],
+                [d.test_counts.reviewed, "Gecontroleerd (test)"],
+                [d.test_counts.hidden, "Verborgen (test)"],
+                [d.test_counts.all, "Testberichten"]
+            ] : [
+                [d.counts.all, "Echte berichten"],
+                [d.counts.new, "Nieuw"],
+                [d.counts.reviewed, "Gecontroleerd"],
+                [d.counts.hidden, "Verborgen"],
+                [d.counts.test, "Testberichten"]
+            ];
+            for (const [value, label] of metrics) {
+                const c = node("div"); c.append(node("strong", String(value)), node("span", label)); count.append(c);
             }
             render();
         } catch (e) { status("Laden mislukt: " + e.message); }
-        finally { busy = false; $("more").disabled = false; }
+        finally { busy = false; $("more").disabled = false; $("filter").disabled = false; }
     }
     async function act(action, ids) {
         if (!ids.length || busy) return;

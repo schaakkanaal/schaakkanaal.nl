@@ -43,6 +43,14 @@ class Tests(unittest.TestCase):
         post();self.assertEqual(admin("test","POST",{"action":"generate"})["status"],200)
         r=admin("list?filter=test")["body"];self.assertEqual(r["counts"]["test"],500);self.assertEqual(len(r["items"]),30)
         self.assertEqual(len(request("/memorial-api/tributes")["body"]["items"]),1)
+        self.assertEqual(r["test_counts"],{"all":500,"new":500,"reviewed":0,"hidden":0})
+        admin("action","POST",{"action":"review","ids":[r["items"][0]["id"]]})
+        admin("action","POST",{"action":"hide","ids":[r["items"][1]["id"]]})
+        after=admin("list?filter=test")["body"]
+        self.assertEqual(after["test_counts"],{"all":500,"new":498,"reviewed":1,"hidden":1})
+        self.assertEqual(after["counts"]["new"],1)
+        admin("action","POST",{"action":"delete","ids":[r["items"][1]["id"]]})
+        self.assertEqual(admin("list?filter=test")["body"]["test_counts"],{"all":499,"new":498,"reviewed":1,"hidden":0})
         admin("test","POST",{"action":"clear"});self.assertEqual(admin("list")["body"]["counts"]["test"],0);self.assertEqual(admin("list")["body"]["counts"]["all"],1)
     def test_validation(self):
         self.assertEqual(post("https://spam.example")["status"],400);self.assertEqual(post("x"*1001)["status"],400)

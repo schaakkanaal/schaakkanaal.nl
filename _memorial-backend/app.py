@@ -165,6 +165,8 @@ def app(env,start):
                 if f not in rules: fail("400 Bad Request","invalid")
                 data=list_rows(db,q,rules[f],[],30,True);data.update(settings(db))
                 data["counts"]={k:db.execute("SELECT count(*) FROM tributes WHERE "+v).fetchone()[0] for k,v in rules.items()}
+                test_rules={"all":"is_test=1","new":"is_test=1 AND reviewed=0 AND hidden=0","reviewed":"is_test=1 AND reviewed=1 AND hidden=0","hidden":"is_test=1 AND hidden=1"}
+                data["test_counts"]={k:db.execute("SELECT count(*) FROM tributes WHERE "+v).fetchone()[0] for k,v in test_rules.items()}
                 return respond(start,"200 OK",data)
             if path=="/memorial-admin/api/action" and method=="POST":
                 data=body(env);action=data.get("action");ids=data.get("ids")
