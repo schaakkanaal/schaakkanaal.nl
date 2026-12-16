@@ -1,0 +1,62 @@
+<section class="admin-panel" id="panel-memorial" hidden>
+    <h2>Naroditsky Memorial – Gastenboek</h2>
+    <p class="admin-intro">Beheer inzendingen en het vastgezette openingsbericht. Testberichten zijn nooit openbaar.</p>
+    <p id="memorial-status" role="status" aria-live="polite"></p>
+    <style>
+        #panel-memorial .memorial-split {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+        #panel-memorial .memorial-split label {display:block}
+        #panel-memorial textarea {display:block;box-sizing:border-box;width:100%;min-height:110px;resize:vertical;font:inherit}
+        #panel-memorial .memorial-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+        #panel-memorial .memorial-counts {display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+        #panel-memorial .memorial-counts div {border:1px solid rgba(128,128,128,.45);border-radius:8px;padding:10px 16px;flex:1;min-width:110px}
+        #panel-memorial .memorial-counts strong {display:block;font-size:1.55em}
+        #panel-memorial .memorial-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+        #panel-memorial .memorial-card {border:1px solid rgba(128,128,128,.45);border-radius:8px;padding:14px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:6px}
+        #panel-memorial .memorial-card p {margin:8px 0;white-space:pre-wrap;flex:1}
+        #panel-memorial .memorial-card small {opacity:.75}
+        #panel-memorial .memorial-card .memorial-row {margin-bottom:0}
+        #panel-memorial button[data-memorial-bulk="delete"], #panel-memorial .memorial-danger {color:#ef8888}
+        #panel-memorial hr {margin:24px 0;opacity:.25}
+    </style>
+    <div id="memorial-counts" class="memorial-counts"></div>
+    <h3>Berichten modereren</h3>
+    <div class="memorial-row">
+        <select id="memorial-filter" aria-label="Filter berichten">
+            <option value="all">Alle echte berichten</option>
+            <option value="new">Nieuw</option>
+            <option value="reviewed">Gecontroleerd</option>
+            <option value="hidden">Verborgen</option>
+            <option value="test">Testberichten (niet openbaar)</option>
+        </select>
+        <button type="button" id="memorial-refresh">Vernieuwen</button>
+        <button type="button" id="memorial-select">Selecteer zichtbare</button>
+    </div>
+    <div class="memorial-row">
+        <button type="button" data-memorial-bulk="review">Gecontroleerd</button>
+        <button type="button" data-memorial-bulk="hide">Verbergen</button>
+        <button type="button" data-memorial-bulk="restore">Herstellen</button>
+        <button type="button" data-memorial-bulk="delete">Verwijderen</button>
+    </div>
+    <div id="memorial-items" class="memorial-list"></div>
+    <button type="button" id="memorial-more" hidden>Meer tonen</button>
+    <hr>
+    <h3>Instellingen en openingsbericht</h3>
+    <form id="memorial-settings">
+        <label><input id="memorial-enabled" type="checkbox" disabled> Nieuwe inzendingen toestaan</label>
+        <div class="memorial-split">
+            <label>Nederlands<textarea id="memorial-nl" maxlength="1000" disabled></textarea></label>
+            <label>English<textarea id="memorial-en" maxlength="1000" disabled></textarea></label>
+        </div>
+        <button type="submit" id="memorial-save" disabled>Instellingen opslaan</button>
+    </form>
+    <hr>
+    <h3>Testmodus</h3>
+    <p>Genereer of verwijder alleen de fictieve testberichten. Ze worden op de openbare pagina niet getoond.</p>
+    <div class="memorial-row">
+        <button type="button" id="memorial-generate">Genereer 500 testberichten</button>
+        <button type="button" id="memorial-clear" class="memorial-danger">Wis alle testberichten</button>
+        <a href="https://schaakkanaal.nl/naroditsky-memorial/" target="_blank" rel="noopener">Bekijk de Memorial</a>
+    </div>
+</section>
+<script src="/beheer/memorial/panel.js" defer></script>
+
