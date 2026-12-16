@@ -1,0 +1,302 @@
+[
+  {
+    "id": "K2000-GE012",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Dutch player contested the FIDE World Championship match against Karpov in 1993?",
+    "answers": [
+      "John van der Wiel",
+      "Jeroen Piket",
+      "Jan Timman",
+      "Hans Ree"
+    ],
+    "correct": 2,
+    "explanation": "Timman lost the FIDE match against Karpov."
+  },
+  {
+    "id": "K2000-GE013",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which world champion was also an accomplished opera singer and auditioned for the Bolshoi Theatre?",
+    "answers": [
+      "Vasily Smyslov",
+      "Tigran Petrosian",
+      "Mikhail Tal",
+      "Boris Spassky"
+    ],
+    "correct": 0,
+    "explanation": "Smyslov was a talented baritone."
+  },
+  {
+    "id": "K2000-GE014",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which chess variant did Fischer promote to reduce opening preparation?",
+    "answers": [
+      "Three-check chess",
+      "Bughouse",
+      "Antichess",
+      "Chess960"
+    ],
+    "correct": 3,
+    "explanation": "Fischer Random uses 960 possible starting positions."
+  },
+  {
+    "id": "K2000-GE015",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which organization developed AlphaZero?",
+    "answers": [
+      "Intel",
+      "Microsoft",
+      "IBM",
+      "DeepMind"
+    ],
+    "correct": 3,
+    "explanation": "DeepMind developed AlphaZero, which learned through self-play."
+  },
+  {
+    "id": "K2000-GE016",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which chess player wrote My 60 Memorable Games?",
+    "answers": [
+      "Bobby Fischer",
+      "Garry Kasparov",
+      "Anatoly Karpov",
+      "Bent Larsen"
+    ],
+    "correct": 0,
+    "explanation": "Fischer analyzed sixty of his own games in this book."
+  },
+  {
+    "id": "K2000-GE017",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Danish grandmaster was a major Western challenger to the Soviets in the 1960s?",
+    "answers": [
+      "Bent Larsen",
+      "Ulf Andersson",
+      "Lajos Portisch",
+      "Svetozar Gligorić"
+    ],
+    "correct": 0,
+    "explanation": "Larsen won numerous strong international tournaments."
+  },
+  {
+    "id": "K2000-GE018",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which grandmaster represented both the Soviet Union and later Switzerland at Chess Olympiads?",
+    "answers": [
+      "Bent Larsen",
+      "Lajos Portisch",
+      "Ulf Andersson",
+      "Viktor Korchnoi"
+    ],
+    "correct": 3,
+    "explanation": "Korchnoi settled in Switzerland after leaving the Soviet Union."
+  },
+  {
+    "id": "K2000-GE019",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which world champion worked professionally as an electrical engineer?",
+    "answers": [
+      "Wilhelm Steinitz",
+      "Mikhail Tal",
+      "Mikhail Botvinnik",
+      "Boris Spassky"
+    ],
+    "correct": 2,
+    "explanation": "Botvinnik combined his chess career with electrical engineering research."
+  },
+  {
+    "id": "K2000-GE020",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which English chess player gave his name to the standard design of chess pieces?",
+    "answers": [
+      "Nigel Short",
+      "Howard Staunton",
+      "Joseph Blackburne",
+      "John Nunn"
+    ],
+    "correct": 1,
+    "explanation": "The Staunton design was introduced in 1849 and endorsed by Staunton."
+  },
+  {
+    "id": "K2000-GE021",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which chess player wrote the My Great Predecessors book series?",
+    "answers": [
+      "Anatoly Karpov",
+      "Vladimir Kramnik",
+      "Garry Kasparov",
+      "Viswanathan Anand"
+    ],
+    "correct": 2,
+    "explanation": "Kasparov covered the history of the world champions."
+  },
+  {
+    "id": "K2000-GE022",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which grandmaster wrote the autobiography The Life and Games of Mikhail Tal?",
+    "answers": [
+      "Mikhail Tal",
+      "David Bronstein",
+      "Alexander Kotov",
+      "Mark Taimanov"
+    ],
+    "correct": 0,
+    "explanation": "Tal described his own life and games."
+  },
+  {
+    "id": "K2000-GE023",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Dutch grandmaster won the Tata Steel Chess Masters in 2021?",
+    "answers": [
+      "Jorden van Foreest",
+      "Anish Giri",
+      "Loek van Wely",
+      "Erwin l'Ami"
+    ],
+    "correct": 0,
+    "explanation": "Van Foreest defeated Giri in the decisive tiebreak."
+  },
+  {
+    "id": "K2000-GE024",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Indian player earned the nickname Tiger of Madras?",
+    "answers": [
+      "Viswanathan Anand",
+      "Pentala Harikrishna",
+      "Rameshbabu Praggnanandhaa",
+      "Vidit Gujrathi"
+    ],
+    "correct": 0,
+    "explanation": "Anand grew up in Madras, now Chennai."
+  },
+  {
+    "id": "K2000-GE025",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which chess-playing machine was presented as an automaton in the eighteenth century but concealed a human player?",
+    "answers": [
+      "Belle",
+      "The Turk",
+      "Deep Thought",
+      "Mephisto"
+    ],
+    "correct": 1,
+    "explanation": "The Turk was a fake automaton with a hidden chess player."
+  },
+  {
+    "id": "K2000-GE026",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which American player became a grandmaster in 1958 at the age of fifteen?",
+    "answers": [
+      "Larry Evans",
+      "Bobby Fischer",
+      "Paul Morphy",
+      "Frank Marshall"
+    ],
+    "correct": 1,
+    "explanation": "Fischer qualified through the Portorož Interzonal tournament."
+  },
+  {
+    "id": "K2000-GE027",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which world champion wrote Common Sense in Chess?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Max Euwe",
+      "Wilhelm Steinitz",
+      "Emanuel Lasker"
+    ],
+    "correct": 3,
+    "explanation": "The book is based on Lasker's lectures from 1895."
+  },
+  {
+    "id": "K2000-GE028",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Norwegian grandmaster won the strong Nanjing tournament in 2009 with 8 out of 10?",
+    "answers": [
+      "Simen Agdestein",
+      "Magnus Carlsen",
+      "Jon Ludvig Hammer",
+      "Aryan Tari"
+    ],
+    "correct": 1,
+    "explanation": "Carlsen won the tournament with an exceptional performance rating."
+  },
+  {
+    "id": "K2000-GE029",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which American chess legend gave his name to the Marshall Attack in the Ruy Lopez?",
+    "answers": [
+      "Frank Marshall",
+      "Harry Pillsbury",
+      "Samuel Reshevsky",
+      "Paul Morphy"
+    ],
+    "correct": 0,
+    "explanation": "Marshall played the attack against Capablanca in 1918."
+  },
+  {
+    "id": "K2000-GE030",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which world champion was born in Baku?",
+    "answers": [
+      "Garry Kasparov",
+      "Vladimir Kramnik",
+      "Anatoly Karpov",
+      "Boris Spassky"
+    ],
+    "correct": 0,
+    "explanation": "Kasparov was born in Baku in 1963."
+  },
+  {
+    "id": "K2000-GE031",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the famous international Hastings tournament in 1895?",
+    "answers": [
+      "Emanuel Lasker",
+      "Harry Pillsbury",
+      "Mikhail Chigorin",
+      "Wilhelm Steinitz"
+    ],
+    "correct": 1,
+    "explanation": "Pillsbury won on his European tournament debut."
+  }
+]
