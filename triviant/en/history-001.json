@@ -1,0 +1,782 @@
+[
+  {
+    "id": "K500-HI001",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1886 (in the classical title lineage)?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Tigran Petrosian",
+      "Mikhail Tal",
+      "Wilhelm Steinitz"
+    ],
+    "correct": 3,
+    "explanation": "Wilhelm Steinitz won that title in 1886."
+  },
+  {
+    "id": "K500-HI002",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Wilhelm Steinitz first win the world championship in the classical title lineage?",
+    "answers": [
+      "1886",
+      "1960",
+      "2000",
+      "1972"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 1886."
+  },
+  {
+    "id": "K500-HI003",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Wilhelm Steinitz?",
+    "answers": [
+      "Johannes Zukertort",
+      "Mikhail Botvinnik",
+      "Anatoly Karpov",
+      "Boris Spassky"
+    ],
+    "correct": 0,
+    "explanation": "In 1886, the decisive opponent or circumstance was: Johannes Zukertort."
+  },
+  {
+    "id": "K500-HI004",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1894 (in the classical title lineage)?",
+    "answers": [
+      "Emanuel Lasker",
+      "Mikhail Tal",
+      "Mikhail Botvinnik",
+      "Vasily Smyslov"
+    ],
+    "correct": 0,
+    "explanation": "Emanuel Lasker won that title in 1894."
+  },
+  {
+    "id": "K500-HI005",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Emanuel Lasker first win the world championship in the classical title lineage?",
+    "answers": [
+      "2000",
+      "2007",
+      "1927",
+      "1894"
+    ],
+    "correct": 3,
+    "explanation": "That happened in 1894."
+  },
+  {
+    "id": "K500-HI006",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Emanuel Lasker?",
+    "answers": [
+      "Wilhelm Steinitz",
+      "Garry Kasparov",
+      "Anatoly Karpov",
+      "Ding Liren"
+    ],
+    "correct": 0,
+    "explanation": "In 1894, the decisive opponent or circumstance was: Wilhelm Steinitz."
+  },
+  {
+    "id": "K500-HI007",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1921 (in the classical title lineage)?",
+    "answers": [
+      "Bobby Fischer",
+      "Viswanathan Anand",
+      "José Raúl Capablanca",
+      "Emanuel Lasker"
+    ],
+    "correct": 2,
+    "explanation": "José Raúl Capablanca won that title in 1921."
+  },
+  {
+    "id": "K500-HI008",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did José Raúl Capablanca first win the world championship in the classical title lineage?",
+    "answers": [
+      "2007",
+      "1957",
+      "1921",
+      "2013"
+    ],
+    "correct": 2,
+    "explanation": "That happened in 1921."
+  },
+  {
+    "id": "K500-HI009",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of José Raúl Capablanca?",
+    "answers": [
+      "Emanuel Lasker",
+      "World Championship tournament in Mexico City",
+      "Bobby Fischer withdrew",
+      "Johannes Zukertort"
+    ],
+    "correct": 0,
+    "explanation": "In 1921, the decisive opponent or circumstance was: Emanuel Lasker."
+  },
+  {
+    "id": "K500-HI010",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1927 (in the classical title lineage)?",
+    "answers": [
+      "Alexander Alekhine",
+      "Gukesh Dommaraju",
+      "Mikhail Tal",
+      "José Raúl Capablanca"
+    ],
+    "correct": 0,
+    "explanation": "Alexander Alekhine won that title in 1927."
+  },
+  {
+    "id": "K500-HI011",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Alexander Alekhine first win the world championship in the classical title lineage?",
+    "answers": [
+      "2000",
+      "1975",
+      "1927",
+      "1963"
+    ],
+    "correct": 2,
+    "explanation": "That happened in 1927."
+  },
+  {
+    "id": "K500-HI012",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Alexander Alekhine?",
+    "answers": [
+      "Viswanathan Anand",
+      "José Raúl Capablanca",
+      "Wilhelm Steinitz",
+      "Emanuel Lasker"
+    ],
+    "correct": 1,
+    "explanation": "In 1927, the decisive opponent or circumstance was: José Raúl Capablanca."
+  },
+  {
+    "id": "K500-HI013",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1935 (in the classical title lineage)?",
+    "answers": [
+      "Tigran Petrosian",
+      "José Raúl Capablanca",
+      "Max Euwe",
+      "Alexander Alekhine"
+    ],
+    "correct": 2,
+    "explanation": "Max Euwe won that title in 1935."
+  },
+  {
+    "id": "K500-HI014",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Max Euwe first win the world championship in the classical title lineage?",
+    "answers": [
+      "1935",
+      "1921",
+      "1948",
+      "2023"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 1935."
+  },
+  {
+    "id": "K500-HI015",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Max Euwe?",
+    "answers": [
+      "Alexander Alekhine",
+      "Ian Nepomniachtchi",
+      "Emanuel Lasker",
+      "José Raúl Capablanca"
+    ],
+    "correct": 0,
+    "explanation": "In 1935, the decisive opponent or circumstance was: Alexander Alekhine."
+  },
+  {
+    "id": "K500-HI016",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1948 (in the classical title lineage)?",
+    "answers": [
+      "Mikhail Botvinnik",
+      "Magnus Carlsen",
+      "Max Euwe",
+      "Emanuel Lasker"
+    ],
+    "correct": 0,
+    "explanation": "Mikhail Botvinnik won that title in 1948."
+  },
+  {
+    "id": "K500-HI017",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Mikhail Botvinnik first win the world championship in the classical title lineage?",
+    "answers": [
+      "1957",
+      "1894",
+      "1969",
+      "1948"
+    ],
+    "correct": 3,
+    "explanation": "That happened in 1948."
+  },
+  {
+    "id": "K500-HI018",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Mikhail Botvinnik?",
+    "answers": [
+      "World Championship tournament in Mexico City",
+      "tournament in The Hague and Moscow",
+      "Garry Kasparov",
+      "Boris Spassky"
+    ],
+    "correct": 1,
+    "explanation": "In 1948, the decisive opponent or circumstance was: tournament in The Hague and Moscow."
+  },
+  {
+    "id": "K500-HI019",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1957 (in the classical title lineage)?",
+    "answers": [
+      "Vladimir Kramnik",
+      "Tigran Petrosian",
+      "José Raúl Capablanca",
+      "Vasily Smyslov"
+    ],
+    "correct": 3,
+    "explanation": "Vasily Smyslov won that title in 1957."
+  },
+  {
+    "id": "K500-HI020",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Vasily Smyslov first win the world championship in the classical title lineage?",
+    "answers": [
+      "2023",
+      "1969",
+      "1957",
+      "1975"
+    ],
+    "correct": 2,
+    "explanation": "That happened in 1957."
+  },
+  {
+    "id": "K500-HI021",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Vasily Smyslov?",
+    "answers": [
+      "Anatoly Karpov",
+      "Ding Liren",
+      "tournament in The Hague and Moscow",
+      "Mikhail Botvinnik"
+    ],
+    "correct": 3,
+    "explanation": "In 1957, the decisive opponent or circumstance was: Mikhail Botvinnik."
+  },
+  {
+    "id": "K500-HI022",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1960 (in the classical title lineage)?",
+    "answers": [
+      "Tigran Petrosian",
+      "Mikhail Tal",
+      "Emanuel Lasker",
+      "Garry Kasparov"
+    ],
+    "correct": 1,
+    "explanation": "Mikhail Tal won that title in 1960."
+  },
+  {
+    "id": "K500-HI023",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Mikhail Tal first win the world championship in the classical title lineage?",
+    "answers": [
+      "1960",
+      "2013",
+      "1985",
+      "2024"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 1960."
+  },
+  {
+    "id": "K500-HI025",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1963 (in the classical title lineage)?",
+    "answers": [
+      "Tigran Petrosian",
+      "Anatoly Karpov",
+      "José Raúl Capablanca",
+      "Emanuel Lasker"
+    ],
+    "correct": 0,
+    "explanation": "Tigran Petrosian won that title in 1963."
+  },
+  {
+    "id": "K500-HI026",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Tigran Petrosian first win the world championship in the classical title lineage?",
+    "answers": [
+      "1963",
+      "1975",
+      "1894",
+      "1935"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 1963."
+  },
+  {
+    "id": "K500-HI028",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1969 (in the classical title lineage)?",
+    "answers": [
+      "Bobby Fischer",
+      "Anatoly Karpov",
+      "Boris Spassky",
+      "Vladimir Kramnik"
+    ],
+    "correct": 2,
+    "explanation": "Boris Spassky won that title in 1969."
+  },
+  {
+    "id": "K500-HI029",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Boris Spassky first win the world championship in the classical title lineage?",
+    "answers": [
+      "1886",
+      "1969",
+      "2007",
+      "1985"
+    ],
+    "correct": 1,
+    "explanation": "That happened in 1969."
+  },
+  {
+    "id": "K500-HI030",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Boris Spassky?",
+    "answers": [
+      "Viswanathan Anand",
+      "Ding Liren",
+      "Tigran Petrosian",
+      "tournament in The Hague and Moscow"
+    ],
+    "correct": 2,
+    "explanation": "In 1969, the decisive opponent or circumstance was: Tigran Petrosian."
+  },
+  {
+    "id": "K500-HI031",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1972 (in the classical title lineage)?",
+    "answers": [
+      "Max Euwe",
+      "Emanuel Lasker",
+      "Bobby Fischer",
+      "Gukesh Dommaraju"
+    ],
+    "correct": 2,
+    "explanation": "Bobby Fischer won that title in 1972."
+  },
+  {
+    "id": "K500-HI032",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Bobby Fischer first win the world championship in the classical title lineage?",
+    "answers": [
+      "1975",
+      "1935",
+      "1972",
+      "1969"
+    ],
+    "correct": 2,
+    "explanation": "That happened in 1972."
+  },
+  {
+    "id": "K500-HI033",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Bobby Fischer?",
+    "answers": [
+      "Boris Spassky",
+      "Tigran Petrosian",
+      "World Championship tournament in Mexico City",
+      "Viswanathan Anand"
+    ],
+    "correct": 0,
+    "explanation": "In 1972, the decisive opponent or circumstance was: Boris Spassky."
+  },
+  {
+    "id": "K500-HI034",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1975 (in the classical title lineage)?",
+    "answers": [
+      "Anatoly Karpov",
+      "Viswanathan Anand",
+      "Mikhail Botvinnik",
+      "Emanuel Lasker"
+    ],
+    "correct": 0,
+    "explanation": "Anatoly Karpov won that title in 1975."
+  },
+  {
+    "id": "K500-HI035",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Anatoly Karpov first win the world championship in the classical title lineage?",
+    "answers": [
+      "1975",
+      "1960",
+      "1963",
+      "2013"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 1975."
+  },
+  {
+    "id": "K500-HI036",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Anatoly Karpov?",
+    "answers": [
+      "Bobby Fischer withdrew",
+      "Emanuel Lasker",
+      "Johannes Zukertort",
+      "World Championship tournament in Mexico City"
+    ],
+    "correct": 0,
+    "explanation": "In 1975, the decisive opponent or circumstance was: Bobby Fischer withdrew."
+  },
+  {
+    "id": "K500-HI037",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 1985 (in the classical title lineage)?",
+    "answers": [
+      "Garry Kasparov",
+      "Magnus Carlsen",
+      "Boris Spassky",
+      "Vladimir Kramnik"
+    ],
+    "correct": 0,
+    "explanation": "Garry Kasparov won that title in 1985."
+  },
+  {
+    "id": "K500-HI038",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Garry Kasparov first win the world championship in the classical title lineage?",
+    "answers": [
+      "1957",
+      "1985",
+      "2000",
+      "1948"
+    ],
+    "correct": 1,
+    "explanation": "That happened in 1985."
+  },
+  {
+    "id": "K500-HI039",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Garry Kasparov?",
+    "answers": [
+      "Ian Nepomniachtchi",
+      "Mikhail Botvinnik",
+      "Wilhelm Steinitz",
+      "Anatoly Karpov"
+    ],
+    "correct": 3,
+    "explanation": "In 1985, the decisive opponent or circumstance was: Anatoly Karpov."
+  },
+  {
+    "id": "K500-HI040",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 2000 (in the classical title lineage)?",
+    "answers": [
+      "Vladimir Kramnik",
+      "José Raúl Capablanca",
+      "Garry Kasparov",
+      "Boris Spassky"
+    ],
+    "correct": 0,
+    "explanation": "Vladimir Kramnik won that title in 2000."
+  },
+  {
+    "id": "K500-HI041",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Vladimir Kramnik first win the world championship in the classical title lineage?",
+    "answers": [
+      "2024",
+      "1935",
+      "2000",
+      "2007"
+    ],
+    "correct": 2,
+    "explanation": "That happened in 2000."
+  },
+  {
+    "id": "K500-HI042",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Vladimir Kramnik?",
+    "answers": [
+      "Wilhelm Steinitz",
+      "Ding Liren",
+      "World Championship tournament in Mexico City",
+      "Garry Kasparov"
+    ],
+    "correct": 3,
+    "explanation": "In 2000, the decisive opponent or circumstance was: Garry Kasparov."
+  },
+  {
+    "id": "K500-HI043",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 2007 (in the classical title lineage)?",
+    "answers": [
+      "Anatoly Karpov",
+      "Garry Kasparov",
+      "Viswanathan Anand",
+      "Alexander Alekhine"
+    ],
+    "correct": 2,
+    "explanation": "Viswanathan Anand won that title in 2007."
+  },
+  {
+    "id": "K500-HI044",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Viswanathan Anand first win the world championship in the classical title lineage?",
+    "answers": [
+      "1948",
+      "1960",
+      "1886",
+      "2007"
+    ],
+    "correct": 3,
+    "explanation": "That happened in 2007."
+  },
+  {
+    "id": "K500-HI045",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Viswanathan Anand?",
+    "answers": [
+      "tournament in The Hague and Moscow",
+      "Bobby Fischer withdrew",
+      "Tigran Petrosian",
+      "World Championship tournament in Mexico City"
+    ],
+    "correct": 3,
+    "explanation": "In 2007, the decisive opponent or circumstance was: World Championship tournament in Mexico City."
+  },
+  {
+    "id": "K500-HI046",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 2013 (in the classical title lineage)?",
+    "answers": [
+      "Max Euwe",
+      "Ding Liren",
+      "Mikhail Tal",
+      "Magnus Carlsen"
+    ],
+    "correct": 3,
+    "explanation": "Magnus Carlsen won that title in 2013."
+  },
+  {
+    "id": "K500-HI047",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Magnus Carlsen first win the world championship in the classical title lineage?",
+    "answers": [
+      "2013",
+      "2000",
+      "1957",
+      "1963"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 2013."
+  },
+  {
+    "id": "K500-HI048",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Magnus Carlsen?",
+    "answers": [
+      "tournament in The Hague and Moscow",
+      "Viswanathan Anand",
+      "Ding Liren",
+      "Anatoly Karpov"
+    ],
+    "correct": 1,
+    "explanation": "In 2013, the decisive opponent or circumstance was: Viswanathan Anand."
+  },
+  {
+    "id": "K500-HI049",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 2023 (in the classical title lineage)?",
+    "answers": [
+      "Emanuel Lasker",
+      "Mikhail Tal",
+      "Ding Liren",
+      "Vasily Smyslov"
+    ],
+    "correct": 2,
+    "explanation": "Ding Liren won that title in 2023."
+  },
+  {
+    "id": "K500-HI050",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Ding Liren first win the world championship in the classical title lineage?",
+    "answers": [
+      "1972",
+      "2023",
+      "1886",
+      "2013"
+    ],
+    "correct": 1,
+    "explanation": "That happened in 2023."
+  },
+  {
+    "id": "K500-HI051",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Ding Liren?",
+    "answers": [
+      "Boris Spassky",
+      "Johannes Zukertort",
+      "Ian Nepomniachtchi",
+      "Mikhail Botvinnik"
+    ],
+    "correct": 2,
+    "explanation": "In 2023, the decisive opponent or circumstance was: Ian Nepomniachtchi."
+  },
+  {
+    "id": "K500-HI052",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who first became world champion in 2024 (in the classical title lineage)?",
+    "answers": [
+      "Mikhail Botvinnik",
+      "Tigran Petrosian",
+      "Gukesh Dommaraju",
+      "José Raúl Capablanca"
+    ],
+    "correct": 2,
+    "explanation": "Gukesh Dommaraju won that title in 2024."
+  },
+  {
+    "id": "K500-HI053",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did Gukesh Dommaraju first win the world championship in the classical title lineage?",
+    "answers": [
+      "2024",
+      "2013",
+      "1985",
+      "1886"
+    ],
+    "correct": 0,
+    "explanation": "That happened in 2024."
+  },
+  {
+    "id": "K500-HI054",
+    "category": "schaakgeschiedenis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "Which opponent or circumstance was associated with the first classical world title of Gukesh Dommaraju?",
+    "answers": [
+      "Boris Spassky",
+      "Mikhail Botvinnik",
+      "Tigran Petrosian",
+      "Ding Liren"
+    ],
+    "correct": 3,
+    "explanation": "In 2024, the decisive opponent or circumstance was: Ding Liren."
+  }
+]
