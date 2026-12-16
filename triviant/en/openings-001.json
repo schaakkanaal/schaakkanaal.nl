@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "K2000-OP001",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Petrov Defense",
+      "Philidor Defense",
+      "Bishop's Opening",
+      "Danish Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Petrov Defense after e2–e4, e7–e5, g1–f3, g8–f6.",
+    "final": false,
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+  },
+  {
+    "id": "K2000-OP002",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ponziani Opening",
+      "Petrov Defense",
+      "Philidor Defense",
+      "Danish Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Philidor Defense after e2–e4, e7–e5, g1–f3, d7–d6.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP003",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Petrov Defense",
+      "Center Game",
+      "Four Knights Game",
+      "Ponziani Opening"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Ponziani Opening after e2–e4, e7–e5, g1–f3, b8–c6, c2–c3.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP004",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Evans Gambit",
+      "Petrov Defense",
+      "Philidor Defense",
+      "Bishop's Opening"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Bishop's Opening after e2–e4, e7–e5, f1–c4.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2"
+  },
+  {
+    "id": "K2000-OP005",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Center Game",
+      "Four Knights Game",
+      "Evans Gambit",
+      "Bishop's Opening"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Center Game after e2–e4, e7–e5, d2–d4, e5–d4, d1–d4.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KBNR b KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP006",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Philidor Defense",
+      "Three Knights Game",
+      "Danish Gambit",
+      "Petrov Defense"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Danish Gambit after e2–e4, e7–e5, d2–d4, e5–d4, c2–c3.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP007",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Giuoco Pianissimo",
+      "Four Knights Game",
+      "Bishop's Opening",
+      "Three Knights Game"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Four Knights Game after e2–e4, e7–e5, g1–f3, b8–c6, b1–c3, g8–f6.",
+    "final": false,
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4"
+  },
+  {
+    "id": "K2000-OP008",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Three Knights Game",
+      "Evans Gambit",
+      "Bishop's Opening",
+      "Four Knights Game"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Three Knights Game after e2–e4, e7–e5, g1–f3, b8–c6, b1–c3.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3"
+  },
+  {
+    "id": "K2000-OP009",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Bishop's Opening",
+      "Giuoco Pianissimo",
+      "Evans Gambit",
+      "Queen's Indian Defense"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Evans Gambit after e2–e4, e7–e5, g1–f3, b8–c6, f1–c4, f8–c5, b2–b4.",
+    "final": false,
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq b3 0 4"
+  },
+  {
+    "id": "K2000-OP010",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Bogo-Indian Defense",
+      "Nimzo-Indian Defense",
+      "Two Knights Defense",
+      "Queen's Indian Defense"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Two Knights Defense after e2–e4, e7–e5, g1–f3, b8–c6, f1–c4, g8–f6.",
+    "final": false,
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+    "id": "K2000-OP011",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Four Knights Game",
+      "Giuoco Pianissimo",
+      "Grünfeld Defense",
+      "Three Knights Game"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Giuoco Pianissimo after e2–e4, e7–e5, g1–f3, b8–c6, f1–c4, f8–c5, d2–d3.",
+    "final": false,
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP012",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Three Knights Game",
+      "Scotch Gambit",
+      "Queen's Indian Defense",
+      "Grünfeld Defense"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Scotch Gambit after e2–e4, e7–e5, g1–f3, b8–c6, d2–d4, e5–d4, f1–c4.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4"
+  },
+  {
+    "id": "K2000-OP013",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Two Knights Defense",
+      "Nimzo-Indian Defense",
+      "King's Indian Defense",
+      "Giuoco Pianissimo"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Nimzo-Indian Defense after d2–d4, g8–f6, c2–c4, e7–e6, b1–c3, f8–b4.",
+    "final": false,
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+    "id": "K2000-OP014",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Grünfeld Defense",
+      "Catalan Opening",
+      "Queen's Indian Defense",
+      "Scotch Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Queen's Indian Defense after d2–d4, g8–f6, c2–c4, e7–e6, g1–f3, b7–b6.",
+    "final": false,
+    "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP015",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Grünfeld Defense",
+      "Two Knights Defense",
+      "Bogo-Indian Defense",
+      "Queen's Gambit Declined"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Bogo-Indian Defense after d2–d4, g8–f6, c2–c4, e7–e6, g1–f3, f8–b4.",
+    "final": false,
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4"
+  },
+  {
+    "id": "K2000-OP016",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Queen's Gambit Declined",
+      "Giuoco Pianissimo",
+      "Nimzo-Indian Defense",
+      "Grünfeld Defense"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Grünfeld Defense after d2–d4, g8–f6, c2–c4, g7–g6, b1–c3, d7–d5.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq d6 0 4"
+  },
+  {
+    "id": "K2000-OP017",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Queen's Indian Defense",
+      "King's Indian Defense",
+      "London System",
+      "Scotch Gambit"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the King's Indian Defense after d2–d4, g8–f6, c2–c4, g7–g6, b1–c3, f8–g7, e2–e4, d7–d6.",
+    "final": false,
+    "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5"
+  },
+  {
+    "id": "K2000-OP018",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Torre Attack",
+      "Trompowsky Attack",
+      "Catalan Opening",
+      "Bogo-Indian Defense"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Catalan Opening after d2–d4, g8–f6, c2–c4, e7–e6, g2–g3, d7–d5.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq d6 0 4"
+  },
+  {
+    "id": "K2000-OP019",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Veresov Opening",
+      "Queen's Gambit Accepted",
+      "King's Indian Defense",
+      "Queen's Gambit Declined"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Queen's Gambit Accepted after d2–d4, d7–d5, c2–c4, d5–c4.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP020",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "King's Indian Defense",
+      "Grünfeld Defense",
+      "Queen's Gambit Accepted",
+      "Queen's Gambit Declined"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Queen's Gambit Declined after d2–d4, d7–d5, c2–c4, e7–e6.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP021",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "London System",
+      "Trompowsky Attack",
+      "Queen's Gambit Accepted",
+      "Budapest Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the London System after d2–d4, d7–d5, g1–f3, g8–f6, c1–f4.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 3 3"
+  },
+  {
+    "id": "K2000-OP022",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "King's Indian Defense",
+      "Trompowsky Attack",
+      "London System",
+      "Queen's Gambit Accepted"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Trompowsky Attack after d2–d4, g8–f6, c1–g5.",
+    "final": false,
+    "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2"
+  },
+  {
+    "id": "K2000-OP023",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Benko Gambit",
+      "Torre Attack",
+      "Catalan Opening",
+      "London System"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Torre Attack after d2–d4, g8–f6, g1–f3, e7–e6, c1–g5.",
+    "final": false,
+    "fen": "rnbqkb1r/pppp1ppp/4pn2/6B1/3P4/5N2/PPP1PPPP/RN1QKB1R b KQkq - 1 3"
+  },
+  {
+    "id": "K2000-OP024",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Veresov Opening",
+      "Torre Attack",
+      "Englund Gambit",
+      "Budapest Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Veresov Opening after d2–d4, d7–d5, b1–c3, g8–f6, c1–g5.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR b KQkq - 3 3"
+  },
+  {
+    "id": "K2000-OP025",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Queen's Gambit Declined",
+      "Veresov Opening",
+      "Albin Countergambit",
+      "Budapest Gambit"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Budapest Gambit after d2–d4, g8–f6, c2–c4, e7–e5.",
+    "final": false,
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6 0 3"
+  },
+  {
+    "id": "K2000-OP026",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Englund Gambit",
+      "Modern Defense",
+      "Benko Gambit",
+      "Trompowsky Attack"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Benko Gambit after d2–d4, g8–f6, c2–c4, c7–c5, d4–d5, b7–b5.",
+    "final": false,
+    "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4"
+  },
+  {
+    "id": "K2000-OP027",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Sicilian Wing Gambit",
+      "Chigorin Defense",
+      "Benko Gambit",
+      "Trompowsky Attack"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Chigorin Defense after d2–d4, d7–d5, c2–c4, b8–c6.",
+    "final": false,
+    "fen": "r1bqkbnr/ppp1pppp/2n5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 1 3"
+  },
+  {
+    "id": "K2000-OP028",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Englund Gambit",
+      "Benko Gambit",
+      "Albin Countergambit",
+      "Torre Attack"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Albin Countergambit after d2–d4, d7–d5, c2–c4, e7–e5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6 0 3"
+  },
+  {
+    "id": "K2000-OP029",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Sicilian Wing Gambit",
+      "Chigorin Defense",
+      "Englund Gambit",
+      "Budapest Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Englund Gambit after d2–d4, e7–e5.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq e6 0 2"
+  },
+  {
+    "id": "K2000-OP030",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Modern Defense",
+      "O'Kelly Variation",
+      "Chigorin Defense",
+      "Benko Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Modern Defense after e2–e4, g7–g6, d2–d4, f8–g7.",
+    "final": false,
+    "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3"
+  },
+  {
+    "id": "K2000-OP031",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Modern Defense",
+      "Hyperaccelerated Dragon",
+      "Nimzowitsch Defense",
+      "Grand Prix Attack"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Grand Prix Attack after e2–e4, c7–c5, b1–c3, b8–c6, f2–f4.",
+    "final": false,
+    "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq f3 0 3"
+  },
+  {
+    "id": "K2000-OP032",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Sicilian Wing Gambit",
+      "Chigorin Defense",
+      "Hyperaccelerated Dragon",
+      "Owen's Defense"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Sicilian Wing Gambit after e2–e4, c7–c5, b2–b4.",
+    "final": false,
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/1P2P3/8/P1PP1PPP/RNBQKBNR b KQkq b3 0 2"
+  },
+  {
+    "id": "K2000-OP033",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Latvian Gambit",
+      "Albin Countergambit",
+      "Hyperaccelerated Dragon",
+      "Grand Prix Attack"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Hyperaccelerated Dragon after e2–e4, c7–c5, g1–f3, g7–g6.",
+    "final": false,
+    "fen": "rnbqkbnr/pp1ppp1p/6p1/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP034",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Grand Prix Attack",
+      "O'Kelly Variation",
+      "Owen's Defense",
+      "Latvian Gambit"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the O'Kelly Variation after e2–e4, c7–c5, g1–f3, a7–a6.",
+    "final": false,
+    "fen": "rnbqkbnr/1p1ppppp/p7/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3"
+  },
+  {
+    "id": "K2000-OP035",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Nimzowitsch Defense",
+      "Grand Prix Attack",
+      "St. George Defense",
+      "Elephant Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Nimzowitsch Defense after e2–e4, b8–c6.",
+    "final": false,
+    "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2"
+  },
+  {
+    "id": "K2000-OP036",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Elephant Gambit",
+      "Sicilian Wing Gambit",
+      "Owen's Defense",
+      "Stafford Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Owen's Defense after e2–e4, b7–b6.",
+    "final": false,
+    "fen": "rnbqkbnr/p1pppppp/1p6/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+    "id": "K2000-OP037",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "St. George Defense",
+      "Hyperaccelerated Dragon",
+      "Kieseritzky Gambit",
+      "Elephant Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the St. George Defense after e2–e4, a7–a6.",
+    "final": false,
+    "fen": "rnbqkbnr/1ppppppp/p7/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+    "id": "K2000-OP038",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Latvian Gambit",
+      "O'Kelly Variation",
+      "Kieseritzky Gambit",
+      "Muzio Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Latvian Gambit after e2–e4, e7–e5, g1–f3, f7–f5.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq f6 0 3"
+  },
+  {
+    "id": "K2000-OP039",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Halloween Gambit",
+      "Latvian Gambit",
+      "Owen's Defense",
+      "Elephant Gambit"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Elephant Gambit after e2–e4, e7–e5, g1–f3, d7–d5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq d6 0 3"
+  },
+  {
+    "id": "K2000-OP040",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Muzio Gambit",
+      "Stafford Gambit",
+      "Halloween Gambit",
+      "St. George Defense"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Stafford Gambit after e2–e4, e7–e5, g1–f3, g8–f6, f3–e5, b8–c6.",
+    "final": false,
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4"
+  },
+  {
+    "id": "K2000-OP041",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Muzio Gambit",
+      "Halloween Gambit",
+      "Falkbeer Countergambit",
+      "Stafford Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Falkbeer Countergambit after e2–e4, e7–e5, f2–f4, d7–d5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq d6 0 3"
+  },
+  {
+    "id": "K2000-OP042",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Muzio Gambit",
+      "Ruy Lopez: Exchange Variation",
+      "Halloween Gambit",
+      "Kieseritzky Gambit"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Kieseritzky Gambit after e2–e4, e7–e5, f2–f4, e5–f4, g1–f3, g7–g5, h2–h4, g5–g4, f3–e5.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1p1p/8/4N3/4PppP/8/PPPP2P1/RNBQKB1R b KQkq - 1 5"
+  },
+  {
+    "id": "K2000-OP043",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Marshall Attack",
+      "Kieseritzky Gambit",
+      "Muzio Gambit",
+      "Stafford Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Muzio Gambit after e2–e4, e7–e5, f2–f4, e5–f4, g1–f3, g7–g5, f1–c4, g5–g4, e1–g1, g4–f3.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1p1p/8/8/2B1Pp2/5p2/PPPP2PP/RNBQ1RK1 w kq - 0 6"
+  },
+  {
+    "id": "K2000-OP044",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Muzio Gambit",
+      "Ruy Lopez: Exchange Variation",
+      "Stafford Gambit",
+      "Halloween Gambit"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Halloween Gambit after e2–e4, e7–e5, g1–f3, b8–c6, b1–c3, g8–f6, f3–e5.",
+    "final": false,
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4N3/4P3/2N5/PPPP1PPP/R1BQKB1R b KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP045",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Falkbeer Countergambit",
+      "Muzio Gambit",
+      "Ruy Lopez: Marshall Attack",
+      "Halloween Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Ruy Lopez: Marshall Attack after e2–e4, e7–e5, g1–f3, b8–c6, f1–b5, a7–a6, b5–a4, g8–f6, e1–g1, f8–e7, f1–e1, b7–b5, a4–b3, e8–g8, c2–c3, d7–d5.",
+    "final": false,
+    "fen": "r1bq1rk1/2p1bppp/p1n2n2/1p1pp3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - d6 0 9"
+  },
+  {
+    "id": "K2000-OP046",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Bird Variation",
+      "Ruy Lopez: Norwegian Variation",
+      "Halloween Gambit",
+      "Ruy Lopez: Exchange Variation"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Ruy Lopez: Exchange Variation after e2–e4, e7–e5, g1–f3, b8–c6, f1–b5, a7–a6, b5–c6.",
+    "final": false,
+    "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP047",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Bird Variation",
+      "Kieseritzky Gambit",
+      "Traxler Variation",
+      "Halloween Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Ruy Lopez: Bird Variation after e2–e4, e7–e5, g1–f3, b8–c6, f1–b5, c6–d4.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/8/1B2p3/3nP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+    "id": "K2000-OP048",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Cozio Variation",
+      "Ruy Lopez: Marshall Attack",
+      "Ruy Lopez: Norwegian Variation",
+      "Max Lange Attack"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Ruy Lopez: Cozio Variation after e2–e4, e7–e5, g1–f3, b8–c6, f1–b5, g8–e7.",
+    "final": false,
+    "fen": "r1bqkb1r/ppppnppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+    "id": "K2000-OP049",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Marshall Attack",
+      "Ruy Lopez: Smyslov Variation",
+      "Ruy Lopez: Norwegian Variation",
+      "Max Lange Attack"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Ruy Lopez: Smyslov Variation after e2–e4, e7–e5, g1–f3, b8–c6, f1–b5, g7–g6.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1p1p/2n3p1/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP050",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Cozio Variation",
+      "Blackmar-Diemer Gambit",
+      "Ruy Lopez: Smyslov Variation",
+      "Ruy Lopez: Norwegian Variation"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Ruy Lopez: Norwegian Variation after e2–e4, e7–e5, g1–f3, b8–c6, f1–b5, a7–a6, b5–a4, b7–b5, a4–b3, c6–a5.",
+    "final": false,
+    "fen": "r1bqkbnr/2pp1ppp/p7/np2p3/4P3/1B3N2/PPPP1PPP/RNBQK2R w KQkq - 2 6"
+  },
+  {
+    "id": "K2000-OP051",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Fried Liver Attack",
+      "Ruy Lopez: Bird Variation",
+      "Blackmar-Diemer Gambit",
+      "Tarrasch Defense"
+    ],
+    "correct": 0,
+    "explanation": "This position arises in the Fried Liver Attack after e2–e4, e7–e5, g1–f3, b8–c6, f1–c4, g8–f6, f3–g5, d7–d5, e4–d5, f6–d5, g5–f7.",
+    "final": false,
+    "fen": "r1bqkb1r/ppp2Npp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 6"
+  },
+  {
+    "id": "K2000-OP052",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Göring Gambit",
+      "Max Lange Attack",
+      "Ruy Lopez: Bird Variation",
+      "Traxler Variation"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Traxler Variation after e2–e4, e7–e5, g1–f3, b8–c6, f1–c4, g8–f6, f3–g5, f8–c5.",
+    "final": false,
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5"
+  },
+  {
+    "id": "K2000-OP053",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Norwegian Variation",
+      "Göring Gambit",
+      "Blackmar-Diemer Gambit",
+      "Max Lange Attack"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Max Lange Attack after e2–e4, e7–e5, g1–f3, b8–c6, f1–c4, g8–f6, d2–d4, e5–d4, e1–g1, f8–c5, e4–e5.",
+    "final": false,
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1P3/2Bp4/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6"
+  },
+  {
+    "id": "K2000-OP054",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Smyslov Variation",
+      "Göring Gambit",
+      "Tarrasch Defense",
+      "Noteboom Variation"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Göring Gambit after e2–e4, e7–e5, g1–f3, b8–c6, d2–d4, e5–d4, c2–c3.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP055",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Traxler Variation",
+      "Fajarowicz Variation",
+      "Blackmar-Diemer Gambit",
+      "Noteboom Variation"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Blackmar-Diemer Gambit after d2–d4, d7–d5, e2–e4, d5–e4, b1–c3, g8–f6, f2–f3.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+    "id": "K2000-OP056",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Göring Gambit",
+      "Fried Liver Attack",
+      "Tarrasch Defense",
+      "Noteboom Variation"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Tarrasch Defense after d2–d4, d7–d5, c2–c4, e7–e6, b1–c3, c7–c5.",
+    "final": false,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2pp4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq c6 0 4"
+  },
+  {
+    "id": "K2000-OP057",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Göring Gambit",
+      "Slav Defense: Schlechter Variation",
+      "Noteboom Variation",
+      "Fajarowicz Variation"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Slav Defense: Schlechter Variation after d2–d4, d7–d5, c2–c4, c7–c6, g1–f3, g8–f6, b1–c3, g7–g6.",
+    "final": false,
+    "fen": "rnbqkb1r/pp2pp1p/2p2np1/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5"
+  },
+  {
+    "id": "K2000-OP058",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Fajarowicz Variation",
+      "Max Lange Attack",
+      "Tarrasch Defense",
+      "Noteboom Variation"
+    ],
+    "correct": 3,
+    "explanation": "This position arises in the Noteboom Variation after d2–d4, d7–d5, c2–c4, c7–c6, b1–c3, e7–e6, g1–f3, d5–c4.",
+    "final": false,
+    "fen": "rnbqkbnr/pp3ppp/2p1p3/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5"
+  },
+  {
+    "id": "K2000-OP059",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Grünfeld Defense: Russian Variation",
+      "Noteboom Variation",
+      "Fajarowicz Variation",
+      "Göring Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This position arises in the Fajarowicz Variation after d2–d4, g8–f6, c2–c4, e7–e5, d4–e5, f6–e4.",
+    "final": false,
+    "fen": "rnbqkb1r/pppp1ppp/8/4P3/2P1n3/8/PP2PPPP/RNBQKBNR w KQkq - 1 4"
+  },
+  {
+    "id": "K2000-OP060",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Blackmar-Diemer Gambit",
+      "Grünfeld Defense: Russian Variation",
+      "Tarrasch Defense",
+      "Slav Defense: Schlechter Variation"
+    ],
+    "correct": 1,
+    "explanation": "This position arises in the Grünfeld Defense: Russian Variation after d2–d4, g8–f6, c2–c4, g7–g6, b1–c3, d7–d5, g1–f3, f8–g7, d1–b3.",
+    "final": false,
+    "fen": "rnbqk2r/ppp1ppbp/5np1/3p4/2PP4/1QN2N2/PP2PPPP/R1B1KB1R b KQkq - 3 5"
+  },
+  {
+    "id": "K500-OP001",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Sicilian Defense",
+      "Caro-Kann",
+      "Scotch Game",
+      "English Opening"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Sicilian Defense. Moves: e4 c5.",
+    "final": false,
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2"
+  },
+  {
+    "id": "K500-OP002",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Scandinavian Defense",
+      "French Defense",
+      "Vienna Game",
+      "Larsen's Opening"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the French Defense. Moves: e4 e6.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+    "id": "K500-OP003",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Alekhine Defense",
+      "King's Gambit",
+      "Caro-Kann",
+      "Bird's Opening"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Caro-Kann. Moves: e4 c6.",
+    "final": false,
+    "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+    "id": "K500-OP004",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Pirc Defense",
+      "Queen's Gambit",
+      "Sokolsky Opening",
+      "Scandinavian Defense"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Scandinavian Defense. Moves: e4 d5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2"
+  },
+  {
+    "id": "K500-OP005",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Alekhine Defense",
+      "Italian Game",
+      "Slav Defense",
+      "Benoni Defense"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Alekhine Defense. Moves: e4 Nf6.",
+    "final": false,
+    "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2"
+  },
+  {
+    "id": "K500-OP006",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez",
+      "Pirc Defense",
+      "Dutch Defense",
+      "Benko Gambit"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Pirc Defense. Moves: e4 d6 d4 Nf6 Nc3 g6.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+    "id": "K500-OP007",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Scotch Game",
+      "English Opening",
+      "Italian Game",
+      "Budapest Gambit"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Italian Game. Moves: e4 e5 Nf3 Nc6 Bc4.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+  },
+  {
+    "id": "K500-OP008",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Vienna Game",
+      "Larsen's Opening",
+      "Nimzo-Indian Defense",
+      "Ruy Lopez"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Ruy Lopez. Moves: e4 e5 Nf3 Nc6 Bb5.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+  },
+  {
+    "id": "K500-OP009",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Scotch Game",
+      "King's Gambit",
+      "Bird's Opening",
+      "Queen's Indian Defense"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Scotch Game. Moves: e4 e5 Nf3 Nc6 d4.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 3"
+  },
+  {
+    "id": "K500-OP010",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Queen's Gambit",
+      "Vienna Game",
+      "Sokolsky Opening",
+      "Bogo-Indian Defense"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Vienna Game. Moves: e4 e5 Nc3.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2"
+  },
+  {
+    "id": "K500-OP011",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Slav Defense",
+      "Benoni Defense",
+      "King's Gambit",
+      "Grünfeld Defense"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the King's Gambit. Moves: e4 e5 f4.",
+    "final": false,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2"
+  },
+  {
+    "id": "K500-OP012",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Dutch Defense",
+      "Benko Gambit",
+      "King's Indian Defense",
+      "Queen's Gambit"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Queen's Gambit. Moves: d4 d5 c4.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2"
+  },
+  {
+    "id": "K500-OP013",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Slav Defense",
+      "English Opening",
+      "Budapest Gambit",
+      "Catalan Opening"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Slav Defense. Moves: d4 d5 c4 c6.",
+    "final": false,
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3"
+  },
+  {
+    "id": "K500-OP014",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Larsen's Opening",
+      "Dutch Defense",
+      "Nimzo-Indian Defense",
+      "Trompowsky Attack"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Dutch Defense. Moves: d4 f5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6 0 2"
+  },
+  {
+    "id": "K500-OP015",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Bird's Opening",
+      "Queen's Indian Defense",
+      "English Opening",
+      "Torre Attack"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the English Opening. Moves: c4.",
+    "final": false,
+    "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3 0 1"
+  },
+  {
+    "id": "K500-OP016",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Sokolsky Opening",
+      "Bogo-Indian Defense",
+      "Veresov Opening",
+      "Larsen's Opening"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Larsen's Opening. Moves: b3.",
+    "final": false,
+    "fen": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1"
+  },
+  {
+    "id": "K500-OP017",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Bird's Opening",
+      "Benoni Defense",
+      "Grünfeld Defense",
+      "Sicilian Defense"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Bird's Opening. Moves: f4.",
+    "final": false,
+    "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1"
+  },
+  {
+    "id": "K500-OP018",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Benko Gambit",
+      "Sokolsky Opening",
+      "King's Indian Defense",
+      "French Defense"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Sokolsky Opening. Moves: b4.",
+    "final": false,
+    "fen": "rnbqkbnr/pppppppp/8/8/1P6/8/P1PPPPPP/RNBQKBNR b KQkq b3 0 1"
+  },
+  {
+    "id": "K500-OP031",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Danish Gambit",
+      "Tarrasch Defense",
+      "Najdorf Variation",
+      "Taimanov Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Najdorf Variation. Moves: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6.",
+    "final": false,
+    "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+  },
+  {
+    "id": "K500-OP032",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Latvian Gambit",
+      "Queen's Gambit Accepted",
+      "Kan Variation",
+      "Dragon Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Dragon Variation. Moves: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6.",
+    "final": false,
+    "fen": "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+  },
+  {
+    "id": "K500-OP033",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Scheveningen Variation",
+      "Elephant Gambit",
+      "Najdorf Variation",
+      "Alapin Variation"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Scheveningen Variation. Moves: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6.",
+    "final": false,
+    "fen": "rnbqkb1r/pp3ppp/3ppn2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+  },
+  {
+    "id": "K500-OP034",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Englund Gambit",
+      "Sveshnikov Variation",
+      "Dragon Variation",
+      "Rossolimo Variation"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Sveshnikov Variation. Moves: e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5.",
+    "final": false,
+    "fen": "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq e6 0 6"
+  },
+  {
+    "id": "K500-OP035",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Albin Countergambit",
+      "Scheveningen Variation",
+      "Kalashnikov Variation",
+      "Moscow Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Kalashnikov Variation. Moves: e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5.",
+    "final": false,
+    "fen": "r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq e6 0 5"
+  },
+  {
+    "id": "K500-OP036",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Chigorin Defense",
+      "Sveshnikov Variation",
+      "Closed Sicilian",
+      "Taimanov Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Taimanov Variation. Moves: e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6.",
+    "final": false,
+    "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
+  },
+  {
+    "id": "K500-OP037",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Kan Variation",
+      "Tarrasch Defense",
+      "Kalashnikov Variation",
+      "Smith-Morra Gambit"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Kan Variation. Moves: e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6.",
+    "final": false,
+    "fen": "rnbqkbnr/1p1p1ppp/p3p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+  },
+  {
+    "id": "K500-OP038",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Queen's Gambit Accepted",
+      "Alapin Variation",
+      "Taimanov Variation",
+      "Accelerated Dragon"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Alapin Variation. Moves: e4 c5 c3.",
+    "final": false,
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2"
+  },
+  {
+    "id": "K500-OP039",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Najdorf Variation",
+      "Kan Variation",
+      "Rossolimo Variation",
+      "Winawer Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Rossolimo Variation. Moves: e4 c5 Nf3 Nc6 Bb5.",
+    "final": false,
+    "fen": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+  },
+  {
+    "id": "K500-OP040",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Dragon Variation",
+      "Alapin Variation",
+      "French Defense: Tarrasch Variation",
+      "Moscow Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Moscow Variation. Moves: e4 c5 Nf3 d6 Bb5+.",
+    "final": false,
+    "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3"
+  },
+  {
+    "id": "K500-OP041",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Closed Sicilian",
+      "Scheveningen Variation",
+      "Rossolimo Variation",
+      "French Defense: Advance Variation"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Closed Sicilian. Moves: e4 c5 Nc3 Nc6 g3.",
+    "final": false,
+    "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N3P1/PPPP1P1P/R1BQKBNR b KQkq - 0 3"
+  },
+  {
+    "id": "K500-OP042",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Sveshnikov Variation",
+      "Smith-Morra Gambit",
+      "Moscow Variation",
+      "French Defense: Exchange Variation"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Smith-Morra Gambit. Moves: e4 c5 d4 cxd4 c3.",
+    "final": false,
+    "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3"
+  },
+  {
+    "id": "K500-OP043",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Kalashnikov Variation",
+      "Closed Sicilian",
+      "Accelerated Dragon",
+      "Classical French Defense"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Accelerated Dragon. Moves: e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6.",
+    "final": false,
+    "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+  },
+  {
+    "id": "K500-OP044",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Taimanov Variation",
+      "Smith-Morra Gambit",
+      "French Defense: Rubinstein Variation",
+      "Winawer Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Winawer Variation. Moves: e4 e6 d4 d5 Nc3 Bb4.",
+    "final": false,
+    "fen": "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+    "id": "K500-OP045",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "French Defense: Tarrasch Variation",
+      "Kan Variation",
+      "Accelerated Dragon",
+      "Panov Attack"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the French Defense: Tarrasch Variation. Moves: e4 e6 d4 d5 Nd2.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq - 1 3"
+  },
+  {
+    "id": "K500-OP046",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Alapin Variation",
+      "French Defense: Advance Variation",
+      "Winawer Variation",
+      "Caro-Kann: Advance Variation"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the French Defense: Advance Variation. Moves: e4 e6 d4 d5 e5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3"
+  },
+  {
+    "id": "K500-OP047",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Rossolimo Variation",
+      "French Defense: Tarrasch Variation",
+      "French Defense: Exchange Variation",
+      "Caro-Kann: Two Knights Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the French Defense: Exchange Variation. Moves: e4 e6 d4 d5 exd5 exd5.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+    "id": "K500-OP048",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Moscow Variation",
+      "French Defense: Advance Variation",
+      "Berlin Defense",
+      "Classical French Defense"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Classical French Defense. Moves: e4 e6 d4 d5 Nc3 Nf6.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+    "id": "K500-OP049",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "French Defense: Rubinstein Variation",
+      "Closed Sicilian",
+      "French Defense: Exchange Variation",
+      "Schliemann Defense"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the French Defense: Rubinstein Variation. Moves: e4 e6 d4 d5 Nc3 dxe4.",
+    "final": false,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+    "id": "K500-OP050",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Smith-Morra Gambit",
+      "Panov Attack",
+      "Classical French Defense",
+      "Marshall Attack"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Panov Attack. Moves: e4 c6 d4 d5 exd5 cxd5 c4.",
+    "final": false,
+    "fen": "rnbqkbnr/pp2pppp/8/3p4/2PP4/8/PP3PPP/RNBQKBNR b KQkq c3 0 4"
+  },
+  {
+    "id": "K500-OP051",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Accelerated Dragon",
+      "French Defense: Rubinstein Variation",
+      "Caro-Kann: Advance Variation",
+      "Ruy Lopez: Exchange Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Caro-Kann: Advance Variation. Moves: e4 c6 d4 d5 e5.",
+    "final": false,
+    "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3"
+  },
+  {
+    "id": "K500-OP052",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Winawer Variation",
+      "Panov Attack",
+      "Petrov Defense",
+      "Caro-Kann: Two Knights Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Caro-Kann: Two Knights Variation. Moves: e4 c6 Nc3 d5 Nf3.",
+    "final": false,
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 1 3"
+  },
+  {
+    "id": "K500-OP053",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Berlin Defense",
+      "French Defense: Tarrasch Variation",
+      "Caro-Kann: Advance Variation",
+      "Philidor Defense"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Berlin Defense. Moves: e4 e5 Nf3 Nc6 Bb5 Nf6.",
+    "final": false,
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+    "id": "K500-OP054",
+    "category": "schaaktheorie",
+    "difficulty": "gemiddeld",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "French Defense: Advance Variation",
+      "Schliemann Defense",
+      "Caro-Kann: Two Knights Variation",
+      "Ponziani Opening"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Schliemann Defense. Moves: e4 e5 Nf3 Nc6 Bb5 f5.",
+    "final": false,
+    "fen": "r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq f6 0 4"
+  },
+  {
+    "id": "K500-OP071",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "King's Indian: Sämisch Variation",
+      "Fried Liver Attack",
+      "Semi-Slav: Botvinnik Variation",
+      "Ruy Lopez: Chigorin Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Semi-Slav: Botvinnik Variation. Moves: d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4.",
+    "final": false,
+    "fen": "rnbqkb1r/pp3ppp/2p1pn2/6B1/2pP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 6"
+  },
+  {
+    "id": "K500-OP072",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "King's Indian: Averbakh Variation",
+      "Traxler Variation",
+      "Zaitsev Variation",
+      "Meran Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Meran Variation. Moves: d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5.",
+    "final": false,
+    "fen": "r1bqkb1r/p2n1ppp/2p1pn2/1p6/2BP4/2N1PN2/PP3PPP/R1BQK2R w KQkq b6 0 8"
+  },
+  {
+    "id": "K500-OP073",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Cambridge Springs Defense",
+      "King's Indian: Petrosian Variation",
+      "Max Lange Attack",
+      "Open Ruy Lopez"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Cambridge Springs Defense. Moves: d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5.",
+    "final": false,
+    "fen": "r1b1kb1r/pp1n1ppp/2p1pn2/q2p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQkq - 2 7"
+  },
+  {
+    "id": "K500-OP074",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Grünfeld Defense: Exchange Variation",
+      "Queen's Gambit: Orthodox Defense",
+      "Ruy Lopez: Steinitz Defense",
+      "Göring Gambit"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Queen's Gambit: Orthodox Defense. Moves: d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7.",
+    "final": false,
+    "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7"
+  },
+  {
+    "id": "K500-OP075",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Grünfeld Defense: Russian Variation",
+      "Arkhangelsk Variation",
+      "Queen's Gambit: Lasker Defense",
+      "Semi-Slav: Botvinnik Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Queen's Gambit: Lasker Defense. Moves: d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4.",
+    "final": false,
+    "fen": "rnbq1rk1/ppp1bpp1/4p2p/3p4/2PPn2B/2N1PN2/PP3PPP/R2QKB1R w KQ - 2 8"
+  },
+  {
+    "id": "K500-OP076",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Budapest Gambit: Fajarowicz Variation",
+      "Breyer Variation",
+      "Meran Variation",
+      "Ragozin Defense"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Ragozin Defense. Moves: d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4.",
+    "final": false,
+    "fen": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5"
+  },
+  {
+    "id": "K500-OP077",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Queen's Gambit: Vienna Variation",
+      "Fried Liver Attack",
+      "Ruy Lopez: Chigorin Variation",
+      "Cambridge Springs Defense"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Queen's Gambit: Vienna Variation. Moves: d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5"
+  },
+  {
+    "id": "K500-OP078",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Traxler Variation",
+      "Queen's Gambit: Westphalian Variation",
+      "Zaitsev Variation",
+      "Queen's Gambit: Orthodox Defense"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Queen's Gambit: Westphalian Variation. Moves: d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 Nf3 Bb4.",
+    "final": false,
+    "fen": "r1bqk2r/pppn1ppp/4pn2/3p2B1/1bPP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 6 6"
+  },
+  {
+    "id": "K500-OP079",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Max Lange Attack",
+      "Open Ruy Lopez",
+      "Nimzo-Indian: Rubinstein Variation",
+      "Queen's Gambit: Lasker Defense"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the Nimzo-Indian: Rubinstein Variation. Moves: d4 Nf6 c4 e6 Nc3 Bb4 e3.",
+    "final": false,
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+    "id": "K500-OP080",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Steinitz Defense",
+      "Göring Gambit",
+      "Ragozin Defense",
+      "Nimzo-Indian: Sämisch Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Nimzo-Indian: Sämisch Variation. Moves: d4 Nf6 c4 e6 Nc3 Bb4 a3.",
+    "final": false,
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+    "id": "K500-OP081",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Nimzo-Indian: Classical Variation",
+      "Arkhangelsk Variation",
+      "Semi-Slav: Botvinnik Variation",
+      "Queen's Gambit: Vienna Variation"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the Nimzo-Indian: Classical Variation. Moves: d4 Nf6 c4 e6 Nc3 Bb4 Qc2.",
+    "final": false,
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR b KQkq - 3 4"
+  },
+  {
+    "id": "K500-OP082",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Breyer Variation",
+      "Nimzo-Indian: Leningrad Variation",
+      "Meran Variation",
+      "Queen's Gambit: Westphalian Variation"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the Nimzo-Indian: Leningrad Variation. Moves: d4 Nf6 c4 e6 Nc3 Bb4 Bg5.",
+    "final": false,
+    "fen": "rnbqk2r/pppp1ppp/4pn2/6B1/1bPP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4"
+  },
+  {
+    "id": "K500-OP083",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Ruy Lopez: Chigorin Variation",
+      "Cambridge Springs Defense",
+      "King's Indian: Fianchetto Variation",
+      "Nimzo-Indian: Rubinstein Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the King's Indian: Fianchetto Variation. Moves: d4 Nf6 c4 g6 Nf3 Bg7 g3.",
+    "final": false,
+    "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4"
+  },
+  {
+    "id": "K500-OP084",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Zaitsev Variation",
+      "Queen's Gambit: Orthodox Defense",
+      "Nimzo-Indian: Sämisch Variation",
+      "King's Indian: Four Pawns Attack"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the King's Indian: Four Pawns Attack. Moves: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4.",
+    "final": false,
+    "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq f3 0 5"
+  },
+  {
+    "id": "K500-OP085",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "King's Indian: Sämisch Variation",
+      "Open Ruy Lopez",
+      "Queen's Gambit: Lasker Defense",
+      "Nimzo-Indian: Classical Variation"
+    ],
+    "correct": 0,
+    "explanation": "This move sequence is characteristic of the King's Indian: Sämisch Variation. Moves: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3.",
+    "final": false,
+    "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq - 0 5"
+  },
+  {
+    "id": "K500-OP086",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Göring Gambit",
+      "King's Indian: Averbakh Variation",
+      "Ragozin Defense",
+      "Nimzo-Indian: Leningrad Variation"
+    ],
+    "correct": 1,
+    "explanation": "This move sequence is characteristic of the King's Indian: Averbakh Variation. Moves: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5.",
+    "final": false,
+    "fen": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP2BPPP/R2QK1NR b KQ - 3 6"
+  },
+  {
+    "id": "K500-OP087",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Semi-Slav: Botvinnik Variation",
+      "Queen's Gambit: Vienna Variation",
+      "King's Indian: Petrosian Variation",
+      "King's Indian: Fianchetto Variation"
+    ],
+    "correct": 2,
+    "explanation": "This move sequence is characteristic of the King's Indian: Petrosian Variation. Moves: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5.",
+    "final": false,
+    "fen": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7"
+  },
+  {
+    "id": "K500-OP088",
+    "category": "schaaktheorie",
+    "difficulty": "moeilijk",
+    "question": "Which opening or variation do you recognize in this position?",
+    "answers": [
+      "Meran Variation",
+      "Queen's Gambit: Westphalian Variation",
+      "King's Indian: Four Pawns Attack",
+      "Grünfeld Defense: Exchange Variation"
+    ],
+    "correct": 3,
+    "explanation": "This move sequence is characteristic of the Grünfeld Defense: Exchange Variation. Moves: d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5.",
+    "final": false,
+    "fen": "rnbqkb1r/ppp1pp1p/6p1/3n4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5"
+  }
+]
