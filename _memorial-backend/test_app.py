@@ -49,6 +49,16 @@ class Tests(unittest.TestCase):
         after=admin("list?filter=test")["body"]
         self.assertEqual(after["test_counts"],{"all":500,"new":498,"reviewed":1,"hidden":1})
         self.assertEqual(after["counts"]["new"],1)
+        self.assertEqual(request("/memorial-admin/api/preview",origin=ADMIN)["status"],403)
+        preview=admin("preview")["body"]
+        self.assertTrue(preview["preview"]);self.assertFalse(preview["enabled"])
+        self.assertEqual(len(preview["items"]),12)
+        self.assertNotIn(r["items"][1]["id"],[x["id"] for x in preview["items"]])
+        page2=admin("preview?before="+preview["next"])["body"]
+        self.assertEqual(len(page2["items"]),12)
+        self.assertFalse(set(x["id"] for x in preview["items"]) & set(x["id"] for x in page2["items"]))
+        self.assertNotIn("A fictional test tribute",[x["message"] for x in preview["items"]])
+
         admin("action","POST",{"action":"delete","ids":[r["items"][1]["id"]]})
         self.assertEqual(admin("list?filter=test")["body"]["test_counts"],{"all":499,"new":498,"reviewed":1,"hidden":0})
         admin("test","POST",{"action":"clear"});self.assertEqual(admin("list")["body"]["counts"]["test"],0);self.assertEqual(admin("list")["body"]["counts"]["all"],1)

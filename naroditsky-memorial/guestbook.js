@@ -5,14 +5,40 @@
   const t=value=>window.memorialI18n?.t(value)||value;
   const book=$("memorialGuestbook"), form=$("tributeForm"), list=$("tributeList"), status=$("tributeStatus"), more=$("tributeMore");
   if(!book||!form)return;
+  const preview=new URLSearchParams(location.search).get("guestbook-preview")==="1";
+  let previewState="loading",banner=null;
+  function previewNotice(){
+    if(!banner)return;
+    const en=window.memorialI18n?.lang==="en";
+    const states={
+      loading:["Privévoorvertoning laden…","Loading private preview…"],
+      ready:["Privévoorvertoning · uitsluitend fictieve testberichten. Niet zichtbaar voor bezoekers.","Private preview · fictional test tributes only. Not visible to visitors."],
+      denied:["Privévoorvertoning niet beschikbaar. Log in bij het beheermenu en vernieuw deze pagina.","Private preview unavailable. Sign in to the admin menu and reload this page."]
+    };
+    banner.textContent=states[previewState][en?1:0];
+  }
+  if(preview){
+    banner=document.createElement("p");banner.className="muted";banner.dataset.noTranslate="";
+    banner.style.cssText="text-align:center;border:1px solid #9c8050;border-radius:8px;padding:12px;color:#e5c28e";
+    book.querySelector(".tribute-heading").after(banner);previewNotice();
+    book.hidden=false;form.querySelectorAll("input,textarea,button").forEach(x=>x.disabled=true);
+  }
+
   const key="memorial-tribute-keys-v1";
-  let keys={};try{keys=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+  let keys={};if(!preview)try{keys=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
   const persist=()=>{try{localStorage.setItem(key,JSON.stringify(keys));return true;}catch{return false;}};
-  let entries=[],founder={},cursor=null,enabled=true,loading=false,editing=null,pendingToken=null,privateEntry=null;
+  let entries=[],founder={},cursor=null,enabled=!preview,loading=false,editing=null,pendingToken=null,privateEntry=null;
   const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,"0")).join("");
   const message=code=>({invalid:"Vul een bericht in van maximaal 1.000 tekens, zonder links.",closed:"Er worden tijdelijk geen nieuwe berichten aangenomen.",not_found:"Bericht is niet gevonden of je bewerksleutel is ongeldig.",forbidden:"Bericht is niet gevonden of je bewerksleutel is ongeldig.",rate:"Even te veel verzoeken. Probeer het straks opnieuw."})[code]||"Er ging iets mis. Probeer het opnieuw.";
   function notice(value){status.textContent=t(value);}
   async function req(path,opts={}){
+    if(preview){
+      if(opts.method||opts.token||!/^\/tributes(?:\?|$)/.test(path))throw Error("forbidden");
+      const q=path.includes("?")?"?"+path.split("?")[1]:"";
+      const r=await fetch("https://api.schaakkanaal.nl/beheer/memorial/preview"+q,{credentials:"include",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000)});
+      if(!r.ok)throw Error("unavailable");
+      const result=await r.json();if(result.preview!==true)throw Error("unavailable");return result;
+    }
     const headers={};if(opts.data)headers["Content-Type"]="application/json";if(opts.token)headers.Authorization="Bearer "+opts.token;
     let r;try{r=await fetch(API+path,{method:opts.method||"GET",headers,body:opts.data?JSON.stringify(opts.data):undefined,credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(10000)});}catch{throw Error("unavailable")}
     if(r.status===429)throw Error("rate");
@@ -39,17 +65,18 @@
     return article;
   }
   function render(){
+    previewNotice();
     renderFounder();list.replaceChildren();if(privateEntry&&!entries.some(x=>x.id===privateEntry.id))list.append(card(privateEntry));
     for(const entry of entries)list.append(card(entry));
-    if(!entries.length&&!privateEntry)list.append(el("p",t("Nog geen eerbetuigingen. Wees de eerste die een herinnering deelt."),"muted"));
+    if(!entries.length&&!privateEntry&&(!preview||previewState==="ready"))list.append(el("p",t("Nog geen eerbetuigingen. Wees de eerste die een herinnering deelt."),"muted"));
     more.hidden=!cursor;more.disabled=loading;
-    $("tributeSubmit").disabled=!enabled&&!editing;
-    $("tributeClosed").hidden=enabled||!!editing;
+    $("tributeSubmit").disabled=preview||(!enabled&&!editing);
+    $("tributeClosed").hidden=preview||enabled||!!editing;
   }
   async function load(append=false){
     if(loading)return;loading=true;more.disabled=true;
-    try{const data=await req("/tributes"+(append&&cursor?"?before="+encodeURIComponent(cursor):""));const old=append?entries:[];entries=[...old,...data.items.filter(x=>!old.some(e=>e.id===x.id))];cursor=data.next;founder=data.founder||{};enabled=!!data.enabled;book.hidden=false;render();
-    }catch{if(!book.hidden)notice("De berichten konden niet worden geladen.");}
+    try{const data=await req("/tributes"+(append&&cursor?"?before="+encodeURIComponent(cursor):""));const old=append?entries:[];entries=[...old,...data.items.filter(x=>!old.some(e=>e.id===x.id))];cursor=data.next;founder=data.founder||{};enabled=!preview&&!!data.enabled;if(preview)previewState="ready";book.hidden=false;render();
+    }catch{if(preview){previewState="denied";previewNotice();}else if(!book.hidden)notice("De berichten konden niet worden geladen.");}
     finally{loading=false;more.disabled=false;}
   }
   function beginEdit(item){editing=item.id;form.elements.name.value=item.name;form.elements.country.value=item.country;form.elements.message.value=item.message;$("tributeSubmit").textContent=t("Opslaan");$("tributeCancel").hidden=false;render();form.scrollIntoView({behavior:"smooth",block:"center"});form.elements.message.focus();}
@@ -63,7 +90,7 @@
     try{await navigator.clipboard.writeText(url.href);notice("Bewerklink gekopieerd. Bewaar deze privé.");}catch{prompt(t("Bewerklink"),url.href);}
   }
   form.addEventListener("submit",async e=>{
-    e.preventDefault();if(!form.reportValidity()||(!enabled&&!editing)||$("tributeSubmit").disabled)return;
+    e.preventDefault();if(preview||!form.reportValidity()||(!enabled&&!editing)||$("tributeSubmit").disabled)return;
     const data={name:form.elements.name.value,country:form.elements.country.value,message:form.elements.message.value,website:form.elements.website.value};
     $("tributeSubmit").disabled=true;
     try{
@@ -81,8 +108,8 @@
     try{const item=await req("/tributes/"+match[1],{token:match[2]});keys[match[1]]=match[2];persist();privateEntry=item;book.hidden=false;render();beginEdit(item);}catch(e){book.hidden=false;notice(message(e.message));}
   }
   // Load only when the visitor approaches the bottom, or uses a private edit link.
-  const start=()=>{load().then(editLink);};
-  if(location.hash.startsWith("#tribute-edit="))start();
+  const start=()=>{if(preview)load();else load().then(editLink);};
+  if(preview||location.hash.startsWith("#tribute-edit="))start();
   else if("IntersectionObserver" in window){
     const target=$("tributeAnchor");const io=new IntersectionObserver(items=>{if(items.some(x=>x.isIntersecting)){io.disconnect();start();}},{rootMargin:"400px"});io.observe(target);
   }else start();

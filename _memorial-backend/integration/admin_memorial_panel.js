@@ -111,6 +111,10 @@
     }
     $("generate").onclick = () => test("generate");
     $("clear").onclick = () => test("clear");
+    const previewLink = node("a", "Bekijk privévoorvertoning op de Memorial");
+    previewLink.href = "https://schaakkanaal.nl/naroditsky-memorial/?guestbook-preview=1#tributeAnchor";
+    previewLink.target = "_blank"; previewLink.rel = "noopener";
+    $("clear").parentElement.append(previewLink);
     // Match the existing admin navigation. No background requests on other tabs.
     function activate() { if (!panel.hidden) load(); }
     new MutationObserver(activate).observe(panel, {attributes: true, attributeFilter: ["hidden"]});

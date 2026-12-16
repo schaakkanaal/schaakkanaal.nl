@@ -11,7 +11,44 @@ MAX_REQUEST = 8192
 MAX_RESPONSE = 262144
 ROOT = Path(__file__).resolve().parent
 
+def forward_memorial(method, action, query="", body=None):
+    """Fixed local upstream; never forward a user's credential or arbitrary URL."""
+    conn = http.client.HTTPConnection("127.0.0.1", 3006, timeout=5)
+    try:
+        headers = {"X-Memorial-Admin": "beheer-session", "Origin": ORIGIN}
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        conn.request(method, "/memorial-admin/api/" + action + query, body=body, headers=headers)
+        upstream = conn.getresponse()
+        raw = upstream.read(MAX_RESPONSE + 1)
+        if len(raw) > MAX_RESPONSE or upstream.getheader("Content-Type","").split(";")[0] != "application/json":
+            return jsonify(error="Gastenboek tijdelijk niet beschikbaar"), 502
+        return Response(raw, status=upstream.status, mimetype="application/json")
+    except (OSError, http.client.HTTPException):
+        return jsonify(error="Gastenboek tijdelijk niet beschikbaar"), 503
+    finally:
+        conn.close()
+
 def register_memorial(app):
+    @app.get("/beheer/memorial/preview")
+    def memorial_preview():
+        # The existing /beheer/ before_request must have validated the session.
+        # This is read-only and allows credentials only from the actual Memorial host.
+        origin = request.headers.get("Origin")
+        if origin not in {"https://schaakkanaal.nl", "https://www.schaakkanaal.nl"}:
+            return jsonify(error="Forbidden"), 403
+        before = request.args.get("before", "")
+        if len(before) > 64:
+            return jsonify(error="Invalid input"), 400
+        query = "?" + urlencode({"before": before}) if before else ""
+        response = app.make_response(forward_memorial("GET", "preview", query))
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers.add("Vary", "Origin")
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+
     @app.get("/beheer/memorial/panel.js")
     def memorial_panel_script():
         return send_file(ROOT / "admin_memorial_panel.js", mimetype="application/javascript", max_age=0)
@@ -51,18 +88,4 @@ def register_memorial(app):
         else:
             return jsonify(error="Not found"), 405
 
-        conn = http.client.HTTPConnection("127.0.0.1", 3006, timeout=5)
-        try:
-            headers = {"X-Memorial-Admin": "beheer-session", "Origin": ORIGIN}
-            if body is not None:
-                headers["Content-Type"] = "application/json"
-            conn.request(request.method, "/memorial-admin/api/" + action + query, body=body, headers=headers)
-            upstream = conn.getresponse()
-            raw = upstream.read(MAX_RESPONSE + 1)
-            if len(raw) > MAX_RESPONSE or upstream.getheader("Content-Type","").split(";")[0] != "application/json":
-                return jsonify(error="Gastenboek tijdelijk niet beschikbaar"), 502
-            return Response(raw, status=upstream.status, mimetype="application/json")
-        except (OSError, http.client.HTTPException):
-            return jsonify(error="Gastenboek tijdelijk niet beschikbaar"), 503
-        finally:
-            conn.close()
+        return forward_memorial(request.method, action, query, body)

@@ -159,6 +159,14 @@ def app(env,start):
                 if method=="DELETE":
                     db.execute("DELETE FROM tributes WHERE id=?",(id,));db.commit();cached_public.cache_clear()
                     return respond(start,"200 OK",{"ok":True},headers)
+            if path=="/memorial-admin/api/preview" and method=="GET":
+                data=list_rows(db,q,"is_test=1 AND hidden=0",[],12)
+                data.update(settings(db))
+                data["enabled"]=False
+                data["preview"]=True
+                data["founder"]["nl"]=data["founder"]["nl"] or "Voorbeeld van het vastgezette openingsbericht. Dit is alleen zichtbaar in de privévoorvertoning."
+                data["founder"]["en"]=data["founder"]["en"] or "Example of the pinned opening tribute. This is only visible in the private preview."
+                return respond(start,"200 OK",data)
             if path=="/memorial-admin/api/list" and method=="GET":
                 f=q.get("filter",["all"])[0]
                 rules={"all":"is_test=0","new":"is_test=0 AND reviewed=0 AND hidden=0","reviewed":"is_test=0 AND reviewed=1 AND hidden=0","hidden":"is_test=0 AND hidden=1","test":"is_test=1"}
