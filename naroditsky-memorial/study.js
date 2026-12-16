@@ -69,7 +69,7 @@ const downloadPgn=document.createElement("button");downloadPgn.textContent="↓ 
 const openAnalysis=document.createElement("button");openAnalysis.textContent="↗ Open in SchaakAnalyse";
 exportsRow.append(downloadPgn,openAnalysis);more.hidden=true;
 downloadPgn.onclick=()=>{if(!selectedEntry)return;const url=URL.createObjectURL(new Blob([selectedEntry.pgn],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=url;a.download="naroditsky-"+selectedEntry.title.replace(/[^a-z0-9]+/gi,"-")+".pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-openAnalysis.onclick=()=>{if(!selectedEntry)return;try{sessionStorage.setItem("schaakkanaal-analysis-pgn",selectedEntry.pgn);location.href="/analyse/";}catch{alert("Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.");}};
+openAnalysis.onclick=()=>{if(!selectedEntry)return;try{sessionStorage.setItem("schaakkanaal-analysis-pgn",selectedEntry.pgn);location.href="/analyse/";}catch{alert(window.memorialI18n?.t("Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.")||"Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.");}};
 const find=document.createElement("button");find.id="findPosition";find.textContent="Zoek deze stelling";bottom.append(find);
 const follow=document.createElement("button");follow.id="followVideo";follow.textContent="Volg video";follow.disabled=true;follow.title="Beschikbaar zodra betrouwbare videotimestamps zijn gekoppeld";bottom.append(follow);
 $("searchMode").onclick=()=>switchMode("search");$("motifMode").onclick=()=>switchMode("motif");$("studyMode").onclick=()=>switchMode("study");$("findPosition").onclick=()=>switchMode("search",true);
