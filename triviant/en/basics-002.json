@@ -1,0 +1,452 @@
+[
+  {
+    "id": "K500-AK016",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece captures differently from how it normally moves?",
+    "answers": [
+      "King",
+      "Queen",
+      "Pawn",
+      "Knight"
+    ],
+    "correct": 2,
+    "explanation": "A pawn moves straight ahead and captures diagonally."
+  },
+  {
+    "id": "K500-AK017",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece starts on d1?",
+    "answers": [
+      "King",
+      "Pawn",
+      "Knight",
+      "Queen"
+    ],
+    "correct": 3,
+    "explanation": "White's queen starts on d1."
+  },
+  {
+    "id": "K500-AK018",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece starts on e8?",
+    "answers": [
+      "King",
+      "Bishop",
+      "Pawn",
+      "Queen"
+    ],
+    "correct": 0,
+    "explanation": "Black's king starts on e8."
+  },
+  {
+    "id": "K500-AK019",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece starts on a1?",
+    "answers": [
+      "Rook",
+      "Queen",
+      "Bishop",
+      "Knight"
+    ],
+    "correct": 0,
+    "explanation": "White's queenside rook starts on a1."
+  },
+  {
+    "id": "K500-AK020",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which piece starts on c8?",
+    "answers": [
+      "Bishop",
+      "Pawn",
+      "Rook",
+      "King"
+    ],
+    "correct": 0,
+    "explanation": "Black's queenside bishop starts on c8."
+  },
+  {
+    "id": "K500-AK021",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is an attack on the king called?",
+    "answers": [
+      "Check",
+      "Taking turns",
+      "Chess notation",
+      "En passant"
+    ],
+    "correct": 0,
+    "explanation": "The king is under attack."
+  },
+  {
+    "id": "K500-AK022",
+    "category": "schaaktheorie",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is a check against which there is no legal defense called?",
+    "answers": [
+      "Castling",
+      "Promotion",
+      "Checkmate",
+      "Taking turns"
+    ],
+    "correct": 2,
+    "explanation": "Checkmate ends the game."
+  },
+  {
+    "id": "K500-AK023",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is a position with no legal moves in which the king is not in check called?",
+    "answers": [
+      "Stalemate",
+      "Promotion",
+      "Draw",
+      "En passant"
+    ],
+    "correct": 0,
+    "explanation": "Stalemate is a draw."
+  },
+  {
+    "id": "K500-AK024",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is the special move involving the king and rook called?",
+    "answers": [
+      "Stalemate",
+      "En passant",
+      "Draw",
+      "Castling"
+    ],
+    "correct": 3,
+    "explanation": "Castling moves both the king and rook."
+  },
+  {
+    "id": "K500-AK025",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is replacing a pawn on the last rank called?",
+    "answers": [
+      "En passant",
+      "Promotion",
+      "Taking turns",
+      "Resignation"
+    ],
+    "correct": 1,
+    "explanation": "The pawn becomes a queen, rook, bishop or knight."
+  },
+  {
+    "id": "K500-AK026",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is a game without a winner called?",
+    "answers": [
+      "Draw",
+      "Promotion",
+      "Checkmate",
+      "Stalemate"
+    ],
+    "correct": 0,
+    "explanation": "Both players usually receive half a point."
+  },
+  {
+    "id": "K500-AK027",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is the special capture immediately after a double pawn move called?",
+    "answers": [
+      "En passant",
+      "Chess notation",
+      "Checkmate",
+      "Castling"
+    ],
+    "correct": 0,
+    "explanation": "The pawn is captured as if it had advanced only one square."
+  },
+  {
+    "id": "K500-AK028",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is voluntarily ending the game with a loss called?",
+    "answers": [
+      "Promotion",
+      "Checkmate",
+      "Resignation",
+      "Stalemate"
+    ],
+    "correct": 2,
+    "explanation": "The opponent wins when a player resigns."
+  },
+  {
+    "id": "K500-AK029",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is the system used to record moves called?",
+    "answers": [
+      "Draw",
+      "Castling",
+      "Chess notation",
+      "Taking turns"
+    ],
+    "correct": 2,
+    "explanation": "Notation records moves."
+  },
+  {
+    "id": "K500-AK030",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "What is playing one move per player in alternation called?",
+    "answers": [
+      "En passant",
+      "Draw",
+      "Taking turns",
+      "Resignation"
+    ],
+    "correct": 2,
+    "explanation": "White and Black take turns."
+  },
+  {
+    "id": "K500-AK031",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "How many different squares can a knight reach from a1 in one move on an otherwise empty board?",
+    "answers": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "correct": 3,
+    "explanation": "A knight on a1 can reach exactly two squares."
+  },
+  {
+    "id": "K500-AK050",
+    "category": "algemene_kennis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "How many different squares can a knight reach from d3 in one move on an otherwise empty board?",
+    "answers": [
+      "9",
+      "10",
+      "7",
+      "8"
+    ],
+    "correct": 3,
+    "explanation": "A knight on d3 can reach exactly eight squares."
+  },
+  {
+    "id": "K500-AK073",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "How many different squares can a queen reach from c1 in one move on an otherwise empty board?",
+    "answers": [
+      "22",
+      "21",
+      "20",
+      "23"
+    ],
+    "correct": 1,
+    "explanation": "A queen on c1 can reach exactly 21 squares."
+  },
+  {
+    "id": "K500-AK100",
+    "category": "algemene_kennis",
+    "difficulty": "moeilijk",
+    "final": false,
+    "question": "How many different squares can a queen reach from f4 in one move on an otherwise empty board?",
+    "answers": [
+      "27",
+      "24",
+      "25",
+      "26"
+    ],
+    "correct": 2,
+    "explanation": "A queen on f4 can reach exactly 25 squares."
+  },
+  {
+    "id": "K2000-GE001",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who wrote My System?",
+    "answers": [
+      "Max Euwe",
+      "Siegbert Tarrasch",
+      "Richard Réti",
+      "Aron Nimzowitsch"
+    ],
+    "correct": 3,
+    "explanation": "Nimzowitsch published his influential strategy textbook in the 1920s."
+  },
+  {
+    "id": "K2000-GE002",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which American defeated the Duke of Brunswick and Count Isouard in Paris in 1858?",
+    "answers": [
+      "Paul Morphy",
+      "Samuel Reshevsky",
+      "Frank Marshall",
+      "Harry Pillsbury"
+    ],
+    "correct": 0,
+    "explanation": "Morphy won the famous Opera Game with rapid development and a mating combination."
+  },
+  {
+    "id": "K2000-GE003",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which computer won a match against Kasparov in 1997?",
+    "answers": [
+      "Deep Blue",
+      "Deep Thought",
+      "Fritz",
+      "Hydra"
+    ],
+    "correct": 0,
+    "explanation": "IBM's Deep Blue won the match 3½–2½."
+  },
+  {
+    "id": "K2000-GE004",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Hungarian female player reached the top ten of the overall world rankings?",
+    "answers": [
+      "Pia Cramling",
+      "Sofia Polgár",
+      "Judit Polgár",
+      "Susan Polgár"
+    ],
+    "correct": 2,
+    "explanation": "Judit reached eighth place in 2005."
+  },
+  {
+    "id": "K2000-GE005",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which world champion was known as the Magician from Riga?",
+    "answers": [
+      "Boris Spassky",
+      "Mikhail Botvinnik",
+      "Vasily Smyslov",
+      "Mikhail Tal"
+    ],
+    "correct": 3,
+    "explanation": "Tal earned this nickname for his combinational play."
+  },
+  {
+    "id": "K2000-GE006",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which Cuban champion wrote Chess Fundamentals?",
+    "answers": [
+      "Emanuel Lasker",
+      "Wilhelm Steinitz",
+      "José Raúl Capablanca",
+      "Alexander Alekhine"
+    ],
+    "correct": 2,
+    "explanation": "Capablanca wrote this classic textbook."
+  },
+  {
+    "id": "K2000-GE007",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who won the Immortal Game in London in 1851?",
+    "answers": [
+      "Paul Morphy",
+      "Howard Staunton",
+      "Adolf Anderssen",
+      "Lionel Kieseritzky"
+    ],
+    "correct": 2,
+    "explanation": "Anderssen won with a series of material sacrifices."
+  },
+  {
+    "id": "K2000-GE008",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Who wrote the book Schaakcuriosa (Chess Curiosities)?",
+    "answers": [
+      "Tim Krabbé",
+      "Loek van Wely",
+      "Jan Timman",
+      "Hans Ree"
+    ],
+    "correct": 0,
+    "explanation": "Krabbé collected remarkable chess games and curiosities."
+  },
+  {
+    "id": "K2000-GE009",
+    "category": "literatuur_cultuur",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which chess player wrote The Art of Sacrifice in Chess?",
+    "answers": [
+      "Aron Nimzowitsch",
+      "Rudolf Spielmann",
+      "Richard Réti",
+      "Siegbert Tarrasch"
+    ],
+    "correct": 1,
+    "explanation": "Spielmann discussed various types of sacrifices in his classic book."
+  },
+  {
+    "id": "K2000-GE010",
+    "category": "beroemde_schakers",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "In which country was the first women's world champion, Vera Menchik, born?",
+    "answers": [
+      "France",
+      "Hungary",
+      "Russia",
+      "Sweden"
+    ],
+    "correct": 2,
+    "explanation": "Menchik was born in Moscow, then part of the Russian Empire."
+  },
+  {
+    "id": "K2000-GE011",
+    "category": "algemene_kennis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Which chess player gave his name to the Elo rating?",
+    "answers": [
+      "Claude Shannon",
+      "Arpad Elo",
+      "Max Euwe",
+      "Kenneth Harkness"
+    ],
+    "correct": 1,
+    "explanation": "Elo developed the statistical rating system."
+  }
+]
