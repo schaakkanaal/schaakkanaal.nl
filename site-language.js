@@ -860,7 +860,7 @@
   ],
   [
     "TESTMODUS · alleen categorievakjes · geen topscores",
-    "TEST MODE · category squares only · no high scores"
+    "TEST MODE · category spaces only · no leaderboard entries"
   ],
   [
     "Dobbelsteen: 5",
@@ -872,7 +872,7 @@
   ],
   [
     "Stapel vragenkaarten",
-    "Question card deck"
+    "Deck of question cards"
   ],
   [
     "VRAGENKAARTEN",
@@ -3201,6 +3201,234 @@
   [
     "Cassablanca verdedigt geduldig en ruilt graag stukken af. In de opening is hij kwetsbaar, maar naarmate het bord leger wordt, komt zijn ware talent naar boven. Zelfs met twee pionnen meer ben je nog lang niet veilig.",
     "Cassablanca defends patiently and likes exchanging pieces. He is vulnerable in the opening, but as the board empties, his true talent emerges. Even two extra pawns won't make you safe."
+  ],
+  [
+    "SCHAAKKANAAL PRESENTEERT · v0.2.4",
+    "SCHAAKKANAAL PRESENTS · v0.2.4"
+  ],
+  [
+    "Gooi om te beginnen.",
+    "Roll to begin."
+  ],
+  [
+    "Beantwoord de kaart.",
+    "Answer the question."
+  ],
+  [
+    "Geen route mogelijk. Gooi opnieuw.",
+    "No available route. Roll again."
+  ],
+  [
+    "Je verliest een leven…",
+    "You lose a life…"
+  ],
+  [
+    "Je leger is compleet! Bereik de gouden kroon.",
+    "Your army is complete! Reach the golden crown."
+  ],
+  [
+    "Vragenstatus tijdelijk niet beschikbaar. Gooi opnieuw.",
+    "Question status temporarily unavailable. Roll again."
+  ],
+  [
+    "Geen actieve vragen op dit vakje. Gooi opnieuw.",
+    "No active questions on this space. Roll again."
+  ],
+  [
+    "Een bijzondere vraag…",
+    "A special question…"
+  ],
+  [
+    "Een kaart wordt getrokken…",
+    "A card is being drawn…"
+  ],
+  [
+    "Speel voor een extra leven!",
+    "Play for an extra life!"
+  ],
+  [
+    "DE TROON IS VAN JOU!",
+    "THE THRONE IS YOURS!"
+  ],
+  [
+    "DEFINITIEVE EINDSCORE",
+    "FINAL SCORE"
+  ],
+  [
+    "♚ De Perfecte Koning",
+    "♚ The Perfect King"
+  ],
+  [
+    "Geen enkel leven verloren.",
+    "No lives lost."
+  ],
+  [
+    "Testresultaat · niet opgeslagen",
+    "Test result · not saved"
+  ],
+  [
+    "Terug naar de speeltafel",
+    "Back to the game board"
+  ],
+  [
+    "EINDE VAN HET AVONTUUR",
+    "END OF THE ADVENTURE"
+  ],
+  [
+    "DE KONING IS GEVALLEN",
+    "THE KING HAS FALLEN"
+  ],
+  [
+    "De troon blijft onbezet. Geen klassering.",
+    "The throne remains empty. No leaderboard ranking."
+  ],
+  [
+    "Waag een nieuwe poging",
+    "Try again"
+  ],
+  [
+    "De troon zal moeten wachten.",
+    "The throne will have to wait."
+  ],
+  [
+    "Een verloren veldslag is nog geen verloren oorlog.",
+    "A lost battle is not a lost war."
+  ],
+  [
+    "Vandaag geen kroon, morgen een nieuwe kans.",
+    "No crown today, another chance tomorrow."
+  ],
+  [
+    "Murky… heel murky.",
+    "Murky… very murky."
+  ],
+  [
+    "Tempo was even niet zo goed.",
+    "Tempo was not so good this time."
+  ],
+  [
+    "Eindscore opslaan…",
+    "Saving final score…"
+  ],
+  [
+    "Game over. Geen plek in het klassement.",
+    "Game over. No leaderboard ranking."
+  ],
+  [
+    "Je score kon niet worden bevestigd door de server.",
+    "Your score could not be confirmed by the server."
+  ],
+  [
+    "Nog geen winnaars.",
+    "No winners yet."
+  ],
+  [
+    "Klassement tijdelijk niet beschikbaar.",
+    "Leaderboard temporarily unavailable."
+  ],
+  [
+    "BONUSVRAAG",
+    "BONUS QUESTION"
+  ],
+  [
+    "Drie goede antwoorden! Win een extra leven.",
+    "Three correct answers! Win an extra life."
+  ],
+  [
+    "TRIVIANTVRAAG",
+    "PIECE QUESTION"
+  ],
+  [
+    "KONINGSPROEF",
+    "KING’S CHALLENGE"
+  ],
+  [
+    "Verover de troon!",
+    "Claim the throne!"
+  ],
+  [
+    "Zes stukken. Eén laatste vraag.",
+    "Six pieces. One final question."
+  ],
+  [
+    "Ben jij de troon waardig?",
+    "Are you worthy of the throne?"
+  ],
+  [
+    "Spelgeluid uitschakelen",
+    "Mute game sound"
+  ],
+  [
+    "Spelgeluid inschakelen",
+    "Unmute game sound"
+  ],
+  [
+    "Speelbord",
+    "Game board"
+  ],
+  [
+    "Pion",
+    "Pawn"
+  ],
+  [
+    "Paard",
+    "Knight"
+  ],
+  [
+    "Loper",
+    "Bishop"
+  ],
+  [
+    "Toren",
+    "Rook"
+  ],
+  [
+    "Dame",
+    "Queen"
+  ],
+  [
+    "Koning",
+    "King"
+  ],
+  [
+    "♞ Tactiek",
+    "♞ Tactics"
+  ],
+  [
+    "♟ Schaaktheorie",
+    "♟ Chess theory"
+  ],
+  [
+    "♜ Literatuur & Cultuur",
+    "♜ Literature & culture"
+  ],
+  [
+    "♛ Beroemde schakers",
+    "♛ Famous chess players"
+  ],
+  [
+    "♚ Schaakgeschiedenis",
+    "♚ Chess history"
+  ],
+  [
+    "♝ Algemene kennis",
+    "♝ General knowledge"
+  ],
+  [
+    "FINAL TEST · direct naar de Koningsproef · geen topscores",
+    "FINAL TEST · direct to the King’s Challenge · no leaderboard entries"
+  ],
+  [
+    "NEDERLAAGTEST · één leven · normale dobbelsteen · geen topscores",
+    "DEFEAT TEST · one life · normal die · no leaderboard entries"
+  ],
+  [
+    "BORDTEST · direct een bordvraag · geen topscores",
+    "BOARD TEST · direct to a board question · no leaderboard entries"
+  ],
+  [
+    "OPENINGSTEST · direct een openingsvraag · geen topscores",
+    "OPENING TEST · direct to an opening question · no leaderboard entries"
   ]
 ]);
   const preferenceKey = "schaakkanaal-language";
@@ -3223,6 +3451,7 @@
     if (translations.has(value)) return translations.get(value);
     if (value.startsWith("Indicatief speelkarakter: ")) return value.replace("Indicatief speelkarakter: ","Indicative playing style: ").replace(/Agressiviteit|Tactiek|Positioneel|Eindspel|Afruilen|Verdediging/g,word=>translations.get(word)||word);
     return value
+      .replace(/^(\d+) \/ 6 stukken verzameld · /, "$1 / 6 pieces collected · ")
       .replace(/^(\d+) zetten$/, "$1 moves")
       .replace(/^(\d+) zet$/, "$1 move")
       .replace(/^Na (\d+) zetten$/, "After $1 moves")
@@ -3310,7 +3539,7 @@
     }
     for (const button of toggle.querySelectorAll("button"))
       button.setAttribute("aria-pressed",String(button.dataset.language===lang));
-    if (location.pathname.startsWith("/triviant/")) {
+    if (location.pathname.startsWith("/triviant/") && !window.TriviantLanguage) {
       let notice = document.getElementById("siteLanguageQuizNotice");
       if (!notice) {
         notice = document.createElement("p");
@@ -3367,3 +3596,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
+
