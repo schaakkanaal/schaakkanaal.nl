@@ -1887,6 +1887,34 @@
     "Loading Maia…"
   ],
   [
+    "Agressiviteit",
+    "Aggression"
+  ],
+  [
+    "Tactiek",
+    "Tactics"
+  ],
+  [
+    "Positioneel",
+    "Positional play"
+  ],
+  [
+    "Eindspel",
+    "Endgame"
+  ],
+  [
+    "Afruilen",
+    "Exchanges"
+  ],
+  [
+    "Verdediging",
+    "Defence"
+  ],
+  [
+    "Instelbare Elo",
+    "Adjustable Elo"
+  ],
+  [
     "NEEM CONTACT OP",
     "GET IN TOUCH"
   ],
@@ -3193,6 +3221,7 @@
   function normalize(value) { return value.trim().replace(/\s+/g," "); }
   function english(value) {
     if (translations.has(value)) return translations.get(value);
+    if (value.startsWith("Indicatief speelkarakter: ")) return value.replace("Indicatief speelkarakter: ","Indicative playing style: ").replace(/Agressiviteit|Tactiek|Positioneel|Eindspel|Afruilen|Verdediging/g,word=>translations.get(word)||word);
     return value
       .replace(/^(\d+) zetten$/, "$1 moves")
       .replace(/^(\d+) zet$/, "$1 move")
