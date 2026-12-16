@@ -1,0 +1,302 @@
+[
+  {
+    "id": "K2000-GE032",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the 1953 Zurich Candidates Tournament?",
+    "answers": [
+      "Vasily Smyslov",
+      "Samuel Reshevsky",
+      "David Bronstein",
+      "Paul Keres"
+    ],
+    "correct": 0,
+    "explanation": "Smyslov thereby qualified for the 1954 World Championship match."
+  },
+  {
+    "id": "K2000-GE033",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who wrote the famous tournament book about Zurich 1953?",
+    "answers": [
+      "Isaac Boleslavsky",
+      "Miguel Najdorf",
+      "Alexander Kotov",
+      "David Bronstein"
+    ],
+    "correct": 3,
+    "explanation": "Bronstein's book became a classic on middlegame strategy."
+  },
+  {
+    "id": "K2000-GE034",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the 1962 Candidates Tournament in Curaçao?",
+    "answers": [
+      "Paul Keres",
+      "Bobby Fischer",
+      "Tigran Petrosian",
+      "Efim Geller"
+    ],
+    "correct": 2,
+    "explanation": "Petrosian finished ahead of Keres and Geller."
+  },
+  {
+    "id": "K2000-GE035",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which player lost his 1971 Candidates match against Fischer 0–6 before Larsen suffered the same fate?",
+    "answers": [
+      "Boris Spassky",
+      "Tigran Petrosian",
+      "Mark Taimanov",
+      "Efim Geller"
+    ],
+    "correct": 2,
+    "explanation": "Taimanov lost all six games in Vancouver."
+  },
+  {
+    "id": "K2000-GE036",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which player won the 2014 Candidates Tournament in Khanty-Mansiysk?",
+    "answers": [
+      "Vladimir Kramnik",
+      "Viswanathan Anand",
+      "Levon Aronian",
+      "Sergey Karjakin"
+    ],
+    "correct": 1,
+    "explanation": "Anand earned another match against Carlsen."
+  },
+  {
+    "id": "K2000-GE037",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the 2016 Candidates Tournament in Moscow?",
+    "answers": [
+      "Sergey Karjakin",
+      "Hikaru Nakamura",
+      "Anish Giri",
+      "Fabiano Caruana"
+    ],
+    "correct": 0,
+    "explanation": "Karjakin won the decisive final game against Caruana."
+  },
+  {
+    "id": "K2000-GE038",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which player won the 2017 FIDE World Cup?",
+    "answers": [
+      "Maxime Vachier-Lagrave",
+      "Levon Aronian",
+      "Wesley So",
+      "Ding Liren"
+    ],
+    "correct": 1,
+    "explanation": "Aronian defeated Ding in the final."
+  },
+  {
+    "id": "K2000-GE039",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the 2009 FIDE World Blitz Championship in Moscow?",
+    "answers": [
+      "Sergey Karjakin",
+      "Viswanathan Anand",
+      "Alexander Grischuk",
+      "Magnus Carlsen"
+    ],
+    "correct": 3,
+    "explanation": "Carlsen won the tournament with 31 out of 42."
+  },
+  {
+    "id": "K2000-GE040",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who was the first woman to receive the unrestricted grandmaster title?",
+    "answers": [
+      "Maia Chiburdanidze",
+      "Vera Menchik",
+      "Judit Polgár",
+      "Nona Gaprindashvili"
+    ],
+    "correct": 3,
+    "explanation": "Gaprindashvili received the grandmaster title in 1978."
+  },
+  {
+    "id": "K2000-GE041",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which Georgian player succeeded Gaprindashvili as women's world champion in 1978?",
+    "answers": [
+      "Ketevan Arakhamia-Grant",
+      "Nana Alexandria",
+      "Maia Chiburdanidze",
+      "Nana Ioseliani"
+    ],
+    "correct": 2,
+    "explanation": "Chiburdanidze won the title at the age of seventeen."
+  },
+  {
+    "id": "K2000-GE042",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which Chinese player became China's first women's world chess champion in 1991?",
+    "answers": [
+      "Xie Jun",
+      "Hou Yifan",
+      "Tan Zhongyi",
+      "Ju Wenjun"
+    ],
+    "correct": 0,
+    "explanation": "Xie Jun defeated Chiburdanidze in the title match."
+  },
+  {
+    "id": "K2000-GE043",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which chess player won the first Interzonal tournament in Saltsjöbaden in 1948?",
+    "answers": [
+      "Miguel Najdorf",
+      "Paul Keres",
+      "David Bronstein",
+      "Isaac Boleslavsky"
+    ],
+    "correct": 2,
+    "explanation": "Bronstein won this World Championship qualifying tournament."
+  },
+  {
+    "id": "K2000-GE044",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the New York 1924 tournament?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Emanuel Lasker",
+      "Alexander Alekhine",
+      "Frank Marshall"
+    ],
+    "correct": 1,
+    "explanation": "Lasker finished one and a half points ahead of Capablanca."
+  },
+  {
+    "id": "K2000-GE045",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the New York 1927 tournament?",
+    "answers": [
+      "Aron Nimzowitsch",
+      "José Raúl Capablanca",
+      "Frank Marshall",
+      "Alexander Alekhine"
+    ],
+    "correct": 1,
+    "explanation": "Capablanca remained unbeaten in the six-player tournament."
+  },
+  {
+    "id": "K2000-GE046",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the 1938 AVRO tournament on tiebreak?",
+    "answers": [
+      "Max Euwe",
+      "Reuben Fine",
+      "Paul Keres",
+      "Mikhail Botvinnik"
+    ],
+    "correct": 2,
+    "explanation": "Keres and Fine shared first place; Keres had the better tiebreak."
+  },
+  {
+    "id": "K2000-GE047",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which chess player won the 1925 international tournament in Moscow?",
+    "answers": [
+      "José Raúl Capablanca",
+      "Richard Réti",
+      "Efim Bogoljubow",
+      "Emanuel Lasker"
+    ],
+    "correct": 2,
+    "explanation": "Bogoljubow finished ahead of Lasker and Capablanca."
+  },
+  {
+    "id": "K2000-GE048",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which chess player won the Karlsbad 1929 tournament?",
+    "answers": [
+      "Rudolf Spielmann",
+      "Aron Nimzowitsch",
+      "José Raúl Capablanca",
+      "Akiba Rubinstein"
+    ],
+    "correct": 1,
+    "explanation": "Nimzowitsch finished half a point ahead of Capablanca and Spielmann."
+  },
+  {
+    "id": "K2000-GE049",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Who won the 1930 international tournament in San Remo?",
+    "answers": [
+      "Akiba Rubinstein",
+      "Alexander Alekhine",
+      "Efim Bogoljubow",
+      "Aron Nimzowitsch"
+    ],
+    "correct": 1,
+    "explanation": "Alekhine scored 14 out of 15."
+  },
+  {
+    "id": "K2000-GE050",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which chess player shared first place with Capablanca at Nottingham 1936?",
+    "answers": [
+      "Emanuel Lasker",
+      "Reuben Fine",
+      "Max Euwe",
+      "Mikhail Botvinnik"
+    ],
+    "correct": 3,
+    "explanation": "Botvinnik and Capablanca both scored 10 out of 14."
+  },
+  {
+    "id": "K2000-GE051",
+    "category": "literatuur_cultuur",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "Which grandmaster wrote Think Like a Grandmaster?",
+    "answers": [
+      "John Nunn",
+      "Jacob Aagaard",
+      "Mark Dvoretsky",
+      "Alexander Kotov"
+    ],
+    "correct": 3,
+    "explanation": "Kotov discussed, among other things, systematic calculation of variations."
+  }
+]
