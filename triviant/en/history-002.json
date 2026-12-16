@@ -1,0 +1,512 @@
+[
+  {
+    "id": "K500-HI055",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year was FIDE founded?",
+    "answers": [
+      "2024",
+      "2021",
+      "1924",
+      "1972"
+    ],
+    "correct": 2,
+    "explanation": "FIDE: 1924."
+  },
+  {
+    "id": "K500-HI056",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where was FIDE founded?",
+    "answers": [
+      "Paris",
+      "Yugoslavia",
+      "Moscow",
+      "Seville"
+    ],
+    "correct": 0,
+    "explanation": "The location was Paris."
+  },
+  {
+    "id": "K500-HI057",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: First official World Championship match?",
+    "answers": [
+      "1978",
+      "2014",
+      "1981",
+      "1886"
+    ],
+    "correct": 3,
+    "explanation": "First official World Championship match: 1886."
+  },
+  {
+    "id": "K500-HI058",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: First official World Championship match?",
+    "answers": [
+      "Baguio",
+      "Elista",
+      "Dubai",
+      "United States"
+    ],
+    "correct": 3,
+    "explanation": "The location was United States."
+  },
+  {
+    "id": "K500-HI059",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Fischer–Spassky?",
+    "answers": [
+      "1972",
+      "2000",
+      "1995",
+      "2016"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Fischer–Spassky: 1972."
+  },
+  {
+    "id": "K500-HI060",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Fischer–Spassky?",
+    "answers": [
+      "Reykjavik",
+      "Astana",
+      "Singapore",
+      "Moscow"
+    ],
+    "correct": 0,
+    "explanation": "The location was Reykjavik."
+  },
+  {
+    "id": "K500-HI061",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Kasparov–Kramnik?",
+    "answers": [
+      "1992",
+      "1995",
+      "1924",
+      "2000"
+    ],
+    "correct": 3,
+    "explanation": "World Championship match: Kasparov–Kramnik: 2000."
+  },
+  {
+    "id": "K500-HI062",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Kasparov–Kramnik?",
+    "answers": [
+      "Seville",
+      "London",
+      "Singapore",
+      "Moscow"
+    ],
+    "correct": 1,
+    "explanation": "The location was London."
+  },
+  {
+    "id": "K500-HI063",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Carlsen–Anand (first)?",
+    "answers": [
+      "2000",
+      "2014",
+      "2013",
+      "2024"
+    ],
+    "correct": 2,
+    "explanation": "World Championship match: Carlsen–Anand (first): 2013."
+  },
+  {
+    "id": "K500-HI064",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Carlsen–Anand (first)?",
+    "answers": [
+      "Chennai",
+      "Paris",
+      "Merano",
+      "Dubai"
+    ],
+    "correct": 0,
+    "explanation": "The location was Chennai."
+  },
+  {
+    "id": "K500-HI065",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Carlsen–Anand (second)?",
+    "answers": [
+      "2014",
+      "1995",
+      "1927",
+      "1951"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Carlsen–Anand (second): 2014."
+  },
+  {
+    "id": "K500-HI066",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Carlsen–Anand (second)?",
+    "answers": [
+      "Merano",
+      "New York",
+      "Sochi",
+      "United States"
+    ],
+    "correct": 2,
+    "explanation": "The location was Sochi."
+  },
+  {
+    "id": "K500-HI067",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Carlsen–Karjakin?",
+    "answers": [
+      "2016",
+      "2000",
+      "1924",
+      "2012"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Carlsen–Karjakin: 2016."
+  },
+  {
+    "id": "K500-HI068",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Carlsen–Karjakin?",
+    "answers": [
+      "Reykjavik",
+      "Moscow",
+      "Singapore",
+      "New York"
+    ],
+    "correct": 3,
+    "explanation": "The location was New York."
+  },
+  {
+    "id": "K500-HI069",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Carlsen–Caruana?",
+    "answers": [
+      "2014",
+      "2000",
+      "1978",
+      "2018"
+    ],
+    "correct": 3,
+    "explanation": "World Championship match: Carlsen–Caruana: 2018."
+  },
+  {
+    "id": "K500-HI070",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Carlsen–Caruana?",
+    "answers": [
+      "London",
+      "United States",
+      "Chennai",
+      "Baguio"
+    ],
+    "correct": 0,
+    "explanation": "The location was London."
+  },
+  {
+    "id": "K500-HI071",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Carlsen–Nepomniachtchi?",
+    "answers": [
+      "2000",
+      "2018",
+      "2006",
+      "2021"
+    ],
+    "correct": 3,
+    "explanation": "World Championship match: Carlsen–Nepomniachtchi: 2021."
+  },
+  {
+    "id": "K500-HI072",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Carlsen–Nepomniachtchi?",
+    "answers": [
+      "Sochi",
+      "London",
+      "Dubai",
+      "United States"
+    ],
+    "correct": 2,
+    "explanation": "The location was Dubai."
+  },
+  {
+    "id": "K500-HI073",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Ding–Nepomniachtchi?",
+    "answers": [
+      "2023",
+      "2014",
+      "2006",
+      "2000"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Ding–Nepomniachtchi: 2023."
+  },
+  {
+    "id": "K500-HI074",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Ding–Nepomniachtchi?",
+    "answers": [
+      "Astana",
+      "Chennai",
+      "Baguio",
+      "Moscow"
+    ],
+    "correct": 0,
+    "explanation": "The location was Astana."
+  },
+  {
+    "id": "K500-HI075",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Ding–Gukesh?",
+    "answers": [
+      "2024",
+      "2016",
+      "1992",
+      "1951"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Ding–Gukesh: 2024."
+  },
+  {
+    "id": "K500-HI076",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: World Championship match: Ding–Gukesh?",
+    "answers": [
+      "London",
+      "New York",
+      "Singapore",
+      "Elista"
+    ],
+    "correct": 2,
+    "explanation": "The location was Singapore."
+  },
+  {
+    "id": "K500-HI077",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: First official Chess Olympiad?",
+    "answers": [
+      "1927",
+      "2013",
+      "1951",
+      "1978"
+    ],
+    "correct": 0,
+    "explanation": "First official Chess Olympiad: 1927."
+  },
+  {
+    "id": "K500-HI078",
+    "category": "schaakgeschiedenis",
+    "difficulty": "makkelijk",
+    "final": false,
+    "question": "Where did this event take place: First official Chess Olympiad?",
+    "answers": [
+      "London",
+      "Chennai",
+      "Reykjavik",
+      "Singapore"
+    ],
+    "correct": 0,
+    "explanation": "The location was London."
+  },
+  {
+    "id": "K500-HI079",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Botvinnik–Bronstein?",
+    "answers": [
+      "2023",
+      "1951",
+      "1927",
+      "2018"
+    ],
+    "correct": 1,
+    "explanation": "World Championship match: Botvinnik–Bronstein: 1951."
+  },
+  {
+    "id": "K500-HI081",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Kasparov–Short?",
+    "answers": [
+      "2014",
+      "1987",
+      "1972",
+      "1993"
+    ],
+    "correct": 3,
+    "explanation": "World Championship match: Kasparov–Short: 1993."
+  },
+  {
+    "id": "K500-HI083",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Anand–Topalov?",
+    "answers": [
+      "2010",
+      "1927",
+      "1993",
+      "2006"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Anand–Topalov: 2010."
+  },
+  {
+    "id": "K500-HI085",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Anand–Gelfand?",
+    "answers": [
+      "2012",
+      "2024",
+      "1927",
+      "2013"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Anand–Gelfand: 2012."
+  },
+  {
+    "id": "K500-HI087",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Kramnik–Topalov?",
+    "answers": [
+      "1924",
+      "2006",
+      "1951",
+      "2016"
+    ],
+    "correct": 1,
+    "explanation": "World Championship match: Kramnik–Topalov: 2006."
+  },
+  {
+    "id": "K500-HI089",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Karpov–Korchnoi (first)?",
+    "answers": [
+      "1987",
+      "1927",
+      "1978",
+      "1993"
+    ],
+    "correct": 2,
+    "explanation": "World Championship match: Karpov–Korchnoi (first): 1978."
+  },
+  {
+    "id": "K500-HI091",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Karpov–Korchnoi (second)?",
+    "answers": [
+      "1978",
+      "2023",
+      "2000",
+      "1981"
+    ],
+    "correct": 3,
+    "explanation": "World Championship match: Karpov–Korchnoi (second): 1981."
+  },
+  {
+    "id": "K500-HI093",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Kasparov–Karpov (fourth)?",
+    "answers": [
+      "1987",
+      "2021",
+      "2012",
+      "1886"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Kasparov–Karpov (fourth): 1987."
+  },
+  {
+    "id": "K500-HI095",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Kasparov–Anand?",
+    "answers": [
+      "1995",
+      "1924",
+      "1927",
+      "1978"
+    ],
+    "correct": 0,
+    "explanation": "World Championship match: Kasparov–Anand: 1995."
+  },
+  {
+    "id": "K500-HI097",
+    "category": "schaakgeschiedenis",
+    "difficulty": "gemiddeld",
+    "final": false,
+    "question": "In which year did this event take place: World Championship match: Fischer–Spassky (rematch)?",
+    "answers": [
+      "2006",
+      "1992",
+      "1972",
+      "2010"
+    ],
+    "correct": 1,
+    "explanation": "World Championship match: Fischer–Spassky (rematch): 1992."
+  }
+]
