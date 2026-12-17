@@ -563,6 +563,18 @@ function refreshMaterial(){
  if(!gameStarted){top.replaceChildren();bottom.replaceChildren();return;}
  const history=chess.history({verbose:true}).slice(0,reviewIndex??undefined);
  const replay=new Chess(gameStartFen), captured={w:[],b:[]}, values={p:1,n:3,b:3,r:5,q:9,k:0};
+ // An imported FEN has no capture history. Infer the missing starting material
+ // once, then add actual captures from the moves played in this exercise.
+ if(gameStartFen!==INITIAL_FEN){
+  const initialCounts={w:{p:8,n:2,b:2,r:2,q:1},b:{p:8,n:2,b:2,r:2,q:1}};
+  for(const p of replay.board().flat())if(p&&p.type!=="k")initialCounts[p.color][p.type]--;
+  for(const color of ["w","b"]){
+   const opponent=color==="w"?"b":"w";
+   for(const [type,missing] of Object.entries(initialCounts[opponent])){
+    for(let i=0;i<missing;i++)captured[color].push(opponent+type);
+   }
+  }
+ }
  for(const m of history){
   if(m.captured)captured[m.color].push((m.color==="w"?"b":"w")+m.captured);
   replay.move({from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})});
