@@ -2,6 +2,8 @@
   "use strict";
   if (window.schaakLanguage) { window.schaakLanguage.refresh(); return; }
   const translations = new Map([
+  ["Een blijvende plek om van Daniel te leren, zijn partijen te bestuderen en hem te herinneren.", "A lasting place to learn from Daniel, study his games and remember him."],
+  ["Bezoek het Memorial Studiecentrum", "Visit the Memorial Study Centre"],
   [
     "Terug naar Schaakkanaal",
     "Back to Schaakkanaal"

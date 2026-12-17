@@ -129,3 +129,18 @@ body.home-page .home-hero .hero-actions .platform-arrow{
 .hero-art-knight .hero-art-caption{z-index:2;bottom:0;}
 @media(max-width:900px){.hero-art-knight{height:300px;}}
 @media(max-width:640px){.hero-art-knight{height:230px;margin-top:15px;}.hero-knight-illustration{max-height:230px;}}
+
+/* A quiet, permanent tribute below the six feature tiles. */
+.home-memorial{max-width:1156px;margin:48px auto 0;padding:24px 28px;display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:26px;border:1px solid #695d48;border-radius:12px;background:#102536}
+.home-memorial-portrait{display:block;width:104px;height:124px;object-fit:cover;object-position:center 25%;border-radius:8px;border:1px solid #74644b}
+.home-memorial-copy{min-width:0}
+.home-memorial-years{margin:0 0 3px;color:#cbb78f;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase}
+.home-memorial h2{margin:0;font:normal 28px/1.2 Georgia,serif;color:#e5c58a}
+.home-memorial-quote{font:italic 15px/1.5 Georgia,serif;color:#decaab;margin:5px 0 8px}
+.home-memorial-description{margin:0;color:#b9c9d6;font-size:13px;line-height:1.6}
+.home-memorial-link{display:inline-flex;align-items:center;gap:10px;color:#e5c58a;text-decoration:none;font-size:13px;line-height:1.4;font-weight:600;max-width:230px;padding:12px 0}
+.home-memorial-link:hover,.home-memorial-link:focus-visible{color:#ffdfa8;text-decoration:underline}
+.home-memorial-link span{font-size:18px}
+@media(max-width:1180px){.home-memorial{margin-left:12px;margin-right:12px}}
+@media(max-width:850px){.home-memorial{grid-template-columns:92px minmax(0,1fr);gap:12px 20px;padding:20px}.home-memorial-portrait{width:92px;height:112px;grid-row:span 2}.home-memorial-link{grid-column:2;padding:0;max-width:none}}
+@media(max-width:480px){.home-memorial{grid-template-columns:72px minmax(0,1fr);padding:16px;gap:12px 14px;margin-top:32px}.home-memorial-portrait{width:72px;height:88px;grid-row:1;align-self:start}.home-memorial h2{font-size:23px}.home-memorial-link{grid-column:1/-1}.home-memorial-description{font-size:12px}.home-memorial-quote{font-size:14px}}
