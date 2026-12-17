@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers.css">
   <link rel="stylesheet" href="../dimitribot2.css?v=2.3.18-test">
   <link rel="stylesheet" href="../site-music-player.css">
-  <link rel="stylesheet" href="analyse.css?v=0.2.88">
+  <link rel="stylesheet" href="analyse.css?v=0.2.89"><link rel="stylesheet" href="position-editor.css?v=1">
 <link rel="stylesheet" href="/board-textures.css?v=6">
 
 <link rel="canonical" href="https://schaakkanaal.nl/analyse/index.html">
@@ -133,6 +133,7 @@
         <button id="nextMoveBtn" class="secondary" type="button" title="Volgende zet">▶</button>
         <button id="lastMoveBtn" class="secondary" type="button" title="Laatste zet">▶|</button>
       </div>
+      <div class="position-practice-actions"><button type="button" class="secondary" id="positionEditorBtn">Stelling opzetten</button><button type="button" class="secondary" id="practiceCurrentBtn">♟ Oefen tegen bot</button></div>
     </section>
 
     <aside class="side-panel analysis-panel">
@@ -227,12 +228,19 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse · <a href="/naroditsky-memorial/" lang="en" style="color:inherit">Daniel Naroditsky Memorial</a></span><span class="version-number">v0.2.88</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse · <a href="/naroditsky-memorial/" lang="en" style="color:inherit">Daniel Naroditsky Memorial</a></span><span class="version-number">v0.2.89</span></footer>
+<dialog id="positionEditor" class="position-editor" aria-labelledby="editorTitle">
+<div class="position-editor-head"><h2 id="editorTitle">Stelling opzetten</h2><button id="editorCancel" type="button" class="secondary" aria-label="Sluiten">×</button></div>
+<div class="position-editor-layout"><div><div class="editor-presets"><button id="editorClear" type="button" class="secondary">Leeg bord</button><button id="editorInitial" type="button" class="secondary">Beginstelling</button><button id="editorCurrent" type="button" class="secondary">Huidige stelling</button></div><div id="editorBoard" class="editor-board" aria-label="Schaakbord"></div></div>
+<div class="editor-settings"><div id="editorPalette" class="editor-palette" aria-label="Schaakstukken"></div><p class="editor-hint">Plaats stukken met een klik of sleep ze naar het bord. Rechtsklik om te wissen.</p>
+<label for="editorTurn">Wie is aan zet?</label><select id="editorTurn"><option value="w">Wit</option><option value="b">Zwart</option></select>
+<fieldset><legend>Rochaderechten</legend><label><input type="checkbox" data-castle="K"> O-O wit</label><label><input type="checkbox" data-castle="Q"> O-O-O wit</label><label><input type="checkbox" data-castle="k"> O-O zwart</label><label><input type="checkbox" data-castle="q"> O-O-O zwart</label></fieldset>
+<p id="editorError" role="status" aria-live="polite"></p><button id="editorApply" type="button" class="secondary">Analyseer stelling</button><button id="editorPractice" type="button" class="primary">Oefen tegen bot</button></div></div></dialog>
 </main>
 <script src="../site-music-player.js?v=20261217-memorial-music"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script type="module" src="analyse.js?v=0.2.88"></script>
-<script src="/site-language.js?v=20261217-memorial-music"></script>
+<script type="module" src="analyse.js?v=0.2.89"></script>
+<script src="/site-language.js?v=20261217-practice"></script>
 </body>
 </html>
 

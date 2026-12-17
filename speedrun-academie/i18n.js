@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const pairs = [
+    ["♟ Oefen tegen bot","♟ Practice against a bot"],
     ["Terug naar Schaakkanaal","Back to Schaakkanaal"],
     ["Studiecentrum","Study centre"],["⛶ Focusmodus","⛶ Focus mode"],["✕ Focusmodus sluiten","✕ Exit focus mode"],
     ["Studiecentrum laden…","Study centre loading…"],["Verhouding video en bord","Video and board ratio"],["Sleep om de verhouding te wijzigen; dubbelklik om te herstellen","Drag to resize; double-click to reset"],

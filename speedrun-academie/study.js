@@ -1,3 +1,4 @@
+import {openPractice,practiceMessage} from "/practice-position.js?v=1";
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {RightClickAnnotator} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
@@ -51,7 +52,7 @@ function toggleMotifInput(active){
   else{board.enableMoveInput(handleMove);$("engine").disabled=false;$("engineLine").textContent=running?"Stockfish analyseert…":"Engine gestopt";}
 }
 function updateMode(){
- const motif=motifModeActive(),study=mode==="study";more.hidden=!study||!selectedEntry;if(more.hidden)more.open=false;
+ const motif=motifModeActive(),study=mode==="study";more.hidden=motif;downloadPgn.hidden=openAnalysis.hidden=!study||!selectedEntry;downloadPgn.style.display=openAnalysis.style.display=study&&selectedEntry?'':'none';if(more.hidden)more.open=false;
  $("searchMode").setAttribute("aria-pressed",String(mode==="search"));$("motifMode").setAttribute("aria-pressed",String(motif));$("studyMode").setAttribute("aria-pressed",String(study));
  $("findPosition").hidden=!study;$("followVideo").hidden=!study||$("followVideo").disabled;$("reset").hidden=!study||studyHistory.length===positions.length&&studyHistory.every((fen,i)=>fen===positions[i]);
  bottom.hidden=motif;actions.hidden=motif;motifTools.hidden=!motif;$("moves").hidden=!study;$("engine").disabled=motif;document.querySelector(".engine-off-hint").textContent=motif?"Open een passende partij om de engine te gebruiken.":"Zet de engine aan voor live evaluatie en de drie beste zetten.";document.querySelector(".eval").classList.toggle("motif-inactive",motif);$("board").classList.toggle("motif-editing",motif);
@@ -74,7 +75,8 @@ const bottom=$("reset").parentElement;
 const exportsRow=document.createElement("div");exportsRow.className="export-menu";const more=document.createElement("details");more.className="board-more";more.innerHTML="<summary>⋯ Meer</summary>";more.append(exportsRow);
 const downloadPgn=document.createElement("button");downloadPgn.textContent="↓ PGN downloaden";
 const openAnalysis=document.createElement("button");openAnalysis.textContent="↗ Open in SchaakAnalyse";
-exportsRow.append(downloadPgn,openAnalysis);more.hidden=true;
+const practiceButton=document.createElement("button");practiceButton.type="button";practiceButton.textContent="♟ Oefen tegen bot";practiceButton.onclick=()=>{if(mode==="motif")return;try{openPractice(game.fen(),"academy")}catch(error){alert(practiceMessage(error.message));}};
+exportsRow.append(downloadPgn,openAnalysis,practiceButton);more.hidden=true;
 downloadPgn.onclick=()=>{if(!selectedEntry)return;const url=URL.createObjectURL(new Blob([selectedEntry.pgn],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=url;a.download="speedrun-academie-"+selectedEntry.title.replace(/[^a-z0-9]+/gi,"-")+".pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 openAnalysis.onclick=()=>{if(!selectedEntry)return;try{sessionStorage.setItem("schaakkanaal-analysis-pgn",selectedEntry.pgn);location.href="/analyse/";}catch{alert(window.academyI18n?.t("Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.")||"Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.");}};
 const find=document.createElement("button");find.id="findPosition";find.textContent="Zoek deze stelling";bottom.append(find);

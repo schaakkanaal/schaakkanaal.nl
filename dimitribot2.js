@@ -3,6 +3,7 @@ import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@
 import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
+import { readPractice,practiceMessage,INITIAL_FEN } from "/practice-position.js?v=1";
 import { Maia3 } from "https://esm.sh/maia3-js@0.2.0/web";
 
 const el = document.getElementById("board");
@@ -321,7 +322,10 @@ async function requestMarioEngineMove(fen, requestId) {
 window.addEventListener("pagehide",stopMarioEngineSearch);
 
 // chess.js blijft de enige bron voor de spelstelling en zetgeschiedenis.
-const chess = new Chess();
+let practice=null,practiceError=null;
+try{practice=readPractice()}catch(error){practiceError=error.message}
+let gameStartFen=practice?.fen||INITIAL_FEN;
+const chess = new Chess(gameStartFen);
 let board;
 let activeOrigin = null;
 let orientation = COLOR.white;
@@ -332,7 +336,7 @@ document.getElementById("theme").value=theme;
 document.getElementById("pieceSet").value=pieces;
 let coordinateMode = "outside";
 let pieceLoadNumber = 0;
-let playerColor = "w";
+let playerColor = practice?chess.turn():"w";
 let botThinking = false;
 let botRequestId = 0;
 let pendingHumanMove = null;
@@ -558,7 +562,7 @@ function refreshMaterial(){
  top.hidden=bottom.hidden=!gameStarted;
  if(!gameStarted){top.replaceChildren();bottom.replaceChildren();return;}
  const history=chess.history({verbose:true}).slice(0,reviewIndex??undefined);
- const replay=new Chess(), captured={w:[],b:[]}, values={p:1,n:3,b:3,r:5,q:9,k:0};
+ const replay=new Chess(gameStartFen), captured={w:[],b:[]}, values={p:1,n:3,b:3,r:5,q:9,k:0};
  for(const m of history){
   if(m.captured)captured[m.color].push((m.color==="w"?"b":"w")+m.captured);
   replay.move({from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})});
@@ -625,7 +629,7 @@ function refreshGamePanel() {
 }
 
 function getReviewPositions() {
-    const replay = new Chess();
+    const replay = new Chess(gameStartFen);
     const positions = [replay.fen()];
     for (const move of chess.history({ verbose: true })) {
         replay.move({ from: move.from, to: move.to, ...(move.promotion ? { promotion: move.promotion } : {}) });
@@ -650,7 +654,7 @@ function showReviewPosition(direction) {
  const index=Math.max(0,Math.min((reviewIndex??total)+direction,total));
  if(index===(reviewIndex??total) && direction!==Infinity)return;
  reviewIndex=index===total?null:index;
- const replay=new Chess();
+ const replay=new Chess(gameStartFen);
  for(let i=0;i<index;i++){const m=history[i];replay.move({from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})});}
  if(index>0 && direction!==Infinity)playMoveSound(history[index-1],replay);
  const target=board, token=++reviewRenderToken;
@@ -831,7 +835,7 @@ async function requestBotMove() {
     updateGameStatus();
 
     try {
-        if (activeBot.id === "dimitri") {
+        if (!practice && activeBot.id === "dimitri") {
             await loadOpeningBook();
             if(requestId!==botRequestId)return;
             if(chess.fen()!==fenAtRequest)throw new Error("Stelling gewijzigd tijdens laden openingsboek.");
@@ -844,7 +848,7 @@ async function requestBotMove() {
                 console.warn("Boekzet ongeldig; Maia neemt over",bookSan);
             }
         }
-        if (activeBot.id === "cassablanca") {
+        if (!practice && activeBot.id === "cassablanca") {
             const san=chooseCassablancaBookMove();
             const legal=chess.moves({verbose:true}).find(m=>m.san===san);
             if(legal){
@@ -857,7 +861,7 @@ async function requestBotMove() {
                 return;
             }
         }
-        if (activeBot.id === "mario") {
+        if (!practice && activeBot.id === "mario") {
             try {
                 await loadMarioOpeningBook();
             } catch (bookError) {
@@ -887,7 +891,7 @@ async function requestBotMove() {
         }
 
         // Queenie's opening signature is independent of the shared engine.
-        if (activeBot.id === "queenie") {
+        if (!practice && activeBot.id === "queenie") {
             const fullmove = Number(fenAtRequest.split(" ")[5]);
             const home = fenAtRequest.split(" ")[1] === "w" ? "d1" : "d8";
             const alreadyDeveloped = chess.history({verbose:true}).some(m =>
@@ -916,7 +920,7 @@ async function requestBotMove() {
             }
         }
 
-        if(activeBot.useOpeningBook && activeBot.communityBookLimit && Number(chess.fen().split(" ")[5])<=activeBot.communityBookLimit){
+        if(!practice && activeBot.useOpeningBook && activeBot.communityBookLimit && Number(chess.fen().split(" ")[5])<=activeBot.communityBookLimit){
             const positions=await loadCommunityBook();
             if(requestId!==botRequestId)return;
             const uci=chooseCommunityBookMove(positions);
@@ -1232,7 +1236,8 @@ function startGame() {
         }
     } catch {}
     reviewIndex=null; promotionPending=false; ++reviewRenderToken;
-    chess.reset();
+    gameStartFen=practice?.fen||INITIAL_FEN;
+    chess.load(gameStartFen);
     setGameHeaders();
     document.getElementById("bot-gallery").hidden = true;
     document.getElementById("bot-options").hidden = true;
@@ -1240,7 +1245,7 @@ function startGame() {
     build();
     refreshGamePanel();
     playSound(startSound);
-    if (playerColor === "b") requestBotMove();
+    if (chess.turn() !== playerColor) requestBotMove();
 }
 
 function returnToBotGallery() {
@@ -1264,12 +1269,32 @@ function resetToStartingPosition() {
     botMateAnimationPlayed = false;
     if (botMateOverlay) { botMateOverlay.hidden = true; botMateOverlay.style.display = "none"; }
     reviewIndex=null; promotionPending=false; ++reviewRenderToken;
-    chess.reset();
-    orientation = COLOR.white;
+    gameStartFen=practice?.fen||INITIAL_FEN;
+    chess.load(gameStartFen);
+    orientation = practice&&document.getElementById("playerColor").value==="b"?COLOR.black:COLOR.white;
     build();
     status.textContent = "Kies een tegenstander en start een partij";
 }
 
+const practiceNotice=document.getElementById("practiceNotice");
+if(practiceNotice&&(practice||practiceError)){
+ practiceNotice.hidden=false;
+ if(practice){
+  document.getElementById("practiceTurn").textContent=chess.turn()==="w"?"Wit aan zet":"Zwart aan zet";
+  const sourceNames={memorial:"Daniel Naroditsky Memorial",academy:"Speedrun Academie",analysis:"SchaakAnalyse"};
+  document.getElementById("practiceSource").textContent=sourceNames[practice.source]||"";
+  document.getElementById("playerColor").value=chess.turn();
+  orientation=chess.turn()==="w"?COLOR.white:COLOR.black;syncColorChoice();
+ }else{
+  document.getElementById("practiceTurn").textContent=practiceMessage(practiceError);
+  document.getElementById("practiceNoticeTitle").textContent="Stelling niet beschikbaar";
+ }
+ document.getElementById("practiceNormal").onclick=()=>{
+  if(gameStarted&&!gameFinished&&!chess.isGameOver()&&!confirm(document.documentElement.lang==="en"?"End this game and return to the starting position?":"Stop deze partij en terug naar de beginstelling?"))return;
+  practice=null;practiceError=null;const url=new URL(location.href);url.searchParams.delete("practice");url.searchParams.delete("from");history.replaceState(history.state,"",url);
+  practiceNotice.hidden=true;returnToBotGallery();refreshGamePanel();
+ };
+}
 build();
 status.textContent = "Kies een tegenstander en start een partij";
 refreshGamePanel();
@@ -1457,6 +1482,7 @@ document.getElementById("boardSettingsToggle").addEventListener("click", () => {
     document.getElementById("boardSettingsToggle").setAttribute("aria-expanded", String(!isOpen));
 });
 document.addEventListener("click", event => {
+    if(!wrap.isConnected)return;
     const popover = document.getElementById("boardSettingsPopover");
     const toggle = document.getElementById("boardSettingsToggle");
     if (!popover.hidden && !popover.contains(event.target) && !toggle.contains(event.target)) {
@@ -1518,6 +1544,7 @@ function getBoardMaxWidth() {
 }
 
 function syncBoardLayout() {
+    if(!wrap.isConnected)return;
     if (!wrap) return;
 
     // Alleen een handmatig gekozen formaat wordt als inline maat vastgezet.
@@ -1552,6 +1579,7 @@ const resizeObserver = new ResizeObserver(() => {
 resizeObserver.observe(wrap);
 requestAnimationFrame(syncBoardLayout);
 window.addEventListener("resize", syncBoardLayout);
+window.addEventListener("schaak:beforepagechange",()=>{finishStatsGame("abandoned");gameStarted=false;++botRequestId;stopMarioEngineSearch();resizeObserver.disconnect();window.removeEventListener("resize",syncBoardLayout);board?.destroy?.();},{once:true});
 
 // Handmatig vergroten/verkleinen blijft beschikbaar. Het gekozen formaat wordt
 // begrensd door de actuele kolombreedte, schermhoogte en maximale bordmaat.

@@ -6,6 +6,8 @@ import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/ches
 import { createOpeningRecognizer } from "./openings/opening-recognizer.js?v=0.1.0";
 import { createPartyReviewController } from "./review/party-review.js?v=0.1.3";
 
+import {openPractice,practiceMessage,validatePosition,INITIAL_FEN} from "/practice-position.js?v=1";
+import {mountPositionEditor} from "./position-editor.js?v=1";
 const boardElement = document.getElementById("board");
 const wrap = document.getElementById("board-wrap");
 const boardPanel = document.querySelector(".board-panel");
@@ -643,9 +645,9 @@ function loadPgn(pgn, source = "PGN") {
   }
 }
 
-function resetAnalysis() {
+function resetAnalysis(fen=INITIAL_FEN) {
   // Start opnieuw met een leeg, vrij analysebord. Bewaar alleen weergave- en geluidsvoorkeuren.
-  chess = new Chess();
+  chess = new Chess(fen);
   hasImportedPgn = false;
   startFen = chess.fen();
   positions = [startFen];
@@ -676,7 +678,8 @@ function resetAnalysis() {
   buildBoard();
   renderMoveList();
   showPosition(0);
-  setStatus("Nieuwe analyse gestart. Het bord is leeg en klaar voor gebruik.");
+  if(fen===INITIAL_FEN)setStatus("Nieuwe analyse gestart. Het bord is leeg en klaar voor gebruik.");
+  else{document.getElementById("fenInput").value=fen;setStatus("Stelling geladen.");}
 }
 
 const resetDialog = document.getElementById("resetConfirmDialog");
@@ -731,27 +734,17 @@ document.getElementById("pgnFile").addEventListener("change", async (event) => {
   event.target.value = "";
 });
 
+function applySetup(fen){
+  if(reviewController.running){setStatus("Sluit eerst de lopende partijreview af.",true);return;}
+  resetAnalysis(fen);
+}
 document.getElementById("loadFenBtn").addEventListener("click", () => {
-  const fen = document.getElementById("fenInput").value.trim();
-  try {
-    const candidate = new Chess(fen);
-    hasImportedPgn = false;
-    chess = candidate;
-    startFen = candidate.fen();
-    positions = [candidate.fen()];
-    moves = [];
-    variationRoot = { id: 0, move: null, fen: candidate.fen(), parent: null, children: [] };
-    activeNode = variationRoot;
-    activePathNodes = [];
-    nextVariationNodeId = 1;
-    currentPly = 0;
-    renderMoveList();
-    showPosition(0);
-    setStatus("FEN-stelling geladen.");
-  } catch (error) {
-    setStatus(`FEN kon niet worden gelezen: ${error.message}`, true);
-  }
+  try{const c=validatePosition(document.getElementById("fenInput").value.trim());applySetup(c.fen({forceEnpassantSquare:true}));}
+  catch(error){setStatus(practiceMessage(error.message),true);}
 });
+const editor=mountPositionEditor({getFen:()=>positions[currentPly]||chess.fen(),onApply:applySetup,onPractice:fen=>openPractice(fen,"analysis")});
+document.getElementById("positionEditorBtn").onclick=()=>{if(reviewController.running){setStatus("Sluit eerst de lopende partijreview af.",true);return;}editor.open();};
+document.getElementById("practiceCurrentBtn").onclick=()=>{if(reviewController.running){setStatus("Sluit eerst de lopende partijreview af.",true);return;}try{openPractice(positions[currentPly]||chess.fen(),"analysis")}catch(error){alert(practiceMessage(error.message));}};
 
 function getMainlinePath() {
   // Bouw de hoofdpartij altijd vanaf de PGN-root op. De huidige selectie
@@ -837,6 +830,7 @@ document.getElementById("boardSettingsToggle").addEventListener("click", () => {
   document.getElementById("boardSettingsToggle").setAttribute("aria-expanded", String(!isOpen));
 });
 document.addEventListener("click", event => {
+  if(!boardElement.isConnected)return;
   const panel = document.getElementById("boardSettingsPopover");
   const toggle = document.getElementById("boardSettingsToggle");
   if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) {
@@ -1085,6 +1079,7 @@ function getBoardMaxWidth() {
   return Math.min(availableWidth, availableHeight, 1100);
 }
 function syncBoardLayout() {
+  if(!boardElement.isConnected)return;
   if (!wrap) return;
   if (manuallyResizedBoardWidth !== null) {
     const maxWidth = getBoardMaxWidth();
@@ -1101,6 +1096,7 @@ function syncBoardLayout() {
 const boardResizeObserver = new ResizeObserver(() => requestAnimationFrame(syncBoardLayout));
 boardResizeObserver.observe(boardStage);
 window.addEventListener("resize",syncBoardLayout);
+window.addEventListener("schaak:beforepagechange",()=>{boardResizeObserver.disconnect();window.removeEventListener("resize",syncBoardLayout);if(engineEnabled)stopEngine();board?.destroy?.();},{once:true});
 if (resizeHandle) {
   let startX=0,startWidth=0;
   resizeHandle.addEventListener("pointerdown",event=>{
