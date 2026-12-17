@@ -1,5 +1,7 @@
 (() => {
   "use strict";
+  const page=window.memorialPage;
+  if(!page||page.signal.aborted||page.token!==(document.currentScript?.dataset.schaakNavigation||null))return;
   const pairs = [
     ["Terug naar Schaakkanaal","Back to Schaakkanaal"],["Portret van Daniel Naroditsky","Portrait of Daniel Naroditsky"],
     ["9 november 1995 – 19 oktober 2025","9 November 1995 – 19 October 2025"],["Studiecentrum","Study centre"],["⛶ Focusmodus","⛶ Focus mode"],["✕ Focusmodus sluiten","✕ Exit focus mode"],
@@ -55,13 +57,16 @@
   }
   function apply(){document.documentElement.lang=language;for(const b of document.querySelectorAll("[data-memorial-lang]"))b.setAttribute("aria-pressed",String(b.dataset.memorialLang===language));visit(document.body);}
   function set(lang){if(!["nl","en"].includes(lang))return;language=lang;try{localStorage.setItem("memorial-language",lang);localStorage.setItem("schaakkanaal-language",lang)}catch{}apply();document.dispatchEvent(new CustomEvent("memorial-language-change",{detail:lang}));}
-  window.memorialI18n={t:translate,get lang(){return language},set};
+  const api={t:translate,get lang(){return language},set};
+  window.memorialI18n=api;
+  page.signal.addEventListener("abort",()=>{if(window.memorialI18n===api)delete window.memorialI18n;},{once:true});
   function init(){
     if(["nl","en"].includes(pref))try{localStorage.setItem("schaakkanaal-language",language)}catch{}
     document.querySelectorAll("[data-memorial-lang]").forEach(b=>b.onclick=()=>set(b.dataset.memorialLang));
     apply();
     const observer=new MutationObserver(records=>{for(const r of records){if(r.type==="characterData")visit(r.target);else if(r.type==="attributes")visit(r.target);else for(const node of r.addedNodes)visit(node);}});
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+    page.signal.addEventListener("abort",()=>observer.disconnect(),{once:true});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

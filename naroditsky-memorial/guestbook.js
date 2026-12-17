@@ -1,7 +1,11 @@
 (() => {
   "use strict";
   const API="https://api.schaakkanaal.nl/memorial-api";
-  const $=id=>document.getElementById(id);
+  const page=window.memorialPage;
+  if(!page||page.signal.aborted||page.token!==(document.currentScript?.dataset.schaakNavigation||null))return;
+  const anchor=document.getElementById("tributeAnchor"),root=document.getElementById("memorialGuestbook");
+  if(!root)return;
+  const $=id=>id==="tributeAnchor"?anchor:id==="memorialGuestbook"?root:root.querySelector("#"+id);
   const t=value=>window.memorialI18n?.t(value)||value;
   const book=$("memorialGuestbook"), form=$("tributeForm"), list=$("tributeList"), status=$("tributeStatus"), more=$("tributeMore"), compose=$("tributeCompose");
   if(!book||!form||!compose)return;
@@ -83,6 +87,7 @@
   }
   compose.onclick=()=>{if(!saving&&(composerOpen||canCompose()))showComposer(!composerOpen,true);};
   function render(){
+    if(page.signal.aborted)return;
     previewNotice();
     renderFounder();list.replaceChildren();if(privateEntry&&!entries.some(x=>x.id===privateEntry.id))list.append(card(privateEntry));
     for(const entry of entries)list.append(card(entry));
@@ -91,8 +96,8 @@
     updateComposer();
   }
   async function load(append=false){
-    if(loading)return;loading=true;more.disabled=true;
-    try{const data=await req("/tributes"+(append&&cursor?"?before="+encodeURIComponent(cursor):""));const old=append?entries:[];entries=[...old,...data.items.filter(x=>!old.some(e=>e.id===x.id))];cursor=data.next;founder=data.founder||{};enabled=!preview&&!!data.enabled;if(preview)previewState="ready";book.hidden=false;render();
+    if(loading||page.signal.aborted)return;loading=true;more.disabled=true;
+    try{const data=await req("/tributes"+(append&&cursor?"?before="+encodeURIComponent(cursor):""));if(page.signal.aborted)return;const old=append?entries:[];entries=[...old,...data.items.filter(x=>!old.some(e=>e.id===x.id))];cursor=data.next;founder=data.founder||{};enabled=!preview&&!!data.enabled;if(preview)previewState="ready";book.hidden=false;render();
     }catch{if(preview){previewState="denied";previewNotice();updateComposer();}else if(!book.hidden)notice("De berichten konden niet worden geladen.");}
     finally{loading=false;more.disabled=false;}
   }
@@ -117,17 +122,18 @@
     }catch(error){notice(message(error.message));}finally{saving=false;updateComposer();if(!composerOpen&&!compose.disabled)compose.focus({preventScroll:true});}
   });
   $("tributeCancel").onclick=()=>{if(!saving){reset();render();}};more.onclick=()=>load(true);
-  document.addEventListener("memorial-language-change",render);
+  document.addEventListener("memorial-language-change",render,{signal:page.signal});
   async function editLink(){
+    if(page.signal.aborted)return;
     const match=location.hash.match(/^#tribute-edit=([a-f0-9]{32})\.([a-f0-9]{64})$/);
     if(!match)return;
     history.replaceState(null,"",location.pathname+location.search+"#memorialGuestbook");
-    try{const item=await req("/tributes/"+match[1],{token:match[2]});keys[match[1]]=match[2];persist();privateEntry=item;book.hidden=false;render();beginEdit(item);}catch(e){book.hidden=false;notice(message(e.message));}
+    try{const item=await req("/tributes/"+match[1],{token:match[2]});keys[match[1]]=match[2];persist();if(page.signal.aborted)return;privateEntry=item;book.hidden=false;render();beginEdit(item);}catch(e){book.hidden=false;notice(message(e.message));}
   }
   // Load only when the visitor approaches the bottom, or uses a private edit link.
   const start=()=>{if(preview)load();else load().then(editLink);};
   if(preview||location.hash.startsWith("#tribute-edit="))start();
   else if("IntersectionObserver" in window){
-    const target=$("tributeAnchor");const io=new IntersectionObserver(items=>{if(items.some(x=>x.isIntersecting)){io.disconnect();start();}},{rootMargin:"400px"});io.observe(target);
+    const target=$("tributeAnchor");const io=new IntersectionObserver(items=>{if(items.some(x=>x.isIntersecting)){io.disconnect();start();}},{rootMargin:"400px"});io.observe(target);page.signal.addEventListener("abort",()=>io.disconnect(),{once:true});
   }else start();
 })();

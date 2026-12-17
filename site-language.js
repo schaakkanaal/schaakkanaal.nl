@@ -3453,7 +3453,8 @@
   const originalText = new WeakMap(), originalAttrs = new WeakMap();
   const attrs = ["title","aria-label","placeholder","alt"];
   const skipSelector = "script,style,svg:not(#botCharacter svg),pre,code,textarea,[contenteditable=true],[data-no-translate],[data-site-language],#question,#pgn-display,#gameBotName,#selectedBotName,#victoryName,#player,#moveList,#moves,#openingLabel,#openingEco,.sgp-queue,.sgp-title[data-track]";
-  const skip = el => !el || !!el.closest(skipSelector);
+  const isMemorial = () => /^\/naroditsky-memorial(?:\/|$)/.test(location.pathname);
+  const skip = el => isMemorial() || !el || !!el.closest(skipSelector);
   function normalize(value) { return value.trim().replace(/\s+/g," "); }
   function english(value) {
     if (translations.has(value)) return translations.get(value);
@@ -3566,7 +3567,8 @@
     }
   }
   function refresh() {
-    if (!document.body) return;
+    // The Memorial has its own translator and language controls.
+    if (!document.body || isMemorial()) return;
     document.documentElement.lang = lang;
     mount();
     const title = document.querySelector("title");
@@ -3599,7 +3601,9 @@
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
     window.addEventListener("schaak:pagechange",()=>{
       const next = new URLSearchParams(location.search).get("lang");
+      if (isMemorial()) return;
       if (valid(next)) { lang=next; persist(); }
+      else if (valid(saved())) lang=saved();
       refresh();
     });
     window.addEventListener("storage",e=>{

@@ -2,7 +2,11 @@ import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdeliv
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {RightClickAnnotator} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import {Markers,MARKER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
+import {mountBoardPicker} from "/board-style-picker.js?v=12-memorial";
+const page=window.memorialPage;
+if(page&&!page.signal.aborted&&page.token===new URL(import.meta.url).searchParams.get("spa")){
 const $=id=>document.getElementById(id);
+const signal=page.signal;
 // The first verified game remains available if the library cannot be downloaded.
 const demo={"id":"61454432179","title":"Danya – rockyMcmarley (598 – 433)","series":"Top Theory","rating":433,"danyaColor":"white","opening":"Nimzowitsch Defense","eco":"B00","pgn":"[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2022.11.06\"]\n[Round \"-\"]\n[White \"FrankfurtAirport\"]\n[Black \"rockyMcmarley\"]\n[Result \"1-0\"]\n[ECO \"B00\"]\n[ECOUrl \"https://www.chess.com/openings/Nimzowitsch-Defense-2.d4-e6-3.Nf3\"]\n[WhiteElo \"598\"]\n[BlackElo \"433\"]\n[TimeControl \"900+10\"]\n[Link \"https://www.chess.com/game/live/61454432179\"]\n\n1. e4 e6 2. d4 Nc6 3. Nf3 d6 4. Nc3 Nf6 5. Bd3 h6 6. O-O b6 7. d5 exd5 8. exd5 Nb4 9. Bb5+ Bd7 10. Bxd7+ Qxd7 11. a3 Na6 12. Qe2+ Be7 13. Qxa6 b5 14. Qxb5 c6 15. Qxc6 Rc8 16. Qxd7+ Kxd7 17. Be3 Rc7 18. Nd4 Rb8 19. Rab1 Rc5 20. Nc6 Rxd5 21. Nxb8+ Ke6 22. Nxd5 Kxd5 23. Bxa7 Ke6 24. Rfe1+ Ne4 25. Rxe4+ Kf6 26. Nd7+ Kf5 27. Rxe7 Kg6 28. b4 d5 29. b5 f5 30. b6 d4 31. b7 f4 32. b8=Q Kg5 33. Qe5+ Kg4 34. Rxg7+ Kh4 35. Qxf4+ Kh5 36. Qg4# 1-0\n","gameUrl":"https://www.chess.com/game/live/61454432179","videoId":"J4WzTSR3hmo","start":10};
 let game=new Chess(), positions=[], moves=[], ply=0, orientation=COLOR.white, worker=null, ready=false, running=false, searching=false, pending=null, activeFen=null;
@@ -11,10 +15,11 @@ const theme=$("theme"),pieces=$("pieceSet");theme.value=saved("schaakkanaal-boar
 const board=new Chessboard($("board"),{position:game.fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});
 function applyTheme(){ $("board-wrap").className="board theme-"+theme.value;try{localStorage.setItem("schaakkanaal-board-theme",theme.value)}catch{}}
 applyTheme();theme.onchange=applyTheme;let pieceRequest=0,activePieces=pieces.value;
-async function choosePieces(){const n=++pieceRequest,v=pieces.value,url=location.origin+"/pieces/png/"+v+".svg";try{const response=await fetch(url);if(!response.ok)throw Error("HTTP "+response.status);const svg=await response.text();const parsed=new DOMParser().parseFromString(svg,"image/svg+xml");if(parsed.querySelector("parsererror")||!["wk","bk","wp","bp","wn","bn","wb","bb","wr","br","wq","bq"].every(id=>parsed.getElementById(id)))throw Error("Ongeldige stukset");if(n!==pieceRequest)return;const cache=document.getElementById("cm-chessboard-sprite");if(!cache)throw Error("Sprite-cache ontbreekt");cache.innerHTML=svg;board.props.style.pieces.file=url;board.view.redrawPieces();activePieces=v;try{localStorage.setItem("schaakkanaal-board-pieces",v)}catch{}}catch(e){if(n===pieceRequest){pieces.value=activePieces;$("styleStatus").textContent=e.message;}}}
+async function choosePieces(){const n=++pieceRequest,v=pieces.value,url=location.origin+"/pieces/png/"+v+".svg";try{const response=await fetch(url,{signal});if(!response.ok)throw Error("HTTP "+response.status);const svg=await response.text();const parsed=new DOMParser().parseFromString(svg,"image/svg+xml");if(parsed.querySelector("parsererror")||!["wk","bk","wp","bp","wn","bn","wb","bb","wr","br","wq","bq"].every(id=>parsed.getElementById(id)))throw Error("Ongeldige stukset");if(signal.aborted||n!==pieceRequest)return;const cache=document.getElementById("cm-chessboard-sprite");if(!cache)throw Error("Sprite-cache ontbreekt");cache.innerHTML=svg;board.props.style.pieces.file=url;board.view.redrawPieces();activePieces=v;try{localStorage.setItem("schaakkanaal-board-pieces",v)}catch{}}catch(e){if(!signal.aborted&&n===pieceRequest){pieces.value=activePieces;$("styleStatus").textContent=e.message;}}}
 pieces.onchange=choosePieces;$("boardSettingsToggle").onclick=()=>{$("boardSettingsPopover").hidden=!$("boardSettingsPopover").hidden;};
-import {mountBoardPicker} from "/board-style-picker.js?v=11";
-mountBoardPicker({settings:$("boardSettingsPopover"),theme,pieces,onChoose:async(select)=>{if(select===pieces)await choosePieces();else applyTheme();}});
+
+signal.addEventListener("abort",()=>{running=false;worker?.terminate();worker=null;board.destroy?.();},{once:true});
+mountBoardPicker({settings:$("boardSettingsPopover"),theme,pieces,signal,onChoose:async(select)=>{if(select===pieces)await choosePieces();else applyTheme();}});
 let selectedEntry=null;
 function load(entry,withVideo=true){selectedEntry=entry;const source=new Chess();source.loadPgn(entry.pgn);moves=source.history({verbose:true});positions=[moves[0]?.before||source.fen(),...moves.map(m=>m.after)];orientation=entry.danyaColor==="black"?COLOR.black:COLOR.white;board.setOrientation(orientation);$("evalFill").parentElement.classList.toggle("flipped",orientation===COLOR.black);$("gameTitle").textContent=entry.title;$("video").replaceChildren();$("youtubeLink").hidden=true;const videoNote=$("videoStartNote");if(videoNote)videoNote.hidden=!(entry.videoId&&entry.start===null);const original=$("sourceGameLink");if(original){original.hidden=!entry.gameUrl;if(entry.gameUrl)original.href=entry.gameUrl;}if(withVideo&&entry.videoId&&/^[\w-]{11}$/.test(entry.videoId)){const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+entry.videoId+"?start="+(entry.start||0);frame.title="Originele YouTube-video";frame.allowFullscreen=true;frame.allow="fullscreen; encrypted-media; picture-in-picture";frame.style.cssText="width:100%;height:100%;border:0";$("video").style.padding="0";$("video").append(frame);$("youtubeLink").href="https://www.youtube.com/watch?v="+entry.videoId+(entry.start===null?"":"&t="+entry.start+"s");$("youtubeLink").hidden=false;}else{$("video").style.padding="20px";$("video").textContent=entry.videoId?"Partij naspelen · gebruik de navigatie onder het bord.":"Voor deze partij is nog geen betrouwbare videokoppeling beschikbaar. De volledige partij is wel naspeelbaar.";if(entry.videoId){const play=document.createElement("button");play.textContent="▶ Video bekijken";play.onclick=()=>{const n=studyPly;load(entry,true);studyPly=Math.min(n,positions.length-1);navigate(0);};$("video").append(play);}}show(0);studyHistory=positions.slice();studyPly=0;}
 function show(n){ply=Math.max(0,Math.min(n,positions.length-1));game.load(positions[ply]);board.setPosition(game.fen());renderMoves();analyse();}
@@ -69,7 +74,7 @@ const downloadPgn=document.createElement("button");downloadPgn.textContent="↓ 
 const openAnalysis=document.createElement("button");openAnalysis.textContent="↗ Open in SchaakAnalyse";
 exportsRow.append(downloadPgn,openAnalysis);more.hidden=true;
 downloadPgn.onclick=()=>{if(!selectedEntry)return;const url=URL.createObjectURL(new Blob([selectedEntry.pgn],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=url;a.download="naroditsky-"+selectedEntry.title.replace(/[^a-z0-9]+/gi,"-")+".pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-openAnalysis.onclick=()=>{if(!selectedEntry)return;try{sessionStorage.setItem("schaakkanaal-analysis-pgn",selectedEntry.pgn);location.href="/analyse/";}catch{alert(window.memorialI18n?.t("Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.")||"Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.");}};
+openAnalysis.onclick=()=>{if(!selectedEntry)return;try{sessionStorage.setItem("schaakkanaal-analysis-pgn",selectedEntry.pgn);if(window.SchaakMusicPlayer)window.SchaakMusicPlayer.navigate("/analyse/");else location.href="/analyse/";}catch{alert(window.memorialI18n?.t("Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.")||"Partijoverdracht niet beschikbaar. Download de PGN en open deze in SchaakAnalyse.");}};
 const find=document.createElement("button");find.id="findPosition";find.textContent="Zoek deze stelling";bottom.append(find);
 const follow=document.createElement("button");follow.id="followVideo";follow.textContent="Volg video";follow.disabled=true;follow.title="Beschikbaar zodra betrouwbare videotimestamps zijn gekoppeld";bottom.append(follow);
 $("searchMode").onclick=()=>switchMode("search");$("motifMode").onclick=()=>switchMode("motif");$("studyMode").onclick=()=>switchMode("study");$("findPosition").onclick=()=>switchMode("search",true);
@@ -97,14 +102,14 @@ function chooseMotifPiece(piece){motifPiece=piece;for(const button of palette.qu
 for(const piece of "KQRBNPkqrbnp"){const button=document.createElement("button");button.type="button";button.dataset.piece=piece;button.textContent=pieceSymbols[piece];button.title=pieceNames[piece];button.setAttribute("aria-label",pieceNames[piece]);button.onclick=()=>chooseMotifPiece(piece);palette.append(button);}
 $("motifErase").onclick=()=>chooseMotifPiece(null);$("motifClear").onclick=()=>{motifPieces.clear();showMotif();renderLibrary();};chooseMotifPiece("N");
 for(const [id,label] of [["first","Beginstelling"],["prev","Vorige zet"],["next","Volgende zet"],["last","Laatste zet"]]){$(id).title=label;$(id).setAttribute("aria-label",label);}
-document.addEventListener("pointerdown",e=>{if(!more.contains(e.target))more.open=false;});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")more.open=false;});
+document.addEventListener("pointerdown",e=>{if(!more.contains(e.target))more.open=false;},{signal});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")more.open=false;},{signal});
 updateMode();renderLibrary();
 
 function closeSettings(){ $("boardSettingsPopover").hidden=true; }
-document.addEventListener("pointerdown",e=>{if(!e.target.closest(".board-tools,.sk-picker"))closeSettings();},true);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();});
-window.addEventListener("blur",()=>{if(document.activeElement?.tagName==="IFRAME")closeSettings();});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".board-tools,.sk-picker"))closeSettings();},{capture:true,signal});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();},{signal});
+window.addEventListener("blur",()=>{if(document.activeElement?.tagName==="IFRAME")closeSettings();},{signal});
 
 let rightPress=null;const boardElement=$("board");
 boardElement.addEventListener("contextmenu",e=>e.preventDefault());
@@ -118,10 +123,10 @@ function navigate(delta){if(mode==="motif")return;const h=mode==="search"?search
 $("first").onclick=()=>navigate(-Infinity);$("prev").onclick=()=>navigate(-1);$("next").onclick=()=>navigate(1);$("last").onclick=()=>navigate(Infinity);
 resetSearch.onclick=()=>{if(mode==="search"){searchHistory=[new Chess().fen()];searchPly=0;navigate(0);}else{studyHistory=positions.slice();studyPly=0;navigate(0);}};
 let lastWheel=0;$("board").addEventListener("wheel",e=>{if(mode==="motif"||e.ctrlKey||!e.deltaY)return;e.preventDefault();if(performance.now()-lastWheel<120)return;lastWheel=performance.now();navigate(e.deltaY>0?1:-1);},{passive:false});
-document.addEventListener("keydown",e=>{if(mode==="motif"||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,textarea,select,button,[contenteditable],#focusDivider"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();navigate(e.key==="ArrowLeft"?-1:1);}});
+document.addEventListener("keydown",e=>{if(mode==="motif"||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,textarea,select,button,[contenteditable],#focusDivider"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();navigate(e.key==="ArrowLeft"?-1:1);}},{signal});
 updateNav();
 
- document.addEventListener("memorial-focus-change",e=>switchMode(e.detail?"study":lastSearchMode));
+ document.addEventListener("memorial-focus-change",e=>switchMode(e.detail?"study":lastSearchMode),{signal});
 
 
 // Load independent static series files in parallel; index in small batches to keep the board responsive.
@@ -129,7 +134,7 @@ const seriesFiles=[["top-theory","Top Theory"],["back-to-3000","Back to 3000"],[
 async function loadLibrary(){
   const downloads=seriesFiles.map(async ([file,series])=>{
     try{
-      const response=await fetch(new URL("./"+file+".json?v="+(file==="top-theory"?"0.4.22":"0.4.23"),import.meta.url));
+      const response=await fetch(new URL("./"+file+".json?v="+(file==="top-theory"?"0.4.22":"0.4.23"),import.meta.url),{signal});
       if(!response.ok)throw Error("HTTP "+response.status);
       const records=await response.json();
       if(!Array.isArray(records))throw Error("Ongeldige bibliotheek");
@@ -138,8 +143,10 @@ async function loadLibrary(){
   });
   for(const download of downloads){
     const {series,records,error}=await download;
+    if(signal.aborted)return;
     if(error){failedSeries.push(series);console.warn("Memorial: serie laden mislukt",series,error);continue;}
     for(let i=0;i<records.length;i++){
+      if(signal.aborted)return;
       const entry=records[i];
       try{
         if(!entry||!/^\d+$/.test(entry.id)||typeof entry.pgn!=="string"||typeof entry.title!=="string"||typeof entry.opening!=="string"||entry.series!==series||!Number.isFinite(entry.rating)||!["white","black"].includes(entry.danyaColor)||entry.gameUrl!=="https://www.chess.com/game/live/"+entry.id||entry.videoId!==null&&(!/^[\w-]{11}$/.test(entry.videoId)||entry.start!==null&&(!Number.isInteger(entry.start)||entry.start<0)))throw Error("Ongeldige partij");
@@ -147,9 +154,12 @@ async function loadLibrary(){
       }catch(error){rejectedGames++;console.warn("Memorial: overgeslagen partij",entry?.id,error);}
       if((i+1)%6===0)await new Promise(resolve=>setTimeout(resolve,0));
     }
+    if(signal.aborted)return;
     renderLibrary();
   }
   libraryStatus=failedSeries.length?"error":"ready";
   renderLibrary();
 }
 loadLibrary();
+
+}

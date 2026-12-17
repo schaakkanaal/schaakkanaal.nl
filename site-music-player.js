@@ -146,14 +146,19 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html"]);
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html", "/naroditsky-memorial/", "/naroditsky-memorial/index.html"]);
+  let navigationSequence=0, renderedURL=location.href;
+  const scrollToHash=hash=>{try{document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();}catch{}};
   function navigate(url,push=true){
     const target=new URL(url,location.href);
+    const sequence=++navigationSequence, spaToken=Date.now()+"-"+sequence;
     if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
-    const current=new URL(location.href);
-    if(target.pathname===current.pathname&&target.search===current.search&&target.hash){history.pushState({}, "",target.href);document.querySelector(target.hash)?.scrollIntoView({behavior:"smooth"});return;}
+    const current=new URL(renderedURL);
+    if(target.pathname===current.pathname&&target.search===current.search&&target.hash){if(push)history.pushState({}, "",target.href);renderedURL=target.href;scrollToHash(target.hash);return;}
     fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
+      if(sequence!==navigationSequence)return;
       const parsed=new DOMParser().parseFromString(source,"text/html");
+      window.dispatchEvent(new CustomEvent("schaak:beforepagechange",{detail:{url:target.href}}));
       // Resolve relative assets against the destination page, not the page being left.
       const base=parsed.createElement("base");base.href=target.href;parsed.head.prepend(base);
       const root=$("#schaakGlobalPlayer"),style=$("#sgpStyles");
@@ -164,15 +169,32 @@
       const scripts=[...parsed.body.querySelectorAll("script")];
       const bodyNodes=[...parsed.body.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==="SCRIPT")&&!(n.nodeType===1&&n.id==="schaakGlobalPlayer"));
       document.body.className = parsed.body.className;
+      document.body.dataset.schaakNavigation=spaToken;
       document.body.replaceChildren(...bodyNodes.map(n=>n.cloneNode(true)));
       if(root){const slot=$("#siteMusicPlayerSlot");if(slot)slot.append(root);}
       if(push)history.pushState({}, "",target.href);
-      const loadScript=old=>new Promise((resolve,reject)=>{const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.src&&old.type!=="module")s.async=false;if(old.type==="module"&&old.src){const u=new URL(old.src,location.href);u.searchParams.set("spa",String(Date.now()));s.src=u.href;}else{s.textContent=old.textContent;}if(old.src||old.type==="module"){s.onload=resolve;s.onerror=reject;}document.body.append(s);if(!old.src&&old.type!=="module")resolve();});
-      if(target.pathname.startsWith("/triviant/")){scripts.reduce((p,old)=>p.then(()=>loadScript(old)),Promise.resolve()).catch(e=>console.warn("Spelscript laden mislukt",e));}else{scripts.forEach(old=>loadScript(old).catch(e=>console.warn("Script laden mislukt",e)));}
+      renderedURL=target.href;
+      const loadScript=old=>new Promise((resolve,reject)=>{
+        if(sequence!==navigationSequence){resolve();return;}
+        const s=document.createElement("script");
+        [...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));
+        s.dataset.schaakNavigation=spaToken;
+        const src=old.getAttribute("src");
+        if(src){
+          const u=new URL(src,target.href);
+          if(old.type==="module")u.searchParams.set("spa",spaToken);
+          else s.async=false;
+          s.src=u.href;
+        }else s.textContent=old.textContent;
+        if(src||old.type==="module"){s.onload=resolve;s.onerror=reject;}
+        document.body.append(s);
+        if(!src&&old.type!=="module")resolve();
+      });
+      if(target.pathname.startsWith("/triviant/")||target.pathname.startsWith("/naroditsky-memorial/")){scripts.reduce((p,old)=>p.then(()=>loadScript(old)),Promise.resolve()).catch(e=>console.warn("Spelscript laden mislukt",e));}else{scripts.forEach(old=>loadScript(old).catch(e=>console.warn("Script laden mislukt",e)));}
       mount();
       window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
-      if(target.hash)setTimeout(()=>document.querySelector(target.hash)?.scrollIntoView(),40);else window.scrollTo(0,0);
-    }).catch(e=>{console.warn("Navigatie via speler mislukt",e);location.href=target.href;});
+      if(target.hash)setTimeout(()=>{if(sequence===navigationSequence)scrollToHash(target.hash);},40);else window.scrollTo(0,0);
+    }).catch(e=>{if(sequence===navigationSequence){console.warn("Navigatie via speler mislukt",e);location.href=target.href;}});
   }
   document.addEventListener("click",e=>{
     const player=$("#schaakGlobalPlayer");
