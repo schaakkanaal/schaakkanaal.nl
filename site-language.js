@@ -2,6 +2,12 @@
   "use strict";
   if (window.schaakLanguage) { window.schaakLanguage.refresh(); return; }
   const translations = new Map([
+  ["Auteursrecht Schaakkanaal","Schaakkanaal copyright"],
+  ["Copyright © 2026 Dimitri Okkerse – Schaakkanaal.nl. Alle rechten voorbehouden voor zover wettelijk beschermd.","Copyright © 2026 Dimitri Okkerse – Schaakkanaal.nl. All rights reserved to the extent protected by law."],
+  ["Voor de eigen auteursrechtelijk beschermde broncode, teksten, grafische ontwerpen, huisstijl en overige creatieve onderdelen geeft Schaakkanaal geen algemene open-sourcelicentie. Het zonder toestemming verveelvoudigen, openbaar maken, verspreiden of presenteren als eigen werk is niet toegestaan, behoudens wettelijke uitzonderingen, bestaande licenties en toepasselijke GitHub-gebruiksvoorwaarden.","Schaakkanaal grants no general open-source licence for its own copyright-protected source code, texts, graphic designs, visual identity or other creative elements. Reproduction, publication, distribution or presentation as one's own work without permission is not permitted, subject to statutory exceptions, existing licences and applicable GitHub terms."],
+  ["De openbare GitHub-repository is geen toestemming om het platform als geheel te herpubliceren of commercieel te exploiteren. Onderdelen van derden blijven onder hun eigen licenties vallen; deze verklaring beperkt de rechten die die licenties verlenen niet.","The public GitHub repository does not grant permission to republish or commercially exploit the platform as a whole. Third-party components remain subject to their own licences; this notice does not restrict rights granted by those licences."],
+  ["Auteursrechtverklaring op GitHub","Copyright notice on GitHub"],
+  ["Voor toestemming of vragen over hergebruik:","For permission or questions about reuse:"],
 ["Ongeldige stelling. Controleer de stukken en instellingen.","Invalid position. Check the pieces and settings."],
 ["De koning van de kleur die niet aan zet is, mag niet schaak staan.","The king of the side not to move cannot be in check."],
 ["Te veel stukken of pionnen voor één kleur.","Too many pieces or pawns for one side."],
