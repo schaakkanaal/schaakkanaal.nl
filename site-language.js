@@ -3429,7 +3429,13 @@
   [
     "OPENINGSTEST · direct een openingsvraag · geen topscores",
     "OPENING TEST · direct to an opening question · no leaderboard entries"
-  ]
+  ],
+  ["↗ Delen", "↗ Share"],
+  ["↗ Deel je partij", "↗ Share your game"],
+  ["Stockfish 18 Full NNUE wordt geladen en geïnitialiseerd…", "Loading and initialising Stockfish 18 Full NNUE…"],
+  ["De beginstelling wordt geanalyseerd…", "Analysing the starting position…"],
+  ["Partijreview afgerond.", "Game review complete."],
+  ["Partijreview voltooid. Alle Full NNUE-berekeningen zijn lokaal op jouw computer uitgevoerd.", "Game review complete. All Full NNUE calculations were performed locally on your computer."]
 ]);
   const preferenceKey = "schaakkanaal-language";
   function saved() {
@@ -3464,6 +3470,11 @@
       .replace(/^Maia laden… (\d+)%$/, "Loading Maia… $1%")
       .replace(/^versie (?=\d)/i, "version ")
       .replace(/^· versie (?=\d)/i, "· version ")
+      .replace(/^PGN voor partijreview geladen: (\d+) zetten\.$/, "PGN loaded for game review: $1 moves.")
+      .replace(/^Full NNUE analyseert zet (\d+) van (\d+) · diepte (\d+)$/, "Full NNUE analysing move $1 of $2 · depth $3")
+      .replace(/^Full NNUE analyseert zet (\d+) van (\d+)$/, "Full NNUE analysing move $1 of $2")
+      .replace(/^Review voltooid · (\d+) zetten geanalyseerd met Stockfish 18 Full NNUE op diepte (\d+)\.$/, "Review complete · $1 moves analysed with Stockfish 18 Full NNUE at depth $2.")
+      .replace(/^Partijreview mislukt: /, "Game review failed: ")
       .replace(/^Review voltooid · /, "Review complete · ")
       .replace(/^Review niet voltooid: /, "Review incomplete: ")
       .replace(/^Stellingsevaluatie: /, "Position evaluation: ");
@@ -3596,4 +3607,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
+
 

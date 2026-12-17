@@ -146,7 +146,7 @@ function setStatus(message, isError = false) {
 }
 
 const reviewResultsElement = document.getElementById("reviewResults");
-const reviewImportCard = document.querySelector('.analysis-card[aria-label="Partij importeren"]');
+const reviewImportCard = document.querySelector('.analysis-card.review-import-card');
 const reviewHeadingElement = document.querySelector(".analysis-heading");
 const reviewProgressElement = reviewResultsElement.querySelector(".review-progress");
 const reviewProgressBar = document.getElementById("reviewProgressBar");
@@ -1412,3 +1412,4 @@ function syncGifTab(){
 tabs.addEventListener("click",syncGifTab);
 shareDialog.addEventListener("close",()=>gifUI?.stop());
 for(const id of ["shareAnalysisBtn","shareReviewBtn"])document.getElementById(id)?.addEventListener("click",syncGifTab);
+
