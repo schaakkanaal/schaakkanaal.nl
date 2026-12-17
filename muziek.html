@@ -711,7 +711,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 
 <footer>
-  <p>Schaakkanaal.nl • Community Muziek · <a href="/naroditsky-memorial/" lang="en" style="color:inherit">Daniel Naroditsky Memorial</a></p>
+  <p>Schaakkanaal.nl • Community Muziek</p>
 </footer>
 <script src="site-music-player.js?v=20261217-memorial-music"></script>
 <script>
@@ -744,8 +744,32 @@ function updatePlayingSongHighlight() {
     row.classList.toggle("is-current", isCurrent);
     row.classList.toggle("is-playing", isCurrent && isPlaying);
     const button = row.querySelector(".music-row-play");
-    if (button) button.textContent = isCurrent && isPlaying ? "Ⅱ Speelt af" : "▶ Afspelen";
+    if (button) updateTrackButton(button, isCurrent && isPlaying);
   });
+  document.querySelectorAll(".top10-play[data-song-id]").forEach(button => {
+    updateTrackButton(button, activeId !== "" && button.dataset.songId === activeId && isPlaying, true);
+  });
+}
+function updateTrackButton(button, playing, compact=false) {
+  const en = (window.schaakLanguage?.lang || document.documentElement.lang) === "en";
+  const label = playing ? (en ? "Pause" : "Pauzeren") : (en ? "Play" : "Afspelen");
+  button.textContent = compact ? (playing ? "Ⅱ" : "▶") : (playing ? "Ⅱ " : "▶ ") + label;
+  button.title = label;
+  button.setAttribute("aria-label", label);
+}
+async function toggleTrack(id) {
+  const player = window.SchaakMusicPlayer;
+  if (String(player.getCurrentId()) === String(id) && player.audio.src) {
+    if (!player.audio.paused && !player.audio.ended) {
+      player.pause();
+    } else {
+      try { await player.resume(); } catch (error) { console.warn("Afspelen mislukt", error); }
+    }
+    updatePlayingSongHighlight();
+    return;
+  }
+  await playSongById(id, allSongs.map(item => String(item.id)));
+  updatePlayingSongHighlight();
 }
 function connectAudioToVisualizer() {}
 function startMusicEqualizer() {}
@@ -833,8 +857,9 @@ if (song.artist) {
       const playButton = document.createElement("button");
       playButton.type = "button";
       playButton.className = "music-row-play";
-      playButton.textContent = "▶ Afspelen";
-      playButton.addEventListener("click", () => playSongById(song.id, allSongs.map(item => String(item.id))));
+      playButton.dataset.noTranslate = "";
+      updateTrackButton(playButton, false);
+      playButton.addEventListener("click", () => toggleTrack(song.id));
 
       const voteArea = document.createElement("div");
       voteArea.className = "music-vote";
@@ -938,8 +963,9 @@ async function loadTop10() {
 
       const playButton = document.createElement("button");
       playButton.className = "top10-play";
-      playButton.textContent = "▶";
-      playButton.title = "Speel dit nummer af";
+      playButton.dataset.songId = String(song.id);
+      playButton.dataset.noTranslate = "";
+      updateTrackButton(playButton, false, true);
 
       const audio = audioPlayers.get(String(song.id));
 
@@ -952,7 +978,7 @@ async function loadTop10() {
 
         if (!player) return;
 
-        playSongById(song.id, allSongs.map(item => String(item.id)));
+        await toggleTrack(song.id);
         document.querySelector('[data-song-id="' + song.id + '"]')?.scrollIntoView({behavior:"smooth",block:"center"});
       });
 
@@ -965,6 +991,7 @@ async function loadTop10() {
 
       list.appendChild(item);
     });
+    updatePlayingSongHighlight();
 
   } catch (error) {
     status.textContent = "De Top 10 kon niet worden opgehaald.";
@@ -1402,10 +1429,15 @@ function connectMusicEqualizer(){
     visualizer.classList.toggle("is-playing",!audio.paused&&!audio.ended);
     updatePlayingSongHighlight();
   };
-  audio.addEventListener("play",sync);
-  audio.addEventListener("pause",sync);
-  audio.addEventListener("ended",sync);
-  audio.addEventListener("loadedmetadata",updatePlayingSongHighlight);
+  const events=["play","pause","ended","loadedmetadata","emptied"];
+  for(const event of events)audio.addEventListener(event,sync);
+  window.addEventListener("schaak:languagechange",sync);
+  window.addEventListener("load",sync,{once:true});
+  window.addEventListener("schaak:beforepagechange",()=>{
+    for(const event of events)audio.removeEventListener(event,sync);
+    window.removeEventListener("schaak:languagechange",sync);
+    window.removeEventListener("load",sync);
+  },{once:true});
   sync();
 }
 connectMusicEqualizer();

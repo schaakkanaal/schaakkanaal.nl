@@ -603,6 +603,7 @@ function refreshGamePanel() {
     const active = gameStarted;
     const analysisButton = document.getElementById("newAnalysisButton");
     panel.hidden = !active;
+    syncPracticeNotice();
     document.getElementById("bot-gallery").hidden = active || !document.getElementById("bot-options").hidden;
     document.getElementById("bot-options").hidden = active || document.getElementById("bot-options").hidden;
     if (!active) {
@@ -687,12 +688,14 @@ function showGameSettings() {
     document.getElementById("game-panel").hidden = true;
     document.getElementById("bot-options").hidden = false;
     document.getElementById("returnToGameBtn").hidden = false;
+    syncPracticeNotice();
 }
 
 function showGameAgain() {
     reviewIndex=null; ++reviewRenderToken;
     document.getElementById("bot-options").hidden = true;
     document.getElementById("game-panel").hidden = false;
+    syncPracticeNotice();
     board.setPosition(chess.fen(), true).then(() => updateCheckMarker());
     updateGameStatus();
 }
@@ -1265,6 +1268,7 @@ function returnToBotGallery() {
     resetToStartingPosition();
     document.getElementById("returnToGameBtn").hidden = true;
     document.getElementById("bot-gallery").hidden = false;
+    syncPracticeNotice();
     status.textContent = "Kies een tegenstander";
 }
 
@@ -1288,13 +1292,15 @@ function resetToStartingPosition() {
     status.textContent = "Kies een tegenstander en start een partij";
 }
 
+function syncPracticeNotice(){
+ const notice=document.getElementById("practiceNotice");
+ if(notice)notice.hidden=(!practice&&!practiceError)||(gameStarted&&!document.getElementById("game-panel").hidden);
+}
 const practiceNotice=document.getElementById("practiceNotice");
 if(practiceNotice&&(practice||practiceError)){
  practiceNotice.hidden=false;
  if(practice){
   document.getElementById("practiceTurn").textContent=chess.turn()==="w"?"Wit aan zet":"Zwart aan zet";
-  const sourceNames={memorial:"Daniel Naroditsky Memorial",academy:"Speedrun Academie",analysis:"SchaakAnalyse"};
-  document.getElementById("practiceSource").textContent=sourceNames[practice.source]||"";
   document.getElementById("playerColor").value=chess.turn();
   orientation=chess.turn()==="w"?COLOR.white:COLOR.black;syncColorChoice();
  }else{
