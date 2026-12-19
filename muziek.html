@@ -647,7 +647,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 .music-genre-filter{flex:0 1 180px;max-width:100%}
 .music-sort-select{display:none}
 .music-search:focus-visible,.music-library-tools select:focus-visible,.music-library-columns button:focus-visible,.music-row button:focus-visible,.music-row-seek:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
-.music-library-columns,.music-list .music-row{display:grid;grid-template-columns:24px 30px minmax(0,1.55fr) minmax(0,1fr) 82px 54px 30px;gap:8px;align-items:center;padding:0 6px}
+.music-library-columns,.music-list .music-row{display:grid;grid-template-columns:24px 30px minmax(0,1.65fr) minmax(0,1fr) 82px 68px 54px 30px;gap:8px;align-items:center;padding:0 6px}
 .music-library-columns{border-bottom:1px solid #38536a;min-height:34px;color:#a9bac9;font-size:.72rem;white-space:nowrap}
 .music-library-columns button{border:0;background:transparent;color:inherit;padding:5px 0;font:inherit;cursor:pointer;text-align:left;white-space:nowrap}
 .music-library-columns button:hover,.music-library-columns button[aria-pressed="true"]{color:#ffd27a}
@@ -677,6 +677,10 @@ footer{color:#8398aa;padding:20px 20px 10px}
 .music-genre span{display:block}
 .music-genre .music-genre-secondary{color:#8ea4b7;font-size:.67rem;margin-top:2px}
 .music-list .music-date{font-variant-numeric:tabular-nums;white-space:nowrap}
+.music-date-duration{display:contents}
+.music-list .music-duration{min-width:0;color:#9aafc1;font-size:.7rem;line-height:1.28;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.music-list .music-row.is-current .music-duration.is-timing{color:#d5c4a4}
+.music-library-columns .music-duration-header{text-align:right}
 .music-row-seek{appearance:none;-webkit-appearance:none;position:absolute;left:0;bottom:-4px;width:100%;height:14px;cursor:pointer;margin:0;padding:0;border:0;background:transparent;visibility:hidden;touch-action:pan-y;--seek-progress:0%}
 .music-row.is-current .music-row-seek:not(:disabled){visibility:visible}
 .music-row-seek::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(to right,#e9ad43 var(--seek-progress),#405568 var(--seek-progress))}
@@ -690,9 +694,9 @@ footer{color:#8398aa;padding:20px 20px 10px}
 #voteMessage.success{background:#17392c}
 #voteMessage.error{background:#482a2c}
 @media(min-width:851px) and (max-width:1280px){.music-layout{grid-template-columns:minmax(0,1fr) 270px}.music-container{grid-column:1/-1}.playlist-container,.top10-container{position:static}}
-@container(max-width:540px){
+@container(max-width:570px){
   .music-library-columns,.music-list .music-row{grid-template-columns:20px 28px minmax(0,1fr) 45px 28px;gap:4px 6px}
-  .music-library-columns .music-genre-header,.music-library-columns .music-date-header{display:none}
+  .music-library-columns .music-genre-header,.music-library-columns .music-date-header,.music-library-columns .music-duration-header{display:none}
   .music-library-columns .music-title-sort{grid-column:3}
   .music-library-columns .music-likes-header{grid-column:4;text-align:center}
   .music-list .music-row{padding:9px 3px;grid-template-rows:auto auto}
@@ -700,7 +704,8 @@ footer{color:#8398aa;padding:20px 20px 10px}
   .music-list .music-row-play{grid-column:2;grid-row:1;width:28px}
   .music-list .music-title{grid-column:3;grid-row:1;align-self:start}
   .music-list .music-genre{grid-column:3;grid-row:2;font-size:.68rem;align-self:start}
-  .music-list .music-date{grid-column:4/6;grid-row:2;text-align:right;font-size:.66rem;align-self:start}
+  .music-list .music-date-duration{display:flex;flex-direction:column;align-items:flex-end;gap:2px;grid-column:4/6;grid-row:2;align-self:start;min-width:0}
+  .music-list .music-date,.music-list .music-duration{font-size:.66rem;text-align:right}
   .music-list .music-row .vote-button{grid-column:4;grid-row:1;width:45px}
   .music-list .music-row .add-to-playlist{grid-column:5;grid-row:1;width:28px}
   .music-genre span{display:inline}
@@ -755,6 +760,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
       </div>
       <button type="button" class="music-genre-header" data-sort="genre">Genre</button>
       <button type="button" class="music-date-header" data-sort="added_at">Toegevoegd</button>
+      <button type="button" class="music-duration-header" data-sort="duration_seconds">Duur</button>
       <button type="button" class="music-likes-header" data-sort="likes">Likes</button>
       <span></span>
     </div>
@@ -805,7 +811,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 
 <footer>
-  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-2</p>
+  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-3</p>
 </footer>
 <script src="site-music-player.js?v=20261217-memorial-music"></script>
 <script>
@@ -827,16 +833,17 @@ const sortLabels = () => ({
   artist: libraryText("Artiest", "Artist"),
   genre: "Genre",
   added_at: libraryText("Toegevoegd", "Added"),
+  duration_seconds: libraryText("Duur", "Time"),
   likes: "Likes"
 });
-const sortDefault = { title: "asc", artist: "asc", genre: "asc", added_at: "desc", likes: "desc" };
+const sortDefault = { title: "asc", artist: "asc", genre: "asc", added_at: "desc", duration_seconds: "asc", likes: "desc" };
 function getSortedSongs() {
   const {key, direction} = librarySort;
   return [...allSongs].sort((a,b) => {
     const av = a[key], bv = b[key];
     if (av == null || av === "") return bv == null || bv === "" ? libraryCollator.compare(a.title, b.title) : 1;
     if (bv == null || bv === "") return -1;
-    const comparison = key === "likes" ? Number(av)-Number(bv) : key === "added_at" ? Date.parse(av)-Date.parse(bv) : libraryCollator.compare(String(av), String(bv));
+    const comparison = (key === "likes" || key === "duration_seconds") ? Number(av)-Number(bv) : key === "added_at" ? Date.parse(av)-Date.parse(bv) : libraryCollator.compare(String(av), String(bv));
     return (direction === "asc" ? comparison : -comparison) || (key === "added_at" ? (direction === "asc" ? a.id-b.id : b.id-a.id) : libraryCollator.compare(a.title,b.title));
   });
 }
@@ -931,11 +938,24 @@ function updatePlayingSongHighlight() {
     if (button) updateTrackButton(button, isCurrent && isPlaying, true);
     const seek = row.querySelector(".music-row-seek");
     if (seek) seek.disabled = !isCurrent || !player.audio.src || !Number.isFinite(player.audio.duration) || player.audio.duration <= 0;
+    if (!isCurrent) setRowDuration(row);
   });
   document.querySelectorAll(".top10-play[data-song-id]").forEach(button => {
     updateTrackButton(button, activeId !== "" && button.dataset.songId === activeId && isPlaying, true);
   });
   updateRowSeek();
+}
+function setRowDuration(row, audio = null) {
+  const element = row.querySelector(".music-duration");
+  if (!element) return;
+  const ready = !!audio && !!audio.src && Number.isFinite(audio.duration) && audio.duration > 0;
+  const total = ready ? formatMusicTime(audio.duration) : element.dataset.total;
+  const value = ready ? formatMusicTime(audio.currentTime) + " / " + total : total;
+  if (element.textContent !== value) element.textContent = value;
+  element.classList.toggle("is-timing",ready);
+  element.title = ready
+    ? libraryText("Verstreken tijd / speelduur: ","Elapsed / duration: ") + value
+    : libraryText("Speelduur: ","Duration: ") + total;
 }
 function updateRowSeek() {
   const player = window.SchaakMusicPlayer;
@@ -946,6 +966,7 @@ function updateRowSeek() {
   if (!seek) return;
   const ready = !!audio.src && Number.isFinite(audio.duration) && audio.duration > 0;
   seek.disabled = !ready;
+  setRowDuration(row, ready ? audio : null);
   if (!ready) return;
   if (seek.dataset.seeking !== "true") {
     const value = Math.max(0,Math.min(1000,Math.round(audio.currentTime/audio.duration*1000)));
@@ -1121,6 +1142,15 @@ function renderLibrary() {
       date.textContent = new Intl.DateTimeFormat(locale,{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Amsterdam"}).format(added);
       date.title = new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:"Europe/Amsterdam"}).format(added);
     } else {date.textContent="—";}
+    const duration=document.createElement("span");
+    duration.className="music-duration";
+    const seconds=Number(song.duration_seconds);
+    duration.dataset.total=Number.isFinite(seconds) && seconds>0 ? formatMusicTime(seconds) : "—";
+    duration.textContent=duration.dataset.total;
+    duration.title=libraryText("Speelduur: ","Duration: ")+duration.dataset.total;
+    const dateDuration=document.createElement("div");
+    dateDuration.className="music-date-duration";
+    dateDuration.append(date,duration);
 
     const voteButton = document.createElement("button");
     voteButton.type = "button";
@@ -1143,7 +1173,7 @@ function renderLibrary() {
     addButton.title = libraryText("Voeg toe aan mijn afspeellijst","Add to my playlist");
     addButton.setAttribute("aria-label",addButton.title+": "+song.title);
     addButton.addEventListener("click",()=>addToPlaylist(song.id));
-    row.append(number,playButton,title,genre,date,voteButton,addButton);
+    row.append(number,playButton,title,genre,dateDuration,voteButton,addButton);
     list.appendChild(row);
   });
   updatePlayingSongHighlight();
