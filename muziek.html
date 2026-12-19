@@ -436,20 +436,7 @@
     }
 
     .top10-play {
-      border: none;
-      border-radius: 50%;
-      width: 27px;
-      height: 27px;
-      background: #fff1d9;
-      color: #d98200;
-      cursor: pointer;
-      font-size: .75rem;
       flex-shrink: 0;
-    }
-
-    .top10-play:hover {
-      background: #f39c12;
-      color: white;
     }
 
     .top10-play:disabled {
@@ -606,8 +593,6 @@ nav a:hover{color:var(--music-gold2)}
 .top10-item{border-bottom-color:rgba(154,180,201,.15);padding:8px 2px}
 .top10-position{color:#ffc45c}
 .top10-title{color:#f1f5f8}
-.top10-play{background:linear-gradient(135deg,#ffd27a,#d99424);color:#172431;border:1px solid #ffdb91}
-.top10-play:hover{background:#ffcf6a;color:#101a24}
 footer{color:#8398aa;padding:20px 20px 10px}
 .vote-message.success{background:rgba(51,130,86,.18);color:#a9e3bd;border:1px solid rgba(89,181,125,.3)}
 .vote-message.error{background:rgba(160,63,51,.18);color:#ffc0b5;border:1px solid rgba(202,104,89,.3)}
@@ -646,7 +631,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 .music-search::placeholder{color:#9aafc1}
 .music-genre-filter{flex:0 1 180px;max-width:100%}
 .music-sort-select{display:none}
-.music-search:focus-visible,.music-library-tools select:focus-visible,.music-library-columns button:focus-visible,.music-row button:focus-visible,.music-row-seek:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+.music-search:focus-visible,.music-library-tools select:focus-visible,.music-library-columns button:focus-visible,.music-row button:focus-visible,.top10-play:focus-visible,.music-row-seek:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
 .music-library-columns,.music-list .music-row{display:grid;grid-template-columns:24px 30px minmax(0,1.65fr) minmax(0,1fr) 82px 68px 54px 30px;gap:8px;align-items:center;padding:0 6px}
 .music-library-columns{border-bottom:1px solid #38536a;min-height:34px;color:#a9bac9;font-size:.72rem;white-space:nowrap}
 .music-library-columns button{border:0;background:transparent;color:inherit;padding:5px 0;font:inherit;cursor:pointer;text-align:left;white-space:nowrap}
@@ -663,13 +648,13 @@ footer{color:#8398aa;padding:20px 20px 10px}
 .music-row.is-playing .music-row-number-text{display:none}
 .music-row-index .music-mini-eq{gap:2px;height:12px}
 .music-row-index .music-mini-eq span{width:2px}
-.music-list .music-row-play,.music-list .add-to-playlist,.music-list .vote-button{display:inline-flex;justify-content:center;align-items:center;border:0;background:transparent;box-shadow:none;padding:0;margin:0;color:#e9bd69;border-radius:6px;min-height:30px;line-height:1;cursor:pointer}
-.music-list .music-row-play{width:30px;font-size:.9rem}
+.music-list .music-row-play,.top10-play,.music-list .add-to-playlist,.music-list .vote-button{display:inline-flex;justify-content:center;align-items:center;border:0;background:transparent;box-shadow:none;padding:0;margin:0;color:#e9bd69;border-radius:6px;min-height:30px;line-height:1;cursor:pointer}
+.music-list .music-row-play,.top10-play{width:30px;font-size:.9rem;font-weight:700}
 .music-list .add-to-playlist{width:30px;font-size:1.13rem;grid-column:auto;grid-row:auto;justify-self:stretch}
 .music-list .vote-button{gap:4px;width:54px;font-size:1.1rem;white-space:nowrap}
 .music-list .vote-button .music-likes{font-size:.73rem;color:#cbd8e3;font-weight:400;font-variant-numeric:tabular-nums}
-.music-list .music-row-play:hover,.music-list .add-to-playlist:hover,.music-list .vote-button:hover{background:rgba(232,173,67,.12);color:#ffd27a}
-.music-list .music-row.is-playing .music-row-play{color:#ffd27a;background:transparent}
+.music-list .music-row-play:hover,.top10-play:not(:disabled):hover,.music-list .add-to-playlist:hover,.music-list .vote-button:hover{background:rgba(232,173,67,.12);color:#ffd27a}
+.music-list .music-row.is-playing .music-row-play,.top10-play.is-playing{color:#ffd27a;background:transparent}
 .music-list .music-title{grid-column:auto;grid-row:auto;position:relative;min-width:0;padding:0 2px 6px 0;font-size:.85rem;line-height:1.28;overflow-wrap:anywhere}
 .music-list .music-title-line{display:block}
 .music-list .music-artist{font-size:.72rem;color:#a9bac9;margin-top:3px}
@@ -811,7 +796,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 
 <footer>
-  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-3</p>
+  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-4</p>
 </footer>
 <script src="site-music-player.js?v=20261217-memorial-music"></script>
 <script>
@@ -941,7 +926,9 @@ function updatePlayingSongHighlight() {
     if (!isCurrent) setRowDuration(row);
   });
   document.querySelectorAll(".top10-play[data-song-id]").forEach(button => {
-    updateTrackButton(button, activeId !== "" && button.dataset.songId === activeId && isPlaying, true);
+    const playing = activeId !== "" && button.dataset.songId === activeId && isPlaying;
+    button.classList.toggle("is-playing", playing);
+    updateTrackButton(button, playing, true);
   });
   updateRowSeek();
 }
@@ -1262,6 +1249,7 @@ async function loadTop10() {
       const playButton = document.createElement("button");
       playButton.className = "top10-play";
       playButton.dataset.songId = String(song.id);
+      playButton.dataset.trackTitle = song.title;
       playButton.dataset.noTranslate = "";
       updateTrackButton(playButton, false, true);
 
