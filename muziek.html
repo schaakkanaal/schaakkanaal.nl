@@ -583,6 +583,8 @@ nav a:hover{color:var(--music-gold2)}
 .music-artist{color:#a9bac9;font-size:.76rem}
 .music-row audio{height:36px;filter:invert(.88) hue-rotate(170deg) saturate(.72);opacity:.93}
 .music-likes,.top10-likes{color:#d4deea}
+.top10-likes{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.top10-like-icon{color:#e9bd69;font-size:1.04rem;line-height:1}
 .vote-button{background:linear-gradient(135deg,#ffd27a,#d99424);color:#182330;border:1px solid #f6c96f;box-shadow:0 3px 10px rgba(0,0,0,.2);padding:8px 12px}
 .vote-button:hover{background:#ffcf6a;color:#111}
 .add-to-playlist{background:linear-gradient(145deg,#17344d,#10283d);border:1px solid #a7772b;color:#ffcb68;padding:6px 10px}
@@ -723,7 +725,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
     </a>
     <div class="music-header-title">
       <h1>Community Muziek</h1>
-      <p>Ontdek onze originele schaakmuziek. Meer dan 30 nummers, ontstaan binnen onze eigen community. Van humoristische schaakliedjes tot muziek voor tijdens het schaken. Luister gratis, ontdek jouw favorieten en stel je eigen afspeellijst samen.</p>
+      <p id="musicHeaderDescription" data-no-translate>Ontdek onze originele schaakmuziek, ontstaan binnen onze eigen community. Van humoristische schaakliedjes tot muziek voor tijdens het schaken. Luister gratis, ontdek jouw favorieten en stel je eigen afspeellijst samen.</p>
     </div>
     <div id="siteMusicPlayerSlot"></div>
   </div>
@@ -803,7 +805,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 
 <footer>
-  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-1</p>
+  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-2</p>
 </footer>
 <script src="site-music-player.js?v=20261217-memorial-music"></script>
 <script>
@@ -813,6 +815,7 @@ const API = "https://api.schaakkanaal.nl/api";
 let voting = false;
 const audioPlayers = new Map();
 let allSongs = [];
+let libraryLoaded = false;
 let librarySort = { key: "added_at", direction: "desc" };
 let librarySearch = "";
 let libraryGenre = "";
@@ -847,7 +850,23 @@ function getLibraryQueue(id) {
   const visible = getVisibleSongs();
   return (visible.some(song => String(song.id) === String(id)) ? visible : getSortedSongs()).map(song => String(song.id));
 }
+function refreshHeaderDescription() {
+  const header = document.getElementById("musicHeaderDescription");
+  if (!header) return;
+  const count = allSongs.length;
+  const inventory = libraryLoaded
+    ? libraryText(count + (count === 1 ? " nummer" : " nummers") + ", ontstaan binnen onze eigen community. ",
+                  count + (count === 1 ? " track" : " tracks") + " created within our community. ")
+    : libraryText("Ontstaan binnen onze eigen community. ", "Created within our community. ");
+  header.textContent = libraryText("Ontdek onze originele schaakmuziek. ", "Discover our original chess music. ") +
+    inventory + libraryText("Van humoristische schaakliedjes tot muziek voor tijdens het schaken. Luister gratis, ontdek jouw favorieten en stel je eigen afspeellijst samen.",
+                            "From humorous chess songs to music to play chess to. Listen for free, discover your favourites and build your own playlist.");
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", refreshHeaderDescription, {once:true});
+}
 function refreshLibraryControls() {
+  refreshHeaderDescription();
   const search = document.getElementById("musicSearch");
   const genre = document.getElementById("musicGenreFilter");
   const sorter = document.getElementById("musicSortSelect");
@@ -1137,6 +1156,7 @@ async function loadSongs() {
     if (!response.ok) throw new Error("Muziek ophalen mislukt");
     const songs = await response.json();
     allSongs = songs;
+    libraryLoaded = true;
     const player = window.SchaakMusicPlayer;
     player.setLibrary(songs);
     player.setShuffle(playlistShuffle);
@@ -1201,7 +1221,13 @@ async function loadTop10() {
 
       const likes = document.createElement("span");
       likes.className = "top10-likes";
-      likes.textContent = "👍 " + song.likes;
+      const heart = document.createElement("span");
+      heart.className = "top10-like-icon";
+      heart.textContent = "♡";
+      heart.setAttribute("aria-hidden", "true");
+      const likeCount = document.createElement("span");
+      likeCount.textContent = String(song.likes ?? 0);
+      likes.append(heart, likeCount);
 
       const playButton = document.createElement("button");
       playButton.className = "top10-play";
