@@ -76,3 +76,12 @@ main>header.academy-header{display:flex;align-items:center;text-align:left;justi
 @media(max-width:620px){main{padding:12px}main>header.academy-header{flex-wrap:wrap;gap:12px}.academy-header .academy-home img{width:90px}.academy-header .academy-intro{flex-basis:50%}.academy-header .academy-language{margin-left:auto}.workspace section{padding:12px}.study-heading h2{font-size:19px}#focusToggle{font-size:12px}}
 
 .academy-back{display:inline-block;margin-bottom:5px;font-size:12px;line-height:1.4;color:#c9b698;text-decoration:none}.academy-back:hover{color:#f3cb8b;text-decoration:underline}.academy-back:focus-visible{outline:2px solid #f3cb8b;outline-offset:3px}
+
+/* Music player is the actual shared site player, independent of the chess board. */
+.academy-header #siteMusicPlayerSlot { flex:0 1 auto!important; margin-left:0!important; }
+.academy-header .sgp { margin:0!important; }
+.academy-header .sgp-main { line-height:1.15; }
+.academy-header .sgp-panel { margin:0; }
+.academy-header .sgp p { margin:0; }
+@media(max-width:1000px){main>header.academy-header{flex-wrap:wrap;gap:12px}.academy-header #siteMusicPlayerSlot{flex:1 0 100%!important;justify-content:flex-end!important}}
+@media(max-width:370px){.academy-header #siteMusicPlayerSlot .sgp-main{gap:2px;padding:4px 5px}.academy-header #siteMusicPlayerSlot .sgp-meta{min-width:56px}}

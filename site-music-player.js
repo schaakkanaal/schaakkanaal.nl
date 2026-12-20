@@ -146,7 +146,7 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html", "/naroditsky-memorial/", "/naroditsky-memorial/index.html"]);
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html", "/naroditsky-memorial/", "/naroditsky-memorial/index.html", "/studiecentrum/", "/studiecentrum/index.html", "/studiecentrum/speedrun-academie/", "/studiecentrum/speedrun-academie/index.html"]);
   let navigationSequence=0, renderedURL=location.href;
   const scrollToHash=hash=>{try{document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();}catch{}};
   function navigate(url,push=true){
@@ -190,7 +190,7 @@
         document.body.append(s);
         if(!src&&old.type!=="module")resolve();
       });
-      if(target.pathname.startsWith("/triviant/")||target.pathname.startsWith("/naroditsky-memorial/")){scripts.reduce((p,old)=>p.then(()=>loadScript(old)),Promise.resolve()).catch(e=>console.warn("Spelscript laden mislukt",e));}else{scripts.forEach(old=>loadScript(old).catch(e=>console.warn("Script laden mislukt",e)));}
+      if(target.pathname.startsWith("/triviant/")||target.pathname.startsWith("/naroditsky-memorial/")||target.pathname.startsWith("/studiecentrum/")){scripts.reduce((p,old)=>p.then(()=>loadScript(old)),Promise.resolve()).catch(e=>console.warn("Spelscript laden mislukt",e));}else{scripts.forEach(old=>loadScript(old).catch(e=>console.warn("Script laden mislukt",e)));}
       mount();
       window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
       if(target.hash)setTimeout(()=>{if(sequence===navigationSequence)scrollToHash(target.hash);},40);else window.scrollTo(0,0);

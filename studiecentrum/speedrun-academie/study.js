@@ -4,14 +4,17 @@ import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.
 import {RightClickAnnotator} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import {Markers,MARKER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 const $=id=>document.getElementById(id);
+const pageRoot=$("study"),lifecycle=new AbortController();
+window.addEventListener("schaak:beforepagechange",()=>lifecycle.abort(),{once:true});
 // Static verified library; no API or server-side game processing needed.
 let records;
 try {
-  const response=await fetch(new URL("./games.json?v=0.1.0",import.meta.url));
+  const response=await fetch(new URL("./games.json?v=0.1.0",import.meta.url),{signal:lifecycle.signal});
   if(!response.ok)throw Error("HTTP "+response.status);
   records=await response.json();
   if(!Array.isArray(records)||!records.length)throw Error("Empty library");
-}catch(error){$("gameList").textContent="Bibliotheek kon niet worden geladen. Vernieuw de pagina.";throw error;}
+}catch(error){if(pageRoot?.isConnected)$("gameList").textContent="Bibliotheek kon niet worden geladen. Vernieuw de pagina.";throw error;}
+if(!pageRoot?.isConnected || lifecycle.signal.aborted)throw new DOMException("Academy page left","AbortError");
 const demo=records[0];
 let game=new Chess(), positions=[], moves=[], ply=0, orientation=COLOR.white, worker=null, ready=false, running=false, searching=false, pending=null, activeFen=null;
 const saved=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
@@ -19,6 +22,7 @@ const theme=$("theme"),pieces=$("pieceSet");theme.value=saved("schaakkanaal-boar
 const board=new Chessboard($("board"),{position:game.fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});
 function applyTheme(){ $("board-wrap").className="board theme-"+theme.value;try{localStorage.setItem("schaakkanaal-board-theme",theme.value)}catch{}}
 applyTheme();theme.onchange=applyTheme;let pieceRequest=0,activePieces=pieces.value;
+lifecycle.signal.addEventListener("abort",()=>{running=false;worker?.terminate();worker=null;pieceRequest++;board.destroy?.();},{once:true});
 async function choosePieces(){const n=++pieceRequest,v=pieces.value,url=location.origin+"/pieces/png/"+v+".svg";try{const response=await fetch(url);if(!response.ok)throw Error("HTTP "+response.status);const svg=await response.text();const parsed=new DOMParser().parseFromString(svg,"image/svg+xml");if(parsed.querySelector("parsererror")||!["wk","bk","wp","bp","wn","bn","wb","bb","wr","br","wq","bq"].every(id=>parsed.getElementById(id)))throw Error("Ongeldige stukset");if(n!==pieceRequest)return;const cache=document.getElementById("cm-chessboard-sprite");if(!cache)throw Error("Sprite-cache ontbreekt");cache.innerHTML=svg;board.props.style.pieces.file=url;board.view.redrawPieces();activePieces=v;try{localStorage.setItem("schaakkanaal-board-pieces",v)}catch{}}catch(e){if(n===pieceRequest){pieces.value=activePieces;$("styleStatus").textContent=e.message;}}}
 pieces.onchange=choosePieces;$("boardSettingsToggle").onclick=()=>{$("boardSettingsPopover").hidden=!$("boardSettingsPopover").hidden;};
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
@@ -106,14 +110,14 @@ function chooseMotifPiece(piece){motifPiece=piece;for(const button of palette.qu
 for(const piece of "KQRBNPkqrbnp"){const button=document.createElement("button");button.type="button";button.dataset.piece=piece;button.textContent=pieceSymbols[piece];button.title=pieceNames[piece];button.setAttribute("aria-label",pieceNames[piece]);button.onclick=()=>chooseMotifPiece(piece);palette.append(button);}
 $("motifErase").onclick=()=>chooseMotifPiece(null);$("motifClear").onclick=()=>{motifPieces.clear();showMotif();renderLibrary();};chooseMotifPiece("N");
 for(const [id,label] of [["first","Beginstelling"],["prev","Vorige zet"],["next","Volgende zet"],["last","Laatste zet"]]){$(id).title=label;$(id).setAttribute("aria-label",label);}
-document.addEventListener("pointerdown",e=>{if(!more.contains(e.target))more.open=false;});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")more.open=false;});
+document.addEventListener("pointerdown",e=>{if(!more.contains(e.target))more.open=false;},{signal:lifecycle.signal});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")more.open=false;},{signal:lifecycle.signal});
 updateMode();renderLibrary();
 
 function closeSettings(){ $("boardSettingsPopover").hidden=true; }
-document.addEventListener("pointerdown",e=>{if(!e.target.closest(".board-tools,.sk-picker"))closeSettings();},true);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();});
-window.addEventListener("blur",()=>{if(document.activeElement?.tagName==="IFRAME")closeSettings();});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".board-tools,.sk-picker"))closeSettings();},{capture:true,signal:lifecycle.signal});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();},{signal:lifecycle.signal});
+window.addEventListener("blur",()=>{if(document.activeElement?.tagName==="IFRAME")closeSettings();},{signal:lifecycle.signal});
 
 let rightPress=null;const boardElement=$("board");
 boardElement.addEventListener("contextmenu",e=>e.preventDefault());
@@ -127,10 +131,10 @@ function navigate(delta){if(mode==="motif")return;const h=mode==="search"?search
 $("first").onclick=()=>navigate(-Infinity);$("prev").onclick=()=>navigate(-1);$("next").onclick=()=>navigate(1);$("last").onclick=()=>navigate(Infinity);
 resetSearch.onclick=()=>{if(mode==="search"){searchHistory=[new Chess().fen()];searchPly=0;navigate(0);}else{studyHistory=positions.slice();studyPly=0;navigate(0);}};
 let lastWheel=0;$("board").addEventListener("wheel",e=>{if(mode==="motif"||e.ctrlKey||!e.deltaY)return;e.preventDefault();if(performance.now()-lastWheel<120)return;lastWheel=performance.now();navigate(e.deltaY>0?1:-1);},{passive:false});
-document.addEventListener("keydown",e=>{if(mode==="motif"||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,textarea,select,button,[contenteditable],#focusDivider"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();navigate(e.key==="ArrowLeft"?-1:1);}});
+document.addEventListener("keydown",e=>{if(mode==="motif"||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,textarea,select,button,[contenteditable],#focusDivider"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();navigate(e.key==="ArrowLeft"?-1:1);}},{signal:lifecycle.signal});
 updateNav();
 
-document.addEventListener("academy-focus-change",e=>{if(e.detail&&mode!=="study")switchMode("study");});
+document.addEventListener("academy-focus-change",e=>{if(e.detail&&mode!=="study")switchMode("study");},{signal:lifecycle.signal});
 
 
 // Validate and index each verified record. Matches include exact transpositions.

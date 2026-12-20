@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const pairs = [
+    ["Community Muziek","Community Music"],["Kies een nummer","Choose a track"],["Positie in nummer","Track position"],["Vorig nummer","Previous track"],["Volgend nummer","Next track"],["Muziekvolume","Music volume"],["Jouw afspeellijst","Your playlist"],["Je afspeellijst is nog leeg. Voeg nummers toe op de muziekpagina.","Your playlist is empty. Add tracks on the music page."],["Naar Community Muziek","Go to Community Music"],["Afspeellijst laden…","Loading playlist…"],["Afspelen","Play"],["Verwijderen","Remove"],
     ["Terug naar Studiecentrum","Back to Study Centre"],["← Terug naar Studiecentrum","← Back to Study Centre"],
     ["♟ Oefen tegen bot","♟ Practice against a bot"],
     ["Terug naar Schaakkanaal","Back to Schaakkanaal"],
@@ -61,6 +62,7 @@
     apply();
     const observer=new MutationObserver(records=>{for(const r of records){if(r.type==="characterData")visit(r.target);else if(r.type==="attributes")visit(r.target);else for(const node of r.addedNodes)visit(node);}});
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+    window.addEventListener("schaak:beforepagechange",()=>{observer.disconnect();delete window.academyI18n;},{once:true});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

@@ -3489,8 +3489,8 @@
   const originalText = new WeakMap(), originalAttrs = new WeakMap();
   const attrs = ["title","aria-label","placeholder","alt"];
   const skipSelector = "script,style,svg:not(#botCharacter svg),pre,code,textarea,[contenteditable=true],[data-no-translate],[data-site-language],#question,#pgn-display,#gameBotName,#selectedBotName,#victoryName,#player,#moveList,#moves,#openingLabel,#openingEco,.sgp-queue,.sgp-title[data-track]";
-  const isMemorial = () => /^\/naroditsky-memorial(?:\/|$)/.test(location.pathname);
-  const skip = el => isMemorial() || !el || !!el.closest(skipSelector);
+  const hasOwnTranslation = () => /^\/naroditsky-memorial(?:\/|$)/.test(location.pathname) || /^\/studiecentrum\/speedrun-academie(?:\/|$)/.test(location.pathname);
+  const skip = el => hasOwnTranslation() || !el || !!el.closest(skipSelector);
   function normalize(value) { return value.trim().replace(/\s+/g," "); }
   function english(value) {
     if (translations.has(value)) return translations.get(value);
@@ -3603,8 +3603,8 @@
     }
   }
   function refresh() {
-    // The Memorial has its own translator and language controls.
-    if (!document.body || isMemorial()) return;
+    // The Memorial and Speedrun Academy have their own translators and language controls.
+    if (!document.body || hasOwnTranslation()) return;
     document.documentElement.lang = lang;
     mount();
     const title = document.querySelector("title");
@@ -3637,7 +3637,7 @@
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
     window.addEventListener("schaak:pagechange",()=>{
       const next = new URLSearchParams(location.search).get("lang");
-      if (isMemorial()) return;
+      if (hasOwnTranslation()) return;
       if (valid(next)) { lang=next; persist(); }
       else if (valid(saved())) lang=saved();
       refresh();

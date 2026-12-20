@@ -61,3 +61,8 @@ footer { border-top: 1px solid #293d4d; background: #0714216b; }
 @media (prefers-reduced-motion: reduce) { .available { transition: none; } }
 
 @media (max-width: 370px) { .brand span { display:none; } }
+
+/* Shared mini-player, on a separate row when header space is limited. */
+.topbar #siteMusicPlayerSlot { flex: 0 1 auto !important; margin-left: 0 !important; }
+@media (max-width: 760px) { .topbar { flex-wrap:wrap; } .topbar #siteMusicPlayerSlot { flex:1 0 100% !important; justify-content:flex-start!important; } .topbar #siteMusicPlayerSlot #schaakGlobalPlayer { margin-left:0!important; } }
+@media (max-width: 370px) { .topbar #siteMusicPlayerSlot .sgp-main { gap:2px; padding:4px 5px; } .topbar #siteMusicPlayerSlot .sgp-meta { min-width:56px; } }
