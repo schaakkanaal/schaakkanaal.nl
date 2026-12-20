@@ -9,7 +9,7 @@ window.addEventListener("schaak:beforepagechange",()=>lifecycle.abort(),{once:tr
 // Static verified library; no API or server-side game processing needed.
 let records;
 try {
-  const response=await fetch(new URL("./games.json?v=0.1.7",import.meta.url),{signal:lifecycle.signal});
+  const response=await fetch(new URL("./games.json?v=0.1.8",import.meta.url),{signal:lifecycle.signal});
   if(!response.ok)throw Error("HTTP "+response.status);
   records=await response.json();
   if(!Array.isArray(records)||!records.length)throw Error("Empty library");
