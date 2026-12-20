@@ -155,7 +155,7 @@
     if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
     const current=new URL(renderedURL);
     if(target.pathname===current.pathname&&target.search===current.search&&target.hash){if(push)history.pushState({}, "",target.href);renderedURL=target.href;scrollToHash(target.hash);return;}
-    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"}}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
+    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"},cache:target.pathname.startsWith("/studiecentrum/")?"no-cache":"default"}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
       if(sequence!==navigationSequence)return;
       const parsed=new DOMParser().parseFromString(source,"text/html");
       window.dispatchEvent(new CustomEvent("schaak:beforepagechange",{detail:{url:target.href}}));
