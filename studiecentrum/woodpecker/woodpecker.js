@@ -2,8 +2,8 @@ import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdeliv
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
 import {create,localDay,dayLabel,tick,currentId,record,summary,valid} from "./schedule.mjs?v=0.1.0";
-const $=id=>document.getElementById(id),root=$("woodpecker-root"),key="schaakkanaal.woodpecker.preview10.v1";
-const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false;
+const $=id=>document.getElementById(id),root=$("woodpecker-root"),key="schaakkanaal.woodpecker.preview20.sim.v1";
+const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
 const storage=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
 function warning(message){$("error").textContent=message;$("error").hidden=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{if(!saveWarning){warning("Je browser kan de voortgang niet opslaan. Laat deze pagina open of sta lokale opslag toe.");saveWarning=true}return false}}
@@ -16,7 +16,10 @@ function accountClock(){if(!state?.active||isPaused()||finished||replaying||!clo
 function startClock(){clockAt=document.hidden||isPaused()?0:performance.now()}
 function stopClock(){accountClock();clockAt=0}
 function renderTimer(){if(state?.active){accountClock();$("timer").textContent=secondsText(state.active.seconds)}}
-function metrics(){const day=localDay(),m=summary(state,day);
+const trainingDay=()=>state?.simDay??localDay();
+function metrics(){const day=trainingDay(),m=summary(state,day);
+ $("simDayLabel").textContent="Testdag "+(day-state.simStartDay+1)+" · "+dayLabel(day);
+ $("nextDay").disabled=advancing||state.phase==="done";
  $("cycleMetric").textContent=state.cycle+" / 7";$("cycleDeadline").textContent=state.phase==="rest"?"Rust tot "+dayLabel(state.restUntil):state.phase==="done"?"Voltooid":"Doel: "+state.targetDays+" dagen";
  $("todayMetric").textContent=m.today+" / "+m.goal;$("todayProgress").max=Math.max(1,m.goal);$("todayProgress").value=m.today;
  $("setMetric").textContent=m.done+" / "+m.total;$("cycleProgress").max=Math.max(1,m.total);$("cycleProgress").value=m.done;
@@ -25,7 +28,7 @@ function metrics(){const day=localDay(),m=summary(state,day);
 }
 async function render(){if(!state){$("welcome").hidden=false;$("active").hidden=true;$("reset").hidden=true;return}
  $("welcome").hidden=true;$("active").hidden=false;$("reset").hidden=false;
- if(tick(state,localDay()))save();
+ if(tick(state,trainingDay()))save();
  metrics();$("training").hidden=state.phase!=="train";$("rest").hidden=state.phase!=="rest";$("completed").hidden=state.phase!=="done";
  if(state.phase==="rest"){$("restText").textContent="Cyclus "+state.cycle+" is afgerond. Je begint op zijn vroegst op "+dayLabel(state.restUntil)+" aan cyclus "+(state.cycle+1)+".";return}
  if(state.phase==="done"){$("completionText").textContent="Je hebt "+state.set.length+" opgaven herhaald in "+state.history.length+" cycli. Hieronder staan je resultaten per cyclus.";return}
@@ -135,17 +138,30 @@ function handleMove(e){
 }
 function solutionText(p){const g=makeGame(p,1),san=[];for(let i=1;i<p.moves.length;i++)san.push(uci(g,p.moves[i]).san);return san.join(" · ")}
 function complete(revealed){stopClock();const active=state.active;finished=true;locked=true;const correct=!active.wrong&&!revealed;const elapsed=active.seconds;
- record(state,{id:puzzle.id,correct,seconds:elapsed},localDay());save();metrics();applyPauseUI();
+ record(state,{id:puzzle.id,correct,seconds:elapsed},trainingDay());save();metrics();applyPauseUI();
  feedback(revealed?"Bekijk de oplossing en onthoud het patroon.":correct?"Uitstekend! Opgave in één keer goed.":"Goed opgelost. Blijf het patroon trainen.",revealed?"":"good");
  $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=state.phase==="train"?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;$("solutionLine").textContent=solutionText(puzzle);$("solutionLine").hidden=false;
 }
 async function replay(){if(replaying||stopped)return;locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;
  const playback=makeGame(puzzle,1);await board.setPosition(playback.fen(),false);for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped)return;uci(playback,puzzle.moves[i]);await board.setPosition(playback.fen(),true)}game=playback;replaying=false;$("next").disabled=false;$("replay").disabled=false;}
 $("solution").onclick=async()=>{if(locked||isPaused()||finished)return;state.active.wrong=true;complete(true);await replay()};$("replay").onclick=replay;
-$("next").onclick=()=>{if(replaying||pendingBoard)return;render().catch(e=>warning("Training kon niet verdergaan: "+e.message))};
-$("start").onclick=async()=>{if(!ids||state)return;state=create(ids,localDay());save();await render()};
+$("next").onclick=()=>{if(replaying||pendingBoard||advancing)return;render().catch(e=>warning("Training kon niet verdergaan: "+e.message))};
+async function advanceTestDay(){
+ if(!state||advancing||replaying||pendingBoard||resuming||state.phase==="done")return;
+ // Retain a partly solved puzzle, but do not count time while transitioning days.
+ advancing=true;$("nextDay").disabled=true;
+ try{
+  if(state.active&&!finished){pauseTraining();stopClock()}
+  state.simDay++;
+  save();
+  await render();
+ }catch(e){warning("De testdag kon niet worden gewisseld: "+e.message)}
+ finally{advancing=false;if(state)metrics()}
+}
+$("nextDay").onclick=advanceTestDay;
+$("start").onclick=async()=>{if(!ids||state)return;const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;save();await render()};
 $("reset").onclick=()=>{if(!confirm("Alle lokaal opgeslagen voortgang wissen en opnieuw beginnen?"))return;stopClock();try{localStorage.removeItem(key)}catch{}state=null;location.reload()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state?.active&&!finished)pauseTraining();},{signal:lifecycle.signal});
 function cleanup(){if(stopped)return;stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();board?.destroy()}
 window.addEventListener("pagehide",cleanup,{once:true});window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()});window.addEventListener("schaak:beforepagechange",cleanup,{once:true});
-try{const response=await fetch("./puzzles-preview.json?v=0.1.2",{signal:lifecycle.signal});if(!response.ok)throw Error("Opgaven niet beschikbaar");bank=await response.json();ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));if(ids.length!==10||byId.size!==10)throw Error("Opgavenbestand ongeldig");const raw=storage(key,"");if(raw){const parsed=JSON.parse(raw);if(!valid(parsed,ids)){warning("De opgeslagen voortgang is niet compatibel met deze proefversie. Reset de training om opnieuw te beginnen.");$("reset").hidden=false;throw Error("Ongeldige opgeslagen voortgang")}state=parsed}await render();let seconds=0;interval=setInterval(()=>{if(state?.active&&!finished&&!isPaused()&&!document.hidden){renderTimer();if(++seconds%5===0)save()}else if(state?.phase==="rest"&&!document.hidden&&localDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message))},1000)}catch(e){if(!stopped){warning("Training kon niet worden geladen: "+e.message);$("reset").hidden=!storage(key,"")}}
+try{const response=await fetch("./puzzles-preview-20.json?v=0.1.4",{signal:lifecycle.signal});if(!response.ok)throw Error("Opgaven niet beschikbaar");bank=await response.json();ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));if(ids.length!==20||byId.size!==20)throw Error("Opgavenbestand ongeldig");const raw=storage(key,"");if(raw){const parsed=JSON.parse(raw);if(!valid(parsed,ids)||!Number.isInteger(parsed.simDay)||!Number.isInteger(parsed.simStartDay)||parsed.simDay<parsed.simStartDay){warning("De opgeslagen voortgang is niet compatibel met deze proefversie. Reset de training om opnieuw te beginnen.");$("reset").hidden=false;throw Error("Ongeldige opgeslagen voortgang")}state=parsed}await render();let seconds=0;interval=setInterval(()=>{if(state?.active&&!finished&&!isPaused()&&!document.hidden){renderTimer();if(++seconds%5===0)save()}else if(state?.phase==="rest"&&!document.hidden&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message))},1000)}catch(e){if(!stopped){warning("Training kon niet worden geladen: "+e.message);$("reset").hidden=!storage(key,"")}}

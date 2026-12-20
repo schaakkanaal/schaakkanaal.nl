@@ -85,3 +85,7 @@ main>header.academy-header{display:flex;align-items:center;text-align:left;justi
 .academy-header .sgp p { margin:0; }
 @media(max-width:1000px){main>header.academy-header{flex-wrap:wrap;gap:12px}.academy-header #siteMusicPlayerSlot{flex:1 0 100%!important;justify-content:flex-end!important}}
 @media(max-width:370px){.academy-header #siteMusicPlayerSlot .sgp-main{gap:2px;padding:4px 5px}.academy-header #siteMusicPlayerSlot .sgp-meta{min-width:56px}}
+
+/* Clear navigation back to the study dashboard, instead of a small text link. */
+.academy-intro .academy-back{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #8a7355;border-radius:6px;background:#1a3041;color:#e5c28e;font-size:13px;font-weight:650;margin-bottom:8px}
+.academy-intro .academy-back:hover{background:#263d4e;border-color:#c5a36d;color:#f3cb8b;text-decoration:none}
