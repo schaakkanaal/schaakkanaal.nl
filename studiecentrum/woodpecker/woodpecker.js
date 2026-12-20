@@ -1,4 +1,4 @@
-import {createMinimalSounds,soundEventForMove} from "./minimal-sounds.mjs?v=1";
+import {createMinimalSounds,soundEventForMove} from "./minimal-sounds.mjs?v=2";
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
@@ -38,7 +38,7 @@ function moveSound(move,g){
  try{
   unlockSound();
   if(!audioContext)return;
-  const event=soundEventForMove(move,g.isCheck());
+  const event=soundEventForMove(move);
   const play=()=>{if(!audioAllowed()||audioContext.state!=="running")return;minimalSounds??=createMinimalSounds(audioContext);minimalSounds.play(event,prefs.volume)};
   if(audioContext.state==="running")play();else audioContext.resume().then(play).catch(()=>{});
  }catch{}
