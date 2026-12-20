@@ -105,7 +105,21 @@
 #woodpecker-root.focus-mode .focus-exit{justify-self:end;font-size:13px;padding:8px 12px}
 #woodpecker-root.focus-mode .board-panel,#woodpecker-root.focus-mode .session-panel{background:transparent;border-color:transparent;padding:8px}
 #woodpecker-root.focus-mode .training-grid{grid-template-columns:minmax(0,calc(var(--board-limit) * var(--board-scale) + 18px)) minmax(270px,1fr)}
-#woodpecker-root.focus-mode .size-control{margin-top:5px}
+/* Keep the board as the visual centre in focus mode. Only its corner handle is needed. */
+#woodpecker-root.focus-mode .size-control{display:none}
+#woodpecker-root.focus-mode .session-panel{width:100%;max-width:460px;min-height:0;gap:8px;font-size:14px}
+#woodpecker-root.focus-mode .session-panel h2{font-size:18px}
+#woodpecker-root.focus-mode .focus-progress{margin-top:0;font-size:12px}
+#woodpecker-root.focus-mode .session-clock{padding:7px 0}
+#woodpecker-root.focus-mode .session-clock strong{font-size:23px}
+#woodpecker-root.focus-mode .session-panel .primary,#woodpecker-root.focus-mode .session-panel .secondary{min-height:36px;padding:7px 12px;font-size:13px;margin:0}
+#woodpecker-root.focus-mode .session-panel .pause-btn{padding:5px 9px;font-size:12px}
+#woodpecker-root.focus-mode .feedback{padding:10px 12px;min-height:0;font-size:13px}
+#woodpecker-root.focus-mode .solution-review{padding:9px 10px;gap:6px}
+#woodpecker-root.focus-mode .solution-line,#woodpecker-root.focus-mode .solution-review .muted,#woodpecker-root.focus-mode #source{font-size:12px}
+#woodpecker-root.focus-mode .review-nav button{padding:4px 12px;min-height:30px;font-size:13px}
+#woodpecker-root.focus-mode .session-panel>small{display:none}
+
 @media(max-width:850px){
  #woodpecker-root,#woodpecker-root.focus-mode{--board-limit:min(94vw,730px)}
  #woodpecker-root .training-grid,#woodpecker-root.focus-mode .training-grid{grid-template-columns:minmax(0,1fr)}
