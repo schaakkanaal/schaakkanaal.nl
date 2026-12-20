@@ -10,7 +10,7 @@
   window.addEventListener("schaak:beforepagechange",()=>{observer.disconnect();lifecycle.abort();},{once:true});
   translate();
   // Counts come from the same data source as the academy, not duplicated constants.
-  fetch("./speedrun-academie/games.json?v=0.1.6",{signal:lifecycle.signal})
+  fetch("./speedrun-academie/games.json?v=0.1.7",{signal:lifecycle.signal})
     .then(response => { if (!response.ok) throw new Error("Academy data unavailable"); return response.json(); })
     .then(games => {
       if(!counts?.isConnected || !Array.isArray(games)) return;
