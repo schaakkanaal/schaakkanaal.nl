@@ -1,3 +1,4 @@
+import {mountChessAudio} from "/chess-audio.mjs?v=1";
 import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
@@ -100,7 +101,9 @@ function playSound(audio) {
   }
 }
 
+const boardAudio = mountChessAudio({settings:document.getElementById("boardSettingsPopover"),enabled:()=>soundEnabled});
 function playMoveSound(move, resultingPosition) {
+    if (boardAudio.playMinimal(move, resultingPosition)) return;
   if (resultingPosition.isCheck()) playSound(checkSound);
   else if (move?.flags?.includes("k") || move?.flags?.includes("q")) playSound(castleSound);
   else if (move?.captured) playSound(captureSound);

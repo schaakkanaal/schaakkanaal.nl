@@ -1,4 +1,4 @@
-import {createMinimalSounds,soundEventForMove} from "./minimal-sounds.mjs?v=2";
+import {mountChessAudio} from "/chess-audio.mjs?v=1";
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
@@ -16,7 +16,7 @@ prefs.size=clamp(Number(prefs.size)||100,55,100);prefs.focusSize=clamp(Number(pr
 prefs.volume=Number.isFinite(Number(prefs.volume))?clamp(Number(prefs.volume),0,100):30;
 prefs.speed=prefs.speed===true;prefs.success=prefs.success!==false;
 function savePrefs(){try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
-let focus=false, autoTimer=0, reviewPly=1, reviewBusy=false, loading=false, audioContext, minimalSounds, resizeFrame=0, dragStart=null, inputInProgress=false;
+let focus=false, autoTimer=0, reviewPly=1, reviewBusy=false, loading=false, audioContext, resizeFrame=0, dragStart=null, inputInProgress=false;
 function resizeBoard(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(!inputInProgress&&!stopped&&board)board.view?.handleResize?.()})}
 function applySize(value,remember=true){const size=clamp(Number(value)||100,55,100);root.style.setProperty("--board-scale",String(size/100));$("boardSize").value=size;if(remember){prefs[focus?"focusSize":"size"]=size;savePrefs()}resizeBoard()}
 function setFocus(on){if(on&&$("training").hidden)return;focus=on;root.classList.toggle("focus-mode",on);$("focusToggle").setAttribute("aria-pressed",String(on));$("focusToggle").hidden=on;$("focusExit").hidden=!on;$("focusProgress").hidden=!on;closeBoardSettings();applySize(prefs[on?"focusSize":"size"],false);if(on)window.scrollTo({top:0,behavior:"instant"})}
@@ -30,19 +30,11 @@ window.addEventListener("resize",resizeBoard,{signal:lifecycle.signal});
 applySize(prefs.size,false);
 $("speedMode").checked=prefs.speed;$("speedMode").onchange=()=>{prefs.speed=$("speedMode").checked;savePrefs();cancelAuto()};
 $("moveVolume").value=prefs.volume;$("volumeValue").textContent=prefs.volume+"%";
-$("moveVolume").oninput=e=>{prefs.volume=Number(e.target.value);$("volumeValue").textContent=prefs.volume+"%";savePrefs();minimalSounds?.setVolume(prefs.volume)};
+$("moveVolume").oninput=e=>{prefs.volume=Number(e.target.value);$("volumeValue").textContent=prefs.volume+"%";savePrefs();boardAudio.setVolume(prefs.volume)};
 $("successSound").checked=prefs.success;$("successSound").onchange=()=>{prefs.success=$("successSound").checked;savePrefs()};
 function audioAllowed(){return prefs.volume>0&&!document.hidden&&!isPaused()&&!stopped}
-function moveSound(move,g){
- if(!audioAllowed())return;
- try{
-  unlockSound();
-  if(!audioContext)return;
-  const event=soundEventForMove(move);
-  const play=()=>{if(!audioAllowed()||audioContext.state!=="running")return;minimalSounds??=createMinimalSounds(audioContext);minimalSounds.play(event,prefs.volume)};
-  if(audioContext.state==="running")play();else audioContext.resume().then(play).catch(()=>{});
- }catch{}
-}
+const boardAudio=mountChessAudio({settings:$("settings"),fallback:"minimal",enabled:audioAllowed,volume:()=>prefs.volume,signal:lifecycle.signal,wrap:true});
+function moveSound(move,g){boardAudio.play(move,g)}
 function unlockSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&(prefs.success||prefs.volume>0)){audioContext??=new AC();if(audioContext.state==="suspended")audioContext.resume().catch(()=>{})}}catch{}}
 function successTone(){if(!prefs.success||document.hidden||!audioContext||audioContext.state!=="running")return;try{const t=audioContext.currentTime;for(const [i,hz] of [660,880].entries()){const o=audioContext.createOscillator(),g=audioContext.createGain(),start=t+i*.085;o.type="sine";o.frequency.value=hz;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.045,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+.18);o.connect(g);g.connect(audioContext.destination);o.start(start);o.stop(start+.19)}}catch{}}
 root.addEventListener("pointerdown",unlockSound,{signal:lifecycle.signal});root.addEventListener("keydown",unlockSound,{signal:lifecycle.signal});
