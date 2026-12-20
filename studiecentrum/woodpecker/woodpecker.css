@@ -68,3 +68,5 @@
 .simulator{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;margin-bottom:12px;background:#0d2131;border:1px solid #43505c;border-radius:10px}
 .simulator strong{font-size:14px;color:#e5c28e}.simulator p{font-size:13px;margin-top:3px;color:#b9c9d4}.test-tag{font-size:10px;font-weight:600;margin-left:6px;border:1px solid #806943;padding:2px 6px;border-radius:4px;color:#d8b77a}.sim-next{font-size:13px;white-space:nowrap;color:#e8c795;border-color:#967951}.sim-next:hover{background:#263c4b}
 @media(max-width:480px){.simulator{padding:10px;gap:8px}.sim-next{padding:8px 10px}.test-tag{display:none}}
+
+.sim-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}

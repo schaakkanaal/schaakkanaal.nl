@@ -1,8 +1,8 @@
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
-import {create,localDay,dayLabel,tick,currentId,record,summary,valid} from "./schedule.mjs?v=0.1.0";
-const $=id=>document.getElementById(id),root=$("woodpecker-root"),key="schaakkanaal.woodpecker.preview20.sim.v1";
+import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS} from "./schedule.mjs?v=0.2.0";
+const $=id=>document.getElementById(id),root=$("woodpecker-root"),key="schaakkanaal.woodpecker.preview20.sim.v2";
 const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
 const storage=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
 function warning(message){$("error").textContent=message;$("error").hidden=false}
@@ -19,9 +19,9 @@ function renderTimer(){if(state?.active){accountClock();$("timer").textContent=s
 const trainingDay=()=>state?.simDay??localDay();
 function metrics(){const day=trainingDay(),m=summary(state,day);
  $("simDayLabel").textContent="Testdag "+(day-state.simStartDay+1)+" · "+dayLabel(day);
- $("nextDay").disabled=advancing||state.phase==="done";
- $("cycleMetric").textContent=state.cycle+" / 7";$("cycleDeadline").textContent=state.phase==="rest"?"Rust tot "+dayLabel(state.restUntil):state.phase==="done"?"Voltooid":"Doel: "+state.targetDays+" dagen";
- $("todayMetric").textContent=m.today+" / "+m.goal;$("todayProgress").max=Math.max(1,m.goal);$("todayProgress").value=m.today;
+ $("nextDay").disabled=advancing||state.phase==="done";$("endFirstCycle").hidden=state.phase!=="train"||state.cycle!==1||!m.done;$("endFirstCycle").disabled=advancing;
+ $("cycleMetric").textContent=state.cycle+" / "+TARGETS.length;$("cycleDeadline").textContent=state.phase==="rest"?"Rust tot "+dayLabel(state.restUntil):state.phase==="done"?"Voltooid":"Doel: "+state.targetDays+" dagen · "+m.daysLeft+" over";
+ $("todayMetric").textContent=m.goal===null?String(m.today):m.today+" / "+m.goal;$("todayProgress").hidden=m.goal===null;$("todayProgress").max=Math.max(1,m.goal??1);$("todayProgress").value=m.today;
  $("setMetric").textContent=m.done+" / "+m.total;$("cycleProgress").max=Math.max(1,m.total);$("cycleProgress").value=m.done;
  $("accuracyMetric").textContent=m.done?Math.round(m.correct*100/m.done)+"%":"—";$("timeMetric").textContent=m.done?"Gemiddeld "+secondsText(m.seconds/m.done)+" per opgave":"Nog geen resultaten";
  $("historyBody").replaceChildren(...state.history.map(h=>{const tr=document.createElement("tr");for(const v of [h.cycle,h.count,h.days,Math.round(h.correct*100/h.count)+"%",secondsText(h.seconds/h.count)]){let td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}));$("history").hidden=!state.history.length;$("resultsHint").hidden=!!state.history.length;
@@ -29,9 +29,10 @@ function metrics(){const day=trainingDay(),m=summary(state,day);
 async function render(){if(!state){$("welcome").hidden=false;$("active").hidden=true;$("reset").hidden=true;return}
  $("welcome").hidden=true;$("active").hidden=false;$("reset").hidden=false;
  if(tick(state,trainingDay()))save();
- metrics();$("training").hidden=state.phase!=="train";$("rest").hidden=state.phase!=="rest";$("completed").hidden=state.phase!=="done";
+ metrics();const exhausted=state.phase==="train"&&!currentId(state);$("bankExhausted").hidden=!exhausted;$("training").hidden=state.phase!=="train"||exhausted;$("rest").hidden=state.phase!=="rest";$("completed").hidden=state.phase!=="done";
  if(state.phase==="rest"){$("restText").textContent="Cyclus "+state.cycle+" is afgerond. Je begint op zijn vroegst op "+dayLabel(state.restUntil)+" aan cyclus "+(state.cycle+1)+".";return}
  if(state.phase==="done"){$("completionText").textContent="Je hebt "+state.set.length+" opgaven herhaald in "+state.history.length+" cycli. Hieronder staan je resultaten per cyclus.";return}
+ if(exhausted)return;
  await loadPuzzle();
 }
 const theme=$("theme"),pieces=$("pieceSet");
@@ -140,25 +141,25 @@ function solutionText(p){const g=makeGame(p,1),san=[];for(let i=1;i<p.moves.leng
 function complete(revealed){stopClock();const active=state.active;finished=true;locked=true;const correct=!active.wrong&&!revealed;const elapsed=active.seconds;
  record(state,{id:puzzle.id,correct,seconds:elapsed},trainingDay());save();metrics();applyPauseUI();
  feedback(revealed?"Bekijk de oplossing en onthoud het patroon.":correct?"Uitstekend! Opgave in één keer goed.":"Goed opgelost. Blijf het patroon trainen.",revealed?"":"good");
- $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=state.phase==="train"?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;$("solutionLine").textContent=solutionText(puzzle);$("solutionLine").hidden=false;
+ $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=state.phase==="train"&&currentId(state)?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;$("solutionLine").textContent=solutionText(puzzle);$("solutionLine").hidden=false;
 }
 async function replay(){if(replaying||stopped)return;locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;
  const playback=makeGame(puzzle,1);await board.setPosition(playback.fen(),false);for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped)return;uci(playback,puzzle.moves[i]);await board.setPosition(playback.fen(),true)}game=playback;replaying=false;$("next").disabled=false;$("replay").disabled=false;}
 $("solution").onclick=async()=>{if(locked||isPaused()||finished)return;state.active.wrong=true;complete(true);await replay()};$("replay").onclick=replay;
 $("next").onclick=()=>{if(replaying||pendingBoard||advancing)return;render().catch(e=>warning("Training kon niet verdergaan: "+e.message))};
-async function advanceTestDay(){
+async function advanceTestDay(endFirst=false){
  if(!state||advancing||replaying||pendingBoard||resuming||state.phase==="done")return;
  // Retain a partly solved puzzle, but do not count time while transitioning days.
  advancing=true;$("nextDay").disabled=true;
  try{
   if(state.active&&!finished){pauseTraining();stopClock()}
-  state.simDay++;
+  state.simDay=endFirst&&state.cycle===1&&state.phase==="train"&&state.results.length?state.startDay+TARGETS[0]:state.simDay+1;
   save();
   await render();
  }catch(e){warning("De testdag kon niet worden gewisseld: "+e.message)}
  finally{advancing=false;if(state)metrics()}
 }
-$("nextDay").onclick=advanceTestDay;
+$("nextDay").onclick=()=>advanceTestDay();$("endFirstCycle").onclick=()=>advanceTestDay(true);
 $("start").onclick=async()=>{if(!ids||state)return;const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;save();await render()};
 $("reset").onclick=()=>{if(!confirm("Alle lokaal opgeslagen voortgang wissen en opnieuw beginnen?"))return;stopClock();try{localStorage.removeItem(key)}catch{}state=null;location.reload()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state?.active&&!finished)pauseTraining();},{signal:lifecycle.signal});
