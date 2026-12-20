@@ -74,3 +74,5 @@ main>header.academy-header{display:flex;align-items:center;text-align:left;justi
 .academy-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:14px;color:#b9c0c8;font-size:12px}
 @media(max-width:1050px){.workspace{grid-template-columns:1fr}#gameList{max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:7px}#gameList>p{grid-column:1/-1}.game-card{margin:0}}
 @media(max-width:620px){main{padding:12px}main>header.academy-header{flex-wrap:wrap;gap:12px}.academy-header .academy-home img{width:90px}.academy-header .academy-intro{flex-basis:50%}.academy-header .academy-language{margin-left:auto}.workspace section{padding:12px}.study-heading h2{font-size:19px}#focusToggle{font-size:12px}}
+
+.academy-back{display:inline-block;margin-bottom:5px;font-size:12px;line-height:1.4;color:#c9b698;text-decoration:none}.academy-back:hover{color:#f3cb8b;text-decoration:underline}.academy-back:focus-visible{outline:2px solid #f3cb8b;outline-offset:3px}
