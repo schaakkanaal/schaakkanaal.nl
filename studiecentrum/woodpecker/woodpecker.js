@@ -40,6 +40,19 @@ let pieceRequest=0,activePieces=pieces.value;
 async function choosePieces(){if(!board)return;const n=++pieceRequest,v=pieces.value,url=location.origin+"/pieces/png/"+v+".svg";try{const response=await fetch(url);if(!response.ok)throw Error();const svg=await response.text(),parsed=new DOMParser().parseFromString(svg,"image/svg+xml");if(parsed.querySelector("parsererror")||!["wk","bk","wp","bp","wn","bn","wb","bb","wr","br","wq","bq"].every(id=>parsed.getElementById(id)))throw Error();if(n!==pieceRequest||stopped)return;const cache=document.getElementById("cm-chessboard-sprite");if(!cache)throw Error();cache.innerHTML=svg;board.props.style.pieces.file=url;board.view.redrawPieces();activePieces=v;try{localStorage.setItem("schaakkanaal-board-pieces",v)}catch{}}catch{if(n===pieceRequest){pieces.value=activePieces;$("settingsStatus").textContent="De stukset kon niet worden geladen."}}}
 pieces.onchange=choosePieces;$("settingsToggle").onclick=()=>{$("settings").hidden=!$("settings").hidden;$("settingsToggle").setAttribute("aria-expanded",String(!$("settings").hidden))};
 mountBoardPicker({settings:$("settings"),theme,pieces,onChoose:async(select)=>{if(select===pieces)await choosePieces();else applyTheme();},signal:lifecycle.signal});
+function closeBoardSettings(){
+ $("settings").hidden=true;$("settingsToggle").setAttribute("aria-expanded","false");
+}
+// The floating theme/piece chooser lives outside the settings element. Keep it
+// open for clicks inside either panel; all other clicks close both.
+document.addEventListener("click",event=>{
+ if(!root?.isConnected||$("settings").hidden)return;
+ const target=event.target;
+ if($("settings").contains(target)||$("settingsToggle").contains(target)||target.closest?.(".sk-picker"))return;
+ closeBoardSettings();
+},{signal:lifecycle.signal});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("settings").hidden)closeBoardSettings()},{signal:lifecycle.signal});
+
 function makeGame(p,step){const g=new Chess(p.fen);for(let i=0;i<step;i++)uci(g,p.moves[i]);return g}
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;
  if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,seconds:0,paused:document.hidden};save()}
@@ -63,7 +76,7 @@ function applyPauseUI(){
 }
 function pauseTraining(){
  if(!state?.active||finished||isPaused())return;
- stopClock();state.active.paused=true;locked=true;
+ stopClock();state.active.paused=true;locked=true;pendingAttempt=null;
  applyPauseUI();save();
  if(board){if(!pendingBoard)board.cancelMoveInput?.();board.setPosition(EMPTY_BOARD,false).catch(()=>{})}
 }
@@ -80,20 +93,45 @@ async function resumeTraining(){
 $("pause").onclick=pauseTraining;$("resume").onclick=resumeTraining;
 
 function syncBoard(){setTimeout(async()=>{if(stopped)return;try{await board.setPosition(isPaused()?EMPTY_BOARD:game.fen(),false)}finally{pendingBoard=false;locked=finished||isPaused();$("next").disabled=false}},120)}
-function handleMove(e){if(e.type===INPUT_EVENT_TYPE.moveInputStarted)return !locked&&!isPaused()&&!finished&&!!game&&game.get(e.square)?.color===game.turn();
+let pendingAttempt=null;
+function handleMove(e){
+ if(e.type===INPUT_EVENT_TYPE.moveInputStarted){
+  pendingAttempt=null;
+  if(locked||isPaused()||finished||!game)return false;
+  const from=e.squareFrom||e.square;
+  return !!from&&game.moves({square:from,verbose:true}).length>0;
+ }
+ // Hovering over a square or dragging outside the board must not validate an attempt.
+ if(e.type===INPUT_EVENT_TYPE.movingOverSquare)return;
+ if(e.type===INPUT_EVENT_TYPE.moveInputCanceled){pendingAttempt=null;return false}
  if(e.type===INPUT_EVENT_TYPE.validateMoveInput){
+  pendingAttempt=null;
   if(locked||isPaused()||finished||!state.active)return false;
   const from=e.squareFrom,to=e.squareTo,expected=puzzle.moves[state.active.step];
-  const legal=game.moves({square:from,verbose:true}).some(m=>m.to===to);if(!legal){feedback("Die zet is niet toegestaan. Probeer opnieuw.","bad");return false}
-  if(from+to!==expected.slice(0,4)){state.active.wrong=true;accountClock();save();feedback("Dat is niet de oplossing van deze opgave. Probeer opnieuw.","bad");return false}
-  // The selected dataset has no promotions. Apply the expected move and any forced reply.
-  e.animate=false;locked=true;uci(game,expected);state.active.step++;
+  if(!from||!to||from===to||!expected)return false;
+  const candidates=game.moves({square:from,verbose:true}).filter(m=>m.to===to);
+  if(!candidates.length)return false; // cm-chessboard returns illegal drops without feedback or penalty.
+  const correct=from+to===expected.slice(0,4);
+  pendingAttempt={id:puzzle.id,step:state.active.step,expected,correct};
+  // Keep the board unchanged for legal but incorrect puzzle attempts; score after input is finished.
+  if(correct)e.animate=false;
+  return correct;
+ }
+ if(e.type===INPUT_EVENT_TYPE.moveInputFinished){
+  const attempt=pendingAttempt;pendingAttempt=null;
+  if(!attempt||locked||isPaused()||finished||!state.active||attempt.id!==puzzle.id||attempt.step!==state.active.step)return false;
+  if(!attempt.correct){
+   state.active.wrong=true;accountClock();save();feedback("Dat is niet de oplossing van deze opgave. Probeer opnieuw.","bad");
+   return false;
+  }
+  if(!e.legalMove)return false;
+  locked=true;uci(game,attempt.expected);state.active.step++;
   if(state.active.step<puzzle.moves.length){uci(game,puzzle.moves[state.active.step]);state.active.step++}
   pendingBoard=true;$("next").disabled=true;
   if(state.active.step>=puzzle.moves.length){complete(false)}else{save();feedback("Goed! Vind de volgende zet.","good")}
-  syncBoard();return true;
+  syncBoard();return false;
  }
- return true;
+ return false;
 }
 function solutionText(p){const g=makeGame(p,1),san=[];for(let i=1;i<p.moves.length;i++)san.push(uci(g,p.moves[i]).san);return san.join(" · ")}
 function complete(revealed){stopClock();const active=state.active;finished=true;locked=true;const correct=!active.wrong&&!revealed;const elapsed=active.seconds;
