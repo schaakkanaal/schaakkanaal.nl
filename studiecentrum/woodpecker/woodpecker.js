@@ -2,11 +2,13 @@ import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdeliv
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
 import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS} from "./schedule.mjs?v=0.2.0";
+import {categories,matching} from "./categories.mjs?v=0.1.6";
+const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;
 const $=id=>document.getElementById(id),root=$("woodpecker-root"),key="schaakkanaal.woodpecker.preview20.sim.v2";
 const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
 const storage=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
 function warning(message){$("error").textContent=message;$("error").hidden=false}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{if(!saveWarning){warning("Je browser kan de voortgang niet opslaan. Laat deze pagina open of sta lokale opslag toe.");saveWarning=true}return false}}
+function save(){if(freeMode)return true;try{localStorage.setItem(key,JSON.stringify(state));return true}catch{if(!saveWarning){warning("Je browser kan de voortgang niet opslaan. Laat deze pagina open of sta lokale opslag toe.");saveWarning=true}return false}}
 function uci(g,m){return g.move({from:m.slice(0,2),to:m.slice(2,4),...(m.length===5?{promotion:m[4]}:{})})}
 function secondsText(n){n=Math.round(n||0);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
 function feedback(text,type=""){$("feedback").textContent=text;$("feedback").className="feedback"+(type?" "+type:"")}
@@ -17,7 +19,7 @@ function startClock(){clockAt=document.hidden||isPaused()?0:performance.now()}
 function stopClock(){accountClock();clockAt=0}
 function renderTimer(){if(state?.active){accountClock();$("timer").textContent=secondsText(state.active.seconds)}}
 const trainingDay=()=>state?.simDay??localDay();
-function metrics(){const day=trainingDay(),m=summary(state,day);
+function metrics(){if(freeMode)return;const day=trainingDay(),m=summary(state,day);
  $("simDayLabel").textContent="Testdag "+(day-state.simStartDay+1)+" · "+dayLabel(day);
  $("nextDay").disabled=advancing||state.phase==="done";$("endFirstCycle").hidden=state.phase!=="train"||state.cycle!==1||!m.done;$("endFirstCycle").disabled=advancing;
  $("cycleMetric").textContent=state.cycle+" / "+TARGETS.length;$("cycleDeadline").textContent=state.phase==="rest"?"Rust tot "+dayLabel(state.restUntil):state.phase==="done"?"Voltooid":"Doel: "+state.targetDays+" dagen · "+m.daysLeft+" over";
@@ -27,12 +29,12 @@ function metrics(){const day=trainingDay(),m=summary(state,day);
  $("historyBody").replaceChildren(...state.history.map(h=>{const tr=document.createElement("tr");for(const v of [h.cycle,h.count,h.days,Math.round(h.correct*100/h.count)+"%",secondsText(h.seconds/h.count)]){let td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}));$("history").hidden=!state.history.length;$("resultsHint").hidden=!!state.history.length;
 }
 async function render(){if(!state){$("welcome").hidden=false;$("active").hidden=true;$("reset").hidden=true;return}
- $("welcome").hidden=true;$("active").hidden=false;$("reset").hidden=false;
- if(tick(state,trainingDay()))save();
+ $("welcome").hidden=true;$("active").hidden=false;$("reset").hidden=freeMode;
+ if(!freeMode&&tick(state,trainingDay()))save();
  metrics();const exhausted=state.phase==="train"&&!currentId(state);$("bankExhausted").hidden=!exhausted;$("training").hidden=state.phase!=="train"||exhausted;$("rest").hidden=state.phase!=="rest";$("completed").hidden=state.phase!=="done";
  if(state.phase==="rest"){$("restText").textContent="Cyclus "+state.cycle+" is afgerond. Je begint op zijn vroegst op "+dayLabel(state.restUntil)+" aan cyclus "+(state.cycle+1)+".";return}
  if(state.phase==="done"){$("completionText").textContent="Je hebt "+state.set.length+" opgaven herhaald in "+state.history.length+" cycli. Hieronder staan je resultaten per cyclus.";return}
- if(exhausted)return;
+ if(exhausted){if(freeMode){$("bankExhausted").hidden=true;$("freeDone").hidden=false;$("freeResult").textContent=state.results.filter(r=>r.correct).length+" van "+state.results.length+" opgaven in één keer goed."}return;}
  await loadPuzzle();
 }
 const theme=$("theme"),pieces=$("pieceSet");
@@ -165,4 +167,4 @@ $("reset").onclick=()=>{if(!confirm("Alle lokaal opgeslagen voortgang wissen en 
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state?.active&&!finished)pauseTraining();},{signal:lifecycle.signal});
 function cleanup(){if(stopped)return;stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();board?.destroy()}
 window.addEventListener("pagehide",cleanup,{once:true});window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()});window.addEventListener("schaak:beforepagechange",cleanup,{once:true});
-try{const response=await fetch("./puzzles-preview-20.json?v=0.1.4",{signal:lifecycle.signal});if(!response.ok)throw Error("Opgaven niet beschikbaar");bank=await response.json();ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));if(ids.length!==20||byId.size!==20)throw Error("Opgavenbestand ongeldig");const raw=storage(key,"");if(raw){const parsed=JSON.parse(raw);if(!valid(parsed,ids)||!Number.isInteger(parsed.simDay)||!Number.isInteger(parsed.simStartDay)||parsed.simDay<parsed.simStartDay){warning("De opgeslagen voortgang is niet compatibel met deze proefversie. Reset de training om opnieuw te beginnen.");$("reset").hidden=false;throw Error("Ongeldige opgeslagen voortgang")}state=parsed}await render();let seconds=0;interval=setInterval(()=>{if(state?.active&&!finished&&!isPaused()&&!document.hidden){renderTimer();if(++seconds%5===0)save()}else if(state?.phase==="rest"&&!document.hidden&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message))},1000)}catch(e){if(!stopped){warning("Training kon niet worden geladen: "+e.message);$("reset").hidden=!storage(key,"")}}
+try{const response=await fetch(freeMode?"./puzzles.json?v=0.1.6":"./puzzles-preview-20.json?v=0.1.4",{signal:lifecycle.signal});if(!response.ok)throw Error("Opgaven niet beschikbaar");bank=await response.json();if(freeMode){bank=matching(bank,freeKey);const selected=params.get("opgave");if(selected){bank=bank.filter(p=>p.id===selected)}}ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));if(!ids.length||byId.size!==ids.length||(!freeMode&&ids.length!==20))throw Error("Opgavenbestand ongeldig");if(freeMode){const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("daySimulator").hidden=true;$("metrics").hidden=true;$("courseResults").hidden=true;$("trainingSubtitle").textContent="Vrije training · "+categories.find(c=>c[0]===freeKey)[1];$("sessionNote").textContent="Vrij oefenen heeft geen invloed op je Woodpecker-voortgang.";$("woodpecker-root").querySelectorAll(".topbar a").forEach(a=>a.href="./inhoud.html?categorie="+encodeURIComponent(freeKey));$("woodpecker-root").querySelector(".heading>a").textContent="← Bekijk inhoud"}const raw=freeMode?"":storage(key,"");if(raw){const parsed=JSON.parse(raw);if(!valid(parsed,ids)||!Number.isInteger(parsed.simDay)||!Number.isInteger(parsed.simStartDay)||parsed.simDay<parsed.simStartDay){warning("De opgeslagen voortgang is niet compatibel met deze proefversie. Reset de training om opnieuw te beginnen.");$("reset").hidden=false;throw Error("Ongeldige opgeslagen voortgang")}state=parsed}await render();let seconds=0;interval=setInterval(()=>{if(state?.active&&!finished&&!isPaused()&&!document.hidden){renderTimer();if(++seconds%5===0)save()}else if(state?.phase==="rest"&&!document.hidden&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message))},1000)}catch(e){if(!stopped){warning("Training kon niet worden geladen: "+e.message);$("reset").hidden=freeMode||!storage(key,"")}}
