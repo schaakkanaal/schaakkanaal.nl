@@ -2,6 +2,9 @@
   "use strict";
   if (window.schaakLanguage) { window.schaakLanguage.refresh(); return; }
   const translations = new Map([
+  ["Een plek voor gerichte schaakstudie, interactieve lessen en verdieping.","A place for focused chess study, interactive lessons and deeper learning."],
+  ["Binnenkort beschikbaar","Coming soon"],
+  ["Het Studiecentrum is in ontwikkeling. Zodra het klaar is, kun je hier met je eigen account inloggen.","The Study Centre is under development. Once it is ready, you will be able to sign in with your own account."],
   ["Auteursrecht Schaakkanaal","Schaakkanaal copyright"],
   ["Copyright © 2026 Dimitri Okkerse – Schaakkanaal.nl. Alle rechten voorbehouden voor zover wettelijk beschermd.","Copyright © 2026 Dimitri Okkerse – Schaakkanaal.nl. All rights reserved to the extent protected by law."],
   ["Voor de eigen auteursrechtelijk beschermde broncode, teksten, grafische ontwerpen, huisstijl en overige creatieve onderdelen geeft Schaakkanaal geen algemene open-sourcelicentie. Het zonder toestemming verveelvoudigen, openbaar maken, verspreiden of presenteren als eigen werk is niet toegestaan, behoudens wettelijke uitzonderingen, bestaande licenties en toepasselijke GitHub-gebruiksvoorwaarden.","Schaakkanaal grants no general open-source licence for its own copyright-protected source code, texts, graphic designs, visual identity or other creative elements. Reproduction, publication, distribution or presentation as one's own work without permission is not permitted, subject to statutory exceptions, existing licences and applicable GitHub terms."],
