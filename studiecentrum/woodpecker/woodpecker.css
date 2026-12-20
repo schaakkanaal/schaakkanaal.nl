@@ -51,3 +51,7 @@
 #board-wrap .cm-chessboard .board .border,#board-wrap .cm-chessboard .board .border-inner{fill:var(--board-frame-fill,#f0ddb9)!important;stroke:var(--board-frame-line,#bd946d)!important}
 #board-wrap .cm-chessboard .coordinate{fill:var(--board-frame-line,#bd946d)!important}
 #board-wrap{padding:5px;border-radius:8px;box-shadow:0 3px 12px #0005} #board-wrap.theme-bordeaux .square.white{fill:#f0d9ce} #board-wrap.theme-bordeaux .square.black{fill:#91434d}
+
+/* Keep the complete training board and shared header player within the viewport. */
+@media(min-width:851px){.topbar{grid-template-columns:66px minmax(0,1fr) minmax(340px,430px)}.topbar #siteMusicPlayerSlot{width:100%!important;max-width:430px}.training-grid{grid-template-columns:minmax(0,580px) minmax(240px,1fr)}.board{max-width:clamp(360px,calc(100dvh - 390px),520px)}}
+@media(max-width:850px){.topbar .heading{min-width:0}.topbar #siteMusicPlayerSlot{max-width:100%;width:100%!important}.board{max-width:550px}}
