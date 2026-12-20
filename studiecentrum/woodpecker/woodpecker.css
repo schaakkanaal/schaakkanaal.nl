@@ -55,3 +55,11 @@
 /* Keep the complete training board and shared header player within the viewport. */
 @media(min-width:851px){.topbar{grid-template-columns:66px minmax(0,1fr) minmax(340px,430px)}.topbar #siteMusicPlayerSlot{width:100%!important;max-width:430px}.training-grid{grid-template-columns:minmax(0,580px) minmax(240px,1fr)}.board{max-width:clamp(360px,calc(100dvh - 390px),520px)}}
 @media(max-width:850px){.topbar .heading{min-width:0}.topbar #siteMusicPlayerSlot{max-width:100%;width:100%!important}.board{max-width:550px}}
+
+/* Pause the clock and hide the entire position while keeping the familiar board. */
+#board-wrap{position:relative}
+#board-wrap.is-paused .cm-chessboard .pieces,#board-wrap.is-paused .cm-chessboard .piece,#board-wrap.is-paused .cm-chessboard .markers{visibility:hidden!important}
+#board-wrap.is-paused #board{pointer-events:none}
+.pause-overlay{position:absolute;inset:5px;border-radius:6px;display:grid;place-items:center;background:rgba(9,24,39,.32);z-index:3}
+.resume-btn{display:flex;flex-direction:column;align-items:center;gap:7px;background:#102638;color:#e8c795;border:1px solid #d5b479;border-radius:14px;padding:14px 22px;box-shadow:0 6px 24px #0006;font-weight:650}
+.resume-btn span:first-child{font-size:27px;line-height:1}.clock-controls{display:flex;align-items:center;gap:12px}.pause-btn{font-size:13px;padding:7px 10px;color:#e8c795}.pause-btn:hover{background:#263c4b}
