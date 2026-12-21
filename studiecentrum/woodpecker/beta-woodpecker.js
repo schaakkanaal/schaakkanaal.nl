@@ -301,9 +301,9 @@ window.addEventListener("beforeunload",e=>{if(sync?.dirty&&!sync.halted){e.preve
 for(const link of document.querySelectorAll("[data-beta-exit]"))link.addEventListener("click",async e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
  e.preventDefault();
- if(sync?.halted){if(confirm("De laatste wijzigingen zijn niet bevestigd. Toch terug naar je account?"))location.assign(ACCOUNT);return}
+ if(sync?.halted){if(confirm("De laatste wijzigingen zijn niet bevestigd. Toch verder navigeren?"))location.assign(link.href);return}
  if(state?.active&&!finished)pauseTraining();
- if(!sync||await flush())location.assign(ACCOUNT);
+ if(!sync||await flush())location.assign(link.href);
 });
 $("reset").onclick=async()=>{if(syncBlocked()||!confirm("Alle Woodpecker-voortgang van dit account wissen? Dit kan niet worden teruggedraaid."))return;
  cancelAuto();stopClock();locked=true;$("reset").disabled=true;
@@ -349,3 +349,4 @@ try{
  warning(e.status===401?"Log eerst in via Mijn account.":e.status===403?"Dit account heeft geen toegang tot Woodpecker.":"Training kon niet worden geladen: "+e.message);
  $("syncStatus").textContent="Niet verbonden";$("reloadBeta").hidden=false}
 }
+
