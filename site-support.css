@@ -1,0 +1,27 @@
+/* Donation UI — only loaded by the home and study overview pages. */
+.sk-support-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:36px;padding:7px 10px;border:1px solid #b18c5080;border-radius:8px;background:#d6b77c0b;color:#e5bf7d;font:600 12px/1.2 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.sk-support-trigger:hover,.sk-support-tile:hover{border-color:#e5bf7d;background:#d6b77c18}
+.sk-support-trigger:focus-visible,.sk-support-tile:focus-visible,#skSupportDialog :is(button,a):focus-visible{outline:2px solid #ffe4ab;outline-offset:3px}
+.sk-support-heart{font-size:20px;line-height:1;color:#e5bf7d}
+.sk-support-tile{grid-column:1/-1;display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:17px 22px;background:#142d41;border:1px solid #b18c5066;border-radius:12px;color:#edf2f7;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+.sk-support-tile .sk-support-heart{font-size:32px;flex:0 0 42px;text-align:center}.sk-support-tile strong{display:block;color:#e5bf7d;font-size:17px}.sk-support-tile small{display:block;color:#b6c4d1;font-size:13px;font-weight:400}.sk-support-tile .sk-support-arrow{margin-left:auto;color:#e5bf7d;font-size:22px}
+#skSupportDialog{box-sizing:border-box;width:min(510px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:26px;border:1px solid #b18c50;border-radius:15px;background:#10273a;color:#edf2f7;box-shadow:0 16px 70px #0009;font:15px/1.6 system-ui,Arial,sans-serif}
+#skSupportDialog::backdrop{background:#06121ed9;backdrop-filter:blur(4px)}
+#skSupportDialog [hidden]{display:none!important}
+#skSupportDialog h2{color:#e5bf7d;font-size:23px;line-height:1.2;margin:5px 35px 20px 0}
+#skSupportDialog p{margin:0 0 14px;color:#c5d1dc;font-size:14px;line-height:1.65}
+#skSupportDialog button,#skSupportDialog a{font:inherit;cursor:pointer}
+#skSupportDialog .sk-support-close{position:absolute;top:15px;right:15px;background:transparent;color:#d9e3eb;border:0;border-radius:6px;padding:4px 10px;font-size:24px;line-height:1}
+#skSupportDialog .sk-support-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;margin-top:18px;border:0;border-radius:8px;background:linear-gradient(135deg,#f0d093,#d6a858);color:#14202b;font-weight:750}
+#skSupportDialog .sk-support-primary:hover{background:#f5d69c}
+#skSupportDialog .sk-support-method{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 15px;margin-top:10px;border:1px solid #446074;border-radius:9px;color:#edf2f7;background:#19364a;text-decoration:none;text-align:left}
+#skSupportDialog .sk-support-method:hover{border-color:#e5bf7d}
+#skSupportDialog .sk-support-method strong{font-size:15px;font-weight:650}
+#skSupportDialog .sk-support-bank{margin-top:10px;padding:15px;border:1px solid #446074;border-radius:9px;background:#0b2031}
+#skSupportDialog .sk-support-bank p{margin:0 0 12px}#skSupportDialog .sk-support-bank strong{display:block;color:#edf2f7;overflow-wrap:anywhere}
+#skSupportDialog .sk-support-copy,#skSupportDialog .sk-support-back{border:1px solid #b18c5077;border-radius:7px;background:transparent;padding:7px 12px;color:#e5bf7d}
+#skSupportDialog .sk-support-back{margin-top:18px}
+#skSupportDialog .sk-support-status{font-size:12px;color:#b6c4d1;margin-left:8px}
+#skSupportDialog .sk-support-signature{color:#e5bf7d;font-style:italic}
+@media(min-width:1051px) and (max-width:1450px){.home-header:has(.sk-support-trigger){gap:13px;padding-inline:clamp(18px,2.4vw,36px)}.home-header:has(.sk-support-trigger) .home-nav{gap:14px}}
+@media(max-width:640px){.sk-support-trigger{padding:7px 10px}.sk-support-trigger .sk-support-label{display:none}.sk-support-tile{padding:14px}.sk-support-tile .sk-support-heart{flex-basis:32px}#skSupportDialog{padding:22px}}
