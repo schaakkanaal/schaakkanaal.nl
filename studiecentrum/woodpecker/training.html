@@ -5,7 +5,7 @@
 .cm-chessboard .arrow-danger .arrow-head{fill:#d93636;fill-rule:nonzero}.cm-chessboard .arrow-danger .arrow-line{stroke:#d93636;stroke-width:7;stroke-linecap:round;opacity:.72}
 .cm-chessboard .arrow-warning .arrow-head{fill:#e49a22;fill-rule:nonzero}.cm-chessboard .arrow-warning .arrow-line{stroke:#e49a22;stroke-width:7;stroke-linecap:round;opacity:.72}
 .cm-chessboard marker{opacity:.65}
-#board use[href*="markerCircle"]{fill:none!important;stroke:#159447!important;stroke-width:6!important;opacity:.72}</style></head>
+#board use[href*="markerCircle"]{fill:none!important;stroke:#159447!important;stroke-width:2!important;opacity:.72}</style></head>
 <body><main id="woodpecker-root">
 <header class="topbar"><a class="brand" href="./" aria-label="Terug naar Woodpecker"><img src="/logowit.png" width="56" alt="Schaakkanaal"></a><div class="heading"><a href="./">← Woodpecker</a><h1>Woodpecker Training</h1><p id="trainingSubtitle">Tactische patronen herkennen, steeds sneller.</p></div><div id="siteMusicPlayerSlot"></div><button id="focusExit" class="focus-exit" type="button" hidden>× Focus sluiten</button></header>
 <section class="welcome panel" id="welcome" hidden><div><h2>Jouw training begint hier</h2><p>Verzamel in 28 dagen zo veel mogelijk opgaven. Daarna herhaal je jouw vaste set in 14, 7, 3 en 1 dag, met rustdagen tussendoor. In deze proefversie zijn er 20 opgaven.</p><button class="primary" id="start">Start training</button><small>Je testvoortgang wordt op dit apparaat opgeslagen. Met de dagensimulator bepaal je zelf wanneer een volgende dag begint.</small></div><img class="welcome-piece" src="/pieces/png/signature/wn.png" alt=""></section>
@@ -43,5 +43,5 @@
 
 </div>
 <p class="error" id="error" role="alert" hidden></p>
-<footer><span>© Schaakkanaal.nl · Opgaven uit de <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess-database (CC0)</a></span><span>Proefversie · v0.2.5 <button id="reset" class="text-btn" hidden>Training resetten</button></span></footer>
+<footer><span>© Schaakkanaal.nl · Opgaven uit de <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess-database (CC0)</a></span><span>Proefversie · v0.2.6 <button id="reset" class="text-btn" hidden>Training resetten</button></span></footer>
 </main><script defer src="/site-music-player.js?v=20261220-studiecentrum-2"></script><script>document.getElementById("boardReviewNav").addEventListener("pointerdown",()=>document.getElementById("solutionReview").dispatchEvent(new Event("pointerdown")));</script><script type="module" src="./woodpecker.js?v=0.2.5"></script></body></html>
