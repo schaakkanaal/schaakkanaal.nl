@@ -119,9 +119,9 @@ $("board").addEventListener("mouseup", event => {
   const distance = Math.hypot(event.clientX-press.x,event.clientY-press.y);
   const releaseSquare = event.target.closest?.("[data-square]")?.getAttribute("data-square");
   if (distance > 5 || releaseSquare !== press.square) return;
-  const existing = board.getMarkers(MARKER_TYPE.square,press.square);
-  if (existing.length) board.removeMarkers(MARKER_TYPE.square,press.square);
-  else board.addMarker(MARKER_TYPE.square,press.square);
+  const existing = board.getMarkers(MARKER_TYPE.circle,press.square);
+  if (existing.length) board.removeMarkers(MARKER_TYPE.circle,press.square);
+  else board.addMarker(MARKER_TYPE.circle,press.square);
 });
 $("board").addEventListener("click", event => {
   if (event.button === 0) {
