@@ -7,6 +7,7 @@ import {mountBoardPicker} from "/board-style-picker.js?v=11";
 import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,archiveCurrent} from "./schedule.mjs?v=0.2.1";
 import {categories,matching} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION,ProgressSync} from "./beta-progress.mjs?v=0.2.1";
+import {createCheckDisplay} from "./check-display.mjs?v=0.3.2";
 const freeMode=false; let sync=null,account=null;
 const $=id=>document.getElementById(id),root=$("woodpecker-root");
 const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
@@ -115,7 +116,8 @@ document.addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(!$("settings").hidden){event.preventDefault();closeBoardSettings()}else if(focus&&!event.target.closest?.(".sgp,.sk-picker")){event.preventDefault();setFocus(false)}}},{signal:lifecycle.signal});
 
 function makeGame(p,step){const g=new Chess(p.fen);for(let i=0;i<step;i++)uci(g,p.moves[i]);return g}
-function clearAnnotations(){rightPress=null;board?.removeArrows();board?.removeMarkers()}
+let checkDisplay;
+function clearAnnotations(){rightPress=null;board?.removeArrows();board?.removeMarkers(MARKER_TYPE.square)}
 let rightPress = null;
 $("board").addEventListener("contextmenu", event => event.preventDefault());
 $("board").addEventListener("mousedown", event => {
@@ -142,8 +144,8 @@ $("board").addEventListener("click", event => {
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;lastCorrect=false;reviewPly=1;
  if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:document.hidden};save()}
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
- if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove)}
- else{clearAnnotations();await board.setOrientation(orientation);await board.setPosition(isPaused()?EMPTY_BOARD:game.fen(),false)}
+ if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove);checkDisplay=createCheckDisplay(board,$("board"),EMPTY_BOARD);checkDisplay.initial(isPaused()?null:game)}
+ else{clearAnnotations();checkDisplay.clear();await board.setOrientation(orientation);await checkDisplay.show(isPaused()?null:game,false)}
  $("puzzleNumber").textContent="Opgave "+(state.results.length+1)+" van "+state.set.length;
  $("focusProgress").textContent=freeMode?$("puzzleNumber").textContent:"Cyclus "+state.cycle+" / "+TARGETS.length+" · "+$("puzzleNumber").textContent;
  $("turn").textContent=game.turn()==="w"?"Wit aan zet":"Zwart aan zet";
@@ -165,21 +167,21 @@ function pauseTraining(){
  if(!state?.active||finished||isPaused())return;
  stopClock();state.active.paused=true;locked=true;pendingAttempt=null;
  applyPauseUI();save();
- if(board){clearAnnotations();if(!pendingBoard)board.cancelMoveInput?.();board.setPosition(EMPTY_BOARD,false).catch(()=>{})}
+ if(board){clearAnnotations();if(!pendingBoard)board.cancelMoveInput?.();checkDisplay.show(null,false).catch(()=>{})}
 }
 async function resumeTraining(){
  if(syncBlocked()||!isPaused()||resuming||!board||document.hidden||pendingBoard)return;
  resuming=true;$("resume").disabled=true;
  try{
-  await board.setPosition(game.fen(),false);
-  if(document.hidden||stopped){if(!stopped)await board.setPosition(EMPTY_BOARD,false);return}
+  await checkDisplay.show(game,false);
+  if(document.hidden||stopped){if(!stopped)await checkDisplay.show(null,false);return}
   state.active.paused=false;locked=false;applyPauseUI();save();startClock();
  }catch(e){warning("De training kon niet worden hervat. Ververs de pagina.")}
  finally{resuming=false;$("resume").disabled=false}
 }
 $("pause").onclick=pauseTraining;$("resume").onclick=resumeTraining;
 
-function syncBoard(replySound){setTimeout(async()=>{if(stopped)return;try{await board.setPosition(isPaused()?EMPTY_BOARD:game.fen(),false);if(replySound)moveSound(replySound,game)}catch(e){warning("Het bord kon niet worden bijgewerkt.")}finally{pendingBoard=false;locked=syncBlocked()||finished||isPaused();$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();resizeBoard();scheduleAuto()}},180)}
+function syncBoard(replySound){setTimeout(async()=>{if(stopped)return;try{await checkDisplay.show(isPaused()?null:game,false);if(replySound)moveSound(replySound,game)}catch(e){warning("Het bord kon niet worden bijgewerkt.")}finally{pendingBoard=false;locked=syncBlocked()||finished||isPaused();$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();resizeBoard();scheduleAuto()}},180)}
 let pendingAttempt=null;
 function handleMove(e){
  if(syncBlocked())return false;
@@ -261,13 +263,13 @@ function updateReviewControls(){
  $("reviewStep").textContent="Zet "+Math.max(0,reviewPly-1)+" / "+Math.max(0,(puzzle?.moves.length||1)-1);
 }
 async function showReview(ply){if(!finished||replaying||pendingBoard||reviewBusy||stopped)return;cancelAuto();reviewBusy=true;updateReviewControls();$("next").disabled=true;$("replay").disabled=true;
- try{reviewPly=clamp(ply,1,puzzle.moves.length);await board.setPosition(makeGame(puzzle,reviewPly).fen(),false)}
+ try{reviewPly=clamp(ply,1,puzzle.moves.length);await checkDisplay.show(makeGame(puzzle,reviewPly),false)}
  catch(e){warning("De variant kon niet worden getoond.")}
  finally{reviewBusy=false;$("next").disabled=false;$("replay").disabled=false;updateReviewControls()}
 }
 $("firstMove").onclick=()=>showReview(1);$("lastMove").onclick=()=>showReview(puzzle.moves.length);$("prevMove").onclick=()=>showReview(reviewPly-1);$("nextMove").onclick=()=>showReview(reviewPly+1);
 async function replay(){if(replaying||stopped||pendingBoard||reviewBusy)return;cancelAuto();locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;updateReviewControls();
- try{const playback=makeGame(puzzle,1);reviewPly=1;await board.setPosition(playback.fen(),false);updateReviewControls();for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped||document.hidden)return;uci(playback,puzzle.moves[i]);reviewPly=i+1;await board.setPosition(playback.fen(),true);updateReviewControls()}}
+ try{const playback=makeGame(puzzle,1);reviewPly=1;await checkDisplay.show(playback,false);updateReviewControls();for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped||document.hidden)return;uci(playback,puzzle.moves[i]);reviewPly=i+1;await checkDisplay.show(playback,true);updateReviewControls()}}
  catch(e){warning("De variant kon niet worden afgespeeld.")}
  finally{replaying=false;$("next").disabled=false;$("replay").disabled=false;updateReviewControls()}
 }
@@ -310,7 +312,7 @@ $("reset").onclick=async()=>{if(syncBlocked()||!confirm("Alle Woodpecker-voortga
  if(!await flush())return;state=null;save();if(await flush())location.reload()
 };
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAuto();if(state?.active&&!finished)pauseTraining();}},{signal:lifecycle.signal});
-function cleanup(){if(stopped)return;cancelAuto();cancelAnimationFrame(resizeFrame);stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();audioContext?.close().catch(()=>{});board?.destroy()}
+function cleanup(){if(stopped)return;cancelAuto();cancelAnimationFrame(resizeFrame);stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();audioContext?.close().catch(()=>{});checkDisplay?.dispose();board?.destroy()}
 window.addEventListener("pagehide",cleanup,{once:true});window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()});window.addEventListener("schaak:beforepagechange",cleanup,{once:true});
 try{
  const session=await api("session");
@@ -349,4 +351,5 @@ try{
  warning(e.status===401?"Log eerst in via Mijn account.":e.status===403?"Dit account heeft geen toegang tot Woodpecker.":"Training kon niet worden geladen: "+e.message);
  $("syncStatus").textContent="Niet verbonden";$("reloadBeta").hidden=false}
 }
+
 
