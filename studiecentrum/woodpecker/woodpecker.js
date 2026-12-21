@@ -1,3 +1,5 @@
+import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
+import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
@@ -102,11 +104,35 @@ document.addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(!$("settings").hidden){event.preventDefault();closeBoardSettings()}else if(focus&&!event.target.closest?.(".sgp,.sk-picker")){event.preventDefault();setFocus(false)}}},{signal:lifecycle.signal});
 
 function makeGame(p,step){const g=new Chess(p.fen);for(let i=0;i<step;i++)uci(g,p.moves[i]);return g}
+function clearAnnotations(){rightPress=null;board?.removeArrows();board?.removeMarkers()}
+let rightPress = null;
+$("board").addEventListener("contextmenu", event => event.preventDefault());
+$("board").addEventListener("mousedown", event => {
+  if (event.button !== 2 || !board || isPaused()) return;
+  const square = event.target.closest?.("[data-square]")?.getAttribute("data-square");
+  rightPress = square ? { x:event.clientX, y:event.clientY, square } : null;
+});
+$("board").addEventListener("mouseup", event => {
+  if (event.button !== 2 || !rightPress || !board || isPaused()) return;
+  const press = rightPress;
+  rightPress = null;
+  const distance = Math.hypot(event.clientX-press.x,event.clientY-press.y);
+  const releaseSquare = event.target.closest?.("[data-square]")?.getAttribute("data-square");
+  if (distance > 5 || releaseSquare !== press.square) return;
+  const existing = board.getMarkers(MARKER_TYPE.square,press.square);
+  if (existing.length) board.removeMarkers(MARKER_TYPE.square,press.square);
+  else board.addMarker(MARKER_TYPE.square,press.square);
+});
+$("board").addEventListener("click", event => {
+  if (event.button === 0) {
+    clearAnnotations();
+  }
+});
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;lastCorrect=false;reviewPly=1;
  if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:document.hidden};save()}
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
- if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}}});board.enableMoveInput(handleMove)}
- else{await board.setOrientation(orientation);await board.setPosition(isPaused()?EMPTY_BOARD:game.fen(),false)}
+ if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove)}
+ else{clearAnnotations();await board.setOrientation(orientation);await board.setPosition(isPaused()?EMPTY_BOARD:game.fen(),false)}
  $("puzzleNumber").textContent="Opgave "+(state.results.length+1)+" van "+state.set.length;
  $("focusProgress").textContent=freeMode?$("puzzleNumber").textContent:"Cyclus "+state.cycle+" / "+TARGETS.length+" · "+$("puzzleNumber").textContent;
  $("turn").textContent=game.turn()==="w"?"Wit aan zet":"Zwart aan zet";
@@ -128,7 +154,7 @@ function pauseTraining(){
  if(!state?.active||finished||isPaused())return;
  stopClock();state.active.paused=true;locked=true;pendingAttempt=null;
  applyPauseUI();save();
- if(board){if(!pendingBoard)board.cancelMoveInput?.();board.setPosition(EMPTY_BOARD,false).catch(()=>{})}
+ if(board){clearAnnotations();if(!pendingBoard)board.cancelMoveInput?.();board.setPosition(EMPTY_BOARD,false).catch(()=>{})}
 }
 async function resumeTraining(){
  if(!isPaused()||resuming||!board||document.hidden||pendingBoard)return;
