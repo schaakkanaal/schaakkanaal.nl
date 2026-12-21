@@ -231,3 +231,27 @@
 .home-progress progress{width:100%;height:5px;border:0;border-radius:4px;overflow:hidden;background:#304657;accent-color:#c5a36d}
 .home-progress progress::-webkit-progress-bar{background:#304657}
 .home-progress progress::-webkit-progress-value{background:#c5a36d}
+
+/* v0.2.1: align the actions with the bottom of the board; one integrated review. */
+#woodpecker-root .session-panel{align-self:stretch;display:flex;flex-direction:column}
+.session-bottom{margin-top:auto;display:grid;gap:10px;padding-top:12px}
+.game-info{display:grid;gap:5px;border-bottom:1px solid #314555;padding-bottom:13px}
+.game-info strong{font-size:16px;line-height:1.4;color:#e8c795}
+.game-info p{font-size:12px;line-height:1.5;margin:0}
+#woodpecker-root .solution-line{display:flex;flex-wrap:wrap;gap:5px;color:#e6cfaa;font-size:14px}
+.solution-line button{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:5px;padding:5px 7px;cursor:pointer}
+.solution-line button:hover:not(:disabled){background:#233b4d}
+.solution-line button.current{background:#d0ad75;color:#132434;border-color:#d0ad75;font-weight:650}
+#woodpecker-root .review-nav{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 0;border-bottom:1px solid #314555}
+#woodpecker-root .review-nav button{min-width:30px;min-height:32px;padding:4px 8px;font-size:17px}
+#reviewStep{font-size:12px;white-space:nowrap;color:#aabac7}
+.move-comment{border-left:2px solid #c9a66b;padding:4px 0 4px 11px;font-size:14px;line-height:1.55;color:#e0e8ee;margin:0}
+.game-anecdote{border-top:1px solid #314555;padding-top:10px;display:grid;gap:5px;font-size:13px;line-height:1.55;color:#b9c9d4}
+.game-anecdote strong{color:#e8c795;font-size:12px}
+.game-anecdote p,.game-info p{margin:0}
+.game-links{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
+.demo-link{margin-top:20px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+#woodpecker-root.focus-mode .game-anecdote{display:none}
+#woodpecker-root.focus-mode .game-info{padding-bottom:8px}
+#woodpecker-root.focus-mode .session-bottom{padding-top:8px}
+@media(max-width:850px){.session-bottom{margin-top:0}.game-info{padding-bottom:8px}}

@@ -1,3 +1,4 @@
+import {loadPreviewBank} from "./preview-bank.mjs?v=0.2.1";
 import {buildStats} from "./stats-model.mjs?v=0.2.0";
 import {valid} from "./schedule.mjs?v=0.2.1";
 import {categories} from "./categories.mjs?v=0.1.6";
@@ -15,8 +16,7 @@ async function render(){
  if(!root?.isConnected)return;
  try{
   const raw=localStorage.getItem(key);if(!raw){$("statsEmpty").hidden=false;return}
-  const response=await fetch("./puzzles-preview-20.json?v=0.1.4");if(!response.ok)throw Error("Opgavenbestand niet beschikbaar");
-  const bank=await response.json(),state=JSON.parse(raw);
+  const state=JSON.parse(raw),bank=await loadPreviewBank(state);
   if(!valid(state,bank.map(p=>p.id)))throw Error("De opgeslagen voortgang is niet compatibel.");
   const d=buildStats(state,bank);if(!d.attempts){$("statsEmpty").hidden=false;return}
   $("statsContent").hidden=false;$("totalAttempts").textContent=fmt(d.attempts);$("totalTime").textContent=duration(d.seconds);$("totalCorrect").textContent=percentage(d.correct,d.attempts);

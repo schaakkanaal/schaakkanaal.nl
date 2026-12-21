@@ -1,0 +1,44 @@
+{
+  "id": "wEPfn",
+  "fen": "7r/3rpk2/p1P2pp1/3P4/3QRPn1/1q4P1/8/4RBK1 w - - 1 40",
+  "moves": [
+    "c6d7",
+    "b3g3",
+    "f1g2",
+    "h8h1",
+    "g1h1",
+    "g3h2"
+  ],
+  "rating": 1769,
+  "themes": [
+    "exposedKing",
+    "attraction",
+    "long",
+    "mateIn3",
+    "sacrifice",
+    "superGM",
+    "pin",
+    "master",
+    "middlegame"
+  ],
+  "url": "https://lichess.org/n8lfbr72#79",
+  "game": {
+    "white": "GM Gata Kamsky",
+    "black": "Fedor_Alimov",
+    "date": "2021-01-21",
+    "event": "Lichess Quarantäne-Bundesliga Team Battle",
+    "tempo": "5+0 blitz",
+    "puzzleUrl": "https://lichess.org/training/wEPfn"
+  },
+  "comments": {
+    "0": "Wit heeft net de toren op d7 geslagen. Zwart is aan zet.",
+    "1": "De dame opent de aanval met schaak. Het paard op g4 dekt h2.",
+    "2": "De loper blokkeert de directe aanval op de koning.",
+    "3": "Een torenoffer: de witte koning wordt naar h1 gelokt.",
+    "4": "Na het slaan van de toren staat de koning op h1; de dame kan naar h2.",
+    "5": "Mat! Het paard dekt de dame op h2; de witte koning heeft geen vluchtveld."
+  },
+  "context": "In de echte partij gaf Kamsky op na 41…Th1+. Lichess laat de geforceerde matvariant verder uitspelen.",
+  "anecdote": "Gata Kamsky won in 2007 de FIDE World Cup. In de finale versloeg hij Aleksej Sjirov.",
+  "anecdoteUrl": "https://old.fide.com/index.php?aid=383&option=com_fidecalendar&view=archiveview"
+}

@@ -4,7 +4,8 @@ import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
 import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,archiveCurrent} from "./schedule.mjs?v=0.2.1";
 import {categories,matching} from "./categories.mjs?v=0.1.6";
-const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;
+import {loadPreviewBank,loadGm} from "./preview-bank.mjs?v=0.2.1";
+const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),demoMode=params.get("demo")==="gm",freeMode=demoMode||freeKey!==null;
 const $=id=>document.getElementById(id),root=$("woodpecker-root"),key="schaakkanaal.woodpecker.preview20.sim.v2";
 const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
 const storage=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
@@ -110,7 +111,7 @@ async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen v
  $("focusProgress").textContent=freeMode?$("puzzleNumber").textContent:"Cyclus "+state.cycle+" / "+TARGETS.length+" · "+$("puzzleNumber").textContent;
  $("turn").textContent=game.turn()==="w"?"Wit aan zet":"Zwart aan zet";
  $("next").hidden=true;$("solution").hidden=false;$("solution").disabled=false;$("replay").hidden=true;$("solutionReview").hidden=true;$("solutionLine").hidden=true;$("source").hidden=true;
- feedback("Vind de beste zet.");$("timer").textContent=secondsText(state.active.seconds);locked=isPaused();applyPauseUI();startClock();resizeBoard();
+ renderGameInfo(puzzle);feedback("Vind de beste zet.");$("timer").textContent=secondsText(state.active.seconds);locked=isPaused();applyPauseUI();startClock();resizeBoard();
 }
 let pendingBoard=false;
 function applyPauseUI(){
@@ -182,11 +183,25 @@ function handleMove(e){
  }
  return false;
 }
-function solutionText(p){const g=makeGame(p,1),san=[];for(let i=1;i<p.moves.length;i++)san.push(uci(g,p.moves[i]).san);return san.join(" · ")}
+function renderGameInfo(p){
+ const info=p.game;$("gameInfo").hidden=!info;
+ $("gamePlayers").textContent=info?[info.white,info.black].filter(Boolean).join(" – "):"";
+ $("gameDetails").textContent=info?[info.date?new Intl.DateTimeFormat("nl-NL",{dateStyle:"long",timeZone:"UTC"}).format(new Date(info.date+"T00:00:00Z")):"",info.event,info.tempo].filter(Boolean).join(" · "):"";
+ $("anecdoteBox").hidden=true;$("puzzleSource").hidden=true;$("moveComment").hidden=true;
+}
+function renderSolutionLine(p){
+ const g=makeGame(p,1),buttons=[];
+ for(let i=1;i<p.moves.length;i++){
+  const num=g.fen().split(" ")[5],white=g.turn()==="w",m=uci(g,p.moves[i]);
+  const san=m.san.replace(/^[KQRBN]/,c=>({K:"K",Q:"D",R:"T",B:"L",N:"P"})[c]).replace(/=[QRBN]/,c=>"="+({Q:"D",R:"T",B:"L",N:"P"})[c[1]]);
+  const button=document.createElement("button");button.type="button";button.dataset.ply=String(i+1);button.textContent=(white?num+". ":i===1?num+"… ":"")+san;button.onclick=()=>showReview(i+1);buttons.push(button);
+ }
+ $("solutionLine").replaceChildren(...buttons);
+}
 function complete(revealed){stopClock();const active=state.active;finished=true;locked=true;const correct=!active.wrong&&!revealed;const elapsed=active.seconds;lastCorrect=correct;if(!revealed)successTone();
  record(state,{id:puzzle.id,correct,seconds:elapsed,wrongMoves:active.wrongMoves,revealed},trainingDay());save();metrics();applyPauseUI();
  feedback(revealed?"Oplossing bekeken":correct?"In één keer goed":"Opgave opgelost",revealed?"revealed":"good");
- $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=state.phase==="train"&&currentId(state)?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;$("solutionLine").textContent=solutionText(puzzle);$("solutionLine").hidden=false;$("solutionReview").hidden=false;
+ $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=state.phase==="train"&&currentId(state)?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;renderSolutionLine(puzzle);$("solutionLine").hidden=false;$("solutionReview").hidden=false;
  reviewPly=revealed?1:puzzle.moves.length;updateReviewControls();
  const names=categories.filter(c=>c[0]!=="all"&&c[2].some(t=>puzzle.themes?.includes(t))).map(c=>c[1]);
  $("motif").textContent=names.length?"Motief: "+names.join(" · "):"";$("motif").hidden=!names.length;
@@ -195,11 +210,16 @@ function complete(revealed){stopClock();const active=state.active;finished=true;
  $("motifExplanation").textContent=primary?descriptions[primary[0]]||"":"";$("motifExplanation").hidden=!$("motifExplanation").textContent;
  const context=puzzle.context||((puzzle.themes||[]).includes("masterVsMaster")?"Uit een partij tussen titelhouders.":(puzzle.themes||[]).includes("master")?"Uit een partij met een titelhouder.":"");
  $("puzzleContext").textContent=typeof context==="string"?context:"";$("puzzleContext").hidden=!$("puzzleContext").textContent;
+ $("anecdoteBox").hidden=!puzzle.anecdote;$("anecdote").textContent=puzzle.anecdote||"";
+ $("anecdoteSource").hidden=!puzzle.anecdoteUrl;if(puzzle.anecdoteUrl)$("anecdoteSource").href=puzzle.anecdoteUrl;
+ $("puzzleSource").hidden=!puzzle.game?.puzzleUrl;if(puzzle.game?.puzzleUrl)$("puzzleSource").href=puzzle.game.puzzleUrl;
  if(dailyGoalReached())feedback((revealed?"Oplossing bekeken.":correct?"In één keer goed!":"Goed opgelost.")+" Je dagdoel is bereikt. Je kunt verder oefenen of stoppen.",revealed?"":"good");
 }
 function updateReviewControls(){
  const busy=pendingBoard||replaying||reviewBusy;
- $("prevMove").disabled=busy||reviewPly<=1;$("nextMove").disabled=busy||reviewPly>=puzzle?.moves.length;
+ $("firstMove").disabled=$("prevMove").disabled=busy||reviewPly<=1;$("lastMove").disabled=$("nextMove").disabled=busy||reviewPly>=puzzle?.moves.length;
+ for(const b of $("solutionLine").children){b.disabled=busy;const current=Number(b.dataset.ply)===reviewPly;b.classList.toggle("current",current);if(current)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}
+ const comment=puzzle?.comments?.[String(reviewPly-1)]||"";$("moveComment").textContent=comment;$("moveComment").hidden=!comment;
  $("reviewStep").textContent="Zet "+Math.max(0,reviewPly-1)+" / "+Math.max(0,(puzzle?.moves.length||1)-1);
 }
 async function showReview(ply){if(!finished||replaying||pendingBoard||reviewBusy||stopped)return;cancelAuto();reviewBusy=true;updateReviewControls();$("next").disabled=true;$("replay").disabled=true;
@@ -207,7 +227,7 @@ async function showReview(ply){if(!finished||replaying||pendingBoard||reviewBusy
  catch(e){warning("De variant kon niet worden getoond.")}
  finally{reviewBusy=false;$("next").disabled=false;$("replay").disabled=false;updateReviewControls()}
 }
-$("prevMove").onclick=()=>showReview(reviewPly-1);$("nextMove").onclick=()=>showReview(reviewPly+1);
+$("firstMove").onclick=()=>showReview(1);$("lastMove").onclick=()=>showReview(puzzle.moves.length);$("prevMove").onclick=()=>showReview(reviewPly-1);$("nextMove").onclick=()=>showReview(reviewPly+1);
 async function replay(){if(replaying||stopped||pendingBoard||reviewBusy)return;cancelAuto();locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;updateReviewControls();
  try{const playback=makeGame(puzzle,1);reviewPly=1;await board.setPosition(playback.fen(),false);updateReviewControls();for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped||document.hidden)return;uci(playback,puzzle.moves[i]);reviewPly=i+1;await board.setPosition(playback.fen(),true);updateReviewControls()}}
  catch(e){warning("De variant kon niet worden afgespeeld.")}
@@ -242,4 +262,8 @@ $("reset").onclick=()=>{if(!confirm("Alle lokaal opgeslagen voortgang wissen en 
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAuto();if(state?.active&&!finished)pauseTraining();}},{signal:lifecycle.signal});
 function cleanup(){if(stopped)return;cancelAuto();cancelAnimationFrame(resizeFrame);stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();audioContext?.close().catch(()=>{});board?.destroy()}
 window.addEventListener("pagehide",cleanup,{once:true});window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()});window.addEventListener("schaak:beforepagechange",cleanup,{once:true});
-try{const response=await fetch(freeMode?"./puzzles.json?v=0.1.6":"./puzzles-preview-20.json?v=0.1.4",{signal:lifecycle.signal});if(!response.ok)throw Error("Opgaven niet beschikbaar");bank=await response.json();if(freeMode){bank=matching(bank,freeKey);const selected=params.get("opgave");if(selected){bank=bank.filter(p=>p.id===selected)}}ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));if(!ids.length||byId.size!==ids.length||(!freeMode&&ids.length!==20))throw Error("Opgavenbestand ongeldig");if(freeMode){const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("daySimulator").hidden=true;$("metrics").hidden=true;$("dailyProgress").hidden=true;$("trainingSubtitle").textContent="Vrije training · "+categories.find(c=>c[0]===freeKey)[1];$("sessionNote").textContent="Vrij oefenen heeft geen invloed op je Woodpecker-voortgang.";$("woodpecker-root").querySelectorAll(".topbar a").forEach(a=>a.href="./inhoud.html?categorie="+encodeURIComponent(freeKey));$("woodpecker-root").querySelector(".heading>a").textContent="← Bekijk inhoud"}const raw=freeMode?"":storage(key,"");if(raw){const parsed=JSON.parse(raw);if(!valid(parsed,ids)||!Number.isInteger(parsed.simDay)||!Number.isInteger(parsed.simStartDay)||parsed.simDay<parsed.simStartDay){warning("De opgeslagen voortgang is niet compatibel met deze proefversie. Reset de training om opnieuw te beginnen.");$("reset").hidden=false;throw Error("Ongeldige opgeslagen voortgang")}state=parsed;if(state.phase!=="train"&&archiveCurrent(state))save()}await render();let seconds=0;interval=setInterval(()=>{if(state?.active&&!finished&&!isPaused()&&!document.hidden){renderTimer();if(++seconds%5===0)save()}else if(state?.phase==="rest"&&!document.hidden&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message))},1000)}catch(e){if(!stopped){warning("Training kon niet worden geladen: "+e.message);$("reset").hidden=freeMode||!storage(key,"")}}
+try{const raw=freeMode?"":storage(key,""),stored=raw?JSON.parse(raw):null;
+ if(demoMode){bank=[await loadGm(lifecycle.signal)]}
+ else if(freeMode){const response=await fetch("./puzzles.json?v=0.1.6",{signal:lifecycle.signal});if(!response.ok)throw Error("Opgaven niet beschikbaar");bank=matching(await response.json(),freeKey);const selected=params.get("opgave");if(selected)bank=bank.filter(p=>p.id===selected)}
+ else bank=await loadPreviewBank(stored,lifecycle.signal);
+ ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));if(!ids.length||byId.size!==ids.length||(!freeMode&&ids.length!==20))throw Error("Opgavenbestand ongeldig");if(freeMode){const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("daySimulator").hidden=true;$("metrics").hidden=true;$("dailyProgress").hidden=true;$("trainingSubtitle").textContent=demoMode?"Test grootmeesteropgave":"Vrije training · "+categories.find(c=>c[0]===freeKey)[1];$("sessionNote").textContent="Vrij oefenen heeft geen invloed op je Woodpecker-voortgang.";if(demoMode){$("sessionNote").textContent="Deze test verandert je Woodpecker-voortgang niet.";$("freeDoneTitle").textContent="Testopgave afgerond";$("freeDoneLink").href="./";$("freeDoneLink").textContent="Terug naar Woodpecker →"}else{$("woodpecker-root").querySelectorAll(".topbar a").forEach(a=>a.href="./inhoud.html?categorie="+encodeURIComponent(freeKey));$("woodpecker-root").querySelector(".heading>a").textContent="← Bekijk inhoud"}}if(raw){const parsed=stored;if(!valid(parsed,ids)||!Number.isInteger(parsed.simDay)||!Number.isInteger(parsed.simStartDay)||parsed.simDay<parsed.simStartDay){warning("De opgeslagen voortgang is niet compatibel met deze proefversie. Reset de training om opnieuw te beginnen.");$("reset").hidden=false;throw Error("Ongeldige opgeslagen voortgang")}state=parsed;if(state.phase!=="train"&&archiveCurrent(state))save()}await render();let seconds=0;interval=setInterval(()=>{if(state?.active&&!finished&&!isPaused()&&!document.hidden){renderTimer();if(++seconds%5===0)save()}else if(state?.phase==="rest"&&!document.hidden&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message))},1000)}catch(e){if(!stopped){warning("Training kon niet worden geladen: "+e.message);$("reset").hidden=freeMode||!storage(key,"")}}
