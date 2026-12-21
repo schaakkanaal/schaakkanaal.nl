@@ -1,4 +1,4 @@
-import {openPractice,practiceMessage} from "/practice-position.js?v=1";
+import {openPractice,practiceMessage,validatePosition} from "/practice-position.js?v=1";
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {RightClickAnnotator} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
@@ -51,10 +51,11 @@ function toggleMotifInput(active){
 }
 function updateMode(){
  const motif=motifModeActive(),study=mode==="study";more.hidden=motif;downloadPgn.hidden=openAnalysis.hidden=!study||!selectedEntry;downloadPgn.style.display=openAnalysis.style.display=study&&selectedEntry?'':'none';if(more.hidden)more.open=false;
+ fenImport.hidden=mode!=="search";if(fenImport.hidden&&fenDialog.open)fenDialog.close();
  $("searchMode").setAttribute("aria-pressed",String(mode==="search"));$("motifMode").setAttribute("aria-pressed",String(motif));$("studyMode").setAttribute("aria-pressed",String(study));
  $("findPosition").hidden=!study;$("followVideo").hidden=!study||$("followVideo").disabled;$("reset").hidden=!study||studyHistory.length===positions.length&&studyHistory.every((fen,i)=>fen===positions[i]);
  bottom.hidden=motif;actions.hidden=motif;motifTools.hidden=!motif;$("motifColor").hidden=!motifFilterActive();$("engine").disabled=motif;document.querySelector(".engine-off-hint").textContent=motif?"Open een passende partij om de engine te gebruiken.":"Zet de engine aan voor live evaluatie en de drie beste zetten.";document.querySelector(".eval").classList.toggle("motif-inactive",motif);$("board").classList.toggle("motif-editing",motif);
- document.querySelector(".position-hint").textContent=motif?"Plaats de gewenste stukken; alle andere velden zijn vrij.":mode==="search"?"Speel zetten om partijen met deze stelling te vinden.":"Speel de partij na of onderzoek zelf varianten.";
+ document.querySelector(".position-hint").textContent=motif?"Plaats de gewenste stukken; alle andere velden zijn vrij.":mode==="search"?"Speel zetten of importeer een FEN om partijen met deze stelling te vinden.":"Speel de partij na of onderzoek zelf varianten.";
  $("gameTitle").textContent=motif?"Motief zoeken · gedeeltelijke stelling":mode==="search"?"Zoekmodus · vrije bordstelling":(selectedEntry||demo).title;
 }
 function switchMode(next,find=false){
@@ -95,7 +96,28 @@ const navCount=document.createElement("span");navCount.className="nav-count";nav
 bottom.classList.add("board-nav");
 const actions=document.createElement("div");actions.className="board-actions";bottom.after(actions);
 for(const [el,label,icon] of [[resetSearch,"Reset bord","↺"],[find,"Zoek deze stelling","⌕"],[follow,"Volg video","▷"],[$("reset"),"Terug naar partij","↩"]]){el.textContent=icon;el.title=label;el.setAttribute("aria-label",label);actions.append(el);}
-actions.append(more);
+const fenImport=document.createElement("button");
+fenImport.type="button";fenImport.id="fenImport";fenImport.textContent="FEN importeren";fenImport.hidden=true;fenImport.setAttribute("aria-haspopup","dialog");
+const fenDialog=document.createElement("dialog");fenDialog.id="fenDialog";fenDialog.setAttribute("aria-labelledby","fenDialogTitle");
+fenDialog.innerHTML='<form id="fenForm"><h3 id="fenDialogTitle">FEN importeren</h3><label for="fenInput">Plak een FEN-stelling</label><input id="fenInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" required autofocus><p id="fenError" role="alert"></p><div class="fen-dialog-actions"><button type="button" id="fenCancel">Annuleren</button><button type="submit" class="fen-load">Stelling laden</button></div></form>';
+actions.append(fenImport,more);actions.after(fenDialog);
+const fenInput=$("fenInput"),fenError=$("fenError");
+fenInput.setAttribute("aria-describedby","fenError");
+function clearFenError(){fenError.textContent="";fenInput.removeAttribute("aria-invalid");}
+fenInput.addEventListener("input",clearFenError);
+fenImport.onclick=()=>{if(mode!=="search")return;more.open=false;fenInput.value="";clearFenError();fenDialog.showModal();fenInput.focus();};
+$("fenCancel").onclick=()=>fenDialog.close();
+$("fenForm").onsubmit=e=>{
+ e.preventDefault();if(mode!=="search"){fenDialog.close();return;}
+ let fen=fenInput.value.trim().replace(/\s+/g," ");
+ if(fen.split(" ").length===4)fen+=" 0 1";
+ let imported;
+ try{imported=validatePosition(fen);}catch(error){fenError.textContent=practiceMessage(error.message);fenInput.setAttribute("aria-invalid","true");fenInput.focus();return;}
+ searchHistory=[imported.fen()];searchPly=0;
+ board.removeArrows();board.removeMarkers();
+ navigate(0);fenDialog.close();
+};
+signal.addEventListener("abort",()=>{if(fenDialog.open)fenDialog.close();},{once:true});
 const motifTools=$("motifTools");
 const palette=$("motifPalette");
 const pieceNames={K:"Witte koning",Q:"Witte dame",R:"Witte toren",B:"Witte loper",N:"Wit paard",P:"Witte pion",k:"Zwarte koning",q:"Zwarte dame",r:"Zwarte toren",b:"Zwarte loper",n:"Zwart paard",p:"Zwarte pion"};

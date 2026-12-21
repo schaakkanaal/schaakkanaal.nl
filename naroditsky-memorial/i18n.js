@@ -3,6 +3,8 @@
   const page=window.memorialPage;
   if(!page||page.signal.aborted||page.token!==(document.currentScript?.dataset.schaakNavigation||null))return;
   const pairs = [
+    ["FEN importeren","Import FEN"],["Plak een FEN-stelling","Paste a FEN position"],["Stelling laden","Load position"],
+    ["Speel zetten of importeer een FEN om partijen met deze stelling te vinden.","Play moves or import a FEN to find games with this position."],
     ["♟ Oefen tegen bot","♟ Practice against a bot"],
     ["Terug naar Schaakkanaal","Back to Schaakkanaal"],["Portret van Daniel Naroditsky","Portrait of Daniel Naroditsky"],
     ["9 november 1995 – 19 oktober 2025","9 November 1995 – 19 October 2025"],["Studiecentrum","Study centre"],["⛶ Focusmodus","⛶ Focus mode"],["✕ Focusmodus sluiten","✕ Exit focus mode"],
