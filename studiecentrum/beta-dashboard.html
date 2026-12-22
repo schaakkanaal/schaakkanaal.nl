@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#091827">
+  <title data-no-translate data-en="Study Centre | Schaakkanaal">Studiecentrum | Schaakkanaal</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261202-4">
+  <link rel="stylesheet" href="/site-language.css?v=20261216-1">
+  <link rel="stylesheet" href="/site-music-player.css">
+  <link rel="stylesheet" href="./study-centre.css?v=1.0.1">
+  <link rel="stylesheet" href="/site-support.css?v=1.0.0">
+  <link rel="stylesheet" href="./beta-dashboard.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" width="50" height="50" alt=""><span>SCHAAKKANAAL</span></a>
+    <div class="header-right"><a class="home-link" href="/"><span aria-hidden="true">←</span> <span data-no-translate data-en="Home">Naar homepage</span></a><a id="my-account" class="home-link account-link" href="https://api.schaakkanaal.nl/study/account/?view=account" hidden><span data-no-translate data-en="My account">Mijn account</span></a></div>
+    <div id="siteMusicPlayerSlot"></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title" data-no-translate data-en="Study Centre">Studiecentrum</h1>
+        <p data-no-translate data-en="Choose a module and focus on improving your chess skills.">Kies een module en werk gericht aan je schaakvaardigheden.</p>
+      </div>
+    </section>
+    <p id="dashboard-status" role="status">Account laden…</p>
+    <section hidden id="dashboard-modules" class="module-section" aria-labelledby="modules-title">
+      <h2 id="modules-title" data-no-translate data-en="Study modules">Studiemodules</h2>
+      <div class="module-grid">
+        <a class="module-card available" href="./speedrun-academie/?v=0.1.10&amp;study=beta" aria-labelledby="academy-title" aria-describedby="academy-desc">
+          <div class="module-top">
+            <div class="module-icon video-icon" aria-hidden="true">
+              <img src="/pieces/png/signature/wq.png" alt="" width="64" height="64">
+              <span class="play-icon">▶</span>
+            </div>
+            <div class="academy-counts" id="academy-counts" hidden>
+              <span class="count"><strong id="game-count"></strong><span data-no-translate data-en="Games">Partijen</span></span>
+              <span class="count"><strong id="episode-count"></strong><span data-no-translate data-en="Episodes">Afleveringen</span></span>
+            </div>
+          </div>
+          <h3 id="academy-title" data-no-translate data-en="Speedrun Academy">Speedrun Academie</h3>
+          <p id="academy-desc" data-no-translate data-en="Watch, replay and analyse Dimitri’s Rating Climb games alongside the original video.">Bekijk, speel en analyseer Dimitri’s Rating Climb-partijen naast de originele video.</p>
+          <div class="module-footer"><span data-no-translate data-en="Open academy">Open academie</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="module-card available" href="./woodpecker/beta-cursus.html" id="woodpecker" aria-labelledby="woodpecker-title">
+          <div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wn.png" width="64" height="64" alt="" loading="lazy"></div></div>
+          <h3 id="woodpecker-title" data-no-translate data-en="Woodpecker Training">Woodpecker Training</h3>
+          <p data-no-translate data-en="Train tactical pattern recognition by repeatedly practising sets of chess puzzles.">Train tactische patroonherkenning door sets schaakopgaven gericht te herhalen.</p>
+          <div class="module-footer"><span data-no-translate data-en="Start training">Open training</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <article class="module-card planned" id="woodpecker-locked" hidden aria-disabled="true"><div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wn.png" width="64" height="64" alt=""></div></div><h3>Woodpecker Training</h3><p data-no-translate data-en="This course is not available for your account.">Deze cursus is niet beschikbaar voor jouw account.</p><div class="module-footer"><span class="planned-dot"></span><span data-no-translate data-en="No access">Geen toegang</span></div></article>
+        <article class="module-card planned" id="openingen" aria-labelledby="openingen-title">
+          <div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wp.png" width="64" height="64" alt="" loading="lazy"></div></div>
+          <h3 id="openingen-title" data-no-translate data-en="Opening courses">Openingscursussen</h3>
+          <p data-no-translate data-en="Learn variations, understand pawn structures and build your opening repertoire.">Leer varianten, begrijp pionstructuren en bouw je openingsrepertoire op.</p>
+          <div class="module-footer"><span class="planned-dot" aria-hidden="true"></span><span data-no-translate data-en="In development">In ontwikkeling</span></div>
+        </article>
+        <article class="module-card planned" id="strategie" aria-labelledby="strategie-title">
+          <div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wb.png" width="64" height="64" alt="" loading="lazy"></div></div>
+          <h3 id="strategie-title" data-no-translate data-en="Strategic courses">Strategische cursussen</h3>
+          <p data-no-translate data-en="Explore positional concepts, strategic plans and decision-making.">Verdiep je in positionele concepten, speelplannen en besluitvorming.</p>
+          <div class="module-footer"><span class="planned-dot" aria-hidden="true"></span><span data-no-translate data-en="In development">In ontwikkeling</span></div>
+        </article>
+        <article class="module-card planned" id="eindspelen" aria-labelledby="eindspelen-title">
+          <div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wr.png" width="64" height="64" alt="" loading="lazy"></div></div>
+          <h3 id="eindspelen-title" data-no-translate data-en="Endgame courses">Eindspelcursussen</h3>
+          <p data-no-translate data-en="Practise essential endgames and learn to convert advantages into wins.">Oefen essentiële eindspelen en leer voordelen om te zetten in winst.</p>
+          <div class="module-footer"><span class="planned-dot" aria-hidden="true"></span><span data-no-translate data-en="In development">In ontwikkeling</span></div>
+        </article>
+        <article class="module-card planned" id="voortgang" aria-labelledby="voortgang-title">
+          <div class="module-top"><div class="module-icon" aria-hidden="true"><div class="progress-icon"><i></i><i></i><i></i></div></div></div>
+          <h3 id="voortgang-title" data-no-translate data-en="My progress">Mijn voortgang</h3>
+          <p data-no-translate data-en="Later, view your study progress, training results and personal goals here.">Bekijk hier later je studievoortgang, trainingsresultaten en persoonlijke doelen.</p>
+          <div class="module-footer"><span class="planned-dot" aria-hidden="true"></span><span data-no-translate data-en="In development">In ontwikkeling</span></div>
+        </article>
+        <button class="sk-support-tile" type="button" data-sk-support data-no-translate aria-haspopup="dialog"><span class="sk-support-heart" aria-hidden="true">♡</span><span><strong class="sk-support-label">Steun Schaakkanaal</strong><small class="sk-support-tile-caption">Vrijwillige bijdrage aan Schaakkanaal</small></span><span class="sk-support-arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>© Schaakkanaal.nl</span>
+      <div class="footer-links"><a href="/contact/">Contact</a><a href="/privacy/">Privacy &amp; cookies</a></div>
+      <span class="version"><span data-no-translate data-en="Preview">Proefversie</span> · v1.1.0-beta</span>
+    </div>
+  </footer>
+  <script src="/site-music-player.js?v=20261220-studiecentrum-2"></script>
+  <script src="/site-language.js?v=20261220-studiecentrum-2"></script>
+  <script src="./study-centre.js?v=1.0.6"></script>
+  <script src="/site-support.js?v=1.0.0"></script>
+  <script type="module" src="./beta-dashboard.mjs?v=1"></script>
+</body>
+</html>

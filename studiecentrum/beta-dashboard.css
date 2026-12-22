@@ -1,0 +1,9 @@
+[hidden]{display:none!important}
+.header-right{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.account-link{border:1px solid var(--gold-line);border-radius:8px;padding:7px 12px;color:var(--gold);white-space:nowrap}
+.account-link>span:first-child{font-size:13px}
+.module-card.planned{background:#152735;border-color:#34434e;box-shadow:none}
+.planned .module-icon{filter:grayscale(1);opacity:.65}
+.planned h3{color:#aab7c2}
+.planned p,.planned .module-footer{color:#a1aeb9}
+@media(max-width:580px){.header-right{gap:7px}.account-link{padding:5px 8px}}
