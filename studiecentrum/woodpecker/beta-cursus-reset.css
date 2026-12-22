@@ -1,0 +1,12 @@
+.course-reset-controls{display:flex;justify-content:flex-end;margin-top:22px}
+#course-reset{color:#e2a99c;background:transparent;border:1px solid #80574e;font-size:13px;padding:8px 13px}
+#course-reset:hover{background:#382a30;border-color:#d6a092}
+#reset-status{margin-top:14px;color:#b9c9d4;font-size:14px}
+.course-reset-dialog{width:min(94vw,480px);padding:24px;background:#102638;color:#edf0f3;border:1px solid #526475;border-radius:12px;box-shadow:0 12px 50px #0009}
+.course-reset-dialog::backdrop{background:#040b13bb}
+.course-reset-dialog h2{color:#e5c28e;margin-bottom:12px;font-size:22px}
+.course-reset-dialog p{font-size:14px;line-height:1.55}
+#reset-dialog-status:not(:empty){margin-top:12px}
+.reset-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.reset-confirm{background:#a95848;border-color:#b86d5c;color:#fff;font-weight:650}
+.reset-confirm:hover{background:#b96b5a;border-color:#d08d7e}
