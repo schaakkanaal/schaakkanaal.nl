@@ -1,0 +1,24 @@
+#welcome{display:block;padding:clamp(20px,3vw,38px);background:linear-gradient(145deg,#173247,#102638 76%);border-color:#3a5363}
+#welcome>div{max-width:none}
+#welcome .welcome-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding-bottom:24px;border-bottom:1px solid #344d5c}
+#welcome .welcome-intro h2{color:#e5c28e;font-size:clamp(26px,3.8vw,36px);line-height:1.15;letter-spacing:-.025em}
+#welcome .welcome-intro p{max-width:76ch;margin:12px 0 0;font-size:16px;line-height:1.65}
+.welcome-piece-frame{display:grid;place-items:center;width:112px;height:112px;border-radius:20px;background:#d7b47712;border:1px solid #d7b47733}
+.welcome-piece-frame img{display:block;width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 6px 6px #0005)}
+#welcome .welcome-program{padding:24px 0;border-bottom:1px solid #344d5c}
+#welcome h3{margin:0;color:#e8edf2;font-size:19px;font-weight:650}
+#welcome .welcome-program p{margin:6px 0 0}
+.welcome-cycles{list-style:none;padding:0;margin:20px 0 14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.welcome-cycle{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;padding:16px 14px;border:1px solid #3c5262;border-radius:9px;background:#0e2232}
+.welcome-cycle>span{font-size:13px;color:#b6c4d1}
+.welcome-cycle strong{color:#e5c28e;font-size:clamp(24px,3vw,34px);line-height:1.2;font-variant-numeric:tabular-nums;font-weight:650}
+#welcome .welcome-cycle strong small{display:inline;color:#b6c4d1;margin:0;font:500 14px/1.2 system-ui,sans-serif}
+.welcome-cycle.first{border-color:#b7945c;background:#c5a36d12}
+#welcome .welcome-detail{color:#b6c4d1;font-size:13px;line-height:1.6}
+#welcome .welcome-actions{padding-top:23px}
+.welcome-start{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+#welcome .welcome-start .primary{min-width:200px;display:inline-flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 18px;font-size:15px}
+.welcome-start a{font-size:13px}
+#welcome .welcome-note{margin:12px 0 0;color:#9eafbf;font-size:13px;max-width:80ch}
+@media(max-width:850px){.welcome-cycles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){#welcome .welcome-intro{grid-template-columns:1fr;gap:16px}.welcome-piece-frame{display:none}.welcome-cycles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.welcome-cycle{padding:14px 12px}.welcome-cycle:last-child{grid-column:1/-1}.welcome-start{gap:12px}#welcome .welcome-start .primary{width:100%}}
