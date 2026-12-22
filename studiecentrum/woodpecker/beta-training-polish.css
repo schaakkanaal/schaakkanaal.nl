@@ -1,0 +1,42 @@
+/* Training-only refinement, leaving the shared course and statistics layouts intact. */
+#woodpecker-root .cycle-route{position:relative;gap:0;--route-size:34px}
+#woodpecker-root .cycle-route::before{content:"";position:absolute;top:calc(var(--route-size)/2 - 1px);left:10%;right:10%;height:2px;background:#3a5265}
+#woodpecker-root .cycle-route li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+#woodpecker-root .route-circle{width:var(--route-size);height:var(--route-size);display:grid;place-items:center;margin-bottom:3px;background:#172d40;border:1px solid #526b7b;border-radius:50%;color:#b0c1ce;font-size:15px;font-weight:650}
+#woodpecker-root .cycle-route li strong{font-size:13px;font-weight:650}
+#woodpecker-root .cycle-route li small{font-size:12px;color:#b0c1ce}
+#woodpecker-root .cycle-route li.current .route-circle{background:#e5bf7d;border-color:#e5bf7d;color:#152737;box-shadow:0 0 0 4px #c5a36d20}
+#woodpecker-root .cycle-route li.current strong,#woodpecker-root .cycle-route li.up-next strong{color:#e5bf7d}
+#woodpecker-root .cycle-route li.up-next .route-circle{color:#e5bf7d;border-color:#e5bf7d}
+#woodpecker-root .cycle-route li.done .route-circle{color:#8bd5a9;border-color:#578d71;background:#1f3b3e}
+#woodpecker-root .cycle-route li.done strong{color:#8bd5a9}
+#woodpecker-root .journey{margin-bottom:16px}
+#woodpecker-root .journey-header{margin-bottom:9px}
+#woodpecker-root .journey-header strong,#woodpecker-root .journey-header .muted{font-size:14px}
+#woodpecker-root .session-head{gap:9px;min-height:38px;align-items:center}
+#woodpecker-root .session-head .eyebrow{font-size:12px}
+#woodpecker-root .session-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}
+#woodpecker-root .session-controls .speed-switch{font-size:14px;min-height:36px}
+#woodpecker-root .session-controls .pause-btn{font-size:14px;padding:7px 11px;min-height:36px;white-space:nowrap}
+#woodpecker-root .session-clock{justify-content:flex-start}
+#woodpecker-root .session-clock:has(.clock-readout[hidden]){display:none}
+#woodpecker-root .daily-progress span{font-size:14px}
+#woodpecker-root .daily-progress small{font-size:13px}
+#woodpecker-root .session-actions button{font-size:15px}
+#woodpecker-root .solution-line,#woodpecker-root .motif-explanation,#woodpecker-root .move-comment{font-size:15px}
+#woodpecker-root .motif-title{font-size:16px}
+#woodpecker-root .game-links a{font-size:13px}
+#woodpecker-root #sessionNote[data-status="saved"],#woodpecker-root #syncStatus[data-status="saved"]{font-size:11px;color:#859aab}
+#woodpecker-root.focus-mode .focus-progress{font-size:14px}
+#woodpecker-root.focus-mode .feedback{font-size:20px}
+#woodpecker-root.focus-mode .session-controls .pause-btn{font-size:14px}
+#woodpecker-root.focus-mode .session-actions button{font-size:14px}
+#woodpecker-root.focus-mode .solution-line,#woodpecker-root.focus-mode .motif-explanation{font-size:14px}
+@media(max-width:560px){
+ #woodpecker-root .cycle-route{--route-size:30px}
+ #woodpecker-root .cycle-route li strong,#woodpecker-root .cycle-route li small{font-size:11px}
+ #woodpecker-root .session-head{align-items:center}
+ #woodpecker-root .session-controls{gap:9px}
+ #woodpecker-root .session-controls .speed-switch{font-size:13px}
+}
+@media(max-width:350px){#woodpecker-root .session-controls{margin-left:0;justify-content:flex-start}}

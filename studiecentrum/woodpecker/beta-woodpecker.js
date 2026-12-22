@@ -88,7 +88,7 @@ let lastCorrect=false;
 function warning(message){$("error").textContent=message;$("error").hidden=false}
 function reportSync(status,error){
  const labels={saving:"Voortgang opslaan…",saved:"Voortgang opgeslagen",halted:"Opslag gestopt"};
- $("syncStatus").textContent=labels[status];$("sessionNote").textContent=labels[status];
+ $("syncStatus").textContent=labels[status];$("sessionNote").textContent=labels[status];$("syncStatus").dataset.status=status;$("sessionNote").dataset.status=status;
  if(status!=="halted")return;
  cancelAuto();stopClock();locked=true;
  for(const id of ["start","reset","next","solution","resume","nextDay","endFirstCycle","goalContinue","goalFinish"])$(id).disabled=true;
@@ -138,7 +138,13 @@ function metrics(){if(freeMode)return;const day=trainingDay(),m=dailySummary();
  const completeCount=state.history.length;
  $("cycleMetric").textContent=state.phase==="done"?"Alle cycli voltooid":"Cyclus "+state.cycle+" van "+TARGETS.length;
  $("cycleDeadline").textContent=state.phase==="rest"?"Rust tot "+dayLabel(state.restUntil):state.phase==="done"?"Training voltooid":"Dag "+Math.max(1,day-state.startDay+1)+" van "+state.targetDays;
- [...$("cycleRoute").children].forEach((el,i)=>{const done=i<completeCount,active=!done&&i===state.cycle-1&&state.phase==="train";el.classList.toggle("done",done);el.classList.toggle("current",active);el.style.setProperty("--route-fill",done?"100%":active?Math.min(100,100*m.done/Math.max(1,m.total))+"%":"0%");if(active)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
+ [...$("cycleRoute").children].forEach((el,i)=>{
+  const done=i<completeCount,active=!done&&i===state.cycle-1&&state.phase==="train",next=!done&&state.phase==="rest"&&i===state.cycle;
+  el.classList.toggle("done",done);el.classList.toggle("current",active);el.classList.toggle("up-next",next);
+  el.querySelector(".route-circle").textContent=done?"✓":String(i+1);
+  el.setAttribute("aria-label","Cyclus "+(i+1)+", "+TARGETS[i]+(TARGETS[i]===1?" dag, ":" dagen, ")+(done?"afgerond":active?"lopend":next?"volgende":"gepland"));
+  if(active)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");
+ });
  $("todayMetric").textContent=m.goal===null?String(m.today):m.today+" / "+m.goal;$("todayLabel").textContent=m.goal===null?"opgaven voltooid":"opgaven van je dagdoel";$("todayProgress").hidden=m.goal===null;$("todayProgress").max=Math.max(1,m.goal??1);$("todayProgress").value=m.today;
  $("setMetric").textContent=state.cycle===1&&state.phase==="train"?String(m.done):m.done+" / "+m.total;$("cycleProgressLabel").textContent=state.cycle===1&&state.phase==="train"?"opgaven in jouw set":"opgaven voltooid";$("cycleProgress").hidden=state.cycle===1&&state.phase==="train";$("cycleProgress").max=Math.max(1,m.total);$("cycleProgress").value=m.done;
 }
@@ -206,8 +212,7 @@ async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen v
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
  if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove);checkDisplay=createCheckDisplay(board,$("board"),EMPTY_BOARD);checkDisplay.initial(isPaused()?null:game)}
  else{clearAnnotations();checkDisplay.clear();await board.setOrientation(orientation);await checkDisplay.show(isPaused()?null:game,false)}
- $("puzzleNumber").textContent="Opgave "+(state.results.length+1)+" van "+state.set.length;
- $("focusProgress").textContent=freeMode?$("puzzleNumber").textContent:"Cyclus "+state.cycle+" / "+TARGETS.length+" · "+$("puzzleNumber").textContent;
+ $("focusProgress").textContent=freeMode?"Vrije training":"Cyclus "+state.cycle+" van "+TARGETS.length;
  $("turn").textContent=game.turn()==="w"?"Wit aan zet":"Zwart aan zet";
  $("next").hidden=true;$("solution").hidden=false;$("solution").disabled=false;$("replay").hidden=true;$("solutionReview").hidden=true;$("solutionLine").hidden=true;$("source").hidden=true;
  renderGameInfo(puzzle);feedback("Vind de beste zet.");$("timer").textContent=secondsText(state.active.seconds);locked=isPaused();applyPauseUI();startClock();resizeBoard();
