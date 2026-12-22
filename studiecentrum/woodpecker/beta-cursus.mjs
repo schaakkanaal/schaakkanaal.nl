@@ -7,7 +7,7 @@ function status(message=""){
 }
 function redirectError(e){
  if(e.status===401){location.replace(ACCOUNT+"?view=login");return true}
- if(e.status===403){location.replace("../beta-dashboard.html");return true}
+ if(e.status===403){location.replace("../");return true}
  return false;
 }
 function render(data){

@@ -1,6 +1,6 @@
 import {categories} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION} from "./beta-progress.mjs?v=0.2.1";
-import {categoryName,filterPuzzles,catalogLink,validateCatalog} from "./beta-free.mjs?v=1";
+import {categoryName,filterPuzzles,catalogLink,validateCatalog} from "./beta-free.mjs?v=2";
 const $=id=>document.getElementById(id);
 const pageSize=48;
 let bank=null,selected="all",page=0,request=0;
@@ -37,7 +37,7 @@ async function load(){
  }catch(e){
   if(n!==request)return;clear();
   if(e.status===401){location.replace(ACCOUNT+"?view=login");return}
-  if(e.status===403){location.replace("../beta-dashboard.html");return}
+  if(e.status===403){location.replace("../");return}
   $("catalog-count").textContent="Opgaven niet beschikbaar";$("catalog-error").hidden=false;$("catalog-error").textContent="De opgaven konden niet worden geladen. Vernieuw de pagina.";
  }
 }

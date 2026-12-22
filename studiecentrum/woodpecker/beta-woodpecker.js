@@ -8,7 +8,7 @@ import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,arc
 import {categories,matching} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION,ProgressSync} from "./beta-progress.mjs?v=0.2.1";
 import {createCheckDisplay} from "./check-display.mjs?v=0.3.2";
-import {categoryName,selectPuzzles,createFreeState} from "./beta-free.mjs?v=1";
+import {categoryName,selectPuzzles,createFreeState} from "./beta-free.mjs?v=2";
 const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;let sync=null,account=null;
 const $=id=>document.getElementById(id),root=$("woodpecker-root");
 const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
@@ -70,7 +70,7 @@ function showGoal(inline){
 $("goalFinish").onclick=async()=>{
  if($("dailyGoalPanel").hidden||$("goalFinish").disabled)return;
  cancelAuto();loading=true;updateGoalControls();
- try{if(await flush())location.assign("./beta-cursus.html")}
+ try{if(await flush())location.assign("./")}
  catch(e){warning("De training kon niet worden afgesloten. Probeer opnieuw.")}
  finally{loading=false;updateGoalControls()}
 };
@@ -402,7 +402,7 @@ try{
  if(freeMode){
   bank=selectPuzzles(bank,freeKey,params.get("opgave"));ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));
   state=createFreeState(ids,localDay());
-  const back="./beta-inhoud.html?categorie="+encodeURIComponent(freeKey);
+  const back="./inhoud.html?categorie="+encodeURIComponent(freeKey);
   $("trainingTitle").textContent="Vrije training";document.title="Vrije training | Schaakkanaal";
   $("trainingSubtitle").textContent=categoryName(freeKey);$("trainingBack").href=back;$("trainingBack").textContent="← Bekijk inhoud";$("trainingBrand").href=back;$("trainingBrand").setAttribute("aria-label","Terug naar de opgavenbibliotheek");$("trainingStats").hidden=true;
   $("daySimulator").hidden=true;$("metrics").hidden=true;$("dailyProgress").hidden=true;$("freeDoneLink").href=back;

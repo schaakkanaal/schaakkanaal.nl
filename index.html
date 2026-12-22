@@ -39,11 +39,6 @@
 .study-book::before{left:7px;transform:skewY(10deg);border-radius:8px 2px 2px 4px}
 .study-book::after{right:7px;transform:skewY(-10deg);border-radius:2px 8px 4px 2px}
 .study-book span{z-index:1;position:relative;color:#e5c28e;font:66px/1 Georgia,serif;text-shadow:0 3px 8px #000b}
-#studyCentreNotice{width:min(440px,calc(100vw - 32px));margin:auto;padding:28px;border:1px solid #a87d45;border-radius:15px;background:#10273a;color:#eee;box-shadow:0 16px 70px #0008;text-align:center}
-#studyCentreNotice::backdrop{background:#06121ed9;backdrop-filter:blur(4px)}
-#studyCentreNotice h2{color:#e5c28e;margin:0 0 12px;font-size:24px}
-#studyCentreNotice p{font-size:14px;color:#c0ccd6;margin:0 0 22px;line-height:1.75}
-#studyCentreNotice button{cursor:pointer;border:0;font:inherit;font-weight:700;font-size:13px}
 @media(max-width:640px){.home-page .feature-card.study-centre-card{display:flex;flex-direction:column}.study-centre-visual{height:180px}.study-centre-card .feature-copy{padding:18px}}
 </style>
 
@@ -68,7 +63,7 @@
     <a href="/contact/">Contact</a>
   </nav>
   <button class="sk-support-trigger" type="button" data-sk-support data-no-translate aria-haspopup="dialog" aria-label="Steun Schaakkanaal"><span class="sk-support-heart" aria-hidden="true">♡</span><span class="sk-support-label">Steun Schaakkanaal</span></button>
-  <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/beta-dashboard.html" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
+  <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
 </header>
 
 <main>
@@ -117,9 +112,9 @@
         <div class="feature-visual language-visual"><div class="quote-mark">“</div><div class="quote-words">TEMPO<br><em>IS GOED.</em></div><span class="visual-label">HET SCHAAKKANAAL-WOORDENBOEK</span></div>
         <div class="feature-copy"><h3>De Taal van Schaakkanaal</h3><p>Knoller der'uit, rokatie, tricky bon tricky… Leer de uitspraken die onze community uniek maken.</p><span class="feature-link">Bekijk de taal <b>↗</b></span></div>
       </a>
-      <a class="feature-card study-centre-card" id="studyCentreTile" href="#studyCentreNotice" aria-haspopup="dialog">
+      <a class="feature-card study-centre-card" id="studyCentreTile" href="/studiecentrum/">
         <div class="feature-visual study-centre-visual"><div class="study-book" aria-hidden="true"><span>♞</span></div></div>
-        <div class="feature-copy"><h3>Studiecentrum</h3><p>Een plek voor gerichte schaakstudie, interactieve lessen en verdieping.</p><span class="feature-link">Binnenkort beschikbaar <b aria-hidden="true">↗</b></span></div>
+        <div class="feature-copy"><h3>Studiecentrum</h3><p>Train je schaakvaardigheden met de Speedrun Academie en gratis Woodpecker Training.</p><span class="feature-link">Open Studiecentrum <b aria-hidden="true">↗</b></span></div>
       </a>
     </div>
   </section>
@@ -166,34 +161,8 @@
   <a class="footer-brand" href="/"><img src="logowit.png" alt=""> SCHAAKKANAAL</a>
   <span>Een community in beweging. <b>Tempo is goed.</b></span>
   <div><a href="https://www.youtube.nl/@schaakkanaal" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BTVNrKTU7Y" target="_blank" rel="noopener">Discord</a></div>
-  <small>© Schaakkanaal.nl · <a href="/contact/">Contact</a> · <a href="/licenties.html">Licenties &amp; Credits</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/voorwaarden/">Gebruiksvoorwaarden</a> · <span class="home-version">versie 2026.12.22-account-1</span></small>
+  <small>© Schaakkanaal.nl · <a href="/contact/">Contact</a> · <a href="/licenties.html">Licenties &amp; Credits</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/voorwaarden/">Gebruiksvoorwaarden</a> · <span class="home-version">versie 2026.12.22-studiecentrum-1</span></small>
 </footer>
-<dialog id="studyCentreNotice" aria-labelledby="studyCentreNoticeTitle">
-  <h2 id="studyCentreNoticeTitle">Binnenkort beschikbaar</h2>
-  <p>Het Studiecentrum is in ontwikkeling. Zodra het klaar is, kun je hier met je eigen account inloggen.</p>
-  <form method="dialog"><button class="gold-button" type="submit" autofocus>Sluiten</button></form>
-</dialog>
-<script>
-(() => {
-  const tile = document.getElementById("studyCentreTile");
-  const notice = document.getElementById("studyCentreNotice");
-  tile.addEventListener("click", event => {
-    event.preventDefault();
-    if (typeof notice.showModal === "function") {
-      if (!notice.open) notice.showModal();
-    } else {
-      alert(notice.querySelector("p").textContent);
-    }
-  });
-  notice.addEventListener("click", event => {
-    if (event.target === notice) {
-      const box = notice.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) notice.close();
-    }
-  });
-  notice.addEventListener("close", () => tile.focus());
-})();
-</script>
 <script src="site-music-player.js?v=20261217-memorial-music"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
 <script src="/site-language.js?v=20261220-studiecentrum-1"></script>

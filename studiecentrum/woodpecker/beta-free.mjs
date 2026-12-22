@@ -19,7 +19,7 @@ export function createFreeState(ids,day){
 export function catalogLink(key,id=null){
  const params=new URLSearchParams({vrij:key});
  if(id!==null)params.set("opgave",id);
- return "./beta-training.html?"+params;
+ return "./training.html?"+params;
 }
 export function validateCatalog(data,version){
  if(data?.version!==version||!Array.isArray(data.puzzles)||!data.puzzles.length)throw Error("Ongeldige opgavenbibliotheek.");

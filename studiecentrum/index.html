@@ -11,12 +11,13 @@
   <link rel="stylesheet" href="/site-music-player.css">
   <link rel="stylesheet" href="./study-centre.css?v=1.0.1">
   <link rel="stylesheet" href="/site-support.css?v=1.0.0">
+  <link rel="stylesheet" href="./beta-dashboard.css?v=1">
 <link rel="stylesheet" href="/site-account.css?v=1"></head>
 <body>
-  <header class="topbar sk-account-flex">
+  <header class="topbar">
     <a class="brand" href="/" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" width="50" height="50" alt=""><span>SCHAAKKANAAL</span></a>
-    <div class="header-right"><a class="home-link" href="/"><span aria-hidden="true">←</span> <span data-no-translate data-en="Home">Naar homepage</span></a></div>
-    <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/beta-dashboard.html" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
+    <div class="header-right"><a class="home-link" href="/"><span aria-hidden="true">←</span> <span data-no-translate data-en="Home">Naar homepage</span></a><div id="my-account" hidden class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div></div>
+    <div id="siteMusicPlayerSlot"></div>
   </header>
   <main>
     <section class="intro" aria-labelledby="page-title">
@@ -25,7 +26,8 @@
         <p data-no-translate data-en="Choose a module and focus on improving your chess skills.">Kies een module en werk gericht aan je schaakvaardigheden.</p>
       </div>
     </section>
-    <section class="module-section" aria-labelledby="modules-title">
+    <p id="dashboard-status" role="status">Account laden…</p>
+    <section hidden id="dashboard-modules" class="module-section" aria-labelledby="modules-title">
       <h2 id="modules-title" data-no-translate data-en="Study modules">Studiemodules</h2>
       <div class="module-grid">
         <a class="module-card available" href="./speedrun-academie/?v=0.1.10" aria-labelledby="academy-title" aria-describedby="academy-desc">
@@ -43,12 +45,13 @@
           <p id="academy-desc" data-no-translate data-en="Watch, replay and analyse Dimitri’s Rating Climb games alongside the original video.">Bekijk, speel en analyseer Dimitri’s Rating Climb-partijen naast de originele video.</p>
           <div class="module-footer"><span data-no-translate data-en="Open academy">Open academie</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
-        <a class="module-card available" href="./woodpecker/?v=0.1.6" id="woodpecker" aria-labelledby="woodpecker-title">
+        <a class="module-card available" href="./woodpecker/" id="woodpecker" aria-labelledby="woodpecker-title">
           <div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wn.png" width="64" height="64" alt="" loading="lazy"></div></div>
           <h3 id="woodpecker-title" data-no-translate data-en="Woodpecker Training">Woodpecker Training</h3>
           <p data-no-translate data-en="Train tactical pattern recognition by repeatedly practising sets of chess puzzles.">Train tactische patroonherkenning door sets schaakopgaven gericht te herhalen.</p>
           <div class="module-footer"><span data-no-translate data-en="Start training">Open training</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
+        <article class="module-card planned" id="woodpecker-locked" hidden aria-disabled="true"><div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wn.png" width="64" height="64" alt=""></div></div><h3>Woodpecker Training</h3><p data-no-translate data-en="This course is not available for your account.">Deze cursus is niet beschikbaar voor jouw account.</p><div class="module-footer"><span class="planned-dot"></span><span data-no-translate data-en="No access">Geen toegang</span></div></article>
         <article class="module-card planned" id="openingen" aria-labelledby="openingen-title">
           <div class="module-top"><div class="module-icon" aria-hidden="true"><img src="/pieces/png/signature/wp.png" width="64" height="64" alt="" loading="lazy"></div></div>
           <h3 id="openingen-title" data-no-translate data-en="Opening courses">Openingscursussen</h3>
@@ -80,13 +83,14 @@
   <footer>
     <div class="footer-inner">
       <span>© Schaakkanaal.nl</span>
-      <div class="footer-links"><a href="/contact/">Contact</a><a href="/privacy/">Privacy &amp; cookies</a></div>
-      <span class="version"><span data-no-translate data-en="Preview">Proefversie</span> · v1.0.8</span>
+      <div class="footer-links"><a href="/contact/">Contact</a><a href="/privacy/">Privacy &amp; cookies</a><a href="/voorwaarden/">Gebruiksvoorwaarden</a></div>
+      <span class="version">v1.0.0</span>
     </div>
   </footer>
   <script src="/site-music-player.js?v=20261220-studiecentrum-2"></script>
   <script src="/site-language.js?v=20261220-studiecentrum-2"></script>
   <script src="./study-centre.js?v=1.0.6"></script>
   <script src="/site-support.js?v=1.0.0"></script>
+  <script type="module" src="./beta-dashboard.mjs?v=1"></script>
 <script src="/site-account.js?v=1" defer></script></body>
 </html>
