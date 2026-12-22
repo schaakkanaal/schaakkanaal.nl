@@ -29,17 +29,19 @@
 #over{scroll-margin-top:100px}.interview-preview{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(218,180,112,.25)}.interview-cover{flex:0 0 34%;max-width:125px;display:block!important;margin:0!important}.interview-cover img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 5px 15px #0005}.interview-copy{min-width:0;flex:1}.interview-copy small{display:block;font-size:10px;line-height:1.5;color:#d9b36b}.interview-copy h4{font-size:17px;line-height:1.25;margin:6px 0;color:#f2f4f6}.interview-copy p{font-size:13px;line-height:1.5;margin:6px 0}.interview-copy .interview-link{display:inline-block;margin-top:10px;color:#e8bf79;font-weight:700}
 
 /* Study Centre preview: announcement only, no client-side authentication. */
-.home-page .feature-card.study-centre-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);min-height:155px}
-.study-centre-card .feature-copy{justify-content:center;padding:22px 26px}
-.study-centre-card .feature-copy p{min-height:0;margin:0 0 14px}
-.study-centre-card .feature-link{margin-top:0}
-.study-centre-visual{min-height:155px;height:100%;background:radial-gradient(ellipse at 50% 65%,#344c5e,#0b1c2b 75%)}
-.study-book{position:relative;width:140px;height:92px;display:grid;place-items:center;filter:drop-shadow(0 8px 10px #0008)}
-.study-book::before,.study-book::after{content:"";position:absolute;top:10px;width:62px;height:72px;border:1px solid #d5b479;background:repeating-linear-gradient(0deg,#cba66a25 0,#cba66a25 1px,transparent 1px,transparent 10px),linear-gradient(145deg,#334b5b,#192c3b);box-shadow:inset 0 0 15px #e6bc7020}
-.study-book::before{left:7px;transform:skewY(10deg);border-radius:8px 2px 2px 4px}
-.study-book::after{right:7px;transform:skewY(-10deg);border-radius:2px 8px 4px 2px}
-.study-book span{z-index:1;position:relative;color:#e5c28e;font:66px/1 Georgia,serif;text-shadow:0 3px 8px #000b}
-@media(max-width:640px){.home-page .feature-card.study-centre-card{display:flex;flex-direction:column}.study-centre-visual{height:180px}.study-centre-card .feature-copy{padding:18px}}
+/* Prominente introductietegel Studiecentrum; het Nieuw-label is tijdelijk. */
+.home-page .feature-card.study-centre-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);min-height:260px;border-color:#ad8c57;background:linear-gradient(115deg,#0b1c2b,#17344a 65%,#10273a);box-shadow:0 12px 38px #0005}
+.home-page .feature-card.study-centre-card:hover,.home-page .feature-card.study-centre-card:focus-visible{border-color:#f1ce86;box-shadow:0 12px 38px #0005,0 0 20px #caa05a35}
+.study-centre-card .feature-copy{justify-content:center;align-items:flex-start;padding:clamp(22px,3vw,40px);min-width:0}
+.study-centre-card .feature-copy h3{font-size:clamp(23px,3.2vw,34px);line-height:1.15;letter-spacing:-.7px;margin:9px 0 13px;color:#f3f5f7}
+.study-centre-card .feature-copy p{font-size:15px;line-height:1.7;min-height:0;margin:0 0 22px;max-width:48ch;color:#c5d2dc}
+.study-centre-card .feature-link{margin-top:0;gap:15px;justify-content:center;padding:11px 17px;border-radius:7px;background:linear-gradient(135deg,#f6d69c,#cba66a);color:#152637;font-size:13px;font-weight:800;max-width:100%}
+.study-centre-card .feature-link b{font-size:18px;line-height:1}
+.study-launch-label{color:#e8c585;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.study-centre-visual{height:100%;min-height:260px;background:#081521;position:relative}
+.study-centre-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.study-centre-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#10273a);pointer-events:none}
+@media(max-width:640px){.home-page .feature-card.study-centre-card{display:flex;flex-direction:column;min-height:0}.study-centre-visual{height:190px;min-height:190px}.study-centre-visual::after{background:linear-gradient(180deg,transparent 76%,#132d43)}.study-centre-card .feature-copy{padding:21px}.study-centre-card .feature-copy h3{font-size:26px}.study-centre-card .feature-copy p{font-size:14px;margin-bottom:18px}}
 </style>
 
 <link rel="canonical" href="https://schaakkanaal.nl/">
@@ -88,6 +90,15 @@
 
   <section class="discover-section" id="ontdek">
     <div class="feature-grid">
+      <a class="feature-card study-centre-card" id="studyCentreTile" href="/studiecentrum/">
+        <div class="feature-visual study-centre-visual" aria-hidden="true"><img src="/studiecentrum-hero.webp" alt="" width="800" height="533" decoding="async" loading="lazy"></div>
+        <div class="feature-copy">
+          <span class="study-launch-label">Nieuw · Gratis beschikbaar</span>
+          <h3>Schaakkanaal Studiecentrum</h3>
+          <p>Train je tactiek met Woodpecker, bestudeer partijen in de Speedrun Academie en volg je persoonlijke voortgang.</p>
+          <span class="feature-link"><span>Ontdek het Studiecentrum</span><b aria-hidden="true">→</b></span>
+        </div>
+      </a>
       <a class="feature-card music-card" href="muziek.html">
         <div class="feature-visual music-visual"><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-label">COMMUNITY ORIGINALS</span></div>
         <div class="feature-copy"><h3>Community Muziek</h3><p>Meer dan 30 nummers, ontstaan binnen onze eigen community. Van schaaklied tot regelrechte oorwurm.</p><span class="feature-link">Ontdek de muziek <b>↗</b></span></div>
@@ -111,10 +122,6 @@
       <a class="feature-card language-card" href="taal.html">
         <div class="feature-visual language-visual"><div class="quote-mark">“</div><div class="quote-words">TEMPO<br><em>IS GOED.</em></div><span class="visual-label">HET SCHAAKKANAAL-WOORDENBOEK</span></div>
         <div class="feature-copy"><h3>De Taal van Schaakkanaal</h3><p>Knoller der'uit, rokatie, tricky bon tricky… Leer de uitspraken die onze community uniek maken.</p><span class="feature-link">Bekijk de taal <b>↗</b></span></div>
-      </a>
-      <a class="feature-card study-centre-card" id="studyCentreTile" href="/studiecentrum/">
-        <div class="feature-visual study-centre-visual"><div class="study-book" aria-hidden="true"><span>♞</span></div></div>
-        <div class="feature-copy"><h3>Studiecentrum</h3><p>Train je schaakvaardigheden met de Speedrun Academie en gratis Woodpecker Training.</p><span class="feature-link">Open Studiecentrum <b aria-hidden="true">↗</b></span></div>
       </a>
     </div>
   </section>
@@ -161,11 +168,11 @@
   <a class="footer-brand" href="/"><img src="logowit.png" alt=""> SCHAAKKANAAL</a>
   <span>Een community in beweging. <b>Tempo is goed.</b></span>
   <div><a href="https://www.youtube.nl/@schaakkanaal" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BTVNrKTU7Y" target="_blank" rel="noopener">Discord</a></div>
-  <small>© Schaakkanaal.nl · <a href="/contact/">Contact</a> · <a href="/licenties.html">Licenties &amp; Credits</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/voorwaarden/">Gebruiksvoorwaarden</a> · <span class="home-version">versie 2026.12.22-studiecentrum-1</span></small>
+  <small>© Schaakkanaal.nl · <a href="/contact/">Contact</a> · <a href="/licenties.html">Licenties &amp; Credits</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/voorwaarden/">Gebruiksvoorwaarden</a> · <span class="home-version">versie 2026.12.22-studiecentrum-2</span></small>
 </footer>
 <script src="site-music-player.js?v=20261217-memorial-music"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script src="/site-language.js?v=20261220-studiecentrum-1"></script>
+<script src="/site-language.js?v=20261222-studiecentrum-2"></script>
 <script src="/site-support.js?v=1.0.0"></script>
 <script src="/site-account.js?v=1" defer></script></body>
 </html>

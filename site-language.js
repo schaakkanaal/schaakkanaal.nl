@@ -2,6 +2,10 @@
   "use strict";
   if (window.schaakLanguage) { window.schaakLanguage.refresh(); return; }
   const translations = new Map([
+  ["Nieuw · Gratis beschikbaar","New · Available for free"],
+  ["Schaakkanaal Studiecentrum","Schaakkanaal Study Centre"],
+  ["Train je tactiek met Woodpecker, bestudeer partijen in de Speedrun Academie en volg je persoonlijke voortgang.","Train your tactics with Woodpecker, study games in the Speedrun Academy and track your personal progress."],
+  ["Ontdek het Studiecentrum","Explore the Study Centre"],
   ["Een plek voor gerichte schaakstudie, interactieve lessen en verdieping.","A place for focused chess study, interactive lessons and deeper learning."],
   ["Binnenkort beschikbaar","Coming soon"],
   ["Het Studiecentrum is in ontwikkeling. Zodra het klaar is, kun je hier met je eigen account inloggen.","The Study Centre is under development. Once it is ready, you will be able to sign in with your own account."],
