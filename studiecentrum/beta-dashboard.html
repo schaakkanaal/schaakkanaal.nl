@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="./study-centre.css?v=1.0.1">
   <link rel="stylesheet" href="/site-support.css?v=1.0.0">
   <link rel="stylesheet" href="./beta-dashboard.css?v=1">
-</head>
+<link rel="stylesheet" href="/site-account.css?v=1"></head>
 <body>
   <header class="topbar">
     <a class="brand" href="/" aria-label="Terug naar Schaakkanaal"><img src="/logowit.png" width="50" height="50" alt=""><span>SCHAAKKANAAL</span></a>
-    <div class="header-right"><a class="home-link" href="/"><span aria-hidden="true">←</span> <span data-no-translate data-en="Home">Naar homepage</span></a><a id="my-account" class="home-link account-link" href="https://api.schaakkanaal.nl/study/account/?view=account" hidden><span data-no-translate data-en="My account">Mijn account</span></a></div>
+    <div class="header-right"><a class="home-link" href="/"><span aria-hidden="true">←</span> <span data-no-translate data-en="Home">Naar homepage</span></a><div id="my-account" hidden class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/beta-dashboard.html" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div></div>
     <div id="siteMusicPlayerSlot"></div>
   </header>
   <main>
@@ -92,5 +92,5 @@
   <script src="./study-centre.js?v=1.0.6"></script>
   <script src="/site-support.js?v=1.0.0"></script>
   <script type="module" src="./beta-dashboard.mjs?v=1"></script>
-</body>
+<script src="/site-account.js?v=1" defer></script></body>
 </html>

@@ -52,9 +52,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Schaakkanaal.nl","url":"https://schaakkanaal.nl/","inLanguage":"nl-NL"}</script>
 <link rel="stylesheet" href="/site-language.css?v=20261216-1">
 <link rel="stylesheet" href="/site-support.css?v=1.0.0">
-</head>
+<link rel="stylesheet" href="/site-account.css?v=1"></head>
 <body class="home-page">
-<header class="home-header">
+<header class="home-header sk-account-flex">
   <a class="brand" href="/" aria-label="Schaakkanaal homepage">
     <img src="logowit.png" alt="Schaakkanaal">
     <span>SCHAAKKANAAL</span>
@@ -68,7 +68,7 @@
     <a href="/contact/">Contact</a>
   </nav>
   <button class="sk-support-trigger" type="button" data-sk-support data-no-translate aria-haspopup="dialog" aria-label="Steun Schaakkanaal"><span class="sk-support-heart" aria-hidden="true">♡</span><span class="sk-support-label">Steun Schaakkanaal</span></button>
-  <div id="siteMusicPlayerSlot"></div>
+  <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/beta-dashboard.html" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
 </header>
 
 <main>
@@ -166,7 +166,7 @@
   <a class="footer-brand" href="/"><img src="logowit.png" alt=""> SCHAAKKANAAL</a>
   <span>Een community in beweging. <b>Tempo is goed.</b></span>
   <div><a href="https://www.youtube.nl/@schaakkanaal" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BTVNrKTU7Y" target="_blank" rel="noopener">Discord</a></div>
-  <small>© Schaakkanaal.nl · <a href="/contact/">Contact</a> · <a href="/licenties.html">Licenties &amp; Credits</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <span class="home-version">versie 2026.12.21-support-1</span></small>
+  <small>© Schaakkanaal.nl · <a href="/contact/">Contact</a> · <a href="/licenties.html">Licenties &amp; Credits</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <span class="home-version">versie 2026.12.22-account-1</span></small>
 </footer>
 <dialog id="studyCentreNotice" aria-labelledby="studyCentreNoticeTitle">
   <h2 id="studyCentreNoticeTitle">Binnenkort beschikbaar</h2>
@@ -198,5 +198,5 @@
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
 <script src="/site-language.js?v=20261220-studiecentrum-1"></script>
 <script src="/site-support.js?v=1.0.0"></script>
-</body>
+<script src="/site-account.js?v=1" defer></script></body>
 </html>

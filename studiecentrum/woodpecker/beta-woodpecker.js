@@ -365,6 +365,12 @@ async function advanceTestDay(endFirst=false){
 $("nextDay").onclick=()=>advanceTestDay();$("endFirstCycle").onclick=()=>advanceTestDay(true);
 $("start").onclick=async()=>{if(freeMode||syncBlocked()||!ids||state)return;const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("start").disabled=true;save();if(await flush())await render()};
 $("reloadBeta").onclick=()=>location.reload();
+window.addEventListener("schaak:account-logout",event=>{
+ event.detail.waitUntil((async()=>{
+  if(state?.active&&!finished)pauseTraining();
+  return !sync||await flush();
+ })());
+},{signal:lifecycle.signal});
 window.addEventListener("beforeunload",e=>{if(sync?.dirty&&!sync.halted){e.preventDefault();e.returnValue=""}});
 for(const link of document.querySelectorAll("[data-beta-exit]"))link.addEventListener("click",async e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;

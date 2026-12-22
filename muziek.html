@@ -704,12 +704,12 @@ footer{color:#8398aa;padding:20px 20px 10px}
 <link rel="canonical" href="https://schaakkanaal.nl/muziek.html">
 <meta name="description" content="Ontdek onze eigen schaakmuziek. Van humoristische schaakliedjes tot ontspannen muziek voor tijdens het schaken. Luister gratis.">
 <link rel="stylesheet" href="/site-language.css?v=20261216-1">
-</head>
+<link rel="stylesheet" href="/site-account.css?v=1"></head>
 
 <body>
 
 <header class="music-site-header">
-  <div class="music-header-main">
+  <div class="music-header-main sk-account-flex">
     <a class="music-home-logo" href="/" aria-label="Ga naar de homepage van Schaakkanaal" title="Naar Schaakkanaal">
       <img src="schaakkanaal-logo.png" alt="Schaakkanaal">
     </a>
@@ -717,7 +717,7 @@ footer{color:#8398aa;padding:20px 20px 10px}
       <h1>Community Muziek</h1>
       <p id="musicHeaderDescription" data-no-translate>Ontdek onze originele schaakmuziek, ontstaan binnen onze eigen community. Van humoristische schaakliedjes tot muziek voor tijdens het schaken. Luister gratis, ontdek jouw favorieten en stel je eigen afspeellijst samen.</p>
     </div>
-    <div id="siteMusicPlayerSlot"></div>
+    <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/beta-dashboard.html" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
   </div>
   <div class="music-equalizer" id="musicEqualizer" aria-label="Muziek equalizer" role="img">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -1738,5 +1738,5 @@ connectMusicEqualizer();
 
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
 <script src="/site-language.js?v=20261217-practice"></script>
-</body>
+<script src="/site-account.js?v=1" defer></script></body>
 </html>

@@ -1,0 +1,30 @@
+/* Shared account navigation: no login requirement for regular pages. */
+.sk-account{position:relative;display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;z-index:25;min-width:0;font:14px/1.35 system-ui,sans-serif}
+.sk-account [hidden],.sk-account[hidden]{display:none!important}
+.sk-account .sk-account-button{box-sizing:border-box;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:8px 11px;border:1px solid #9a8056;border-radius:7px;background:#102435;color:#e5bf7d;font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none;box-shadow:none;transform:none}
+.sk-account .sk-account-button:hover,.sk-account .sk-account-button[aria-expanded="true"]{background:#22394b;border-color:#e5bf7d}
+.sk-account .sk-account-button:focus-visible,.sk-account-menu a:focus-visible,.sk-account-menu button:focus-visible{outline:2px solid #e5bf7d;outline-offset:2px}
+.sk-account .sk-account-caret{font-size:15px;line-height:1}
+.sk-account .sk-account-menu{box-sizing:border-box;position:absolute;top:calc(100% + 7px);right:0;width:190px;max-width:calc(100vw - 28px);padding:5px;border:1px solid #52687a;border-radius:9px;background:#102435;box-shadow:0 12px 30px #0008;text-align:left;color:#e5edf5}
+.sk-account .sk-account-menu a,.sk-account .sk-account-menu button{display:block;width:100%;padding:10px 11px;color:#e5edf5;text-align:left;font:500 13px/1.3 system-ui,sans-serif;background:transparent;border:0;border-radius:5px;text-decoration:none;cursor:pointer;box-shadow:none;transform:none;white-space:normal}
+.sk-account .sk-account-menu a:hover,.sk-account .sk-account-menu button:hover{background:#22394b;color:#e5bf7d}
+.sk-account .sk-account-menu button[data-account-logout]{border-top:1px solid #344d60;border-radius:0 0 5px 5px;margin-top:3px}
+.sk-account .sk-account-menu button:disabled{opacity:.55;cursor:wait}
+.sk-account .sk-account-menu p{font:12px/1.45 system-ui,sans-serif;color:#efc59c;margin:5px 8px;padding:0}
+.sk-account-flex{flex-wrap:wrap}
+.sk-account-flex>.sk-account{margin-left:auto}
+.home-header.sk-account-flex{column-gap:clamp(10px,1.3vw,20px)}
+@media(max-width:1350px){.home-header.sk-account-flex .home-nav{order:3;flex:1 0 100%;justify-content:center;margin:0}}
+@media(max-width:760px){.home-header.sk-account-flex .home-nav{justify-content:flex-start}.sk-account-flex>.sk-account{margin-left:auto}.sk-account .sk-account-button{min-height:34px;padding:7px 9px;font-size:12px}}
+.sk-account-grid{grid-template-columns:66px minmax(0,1fr) minmax(250px,430px) auto!important}
+@media(max-width:850px){.sk-account-grid{grid-template-columns:54px minmax(0,1fr) auto!important}.sk-account-grid>.sk-account{grid-column:3;grid-row:1}.sk-account-grid>#siteMusicPlayerSlot{grid-column:1/-1;grid-row:2}}
+@media(max-width:440px){.sk-account-grid{grid-template-columns:45px minmax(0,1fr)!important}.sk-account-grid>.sk-account{grid-column:2;grid-row:2;justify-self:end}.sk-account-grid>#siteMusicPlayerSlot{grid-row:3}}
+#woodpecker-root.focus-mode .sk-account-grid{grid-template-columns:minmax(0,1fr) auto!important}
+#woodpecker-root.focus-mode .sk-account-grid>.sk-account{display:none!important}
+@media(max-width:850px){#woodpecker-root.focus-mode .sk-account-grid>#siteMusicPlayerSlot{grid-row:2}}
+.sk-account-simple-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+main>header.sk-account-memorial{padding-top:44px}
+.sk-account-memorial>.sk-account{position:absolute;top:0;right:0;z-index:8}
+body.focus-active .sk-account-memorial>.sk-account{visibility:hidden}
+@media(max-width:1250px){main>header.sk-account-memorial{padding-top:96px}.sk-account-memorial .memorial-music{top:43px}}
+@media(max-width:760px){main>header.sk-account-memorial{padding-top:104px}}

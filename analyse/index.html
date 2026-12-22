@@ -51,17 +51,17 @@
 #reviewResults.is-complete .review-metric > small{grid-row:2;align-self:center}
 #reviewResults.is-complete .review-metric > strong{grid-row:3;align-self:end;font-size:clamp(20px,1.8vw,25px)!important;line-height:1.2;padding:8px 1px!important;box-sizing:border-box;width:100%}
 </style><link rel="stylesheet" href="/site-language.css?v=20261216-1">
-</head>
+<link rel="stylesheet" href="/site-account.css?v=1"></head>
 <body>
 <main class="app analysis-app">
-  <header class="topbar">
+  <header class="topbar sk-account-flex">
     <div class="brand-heading">
       <a class="home-logo-link" href="/" aria-label="Ga naar de homepage van Schaakkanaal" title="Naar Schaakkanaal">
         <img class="home-logo" src="../schaakkanaal-logo.png" alt="Schaakkanaal">
       </a>
     </div>
     <div class="topbar-title">Schaak<span>Analyse</span></div>
-    <div id="siteMusicPlayerSlot"></div>
+    <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/beta-dashboard.html" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
   </header>
 
   <section class="workspace analysis-workspace">
@@ -241,6 +241,6 @@
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
 <script type="module" src="analyse.js?v=0.2.91"></script>
 <script src="/site-language.js?v=20261217-practice"></script>
-</body>
+<script src="/site-account.js?v=1" defer></script></body>
 </html>
 
