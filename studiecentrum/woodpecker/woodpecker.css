@@ -255,3 +255,23 @@
 #woodpecker-root.focus-mode .game-info{padding-bottom:8px}
 #woodpecker-root.focus-mode .session-bottom{padding-top:8px}
 @media(max-width:850px){.session-bottom{margin-top:0}.game-info{padding-bottom:8px}}
+
+/* Keep the shared language switch and account controls aligned in Woodpecker. */
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language]){grid-template-columns:66px minmax(0,1fr) auto auto minmax(230px,345px)!important;gap:14px}
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.brand{grid-column:1;grid-row:1}
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.heading{grid-column:2;grid-row:1;min-width:0}
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.sk-account{grid-column:3;grid-row:1;justify-self:end}
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>[data-site-language]{grid-column:4;grid-row:1;justify-self:end}
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>#siteMusicPlayerSlot{grid-column:5;grid-row:1;min-width:0}
+@media(max-width:1050px){
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language]){grid-template-columns:54px minmax(0,1fr) auto auto!important;gap:12px}
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>#siteMusicPlayerSlot{grid-column:1/-1;grid-row:2;justify-self:end;max-width:430px}
+}
+@media(max-width:600px){
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language]){grid-template-columns:45px minmax(0,1fr) auto!important;gap:10px}
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.heading{grid-column:2/-1}
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.sk-account{grid-column:2;grid-row:2;justify-self:end}
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>[data-site-language]{grid-column:3;grid-row:2;justify-self:end}
+  main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>#siteMusicPlayerSlot{grid-column:1/-1;grid-row:3;max-width:100%}
+}
+#woodpecker-root.focus-mode .topbar > [data-site-language]{display:none!important}
