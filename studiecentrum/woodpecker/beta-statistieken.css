@@ -89,3 +89,5 @@
  #woodpecker-stats .growth-caption{grid-template-columns:1fr;margin-bottom:18px}
  #woodpecker-stats .growth-motifs .stats-motifs{grid-template-columns:1fr}
 }
+
+#woodpecker-stats .growth-axis-hint{margin:0 0 2px;color:var(--growth-muted);font-size:11px;text-align:right}

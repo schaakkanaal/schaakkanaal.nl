@@ -34,9 +34,9 @@ function chart(target,cycles,metric){
  const accuracy=metric==="accuracy",value=c=>accuracy?100*c.correct/c.count:c.seconds/c.count;
  const maxValue=Math.max(1,...cycles.map(value)),max=accuracy?100:Math.ceil(maxValue/Math.pow(10,Math.floor(Math.log10(maxValue))))*Math.pow(10,Math.floor(Math.log10(maxValue)));
  const W=420,H=155,left=39,right=20,top=13,bottom=121;
- const x=cycle=>left+(W-left-right)*(cycle-1)/4,y=v=>bottom-(bottom-top)*Math.min(max,Math.max(0,v))/max;
+ const x=cycle=>left+(W-left-right)*(cycle-1)/4,y=v=>accuracy?bottom-(bottom-top)*Math.min(max,Math.max(0,v))/max:top+(bottom-top)*Math.min(max,Math.max(0,v))/max;
  const format=v=>accuracy?Math.round(v)+"%":avg(v);
- const chart=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":(accuracy?"Nauwkeurigheid":"Gemiddelde oplostijd")+" per cyclus: "+cycles.map(c=>"cyclus "+c.cycle+" "+format(value(c))+(c.complete?"":" (lopend)")).join(", "),class:accuracy?"growth-svg accuracy":"growth-svg timing"});
+ const chart=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":(accuracy?"Nauwkeurigheid":"Gemiddelde oplostijd (hoger is sneller)")+" per cyclus: "+cycles.map(c=>"cyclus "+c.cycle+" "+format(value(c))+(c.complete?"":" (lopend)")).join(", "),class:accuracy?"growth-svg accuracy":"growth-svg timing"});
  chart.append(svgEl("title",{},accuracy?"In één keer goed per cyclus":"Gemiddelde oplostijd per cyclus"));
  for(const fraction of [0,.5,1]){
   const v=max*fraction,py=y(v);
@@ -83,7 +83,7 @@ async function render(){
   $("latestAccuracy").textContent=percentage(latest.correct,latest.count);
   $("latestTime").textContent=avg(latest.seconds/latest.count);
   $("speedChange").hidden=d.speedChange===null;
-  $("speedChange").textContent=d.speedChange===null?"":d.speedChange===0?"Zelfde gemiddelde tijd als cyclus 1":Math.round(Math.abs(d.speedChange))+"% "+(d.speedChange>0?"sneller":"langzamer")+" dan cyclus 1";
+  $("speedChange").textContent=d.speedChange===null?"":d.speedChange===0?"Zelfde gemiddelde tijd als cyclus 1":Math.round(Math.abs(d.speedChange))+"% "+(d.speedChange>0?"kortere":"langere")+" oplostijd dan cyclus 1";
   chart($("accuracyChart"),d.cycles,"accuracy");chart($("timeChart"),d.cycles,"time");
   $("cycleRows").replaceChildren(...d.cycles.map(c=>{const row=el("tr");for(const v of ["Cyclus "+c.cycle+(c.complete?"":" (lopend)"),fmt(c.count),c.days??"—",percentage(c.correct,c.count),duration(c.seconds/c.count)])row.append(el("td","",v));return row}));
   const last=d.cycles.filter(c=>c.rows.length).at(-1);

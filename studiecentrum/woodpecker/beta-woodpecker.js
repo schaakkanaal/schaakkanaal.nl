@@ -97,6 +97,30 @@ function reportSync(status,error){
 }
 function save(){return freeMode?true:sync?.queue(state)??false}
 async function flush(){return freeMode?true:sync?await sync.flush():false}
+let completionBusy=false,completionShown="";
+const completionKey=()=>"schaakkanaal.woodpecker.completion.v1."+account.id;
+const completionReady=()=>!freeMode&&!stopped&&!document.hidden&&!pendingBoard&&!replaying&&!reviewBusy&&!syncBlocked()&&state?.phase==="done"&&state.history.length===TARGETS.length;
+async function maybeShowCompletion(){
+ if(completionBusy||!completionReady())return;
+ const signature=JSON.stringify([state.simStartDay,state.startDay,state.history]);
+ let seen=completionShown===signature;
+ try{seen=seen||sessionStorage.getItem(completionKey())===signature}catch{}
+ if(seen)return;
+ const completedState=state;
+ completionBusy=true;
+ try{
+  if(!await flush()||state!==completedState||!completionReady())return;
+  const dialog=$("completionDialog");
+  const format=n=>new Intl.NumberFormat("nl-NL").format(n);
+  $("completionSet").textContent=format(state.set.length);
+  $("completionAttempts").textContent=format(state.history.reduce((total,h)=>total+h.count,0));
+  if(focus)setFocus(false);
+  if(!dialog.open)dialog.showModal();
+  completionShown=signature;
+  try{sessionStorage.setItem(completionKey(),signature)}catch{}
+ }finally{completionBusy=false}
+}
+$("completionClose").onclick=()=>$("completionDialog").close();
 const syncBlocked=()=>freeMode?(!state||stopped):(!sync||sync.halted);
 function uci(g,m){return g.move({from:m.slice(0,2),to:m.slice(2,4),...(m.length===5?{promotion:m[4]}:{})})}
 function secondsText(n){n=Math.round(n||0);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
@@ -124,7 +148,7 @@ async function render(){cancelAuto();hideGoal();if(!state){$("welcome").hidden=f
  metrics();const exhausted=state.phase==="train"&&!currentId(state);$("bankExhausted").hidden=!exhausted;$("training").hidden=state.phase!=="train"||exhausted;$("rest").hidden=state.phase!=="rest";$("completed").hidden=state.phase!=="done";
  if($("training").hidden&&focus)setFocus(false);
  if(state.phase==="rest"){$("restText").textContent="Cyclus "+state.cycle+" is afgerond. Je begint op zijn vroegst op "+dayLabel(state.restUntil)+" aan cyclus "+(state.cycle+1)+".";return}
- if(state.phase==="done"){$("completionText").textContent="Je hebt "+state.set.length+" opgaven herhaald in "+state.history.length+" cycli. Bekijk je ontwikkeling bij Mijn statistieken.";return}
+ if(state.phase==="done"){$("completionText").textContent="Je hebt "+state.set.length+" opgaven herhaald in "+state.history.length+" cycli. Bekijk je ontwikkeling bij Mijn statistieken.";await maybeShowCompletion();return}
  if(exhausted){if(freeMode){$("bankExhausted").hidden=true;$("freeDone").hidden=false;$("freeResult").textContent=state.results.filter(r=>r.correct).length+" van "+state.results.length+" opgaven in één keer goed."}return;}
  if(shouldOfferGoal()){if(focus)setFocus(false);$("training").hidden=true;stopClock();showGoal(false);return;}
  await loadPuzzle();
@@ -217,7 +241,7 @@ async function resumeTraining(){
 }
 $("pause").onclick=pauseTraining;$("resume").onclick=resumeTraining;
 
-function syncBoard(replySound){setTimeout(async()=>{if(stopped)return;try{await checkDisplay.show(isPaused()?null:game,false);if(replySound)moveSound(replySound,game)}catch(e){warning("Het bord kon niet worden bijgewerkt.")}finally{pendingBoard=false;locked=syncBlocked()||finished||isPaused();$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();resizeBoard();scheduleAuto()}},180)}
+function syncBoard(replySound){setTimeout(async()=>{if(stopped)return;try{await checkDisplay.show(isPaused()?null:game,false);if(replySound)moveSound(replySound,game)}catch(e){warning("Het bord kon niet worden bijgewerkt.")}finally{pendingBoard=false;locked=syncBlocked()||finished||isPaused();$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();resizeBoard();scheduleAuto();await maybeShowCompletion()}},180)}
 let pendingAttempt=null;
 function handleMove(e){
  if(syncBlocked())return false;
@@ -308,13 +332,13 @@ $("firstMove").onclick=()=>showReview(1);$("lastMove").onclick=()=>showReview(pu
 async function replay(){if(replaying||stopped||pendingBoard||reviewBusy)return;cancelAuto();locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;updateReviewControls();
  try{const playback=makeGame(puzzle,1);reviewPly=1;await checkDisplay.show(playback,false);updateReviewControls();for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped||document.hidden)return;uci(playback,puzzle.moves[i]);reviewPly=i+1;await checkDisplay.show(playback,true);updateReviewControls()}}
  catch(e){warning("De variant kon niet worden afgespeeld.")}
- finally{replaying=false;$("next").disabled=false;$("replay").disabled=false;updateReviewControls()}
+ finally{replaying=false;$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();await maybeShowCompletion()}
 }
 $("solution").onclick=async()=>{if(syncBlocked()||locked||isPaused()||finished)return;state.active.wrong=true;complete(true);await replay()};$("replay").onclick=replay;
 async function goNext(){if(shouldOfferGoal()||syncBlocked()||replaying||pendingBoard||advancing||reviewBusy||loading||!finished)return;cancelAuto();loading=true;$("next").disabled=true;try{if(await flush())await render()}catch(e){warning("Training kon niet verdergaan: "+e.message)}finally{loading=false;$("next").disabled=syncBlocked();updateGoalControls()}}
 $("next").onclick=goNext;
 $("solutionReview").addEventListener("pointerdown",cancelAuto);
-document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!e.target||e.target.closest("button,input,select,textarea,a,[contenteditable=true],.sgp,.sk-picker")||$("training").hidden)return;
+document.addEventListener("keydown",e=>{if($("completionDialog").open||e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!e.target||e.target.closest("button,input,select,textarea,a,[contenteditable=true],.sgp,.sk-picker")||$("training").hidden)return;
  if(e.key.toLowerCase()==="f"){e.preventDefault();setFocus(!focus)}
  else if(e.key==="Escape"&&focus&&$("settings").hidden){setFocus(false)}
  else if(e.code==="Space"&&!finished){e.preventDefault();isPaused()?resumeTraining():pauseTraining()}
@@ -346,9 +370,9 @@ for(const link of document.querySelectorAll("[data-beta-exit]"))link.addEventLis
 });
 $("reset").onclick=async()=>{if(freeMode||syncBlocked()||!confirm("Alle Woodpecker-voortgang van dit account wissen? Dit kan niet worden teruggedraaid."))return;
  cancelAuto();stopClock();locked=true;$("reset").disabled=true;
- if(!await flush())return;state=null;save();if(await flush())location.reload()
+ if(!await flush())return;state=null;save();if(await flush()){try{sessionStorage.removeItem(completionKey())}catch{}location.reload()}
 };
-document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAuto();if(state?.active&&!finished)pauseTraining();}},{signal:lifecycle.signal});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAuto();if(state?.active&&!finished)pauseTraining();}else maybeShowCompletion()},{signal:lifecycle.signal});
 function cleanup(){if(stopped)return;cancelAuto();cancelAnimationFrame(resizeFrame);stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();audioContext?.close().catch(()=>{});checkDisplay?.dispose();board?.destroy()}
 window.addEventListener("pagehide",cleanup,{once:true});window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()});window.addEventListener("schaak:beforepagechange",cleanup,{once:true});
 try{
