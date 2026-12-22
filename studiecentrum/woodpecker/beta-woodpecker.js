@@ -48,7 +48,41 @@ function unlockSound(){try{const AC=window.AudioContext||window.webkitAudioConte
 function successTone(){if(!prefs.success||document.hidden||!audioContext||audioContext.state!=="running")return;try{const t=audioContext.currentTime;for(const [i,hz] of [660,880].entries()){const o=audioContext.createOscillator(),g=audioContext.createGain(),start=t+i*.085;o.type="sine";o.frequency.value=hz;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.045,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+.18);o.connect(g);g.connect(audioContext.destination);o.start(start);o.stop(start+.19)}}catch{}}
 root.addEventListener("pointerdown",unlockSound,{signal:lifecycle.signal});root.addEventListener("keydown",unlockSound,{signal:lifecycle.signal});
 function cancelAuto(){clearTimeout(autoTimer);autoTimer=0}
-function dailyGoalReached(){if(freeMode||state.phase!=="train")return false;const m=summary(state,trainingDay());return m.goal!==null&&m.today>=m.goal}
+// Keep the day's target fixed; extra practice reduces the following day's target.
+function dailySummary(){const m=summary(state,trainingDay());return {...m,goal:m.goal===null?null:Math.ceil(Math.max(0,m.total-m.done+m.today)/m.daysLeft)}}
+function dailyGoalReached(){if(freeMode||state?.phase!=="train")return false;const m=dailySummary();return m.goal!==null&&m.today>=m.goal}
+let extraDay=null,goalInline=false;
+function shouldOfferGoal(){return dailyGoalReached()&&extraDay!==trainingDay()&&!!currentId(state)}
+function hideGoal(){$("dailyGoalPanel").hidden=true}
+function updateGoalControls(){
+ const busy=syncBlocked()||pendingBoard||replaying||reviewBusy||advancing||loading||resuming;
+ $("goalContinue").disabled=busy;$("goalFinish").disabled=busy;
+}
+function showGoal(inline){
+ goalInline=inline;
+ const m=dailySummary();
+ $("goalCount").textContent=m.today+" / "+m.goal;
+ $(inline?"dailyGoalInline":"dailyGoalStandalone").append($("dailyGoalPanel"));
+ $("dailyGoalPanel").hidden=false;
+ if(inline)$("next").hidden=true;
+ updateGoalControls();
+}
+$("goalFinish").onclick=async()=>{
+ if($("dailyGoalPanel").hidden||$("goalFinish").disabled)return;
+ cancelAuto();loading=true;updateGoalControls();
+ try{if(await flush())location.assign("./beta-cursus.html")}
+ catch(e){warning("De training kon niet worden afgesloten. Probeer opnieuw.")}
+ finally{loading=false;updateGoalControls()}
+};
+$("goalContinue").onclick=async()=>{
+ if($("dailyGoalPanel").hidden||$("goalContinue").disabled||!dailyGoalReached())return;
+ extraDay=trainingDay();
+ if(goalInline){await goNext();return}
+ loading=true;updateGoalControls();
+ try{if(await flush())await render()}
+ catch(e){warning("De training kon niet worden hervat. Probeer opnieuw.")}
+ finally{loading=false;updateGoalControls()}
+};
 function scheduleAuto(){cancelAuto();if(syncBlocked()||!prefs.speed||!finished||!lastCorrect||!currentId(state)||dailyGoalReached()||document.hidden||replaying||reviewBusy)return;autoTimer=setTimeout(()=>{autoTimer=0;if(!document.hidden&&!pendingBoard&&!replaying&&!reviewBusy&&finished&&!advancing&&prefs.speed)goNext()},550)}
 let lastCorrect=false;
 function warning(message){$("error").textContent=message;$("error").hidden=false}
@@ -57,7 +91,7 @@ function reportSync(status,error){
  $("syncStatus").textContent=labels[status];$("sessionNote").textContent=labels[status];
  if(status!=="halted")return;
  cancelAuto();stopClock();locked=true;
- for(const id of ["start","reset","next","solution","resume","nextDay","endFirstCycle"])$(id).disabled=true;
+ for(const id of ["start","reset","next","solution","resume","nextDay","endFirstCycle","goalContinue","goalFinish"])$(id).disabled=true;
  $("reloadBeta").hidden=false;
  warning(error?.status===409?"Je account of voortgang is gewijzigd in een ander venster of op een ander apparaat. Ververs om de laatste opgeslagen stand te laden.":error?.status===401||error?.status===403?"Je sessie of cursusrecht is verlopen. Ga terug naar Mijn account.":"Opslaan is niet bevestigd. Ververs voor de laatste opgeslagen voortgang; niet-bevestigde zetten kunnen ontbreken.");
 }
@@ -74,7 +108,7 @@ function startClock(){clockAt=document.hidden||isPaused()?0:performance.now()}
 function stopClock(){accountClock();clockAt=0}
 function renderTimer(){if(state?.active){accountClock();$("timer").textContent=secondsText(state.active.seconds)}}
 const trainingDay=()=>state?.simDay??localDay();
-function metrics(){if(freeMode)return;const day=trainingDay(),m=summary(state,day);
+function metrics(){if(freeMode)return;const day=trainingDay(),m=dailySummary();
  $("simDayLabel").textContent="Testdag "+(day-state.simStartDay+1)+" · "+dayLabel(day);
  $("nextDay").disabled=advancing||state.phase==="done";$("endFirstCycle").hidden=state.phase!=="train"||state.cycle!==1||!m.done;$("endFirstCycle").disabled=advancing;
  const completeCount=state.history.length;
@@ -84,7 +118,7 @@ function metrics(){if(freeMode)return;const day=trainingDay(),m=summary(state,da
  $("todayMetric").textContent=m.goal===null?String(m.today):m.today+" / "+m.goal;$("todayLabel").textContent=m.goal===null?"opgaven voltooid":"opgaven van je dagdoel";$("todayProgress").hidden=m.goal===null;$("todayProgress").max=Math.max(1,m.goal??1);$("todayProgress").value=m.today;
  $("setMetric").textContent=state.cycle===1&&state.phase==="train"?String(m.done):m.done+" / "+m.total;$("cycleProgressLabel").textContent=state.cycle===1&&state.phase==="train"?"opgaven in jouw set":"opgaven voltooid";$("cycleProgress").hidden=state.cycle===1&&state.phase==="train";$("cycleProgress").max=Math.max(1,m.total);$("cycleProgress").value=m.done;
 }
-async function render(){cancelAuto();if(!state){$("welcome").hidden=false;$("active").hidden=true;$("reset").hidden=true;return}
+async function render(){cancelAuto();hideGoal();if(!state){$("welcome").hidden=false;$("active").hidden=true;$("reset").hidden=true;return}
  $("welcome").hidden=true;$("active").hidden=false;$("reset").hidden=freeMode;
  if(!freeMode&&tick(state,trainingDay()))save();
  metrics();const exhausted=state.phase==="train"&&!currentId(state);$("bankExhausted").hidden=!exhausted;$("training").hidden=state.phase!=="train"||exhausted;$("rest").hidden=state.phase!=="rest";$("completed").hidden=state.phase!=="done";
@@ -92,6 +126,7 @@ async function render(){cancelAuto();if(!state){$("welcome").hidden=false;$("act
  if(state.phase==="rest"){$("restText").textContent="Cyclus "+state.cycle+" is afgerond. Je begint op zijn vroegst op "+dayLabel(state.restUntil)+" aan cyclus "+(state.cycle+1)+".";return}
  if(state.phase==="done"){$("completionText").textContent="Je hebt "+state.set.length+" opgaven herhaald in "+state.history.length+" cycli. Bekijk je ontwikkeling bij Mijn statistieken.";return}
  if(exhausted){if(freeMode){$("bankExhausted").hidden=true;$("freeDone").hidden=false;$("freeResult").textContent=state.results.filter(r=>r.correct).length+" van "+state.results.length+" opgaven in één keer goed."}return;}
+ if(shouldOfferGoal()){if(focus)setFocus(false);$("training").hidden=true;stopClock();showGoal(false);return;}
  await loadPuzzle();
 }
 const theme=$("theme"),pieces=$("pieceSet");
@@ -254,9 +289,10 @@ function complete(revealed){stopClock();const active=state.active;finished=true;
  $("anecdoteBox").hidden=!puzzle.anecdote;$("anecdote").textContent=puzzle.anecdote||"";
  $("anecdoteSource").hidden=!puzzle.anecdoteUrl;if(puzzle.anecdoteUrl)$("anecdoteSource").href=puzzle.anecdoteUrl;
  $("puzzleSource").hidden=!puzzle.game?.puzzleUrl;if(puzzle.game?.puzzleUrl)$("puzzleSource").href=puzzle.game.puzzleUrl;
- if(dailyGoalReached())feedback((revealed?"Oplossing bekeken.":correct?"In één keer goed!":"Goed opgelost.")+" Je dagdoel is bereikt. Je kunt verder oefenen of stoppen.",revealed?"":"good");
+ if(shouldOfferGoal()){feedback(revealed?"Oplossing bekeken.":correct?"In één keer goed!":"Goed opgelost.",revealed?"revealed":"good");showGoal(true);}
 }
 function updateReviewControls(){
+ updateGoalControls();
  const busy=pendingBoard||replaying||reviewBusy;
  $("firstMove").disabled=$("prevMove").disabled=busy||reviewPly<=1;$("lastMove").disabled=$("nextMove").disabled=busy||reviewPly>=puzzle?.moves.length;
  for(const b of $("solutionLine").children){b.disabled=busy;const current=Number(b.dataset.ply)===reviewPly;b.classList.toggle("current",current);if(current)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}
@@ -275,7 +311,7 @@ async function replay(){if(replaying||stopped||pendingBoard||reviewBusy)return;c
  finally{replaying=false;$("next").disabled=false;$("replay").disabled=false;updateReviewControls()}
 }
 $("solution").onclick=async()=>{if(syncBlocked()||locked||isPaused()||finished)return;state.active.wrong=true;complete(true);await replay()};$("replay").onclick=replay;
-async function goNext(){if(syncBlocked()||replaying||pendingBoard||advancing||reviewBusy||loading||!finished)return;cancelAuto();loading=true;$("next").disabled=true;try{if(await flush())await render()}catch(e){warning("Training kon niet verdergaan: "+e.message)}finally{loading=false;$("next").disabled=syncBlocked()}}
+async function goNext(){if(shouldOfferGoal()||syncBlocked()||replaying||pendingBoard||advancing||reviewBusy||loading||!finished)return;cancelAuto();loading=true;$("next").disabled=true;try{if(await flush())await render()}catch(e){warning("Training kon niet verdergaan: "+e.message)}finally{loading=false;$("next").disabled=syncBlocked();updateGoalControls()}}
 $("next").onclick=goNext;
 $("solutionReview").addEventListener("pointerdown",cancelAuto);
 document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!e.target||e.target.closest("button,input,select,textarea,a,[contenteditable=true],.sgp,.sk-picker")||$("training").hidden)return;
@@ -295,7 +331,7 @@ async function advanceTestDay(endFirst=false){
   save();
   if(await flush())await render();
  }catch(e){warning("De testdag kon niet worden gewisseld: "+e.message)}
- finally{advancing=false;if(state)metrics()}
+ finally{advancing=false;if(state)metrics();updateGoalControls()}
 }
 $("nextDay").onclick=()=>advanceTestDay();$("endFirstCycle").onclick=()=>advanceTestDay(true);
 $("start").onclick=async()=>{if(freeMode||syncBlocked()||!ids||state)return;const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("start").disabled=true;save();if(await flush())await render()};
@@ -351,7 +387,7 @@ try{
   if(!freeMode&&localDay()>state.simDay&&!pendingBoard&&!replaying&&!reviewBusy&&!advancing&&!loading){
    if(state.active&&!finished)pauseTraining();
    state.simDay=localDay();save();
-   if(!finished)render().catch(e=>warning(e.message));else metrics();
+   if(!finished||!$("dailyGoalPanel").hidden)render().catch(e=>warning(e.message));else metrics();
    return;
   }
   if(state.active&&!finished&&!isPaused()){renderTimer();if(!freeMode&&++seconds%15===0)save()}
