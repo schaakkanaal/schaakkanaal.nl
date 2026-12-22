@@ -257,7 +257,7 @@
 @media(max-width:850px){.session-bottom{margin-top:0}.game-info{padding-bottom:8px}}
 
 /* Keep the shared language switch and account controls aligned in Woodpecker. */
-main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language]){grid-template-columns:66px minmax(0,1fr) auto auto minmax(230px,345px)!important;gap:14px}
+main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language]){grid-template-columns:66px minmax(0,1fr) auto auto 430px!important;gap:14px}
 main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.brand{grid-column:1;grid-row:1}
 main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.heading{grid-column:2;grid-row:1;min-width:0}
 main:not(.focus-mode) > .topbar.sk-account-grid:has(>[data-site-language])>.sk-account{grid-column:3;grid-row:1;justify-self:end}
