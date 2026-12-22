@@ -2,8 +2,10 @@ import {api,VERSION} from "./beta-progress.mjs?v=0.2.1";
 import {buildStats} from "./stats-model.mjs?v=0.2.0";
 import {valid} from "./schedule.mjs?v=0.2.1";
 import {categories} from "./categories.mjs?v=0.1.6";
+const spaToken=new URL(import.meta.url).searchParams.get("spa");
+if(document.getElementById("woodpecker-stats")&&(!spaToken||spaToken===document.body.dataset.schaakNavigation)){
 const root=document.getElementById("woodpecker-stats"),$=id=>root.querySelector("#"+id);
-let generation=0;
+let generation=0;const lifecycle=new AbortController();
 const fmt=n=>new Intl.NumberFormat("nl-NL").format(n);
 const percentage=(a,b)=>b?Math.round(a/b*100)+"%":"—";
 const duration=s=>{const n=Math.round(s);return n>=3600?Math.floor(n/3600)+"u "+Math.floor(n%3600/60)+"m":n>=60?Math.floor(n/60)+"m "+n%60+"s":n+"s"};
@@ -103,8 +105,11 @@ async function render(){
   $("attentionRows").replaceChildren(...d.attention.map(p=>{const tr=el("tr"),name=el("td");name.append(el("strong","","Opgave "+(ordinal.get(p.id))),el("small","",names(p.puzzle).join(" · ")||"Tactiek"));tr.append(name);for(let i=1;i<=5;i++){const r=p.results[i];const cell=el("td",r?r.correct?"result-ok":"result-wrong":"result-unknown",r?r.correct?"✓":"×":"—");cell.title=r?(r.correct?"In één keer goed":"Niet in één keer goed")+(r.revealed?" · oplossing bekeken":"")+(Number.isInteger(r.wrongMoves)?" · "+r.wrongMoves+" foutieve zetten":""):"Niet beschikbaar";tr.append(cell)}tr.append(el("td",p.recovered?"result-ok":"",p.recovered?"Overwonnen":p.repeat?"Herhaalde fout":"Aandachtspunt"));return tr}));
  }catch(e){if(request!==generation)return;$("statsContent").hidden=true;$("statsLoading").hidden=true;$("statsError").textContent=e.status===401?"Log eerst in via Mijn account.":e.status===403?"Dit account heeft geen toegang tot Woodpecker.":"Statistieken konden niet worden geladen: "+e.message;$("statsError").hidden=false;$("statsAccount").hidden=false}
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden){generation++;$("statsContent").hidden=true;$("statsEmpty").hidden=true}else render()});
-window.addEventListener("pageshow",e=>{if(e.persisted)render()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){generation++;$("statsContent").hidden=true;$("statsEmpty").hidden=true}else render()},{signal:lifecycle.signal});
+window.addEventListener("pageshow",e=>{if(e.persisted)render()},{signal:lifecycle.signal});
+window.addEventListener("schaak:beforepagechange",()=>{generation++;lifecycle.abort()},{once:true,signal:lifecycle.signal});
 render();
 
 
+
+}

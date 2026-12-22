@@ -1,5 +1,7 @@
 import {api,ACCOUNT,VERSION} from "./beta-progress.mjs?v=0.2.1";
-const $=id=>document.getElementById(id);
+const spaToken=new URL(import.meta.url).searchParams.get("spa");
+if(document.getElementById("course-status")&&(!spaToken||spaToken===document.body.dataset.schaakNavigation)){
+const nodes=new Map([...document.querySelectorAll("[id]")].map(node=>[node.id,node]));const $=id=>nodes.get(id),lifecycle=new AbortController();
 let serial=0,snapshot=null,resetting=false;
 function status(message=""){
  $("reset-status").textContent=message;
@@ -67,6 +69,11 @@ $("reset-confirm").onclick=async()=>{
   await load(e.status===409?"Je voortgang of account is intussen gewijzigd. De reset is geweigerd. Controleer je actuele voortgang.":"Het wissen is niet bevestigd. De actuele voortgang wordt opnieuw geladen; controleer het resultaat.");
  }
 };
-window.addEventListener("pageshow",e=>{if(e.persisted)load()});
-window.addEventListener("pagehide",()=>{serial++;snapshot=null;closeDialog();$("course-menu").hidden=true;$("course-reset-controls").hidden=true});
+function dispose(){serial++;snapshot=null;closeDialog();$("course-menu").hidden=true;$("course-reset-controls").hidden=true}
+window.addEventListener("pageshow",e=>{if(e.persisted)load()},{signal:lifecycle.signal});
+window.addEventListener("pagehide",dispose,{signal:lifecycle.signal});
+window.addEventListener("schaak:beforepageleave",e=>{if(resetting)e.detail.waitUntil(false)},{signal:lifecycle.signal});
+window.addEventListener("schaak:beforepagechange",()=>{dispose();lifecycle.abort()},{once:true,signal:lifecycle.signal});
 load();
+
+}

@@ -146,7 +146,7 @@
     else if(state.repeat)playId(state.queue[0]);
   }
   function previous(){if(audio.currentTime>3){audio.currentTime=0;return;}const i=state.queue.indexOf(String(state.currentId));if(i>0)playId(state.queue[i-1]);else audio.currentTime=0;}
-  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html", "/naroditsky-memorial/", "/naroditsky-memorial/index.html", "/studiecentrum/", "/studiecentrum/index.html", "/studiecentrum/speedrun-academie/", "/studiecentrum/speedrun-academie/index.html"]);
+  const SPA_PATHS = new Set(["/", "/index.html", "/muziek.html", "/communitybots.html", "/taal.html", "/analyse/", "/analyse/index.html", "/Toernooi-resultaten/", "/Toernooi-resultaten/index.html", "/contact/", "/contact/index.html", "/triviant/", "/triviant/index.html", "/naroditsky-memorial/", "/naroditsky-memorial/index.html", "/studiecentrum/", "/studiecentrum/index.html", "/studiecentrum/speedrun-academie/", "/studiecentrum/speedrun-academie/index.html", "/studiecentrum/woodpecker/", "/studiecentrum/woodpecker/index.html", "/studiecentrum/woodpecker/training.html", "/studiecentrum/woodpecker/statistieken.html", "/studiecentrum/woodpecker/inhoud.html", "/studiecentrum/woodpecker/uitleg.html", "/studiecentrum/woodpecker/wetenschap.html"]);
   let navigationSequence=0, renderedURL=location.href;
   const scrollToHash=hash=>{try{document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();}catch{}};
   function navigate(url,push=true){
@@ -155,9 +155,15 @@
     if(target.origin!==location.origin || !SPA_PATHS.has(target.pathname)){location.href=target.href;return;}
     const current=new URL(renderedURL);
     if(target.pathname===current.pathname&&target.search===current.search&&target.hash){if(push)history.pushState({}, "",target.href);renderedURL=target.href;scrollToHash(target.hash);return;}
-    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"},cache:target.pathname.startsWith("/studiecentrum/")?"no-cache":"default"}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(source=>{
+    fetch(target.href,{headers:{"X-Requested-With":"SchaakMusicPlayer"},cache:target.pathname.startsWith("/studiecentrum/")?"no-cache":"default"}).then(r=>{if(!r.ok)throw Error("Pagina laden mislukt");return r.text();}).then(async source=>{
       if(sequence!==navigationSequence)return;
       const parsed=new DOMParser().parseFromString(source,"text/html");
+      const pending=[];
+      window.dispatchEvent(new CustomEvent("schaak:beforepageleave",{detail:{url:target.href,waitUntil:promise=>pending.push(Promise.resolve(promise))}}));
+      let allowed=false;
+      try{allowed=(await Promise.all(pending)).every(result=>result!==false)}catch(error){console.warn("Veilig navigeren mislukt",error)}
+      if(sequence!==navigationSequence)return;
+      if(!allowed){if(!push&&location.href!==renderedURL)history.pushState({},"",renderedURL);return;}
       window.dispatchEvent(new CustomEvent("schaak:beforepagechange",{detail:{url:target.href}}));
       // Resolve relative assets against the destination page, not the page being left.
       const base=parsed.createElement("base");base.href=target.href;parsed.head.prepend(base);
@@ -194,7 +200,7 @@
       mount();
       window.dispatchEvent(new CustomEvent("schaak:pagechange",{detail:{url:target.href}}));
       if(target.hash)setTimeout(()=>{if(sequence===navigationSequence)scrollToHash(target.hash);},40);else window.scrollTo(0,0);
-    }).catch(e=>{if(sequence===navigationSequence){console.warn("Navigatie via speler mislukt",e);location.href=target.href;}});
+    }).catch(e=>{if(sequence===navigationSequence){console.warn("Navigatie via speler mislukt",e);if(new URL(renderedURL).pathname==="/studiecentrum/woodpecker/training.html"){if(!push&&location.href!==renderedURL)history.pushState({},"",renderedURL);alert("Pagina kon niet worden geladen. Probeer opnieuw.");}else location.href=target.href;}});
   }
   document.addEventListener("click",e=>{
     const player=$("#schaakGlobalPlayer");
@@ -250,7 +256,7 @@
     }
   }
 
-  window.SchaakMusicPlayer={audio,setLibrary,setQueue,playSong,playId,addToQueue(id){id=String(id);if(!state.queue.includes(id))state.queue.push(id);persist();render();},removeFromQueue,getQueue:()=>state.queue.slice(),getCurrentId:()=>state.currentId,isPlaying:()=>!audio.paused,pause:()=>audio.pause(),resume:()=>audio.play(),setShuffle(v){state.shuffle=!!v;persist();},setRepeat(v){state.repeat=!!v;persist();},render,navigate};
+  window.SchaakMusicPlayer={supportsPageLeave:true,audio,setLibrary,setQueue,playSong,playId,addToQueue(id){id=String(id);if(!state.queue.includes(id))state.queue.push(id);persist();render();},removeFromQueue,getQueue:()=>state.queue.slice(),getCurrentId:()=>state.currentId,isPlaying:()=>!audio.paused,pause:()=>audio.pause(),resume:()=>audio.play(),setShuffle(v){state.shuffle=!!v;persist();},setRepeat(v){state.repeat=!!v;persist();},render,navigate};
   mount();
   loadSavedPlaylistOnStartup();
   window.addEventListener("DOMContentLoaded",mount);

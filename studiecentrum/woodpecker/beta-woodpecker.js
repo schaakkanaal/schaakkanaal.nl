@@ -9,9 +9,12 @@ import {categories,matching} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION,ProgressSync} from "./beta-progress.mjs?v=0.2.1";
 import {createCheckDisplay} from "./check-display.mjs?v=0.3.2";
 import {categoryName,selectPuzzles,createFreeState} from "./beta-free.mjs?v=2";
+const spaToken=new URL(import.meta.url).searchParams.get("spa");
+if(document.getElementById("woodpecker-root")&&(!spaToken||spaToken===document.body.dataset.schaakNavigation)){
 const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;let sync=null,account=null;
-const $=id=>document.getElementById(id),root=$("woodpecker-root");
-const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
+const nodes=new Map([...document.querySelectorAll("[id]")].map(node=>[node.id,node]));
+const $=id=>nodes.get(id),root=$("woodpecker-root");
+const lifecycle=new AbortController();let leaving=null;let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
 const storage=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
 const prefKey="schaakkanaal.woodpecker.ui.v1";
 let prefs={size:100,focusSize:100,speed:false,volume:30,success:true,showTimer:false};
@@ -68,14 +71,14 @@ function showGoal(inline){
  updateGoalControls();
 }
 $("goalFinish").onclick=async()=>{
- if($("dailyGoalPanel").hidden||$("goalFinish").disabled)return;
+ if(leaving||$("dailyGoalPanel").hidden||$("goalFinish").disabled)return;
  cancelAuto();loading=true;updateGoalControls();
- try{if(await flush())location.assign("./")}
+ try{if(await flush())goTo("./")}
  catch(e){warning("De training kon niet worden afgesloten. Probeer opnieuw.")}
  finally{loading=false;updateGoalControls()}
 };
 $("goalContinue").onclick=async()=>{
- if($("dailyGoalPanel").hidden||$("goalContinue").disabled||!dailyGoalReached())return;
+ if(leaving||$("dailyGoalPanel").hidden||$("goalContinue").disabled||!dailyGoalReached())return;
  extraDay=trainingDay();
  if(goalInline){await goNext();return}
  loading=true;updateGoalControls();
@@ -83,10 +86,11 @@ $("goalContinue").onclick=async()=>{
  catch(e){warning("De training kon niet worden hervat. Probeer opnieuw.")}
  finally{loading=false;updateGoalControls()}
 };
-function scheduleAuto(){cancelAuto();if(syncBlocked()||!prefs.speed||!finished||!lastCorrect||!currentId(state)||dailyGoalReached()||document.hidden||replaying||reviewBusy)return;autoTimer=setTimeout(()=>{autoTimer=0;if(!document.hidden&&!pendingBoard&&!replaying&&!reviewBusy&&finished&&!advancing&&prefs.speed)goNext()},550)}
+function scheduleAuto(){cancelAuto();if(stopped||syncBlocked()||!prefs.speed||!finished||!lastCorrect||!currentId(state)||dailyGoalReached()||document.hidden||replaying||reviewBusy)return;autoTimer=setTimeout(()=>{autoTimer=0;if(!document.hidden&&!pendingBoard&&!replaying&&!reviewBusy&&finished&&!advancing&&prefs.speed)goNext()},550)}
 let lastCorrect=false;
 function warning(message){$("error").textContent=message;$("error").hidden=false}
 function reportSync(status,error){
+ if(stopped)return;
  const labels={saving:"Voortgang opslaan…",saved:"Voortgang opgeslagen",halted:"Opslag gestopt"};
  $("syncStatus").textContent=labels[status];$("sessionNote").textContent=labels[status];$("syncStatus").dataset.status=status;$("sessionNote").dataset.status=status;
  if(status!=="halted")return;
@@ -121,7 +125,7 @@ async function maybeShowCompletion(){
  }finally{completionBusy=false}
 }
 $("completionClose").onclick=()=>$("completionDialog").close();
-const syncBlocked=()=>freeMode?(!state||stopped):(!sync||sync.halted);
+const syncBlocked=()=>stopped||!!leaving||(freeMode?!state:(!sync||sync.halted));
 function uci(g,m){return g.move({from:m.slice(0,2),to:m.slice(2,4),...(m.length===5?{promotion:m[4]}:{})})}
 function secondsText(n){n=Math.round(n||0);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
 function feedback(text,type=""){$("feedback").textContent=text;$("feedback").className="feedback"+(type?" "+type:"")}
@@ -334,7 +338,7 @@ async function showReview(ply){if(!finished||replaying||pendingBoard||reviewBusy
  finally{reviewBusy=false;$("next").disabled=false;$("replay").disabled=false;updateReviewControls()}
 }
 $("firstMove").onclick=()=>showReview(1);$("lastMove").onclick=()=>showReview(puzzle.moves.length);$("prevMove").onclick=()=>showReview(reviewPly-1);$("nextMove").onclick=()=>showReview(reviewPly+1);
-async function replay(){if(replaying||stopped||pendingBoard||reviewBusy)return;cancelAuto();locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;updateReviewControls();
+async function replay(){if(leaving||replaying||stopped||pendingBoard||reviewBusy)return;cancelAuto();locked=true;replaying=true;$("next").disabled=true;$("replay").disabled=true;updateReviewControls();
  try{const playback=makeGame(puzzle,1);reviewPly=1;await checkDisplay.show(playback,false);updateReviewControls();for(let i=1;i<puzzle.moves.length;i++){await new Promise(r=>setTimeout(r,450));if(stopped||document.hidden)return;uci(playback,puzzle.moves[i]);reviewPly=i+1;await checkDisplay.show(playback,true);updateReviewControls()}}
  catch(e){warning("De variant kon niet worden afgespeeld.")}
  finally{replaying=false;$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();await maybeShowCompletion()}
@@ -371,31 +375,48 @@ window.addEventListener("schaak:account-logout",event=>{
   return !sync||await flush();
  })());
 },{signal:lifecycle.signal});
-window.addEventListener("beforeunload",e=>{if(sync?.dirty&&!sync.halted){e.preventDefault();e.returnValue=""}});
+window.addEventListener("beforeunload",e=>{if(sync?.dirty&&!sync.halted){e.preventDefault();e.returnValue=""}},{signal:lifecycle.signal});
+function goTo(url){const target=new URL(url,location.href);if(target.origin===location.origin&&window.SchaakMusicPlayer?.supportsPageLeave)window.SchaakMusicPlayer.navigate(target.href);else location.assign(target.href)}
+function prepareLeave(){
+ if(leaving)return leaving;
+ leaving=(async()=>{
+  if(pendingBoard||reviewBusy||advancing||loading||resuming||inputInProgress){warning("Wacht even tot de huidige handeling klaar is en probeer opnieuw.");return false}
+  if(sync?.halted)return confirm("De laatste wijzigingen zijn niet bevestigd. Toch verder navigeren?");
+  if(state?.active&&!finished)pauseTraining();
+  if(!sync||await flush())return true;
+  warning("Voortgang kon niet worden opgeslagen. Probeer opnieuw.");
+  return false;
+ })().finally(()=>{leaving=null});
+ return leaving;
+}
+window.addEventListener("schaak:beforepageleave",event=>event.detail.waitUntil(prepareLeave()),{signal:lifecycle.signal});
 for(const link of document.querySelectorAll("[data-beta-exit]"))link.addEventListener("click",async e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
  e.preventDefault();
- if(sync?.halted){if(confirm("De laatste wijzigingen zijn niet bevestigd. Toch verder navigeren?"))location.assign(link.href);return}
- if(state?.active&&!finished)pauseTraining();
- if(!sync||await flush())location.assign(link.href);
-});
+ if(new URL(link.href,location.href).origin===location.origin&&window.SchaakMusicPlayer?.supportsPageLeave){goTo(link.href);return}
+ if(await prepareLeave())goTo(link.href);
+},{signal:lifecycle.signal});
 $("reset").onclick=async()=>{if(freeMode||syncBlocked()||!confirm("Alle Woodpecker-voortgang van dit account wissen? Dit kan niet worden teruggedraaid."))return;
  cancelAuto();stopClock();locked=true;$("reset").disabled=true;
  if(!await flush())return;state=null;save();if(await flush()){try{sessionStorage.removeItem(completionKey())}catch{}location.reload()}
 };
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAuto();if(state?.active&&!finished)pauseTraining();}else maybeShowCompletion()},{signal:lifecycle.signal});
 function cleanup(){if(stopped)return;cancelAuto();cancelAnimationFrame(resizeFrame);stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();audioContext?.close().catch(()=>{});checkDisplay?.dispose();board?.destroy()}
-window.addEventListener("pagehide",cleanup,{once:true});window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()});window.addEventListener("schaak:beforepagechange",cleanup,{once:true});
+window.addEventListener("pagehide",()=>{window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()},{once:true});cleanup()},{once:true,signal:lifecycle.signal});window.addEventListener("schaak:beforepagechange",cleanup,{once:true,signal:lifecycle.signal});
 try{
  const session=await api("session");
+ if(stopped)throw Error("page_left");
  account=session.user;
  if(!account?.id)throw Error("Geen geldig account");
  if(!session.courses?.some(c=>c.id==="woodpecker"))throw Object.assign(Error("Je hebt geen toegang tot Woodpecker."),{status:403});
  const progress=freeMode?null:await api("courses/woodpecker/progress");
+ if(stopped)throw Error("page_left");
  if(!freeMode&&(progress.accountId!==account.id||progress.version!==VERSION||!Number.isSafeInteger(progress.revision)||progress.revision<0))throw Error("Account of voortgangsservice niet compatibel. Log opnieuw in of probeer later.");
  const manifest=await api("courses/woodpecker/manifest");
+ if(stopped)throw Error("page_left");
  if(manifest.version!==VERSION||manifest.count!==1150)throw Error("Onverwachte cursusversie");
  bank=await api("courses/woodpecker/bank");
+ if(stopped)throw Error("page_left");
  if(!Array.isArray(bank)||bank.length!==manifest.count)throw Error("Opgavenbestand ongeldig");
  ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));
  if(byId.size!==ids.length)throw Error("Dubbele opgaven");
@@ -416,6 +437,7 @@ try{
  if(stored){state=stored;if(state.active)state.active.paused=true;state.simDay=Math.max(state.simDay,localDay());save()}
  }
  await render();
+ if(stopped)throw Error("page_left");
  let seconds=0;
  interval=setInterval(()=>{
   if(syncBlocked()||!state||document.hidden)return;
@@ -435,3 +457,5 @@ try{
 }
 
 
+
+}

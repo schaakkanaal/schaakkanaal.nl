@@ -1,7 +1,9 @@
 import {categories} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION} from "./beta-progress.mjs?v=0.2.1";
 import {categoryName,filterPuzzles,catalogLink,validateCatalog} from "./beta-free.mjs?v=2";
-const $=id=>document.getElementById(id);
+const spaToken=new URL(import.meta.url).searchParams.get("spa");
+if(document.getElementById("catalog-count")&&(!spaToken||spaToken===document.body.dataset.schaakNavigation)){
+const nodes=new Map([...document.querySelectorAll("[id]")].map(node=>[node.id,node]));const $=id=>nodes.get(id),lifecycle=new AbortController();
 const pageSize=48;
 let bank=null,selected="all",page=0,request=0;
 function clear(){
@@ -41,6 +43,9 @@ async function load(){
   $("catalog-count").textContent="Opgaven niet beschikbaar";$("catalog-error").hidden=false;$("catalog-error").textContent="De opgaven konden niet worden geladen. Vernieuw de pagina.";
  }
 }
-window.addEventListener("pagehide",()=>{request++;clear()});
-window.addEventListener("pageshow",e=>{if(e.persisted)load()});
+window.addEventListener("pagehide",()=>{request++;clear()},{signal:lifecycle.signal});
+window.addEventListener("pageshow",e=>{if(e.persisted)load()},{signal:lifecycle.signal});
+window.addEventListener("schaak:beforepagechange",()=>{request++;clear();lifecycle.abort()},{once:true,signal:lifecycle.signal});
 load();
+
+}
