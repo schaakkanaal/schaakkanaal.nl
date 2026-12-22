@@ -8,7 +8,8 @@ import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,arc
 import {categories,matching} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION,ProgressSync} from "./beta-progress.mjs?v=0.2.1";
 import {createCheckDisplay} from "./check-display.mjs?v=0.3.2";
-const freeMode=false; let sync=null,account=null;
+import {categoryName,selectPuzzles,createFreeState} from "./beta-free.mjs?v=1";
+const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;let sync=null,account=null;
 const $=id=>document.getElementById(id),root=$("woodpecker-root");
 const lifecycle=new AbortController();let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
 const storage=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
@@ -60,9 +61,9 @@ function reportSync(status,error){
  $("reloadBeta").hidden=false;
  warning(error?.status===409?"Je account of voortgang is gewijzigd in een ander venster of op een ander apparaat. Ververs om de laatste opgeslagen stand te laden.":error?.status===401||error?.status===403?"Je sessie of cursusrecht is verlopen. Ga terug naar Mijn account.":"Opslaan is niet bevestigd. Ververs voor de laatste opgeslagen voortgang; niet-bevestigde zetten kunnen ontbreken.");
 }
-function save(){return sync?.queue(state)??false}
-async function flush(){return sync?await sync.flush():false}
-const syncBlocked=()=>!sync||sync.halted;
+function save(){return freeMode?true:sync?.queue(state)??false}
+async function flush(){return freeMode?true:sync?await sync.flush():false}
+const syncBlocked=()=>freeMode?(!state||stopped):(!sync||sync.halted);
 function uci(g,m){return g.move({from:m.slice(0,2),to:m.slice(2,4),...(m.length===5?{promotion:m[4]}:{})})}
 function secondsText(n){n=Math.round(n||0);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
 function feedback(text,type=""){$("feedback").textContent=text;$("feedback").className="feedback"+(type?" "+type:"")}
@@ -285,7 +286,7 @@ document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.repeat||e.ctrlK
  else if(finished&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();showReview(reviewPly+(e.key==="ArrowLeft"?-1:1))}
 },{signal:lifecycle.signal});
 async function advanceTestDay(endFirst=false){
- if(syncBlocked()||account?.role!=="admin"||!state||advancing||replaying||pendingBoard||resuming||reviewBusy||loading||state.phase==="done")return;cancelAuto();
+ if(freeMode||syncBlocked()||account?.role!=="admin"||!state||advancing||replaying||pendingBoard||resuming||reviewBusy||loading||state.phase==="done")return;cancelAuto();
  // Retain a partly solved puzzle, but do not count time while transitioning days.
  advancing=true;$("nextDay").disabled=true;
  try{
@@ -297,7 +298,7 @@ async function advanceTestDay(endFirst=false){
  finally{advancing=false;if(state)metrics()}
 }
 $("nextDay").onclick=()=>advanceTestDay();$("endFirstCycle").onclick=()=>advanceTestDay(true);
-$("start").onclick=async()=>{if(syncBlocked()||!ids||state)return;const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("start").disabled=true;save();if(await flush())await render()};
+$("start").onclick=async()=>{if(freeMode||syncBlocked()||!ids||state)return;const day=localDay();state=create(ids,day);state.simStartDay=day;state.simDay=day;$("start").disabled=true;save();if(await flush())await render()};
 $("reloadBeta").onclick=()=>location.reload();
 window.addEventListener("beforeunload",e=>{if(sync?.dirty&&!sync.halted){e.preventDefault();e.returnValue=""}});
 for(const link of document.querySelectorAll("[data-beta-exit]"))link.addEventListener("click",async e=>{
@@ -307,7 +308,7 @@ for(const link of document.querySelectorAll("[data-beta-exit]"))link.addEventLis
  if(state?.active&&!finished)pauseTraining();
  if(!sync||await flush())location.assign(link.href);
 });
-$("reset").onclick=async()=>{if(syncBlocked()||!confirm("Alle Woodpecker-voortgang van dit account wissen? Dit kan niet worden teruggedraaid."))return;
+$("reset").onclick=async()=>{if(freeMode||syncBlocked()||!confirm("Alle Woodpecker-voortgang van dit account wissen? Dit kan niet worden teruggedraaid."))return;
  cancelAuto();stopClock();locked=true;$("reset").disabled=true;
  if(!await flush())return;state=null;save();if(await flush())location.reload()
 };
@@ -319,32 +320,42 @@ try{
  account=session.user;
  if(!account?.id)throw Error("Geen geldig account");
  if(!session.courses?.some(c=>c.id==="woodpecker"))throw Object.assign(Error("Je hebt geen toegang tot Woodpecker."),{status:403});
- const progress=await api("courses/woodpecker/progress");
- if(progress.accountId!==account.id||progress.version!==VERSION||!Number.isSafeInteger(progress.revision)||progress.revision<0)throw Error("Account of voortgangsservice niet compatibel. Log opnieuw in of probeer later.");
+ const progress=freeMode?null:await api("courses/woodpecker/progress");
+ if(!freeMode&&(progress.accountId!==account.id||progress.version!==VERSION||!Number.isSafeInteger(progress.revision)||progress.revision<0))throw Error("Account of voortgangsservice niet compatibel. Log opnieuw in of probeer later.");
  const manifest=await api("courses/woodpecker/manifest");
  if(manifest.version!==VERSION||manifest.count!==1150)throw Error("Onverwachte cursusversie");
  bank=await api("courses/woodpecker/bank");
  if(!Array.isArray(bank)||bank.length!==manifest.count)throw Error("Opgavenbestand ongeldig");
  ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));
  if(byId.size!==ids.length)throw Error("Dubbele opgaven");
+ if(freeMode){
+  bank=selectPuzzles(bank,freeKey,params.get("opgave"));ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));
+  state=createFreeState(ids,localDay());
+  const back="./beta-inhoud.html?categorie="+encodeURIComponent(freeKey);
+  $("trainingTitle").textContent="Vrije training";document.title="Vrije training | Schaakkanaal";
+  $("trainingSubtitle").textContent=categoryName(freeKey);$("trainingBack").href=back;$("trainingBack").textContent="← Bekijk inhoud";$("trainingBrand").href=back;$("trainingBrand").setAttribute("aria-label","Terug naar de opgavenbibliotheek");$("trainingStats").hidden=true;
+  $("daySimulator").hidden=true;$("metrics").hidden=true;$("dailyProgress").hidden=true;$("freeDoneLink").href=back;
+  $("sessionNote").textContent="Vrije training telt niet mee voor je cursus.";$("syncStatus").textContent="Vrije sessie · niet opgeslagen";$("betaLoading").hidden=true;
+ }else{
  const stored=progress.state;
  if(stored&&(!valid(stored,ids)||!Number.isInteger(stored.simDay)||!Number.isInteger(stored.simStartDay)||stored.simDay<stored.simStartDay))throw Error("Opgeslagen voortgang niet compatibel. Er is niets gewist.");
  sync=new ProgressSync({accountId:account.id,revision:progress.revision,state:stored,send:payload=>api("courses/woodpecker/progress",payload),report:reportSync});
  $("daySimulator").hidden=account.role!=="admin";
  $("betaLoading").hidden=true;reportSync("saved");
  if(stored){state=stored;if(state.active)state.active.paused=true;state.simDay=Math.max(state.simDay,localDay());save()}
+ }
  await render();
  let seconds=0;
  interval=setInterval(()=>{
   if(syncBlocked()||!state||document.hidden)return;
-  if(localDay()>state.simDay&&!pendingBoard&&!replaying&&!reviewBusy&&!advancing&&!loading){
+  if(!freeMode&&localDay()>state.simDay&&!pendingBoard&&!replaying&&!reviewBusy&&!advancing&&!loading){
    if(state.active&&!finished)pauseTraining();
    state.simDay=localDay();save();
    if(!finished)render().catch(e=>warning(e.message));else metrics();
    return;
   }
-  if(state.active&&!finished&&!isPaused()){renderTimer();if(++seconds%15===0)save()}
-  else if(state.phase==="rest"&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message));
+  if(state.active&&!finished&&!isPaused()){renderTimer();if(!freeMode&&++seconds%15===0)save()}
+  else if(!freeMode&&state.phase==="rest"&&trainingDay()>=state.restUntil&&!finished)render().catch(e=>warning(e.message));
  },1000)
 }catch(e){
  if(!stopped){$("betaLoading").hidden=true;$("welcome").hidden=true;$("active").hidden=true;
