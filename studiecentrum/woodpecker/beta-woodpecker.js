@@ -206,11 +206,11 @@ $("board").addEventListener("mouseup", event => {
   if (existing.length) board.removeMarkers(MARKER_TYPE.square,press.square);
   else board.addMarker(MARKER_TYPE.square,press.square);
 });
-$("board").addEventListener("click", event => {
-  if (event.button === 0) {
-    clearAnnotations();
-  }
-});
+// Clear user annotations before the chessboard handles piece selection/drag.
+// A normal click may not bubble after the board changes during move input.
+$("board").addEventListener("pointerdown", event => {
+  if (event.button === 0) clearAnnotations();
+}, {capture:true,signal:lifecycle.signal});
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;lastCorrect=false;reviewPly=1;
  if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:!freeMode&&document.hidden};save()}
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
