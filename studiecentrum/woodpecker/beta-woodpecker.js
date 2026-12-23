@@ -8,10 +8,10 @@ import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,arc
 import {categories,matching} from "./categories.mjs?v=0.1.6";
 import {api,ACCOUNT,VERSION,ProgressSync} from "./beta-progress.mjs?v=0.2.1";
 import {createCheckDisplay} from "./check-display.mjs?v=0.3.2";
-import {categoryName,selectPuzzles,createFreeState} from "./beta-free.mjs?v=2";
+import {categoryName,createFreeNavigator,createFreeState} from "./beta-free.mjs?v=3";
 const spaToken=new URL(import.meta.url).searchParams.get("spa");
 if(document.getElementById("woodpecker-root")&&(!spaToken||spaToken===document.body.dataset.schaakNavigation)){
-const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;let sync=null,account=null;
+const params=new URLSearchParams(location.search),freeKey=params.get("vrij"),freeMode=freeKey!==null;let sync=null,account=null,freeNavigator=null,freePausePaint=null;
 const nodes=new Map([...document.querySelectorAll("[id]")].map(node=>[node.id,node]));
 const $=id=>nodes.get(id),root=$("woodpecker-root");
 const lifecycle=new AbortController();let leaving=null;let board,game,puzzle,state=null,locked=true,finished=false,replaying=false,interval,clockAt=0,stopped=false,bank,byId,ids,saveWarning=false,resuming=false,advancing=false;
@@ -39,7 +39,7 @@ handle.addEventListener("dblclick",()=>applySize(100));
 handle.addEventListener("keydown",e=>{const delta=["ArrowRight","ArrowUp"].includes(e.key)?5:["ArrowLeft","ArrowDown"].includes(e.key)?-5:0;if(delta||e.key==="Home"||e.key==="End"){e.preventDefault();applySize(delta?currentSize+delta:e.key==="Home"?55:100)}});
 window.addEventListener("resize",resizeBoard,{signal:lifecycle.signal});
 applySize(prefs.size,false);
-$("speedMode").checked=prefs.speed;$("speedMode").onchange=()=>{prefs.speed=$("speedMode").checked;savePrefs();cancelAuto()};
+$("speedMode").checked=prefs.speed;$("speedMode").onchange=()=>{prefs.speed=$("speedMode").checked;savePrefs();cancelAuto();if(freeMode&&prefs.speed)scheduleAuto()};
 $("moveVolume").value=prefs.volume;$("volumeValue").textContent=prefs.volume+"%";
 $("moveVolume").oninput=e=>{prefs.volume=Number(e.target.value);$("volumeValue").textContent=prefs.volume+"%";savePrefs();boardAudio.setVolume(prefs.volume)};
 $("showTimer").checked=prefs.showTimer;$("clockReadout").hidden=!prefs.showTimer;$("showTimer").onchange=()=>{prefs.showTimer=$("showTimer").checked;$("clockReadout").hidden=!prefs.showTimer;savePrefs()};
@@ -86,7 +86,7 @@ $("goalContinue").onclick=async()=>{
  catch(e){warning("De training kon niet worden hervat. Probeer opnieuw.")}
  finally{loading=false;updateGoalControls()}
 };
-function scheduleAuto(){cancelAuto();if(stopped||syncBlocked()||!prefs.speed||!finished||!lastCorrect||!currentId(state)||dailyGoalReached()||document.hidden||replaying||reviewBusy)return;autoTimer=setTimeout(()=>{autoTimer=0;if(!document.hidden&&!pendingBoard&&!replaying&&!reviewBusy&&finished&&!advancing&&prefs.speed)goNext()},550)}
+function scheduleAuto(){cancelAuto();if(stopped||syncBlocked()||!prefs.speed||!finished||!lastCorrect||(!freeMode&&!currentId(state))||dailyGoalReached()||document.hidden||replaying||reviewBusy)return;autoTimer=setTimeout(()=>{autoTimer=0;if(!document.hidden&&!pendingBoard&&!replaying&&!reviewBusy&&finished&&!advancing&&prefs.speed)goNext()},550)}
 let lastCorrect=false;
 function warning(message){$("error").textContent=message;$("error").hidden=false}
 function reportSync(status,error){
@@ -212,7 +212,7 @@ $("board").addEventListener("click", event => {
   }
 });
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;lastCorrect=false;reviewPly=1;
- if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:document.hidden};save()}
+ if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:!freeMode&&document.hidden};save()}
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
  if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove);checkDisplay=createCheckDisplay(board,$("board"),EMPTY_BOARD);checkDisplay.initial(isPaused()?null:game)}
  else{clearAnnotations();checkDisplay.clear();await board.setOrientation(orientation);await checkDisplay.show(isPaused()?null:game,false)}
@@ -236,12 +236,13 @@ function pauseTraining(){
  if(!state?.active||finished||isPaused())return;
  stopClock();state.active.paused=true;locked=true;pendingAttempt=null;
  applyPauseUI();save();
- if(board){clearAnnotations();if(!pendingBoard)board.cancelMoveInput?.();checkDisplay.show(null,false).catch(()=>{})}
+ if(board){clearAnnotations();if(!pendingBoard)board.cancelMoveInput?.();const paint=checkDisplay.show(null,false).catch(()=>{});if(freeMode)freePausePaint=paint}
 }
 async function resumeTraining(){
- if(syncBlocked()||!isPaused()||resuming||!board||document.hidden||pendingBoard)return;
+ if(syncBlocked()||!isPaused()||resuming||!board||document.hidden||pendingBoard||(freeMode&&loading))return;
  resuming=true;$("resume").disabled=true;
  try{
+  if(freeMode&&freePausePaint){await freePausePaint;freePausePaint=null;if(document.hidden||stopped)return}
   await checkDisplay.show(game,false);
   if(document.hidden||stopped){if(!stopped)await checkDisplay.show(null,false);return}
   state.active.paused=false;locked=false;applyPauseUI();save();startClock();
@@ -310,7 +311,7 @@ function renderSolutionLine(p){
 function complete(revealed){stopClock();const active=state.active;finished=true;locked=true;const correct=!active.wrong&&!revealed;const elapsed=active.seconds;lastCorrect=correct;if(!revealed)successTone();
  record(state,{id:puzzle.id,correct,seconds:elapsed,wrongMoves:active.wrongMoves,revealed},trainingDay());save();metrics();applyPauseUI();
  feedback(revealed?"Oplossing bekeken":correct?"In één keer goed":"Opgave opgelost",revealed?"revealed":"good");
- $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=state.phase==="train"&&currentId(state)?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;renderSolutionLine(puzzle);$("solutionLine").hidden=false;$("solutionReview").hidden=false;
+ $("timer").textContent=secondsText(elapsed);$("solution").hidden=true;$("next").hidden=false;$("next").textContent=freeMode||(state.phase==="train"&&currentId(state))?"Volgende opgave →":"Bekijk je resultaat →";$("source").href=puzzle.url;$("source").hidden=false;$("replay").hidden=false;renderSolutionLine(puzzle);$("solutionLine").hidden=false;$("solutionReview").hidden=false;
  reviewPly=revealed?1:puzzle.moves.length;updateReviewControls();
  const names=categories.filter(c=>c[0]!=="all"&&c[2].some(t=>puzzle.themes?.includes(t))).map(c=>c[1]);
  $("motif").textContent=names.length?"Motief: "+names.join(" · "):"";$("motif").hidden=!names.length;
@@ -344,7 +345,10 @@ async function replay(){if(leaving||replaying||stopped||pendingBoard||reviewBusy
  finally{replaying=false;$("next").disabled=syncBlocked();$("replay").disabled=false;updateReviewControls();await maybeShowCompletion()}
 }
 $("solution").onclick=async()=>{if(syncBlocked()||locked||isPaused()||finished)return;state.active.wrong=true;complete(true);await replay()};$("replay").onclick=replay;
-async function goNext(){if(shouldOfferGoal()||syncBlocked()||replaying||pendingBoard||advancing||reviewBusy||loading||!finished)return;cancelAuto();loading=true;$("next").disabled=true;try{if(await flush())await render()}catch(e){warning("Training kon niet verdergaan: "+e.message)}finally{loading=false;$("next").disabled=syncBlocked();updateGoalControls()}}
+async function goNext(){if(shouldOfferGoal()||syncBlocked()||replaying||pendingBoard||advancing||reviewBusy||loading||!finished)return;cancelAuto();loading=true;$("next").disabled=true;try{if(await flush()){
+ if(freeMode){const random=$("randomMode").checked;state=createFreeState([freeNavigator.next(random)],localDay());$("trainingSubtitle").textContent=random?"Willekeurige opgaven":categoryName(freeKey)}
+ await render()
+ }}catch(e){warning("Training kon niet verdergaan: "+e.message);if(freeMode)$("reloadBeta").hidden=false}finally{loading=false;$("next").disabled=syncBlocked();updateGoalControls()}}
 $("next").onclick=goNext;
 $("solutionReview").addEventListener("pointerdown",cancelAuto);
 document.addEventListener("keydown",e=>{if($("completionDialog").open||e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!e.target||e.target.closest("button,input,select,textarea,a,[contenteditable=true],.sgp,.sk-picker")||$("training").hidden)return;
@@ -400,7 +404,13 @@ $("reset").onclick=async()=>{if(freeMode||syncBlocked()||!confirm("Alle Woodpeck
  cancelAuto();stopClock();locked=true;$("reset").disabled=true;
  if(!await flush())return;state=null;save();if(await flush()){try{sessionStorage.removeItem(completionKey())}catch{}location.reload()}
 };
-document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAuto();if(state?.active&&!finished)pauseTraining();}else maybeShowCompletion()},{signal:lifecycle.signal});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){cancelAuto();if(state?.active&&!finished){
+  if(freeMode){stopClock();pendingAttempt=null;if(inputInProgress&&!pendingBoard)board?.cancelMoveInput?.();inputInProgress=false}
+  else pauseTraining();
+ }}else if(freeMode){if(state?.active&&!finished&&!isPaused())startClock();else if(finished)scheduleAuto()}
+ else maybeShowCompletion()
+},{signal:lifecycle.signal});
 function cleanup(){if(stopped)return;cancelAuto();cancelAnimationFrame(resizeFrame);stopClock();if(state?.active&&!finished)state.active.paused=true;stopped=true;if(state)save();clearInterval(interval);lifecycle.abort();audioContext?.close().catch(()=>{});checkDisplay?.dispose();board?.destroy()}
 window.addEventListener("pagehide",()=>{window.addEventListener("pageshow",e=>{if(e.persisted&&stopped)location.reload()},{once:true});cleanup()},{once:true,signal:lifecycle.signal});window.addEventListener("schaak:beforepagechange",cleanup,{once:true,signal:lifecycle.signal});
 try{
@@ -421,8 +431,8 @@ try{
  ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));
  if(byId.size!==ids.length)throw Error("Dubbele opgaven");
  if(freeMode){
-  bank=selectPuzzles(bank,freeKey,params.get("opgave"));ids=bank.map(p=>p.id);byId=new Map(bank.map(p=>[p.id,p]));
-  state=createFreeState(ids,localDay());
+  freeNavigator=createFreeNavigator(bank,freeKey,params.get("opgave"));
+  state=createFreeState([freeNavigator.first],localDay());$("randomSwitch").hidden=false;$("randomMode").checked=false;
   const back="./inhoud.html?categorie="+encodeURIComponent(freeKey);
   $("trainingTitle").textContent="Vrije training";document.title="Vrije training | Schaakkanaal";
   $("trainingSubtitle").textContent=categoryName(freeKey);$("trainingBack").href=back;$("trainingBack").textContent="← Bekijk inhoud";$("trainingBrand").href=back;$("trainingBrand").setAttribute("aria-label","Terug naar de opgavenbibliotheek");$("trainingStats").hidden=true;

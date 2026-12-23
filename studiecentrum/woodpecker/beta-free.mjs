@@ -11,6 +11,27 @@ export function selectPuzzles(bank,key,puzzleId=null){
  if(!selected.length)throw Error("Geen opgaven gevonden voor deze selectie.");
  return selected;
 }
+// Free practice follows the catalogue from the chosen puzzle, independently of course data.
+// Random mode samples the entire bank without replacement until every puzzle has been seen.
+export function createFreeNavigator(bank,key,puzzleId=null,random=Math.random){
+ const category=filterPuzzles(bank,key).map(p=>p.id),all=bank.map(p=>p.id);
+ if(!category.length)throw Error("Geen opgaven gevonden voor deze selectie.");
+ let cursor=puzzleId===null?0:category.indexOf(puzzleId);
+ if(cursor<0)throw Error("Geen opgaven gevonden voor deze selectie.");
+ let current=category[cursor];const first=current,seen=new Set([current]);
+ return {first,next(useRandom=false){
+  if(useRandom){
+   let available=all.filter(id=>!seen.has(id));
+   if(!available.length){seen.clear();seen.add(current);available=all.filter(id=>id!==current)}
+   if(available.length)current=available[Math.floor(random()*available.length)];
+  }else{
+   cursor=(cursor+1)%category.length;
+   if(category.length>1&&category[cursor]===current)cursor=(cursor+1)%category.length;
+   current=category[cursor];
+  }
+  seen.add(current);return current;
+ }};
+}
 export function createFreeState(ids,day){
  const state=create(ids,day);
  state.simStartDay=day;state.simDay=day;
