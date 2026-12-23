@@ -10,3 +10,11 @@
 .reset-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
 .reset-confirm{background:#a95848;border-color:#b86d5c;color:#fff;font-weight:650}
 .reset-confirm:hover{background:#b96b5a;border-color:#d08d7e}
+
+/* Course dashboard: compact calendar status next to the training icon. */
+.training-card-head{display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:12px}
+.training-card-head .course-icon{flex:none}
+.training-status{display:grid;gap:3px;text-align:right;padding:8px 13px;border:1px solid #806c4b;border-radius:8px;background:#0b1c2a80;color:#b9c9d4;min-width:0;max-width:calc(100% - 76px);font-size:13px;line-height:1.35}
+.training-status strong{color:#e5c28e;font-size:15px;font-weight:650}
+.training-status span{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:480px){.training-status{padding:7px 10px;font-size:12px}.training-status strong{font-size:14px}}

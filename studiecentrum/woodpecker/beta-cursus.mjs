@@ -1,4 +1,5 @@
 import {api,ACCOUNT,VERSION} from "./beta-progress.mjs?v=0.2.1";
+import {localDay,dayLabel,tick} from "./schedule.mjs?v=0.2.1";
 const spaToken=new URL(import.meta.url).searchParams.get("spa");
 if(document.getElementById("course-status")&&(!spaToken||spaToken===document.body.dataset.schaakNavigation)){
 const nodes=new Map([...document.querySelectorAll("[id]")].map(node=>[node.id,node]));const $=id=>nodes.get(id),lifecycle=new AbortController();
@@ -14,12 +15,18 @@ function redirectError(e){
 }
 function render(data){
  if(!data?.accountId||data.version!==VERSION||!Number.isSafeInteger(data.revision)||data.revision<0||!("state" in data))throw Error("Ongeldige voortgang");
- const s=data.state;
+ // Preview the same calendar transition as training, without saving or changing the reset snapshot.
+ const s=data.state?{...data.state,history:[...data.state.history],cycleResults:{...data.state.cycleResults}}:null;
+ const today=localDay(),day=Math.max(today,Number.isInteger(s?.simDay)?s.simDay:today);
+ if(s)tick(s,day);
+ $("homeCycleStatus").hidden=!s;
+ $("homeCycleLabel").textContent=s?(s.phase==="done"?"Cursus voltooid":"Cyclus "+s.cycle):"";
+ $("homeDayLabel").textContent=s?(s.phase==="done"?"5 / 5 cycli":s.phase==="rest"?"Rust tot "+dayLabel(s.restUntil):"Dag "+Math.max(1,day-s.startDay+1)+" / "+s.targetDays):"";
  $("homeTrainingTitle").textContent=s?.phase==="done"?"Training voltooid":s?"Hervat training":"Start Woodpecker";
  $("homeTrainingAction").textContent=s?.phase==="done"?"Bekijk voltooiing":s?"Verder trainen":"Start training";
  $("homeProgress").hidden=!s;
  if(s){
-  $("homeProgressText").textContent=s.phase==="done"?"Alle vijf cycli voltooid":s.phase==="rest"?"Cyclus "+s.cycle+" afgerond · rustdag":"Cyclus "+s.cycle+" · "+s.results.length+" opgaven voltooid";
+  $("homeProgressText").textContent=s.phase==="done"?"Alle vijf cycli voltooid":s.phase==="rest"?"Cyclus "+s.cycle+" afgerond":s.results.length+" opgaven voltooid";
   const bar=$("homeProgressBar");bar.max=5;bar.value=Math.min(5,s.history.length+(s.phase==="train"&&s.cycle>1?s.results.length/Math.max(1,s.set.length):0));
  }else{$("homeProgressText").textContent="";$("homeProgressBar").value=0}
  snapshot=data;
