@@ -1,5 +1,5 @@
-import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
-import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
+import { RightClickAnnotator, MARKER_TYPE as ANNOTATION_MARKER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
+import { Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
 import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
@@ -187,30 +187,16 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(!$("sett
 
 function makeGame(p,step){const g=new Chess(p.fen);for(let i=0;i<step;i++)uci(g,p.moves[i]);return g}
 let checkDisplay;
-function clearAnnotations(){rightPress=null;board?.removeArrows();board?.removeMarkers(MARKER_TYPE.square)}
-let rightPress = null;
-$("board").addEventListener("contextmenu", event => event.preventDefault());
-$("board").addEventListener("mousedown", event => {
-  if (event.button !== 2 || !board || isPaused()) return;
-  const square = event.target.closest?.("[data-square]")?.getAttribute("data-square");
-  rightPress = square ? { x:event.clientX, y:event.clientY, square } : null;
-});
-$("board").addEventListener("mouseup", event => {
-  if (event.button !== 2 || !rightPress || !board || isPaused()) return;
-  const press = rightPress;
-  rightPress = null;
-  const distance = Math.hypot(event.clientX-press.x,event.clientY-press.y);
-  const releaseSquare = event.target.closest?.("[data-square]")?.getAttribute("data-square");
-  if (distance > 5 || releaseSquare !== press.square) return;
-  const existing = board.getMarkers(MARKER_TYPE.square,press.square);
-  if (existing.length) board.removeMarkers(MARKER_TYPE.square,press.square);
-  else board.addMarker(MARKER_TYPE.square,press.square);
-});
-// Clear user annotations before the chessboard handles piece selection/drag.
-// A normal click may not bubble after the board changes during move input.
+// RightClickAnnotator owns the arrows and colored circles. Clear only its
+// marker types, leaving the independent check indicator and auto markers intact.
+function clearAnnotations(){
+ if(!board)return;
+ board.removeArrows();
+ for(const type of Object.values(ANNOTATION_MARKER_TYPE))board.removeMarkers(type);
+}
 $("board").addEventListener("pointerdown", event => {
-  if (event.button === 0) clearAnnotations();
-}, {capture:true,signal:lifecycle.signal});
+ if(event.button===0)clearAnnotations();
+},{capture:true,signal:lifecycle.signal});
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;lastCorrect=false;reviewPly=1;
  if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:!freeMode&&document.hidden};save()}
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
