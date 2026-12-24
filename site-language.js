@@ -2,6 +2,7 @@
   "use strict";
   if (window.schaakLanguage) { window.schaakLanguage.refresh(); return; }
   const translations = new Map([
+    ["Meer dan 45 nummers, ontstaan binnen onze eigen community. Van schaaklied tot regelrechte oorwurm.","Over 45 tracks created within our community. From chess songs to absolute earworms."],
   ["Nieuw · Gratis beschikbaar","New · Available for free"],
   ["Schaakkanaal Studiecentrum","Schaakkanaal Study Centre"],
   ["Train je tactiek met Woodpecker, bestudeer partijen in de Speedrun Academie en volg je persoonlijke voortgang.","Train your tactics with Woodpecker, study games in the Speedrun Academy and track your personal progress."],

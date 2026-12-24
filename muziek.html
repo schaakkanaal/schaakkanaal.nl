@@ -699,6 +699,24 @@ footer{color:#8398aa;padding:20px 20px 10px}
   .music-genre-filter{flex:1 1 120px}
 }
 @media(max-width:650px){.music-library-top{flex-wrap:wrap;gap:4px}.music-library-tools .music-search{flex-basis:100%}.music-search,.music-genre-filter,.music-sort-select{height:40px}}
+/* Schaakkanaal Records – compacte identiteit, zonder extra spelerlogica */
+.records-brand{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.records-home-link{display:inline-flex;align-items:center;min-height:32px;color:#c5d3df;font-size:12px;font-weight:600;text-decoration:none;padding:2px 0}
+.records-home-link:hover{color:#ffd27a;text-decoration:underline}
+.records-home-link:focus-visible{outline:2px solid #ffd27a;outline-offset:3px;border-radius:3px}
+.records-brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
+.records-emblem{display:block;width:clamp(110px,13vw,186px);height:auto;mix-blend-mode:screen;flex-shrink:0}
+.records-brand-copy{min-width:0}
+.records-brand-copy h1{font-size:clamp(19px,2.1vw,29px);line-height:1.08;letter-spacing:-.4px;margin:0;color:#e9c47d;font-weight:800}
+.records-brand-copy p{font-size:11px;line-height:1.4;margin:5px 0 0;color:#b9c7d3;font-style:italic}
+.records-about{box-sizing:border-box;max-width:1436px;margin:20px auto 0;padding:16px 22px;display:flex;align-items:center;justify-content:center;gap:24px;border-top:1px solid rgba(232,173,67,.23)}
+.records-about img{width:min(28%,240px);height:auto;border-radius:8px;display:block;flex-shrink:0}
+.records-about-copy{max-width:630px;min-width:0;color:#b9c7d3;text-align:left}
+.records-about-copy h2{color:#e9c47d;margin:0 0 7px;font-size:20px;line-height:1.2}
+.records-about-copy p{font-size:13px;line-height:1.65;margin:0}
+@media(min-width:761px){.music-site-header{padding-top:10px}.music-header-main{column-gap:18px}}
+@media(max-width:760px){.records-brand{flex:1 0 100%;gap:3px}.records-brand-lockup{gap:10px}.records-emblem{width:125px}.records-brand-copy h1{font-size:clamp(19px,5vw,25px)}.records-home-link{min-height:36px}.music-header-main #siteMusicPlayerSlot{flex:1 1 100%!important;order:3}.records-about{margin:8px 12px 0;padding:18px 4px;gap:12px}.records-about img{width:36%;max-width:160px}.records-about-copy h2{font-size:17px}.records-about-copy p{font-size:12px}}
+@media(max-width:380px){.records-emblem{width:105px}.records-about{flex-direction:column;align-items:flex-start}.records-about img{width:180px;max-width:100%}}
   </style>
 
 <link rel="canonical" href="https://schaakkanaal.nl/muziek.html">
@@ -710,12 +728,15 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 <header class="music-site-header">
   <div class="music-header-main sk-account-flex">
-    <a class="music-home-logo" href="/" aria-label="Ga naar de homepage van Schaakkanaal" title="Naar Schaakkanaal">
-      <img src="schaakkanaal-logo.png" alt="Schaakkanaal">
-    </a>
-    <div class="music-header-title">
-      <h1>Community Muziek</h1>
-      <p id="musicHeaderDescription" data-no-translate>Ontdek onze originele schaakmuziek, ontstaan binnen onze eigen community. Van humoristische schaakliedjes tot muziek voor tijdens het schaken. Luister gratis, ontdek jouw favorieten en stel je eigen afspeellijst samen.</p>
+    <div class="records-brand">
+      <a class="records-home-link" href="/">← Terug naar de homepage</a>
+      <div class="records-brand-lockup">
+        <img class="records-emblem" src="/assets/records/records-emblem.webp" alt="" width="440" height="168" decoding="async">
+        <div class="records-brand-copy">
+          <h1 data-no-translate>Schaakkanaal Records</h1>
+          <p data-no-translate>Independent music. Questionable moves.</p>
+        </div>
+      </div>
     </div>
     <div id="siteMusicPlayerSlot"></div><div class="sk-account" data-sk-account data-no-translate><a class="sk-account-button" data-account-login href="https://api.schaakkanaal.nl/study/account/?view=login" data-beta-exit>Inloggen</a><button type="button" class="sk-account-button" data-account-toggle aria-expanded="false" aria-controls="sk-account-menu" hidden><span data-account-label>Mijn account</span><span class="sk-account-caret" aria-hidden="true">⌄</span></button><div class="sk-account-menu" id="sk-account-menu" hidden><a data-account-profile href="https://api.schaakkanaal.nl/study/account/?view=account" data-beta-exit>Mijn account</a><a data-account-study href="/studiecentrum/" data-beta-exit>Studiecentrum</a><button type="button" data-account-logout>Uitloggen</button><p data-account-status role="status" hidden></p></div></div>
   </div>
@@ -795,8 +816,16 @@ footer{color:#8398aa;padding:20px 20px 10px}
 
 
 
+<section class="records-about" aria-labelledby="recordsAboutTitle">
+  <img src="/assets/records/records-mascot.webp" alt="Een schaakkoning met zonnebril, koptelefoon en leren jas bij een platenspeler" width="640" height="393" loading="lazy" decoding="async">
+  <div class="records-about-copy">
+    <h2 id="recordsAboutTitle">Community Muziek</h2>
+    <p id="musicHeaderDescription" data-no-translate>Ontdek onze originele schaakmuziek, ontstaan binnen onze eigen community. Van humoristische schaakliedjes tot muziek voor tijdens het schaken. Luister gratis, ontdek jouw favorieten en stel je eigen afspeellijst samen.</p>
+    <a class="records-home-link" href="/">← Terug naar de homepage</a>
+  </div>
+</section>
 <footer>
-  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.19-muziek-4</p>
+  <p>Schaakkanaal.nl • Community Muziek · versie 2026.12.24-records-1</p>
 </footer>
 <script src="site-music-player.js?v=20261222-woodpecker-2"></script>
 <script>
@@ -1737,6 +1766,6 @@ connectMusicEqualizer();
 </script>
 
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script src="/site-language.js?v=20261217-practice"></script>
+<script src="/site-language.js?v=20261224-records-1"></script>
 <script src="/site-account.js?v=1" defer></script></body>
 </html>
