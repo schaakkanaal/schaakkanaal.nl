@@ -1,7 +1,7 @@
 import { RightClickAnnotator, MARKER_TYPE as ANNOTATION_MARKER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import { Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
-import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=1";
+import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=2";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
 import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,archiveCurrent} from "./schedule.mjs?v=0.2.1";

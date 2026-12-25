@@ -1,5 +1,5 @@
 import {openPractice,practiceMessage,validatePosition} from "/practice-position.js?v=1";
-import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=1";
+import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=2";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {RightClickAnnotator} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import {Markers,MARKER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";

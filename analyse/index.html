@@ -91,13 +91,6 @@
                     <span class="sound-slider"></span>
                 </label>
             </div>
-              <div class="sound-setting">
-                <label for="reviewMarkersToggle">Zetkwalificaties op bord</label>
-                <label class="sound-switch" aria-label="Zetkwalificaties op bord aan of uit">
-                  <input type="checkbox" id="reviewMarkersToggle" checked>
-                  <span class="sound-slider"></span>
-                </label>
-              </div>
               <div class="sound-setting"><label for="pieceShadowToggle">Stukschaduw</label><label class="sound-switch" aria-label="Stukschaduw aan of uit"><input type="checkbox" id="pieceShadowToggle" checked><span class="sound-slider"></span></label></div><label for="theme">Bordthema</label>
               <select id="theme">
                 <option value="classic-wood" selected>Klassiek hout</option><option value="tournament">Toernooi</option><option value="anthracite">Antraciet</option><option value="ocean">Oceaan</option><option value="lavender">Lavendel</option><option value="minimalist">Minimalistisch</option><option value="mahogany">Mahonie</option><option value="night">Nacht</option><option value="maple">Maple</option><option value="bordeaux">Bordeaux</option><option value="ice-classic">IJszee Classic</option><option value="ice-soft">IJszee Soft</option><option value="walnut-deluxe">Walnut Deluxe</option><option value="smoked-oak">Smoked Oak</option><option value="natural-wood">Natural Wood</option><option value="emerald">Emerald</option><option value="slate">Slate</option><option value="botanical">Botanical</option><option value="ruby">Ruby</option><option value="royal-blue">Royal Blue</option>
@@ -108,6 +101,13 @@
               </select>
               <label for="coordinateMode">Coördinaten</label>
               <select id="coordinateMode"><option value="outside" selected>Aan (in het kader)</option><option value="off">Uit</option></select>
+              <div class="sound-setting">
+                <label for="reviewMarkersToggle">Zetkwalificaties op bord</label>
+                <label class="sound-switch" aria-label="Zetkwalificaties op bord aan of uit">
+                  <input type="checkbox" id="reviewMarkersToggle" checked>
+                  <span class="sound-slider"></span>
+                </label>
+              </div>
               <div class="settings-divider"></div>
               <div class="eyebrow">ENGINE</div>
               <label for="engineSearchDepth">Zoekdiepte</label>
@@ -228,7 +228,7 @@
       </section>
     </aside>
   </section>
-  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.92</span></footer>
+  <footer class="analysis-footer"><span>Schaakkanaal · Partij Analyse</span><span class="version-number">v0.2.93</span></footer>
 <dialog id="positionEditor" class="position-editor" aria-labelledby="editorTitle">
 <div class="position-editor-head"><h2 id="editorTitle">Stelling opzetten</h2><button id="editorCancel" type="button" class="secondary" aria-label="Sluiten">×</button></div>
 <div class="position-editor-layout"><div><div class="editor-presets"><button id="editorClear" type="button" class="secondary">Leeg bord</button><button id="editorInitial" type="button" class="secondary">Beginstelling</button><button id="editorCurrent" type="button" class="secondary">Huidige stelling</button></div><div id="editorBoard" class="editor-board" aria-label="Schaakbord"></div></div>
@@ -239,7 +239,7 @@
 </main>
 <script src="../site-music-player.js?v=20261222-woodpecker-2"></script>
 <script src="/site-stats.js?v=20261201-music-time-1"></script>
-<script type="module" src="analyse.js?v=0.2.92"></script>
+<script type="module" src="analyse.js?v=0.2.93"></script>
 <script src="/site-language.js?v=20261217-practice"></script>
 <script src="/site-account.js?v=1" defer></script></body>
 </html>

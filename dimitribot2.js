@@ -1,5 +1,5 @@
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
-import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE, mountBoardMoveSettings, getBoardMoveMode, MOVE_MODE_EVENT, MOVE_MODE_KEY, paintMoveSelection } from "/board-move-mode.mjs?v=1";
+import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE, mountBoardMoveSettings, getBoardMoveMode, MOVE_MODE_EVENT, MOVE_MODE_KEY, paintMoveSelection } from "/board-move-mode.mjs?v=2";
 import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";

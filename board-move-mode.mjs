@@ -26,8 +26,13 @@ export function mountBoardMoveSettings(settings,signal){
  label.setAttribute("data-no-translate","");select.setAttribute("data-no-translate","");select.setAttribute("data-sk-move-mode","");
  for(const mode of ["drag","both","click"]){const option=document.createElement("option");option.value=mode;select.append(option);}
  function translate(){const text=words[document.documentElement.lang.toLowerCase().startsWith("en")?"en":"nl"];label.textContent=text[0];[...select.options].forEach((option,i)=>option.textContent=text[i+1]);}
- let anchor=settings.querySelector('label[for="theme"],label[for="soundToggle"],label,select');
- while(anchor&&anchor.parentElement!==settings)anchor=anchor.parentElement;
+ // Keep the sound control at the top in training/study menus, where it is
+ // mounted separately. Leave the existing sound and shadow rows untouched.
+ const soundRow=settings.querySelector("#studySoundToggle")?.closest("label")||settings.querySelector(".volume-setting");
+ if(soundRow?.parentElement===settings)settings.prepend(soundRow);
+ // Place the move mode after the sound-set selector, before coordinates
+ // or any training-specific options/status.
+ const anchor=settings.querySelector('label[for="coordinateMode"]')||settings.querySelector("#successSound")?.closest("label")||settings.querySelector("#styleStatus")||settings.querySelector("#settingsStatus");
  settings.insertBefore(label,anchor||null);settings.insertBefore(select,anchor||null);translate();select.value=getBoardMoveMode();
  select.addEventListener("change",()=>setBoardMoveMode(select.value),{signal:life});
  onModeChange(value=>{select.value=value},life);
