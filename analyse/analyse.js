@@ -1,5 +1,5 @@
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
-import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=1";
 import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
@@ -350,6 +350,8 @@ async function startPartyReview() {
 function buildBoard() {
   if (board) board.destroy();
   board = new Chessboard(boardElement, {
+    moveModeCanSelect:square=>!board?.isPromotionDialogShown?.()&&chess.get(square)?.color===chess.turn(),
+
     position: chess.fen(),
     orientation,
     assetsUrl,
@@ -1171,6 +1173,7 @@ boardElement.addEventListener("click", event => {
 });
 
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
+mountBoardMoveSettings(document.getElementById("boardSettingsPopover"));
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});
 
 

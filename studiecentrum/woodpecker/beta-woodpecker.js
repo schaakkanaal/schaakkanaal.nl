@@ -1,7 +1,7 @@
 import { RightClickAnnotator, MARKER_TYPE as ANNOTATION_MARKER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import { Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
-import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=1";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
 import {create,localDay,dayLabel,tick,currentId,record,summary,valid,TARGETS,archiveCurrent} from "./schedule.mjs?v=0.2.1";
@@ -171,6 +171,7 @@ applyTheme();theme.onchange=applyTheme;
 let pieceRequest=0,activePieces=pieces.value;
 async function choosePieces(){if(!board)return;const n=++pieceRequest,v=pieces.value,url=location.origin+"/pieces/png/"+v+".svg";try{const response=await fetch(url);if(!response.ok)throw Error();const svg=await response.text(),parsed=new DOMParser().parseFromString(svg,"image/svg+xml");if(parsed.querySelector("parsererror")||!["wk","bk","wp","bp","wn","bn","wb","bb","wr","br","wq","bq"].every(id=>parsed.getElementById(id)))throw Error();if(n!==pieceRequest||stopped)return;const cache=document.getElementById("cm-chessboard-sprite");if(!cache)throw Error();cache.innerHTML=svg;board.props.style.pieces.file=url;board.view.redrawPieces();activePieces=v;try{localStorage.setItem("schaakkanaal-board-pieces",v)}catch{}}catch{if(n===pieceRequest){pieces.value=activePieces;$("settingsStatus").textContent="De stukset kon niet worden geladen."}}}
 pieces.onchange=choosePieces;$("settingsToggle").onclick=()=>{$("settings").hidden=!$("settings").hidden;$("settingsToggle").setAttribute("aria-expanded",String(!$("settings").hidden))};
+mountBoardMoveSettings($("settings"),lifecycle.signal);
 mountBoardPicker({settings:$("settings"),theme,pieces,onChoose:async(select)=>{if(select===pieces)await choosePieces();else applyTheme();},signal:lifecycle.signal});
 function closeBoardSettings(){
  $("settings").hidden=true;$("settingsToggle").setAttribute("aria-expanded","false");
@@ -200,7 +201,9 @@ $("board").addEventListener("pointerdown", event => {
 async function loadPuzzle(){const id=currentId(state);if(!id)throw Error("Geen volgende opgave");puzzle=byId.get(id);if(!puzzle)throw Error("Opgave ontbreekt");locked=true;finished=false;replaying=false;lastCorrect=false;reviewPly=1;
  if(!state.active||state.active.id!==id||state.active.step>=puzzle.moves.length||state.active.step%2!==1){state.active={id,step:1,wrong:false,wrongMoves:0,seconds:0,paused:!freeMode&&document.hidden};save()}
  game=makeGame(puzzle,state.active.step);const orientation=game.turn()==="w"?COLOR.white:COLOR.black;
- if(!board){board=new Chessboard($("board"),{position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove);checkDisplay=createCheckDisplay(board,$("board"),EMPTY_BOARD);checkDisplay.initial(isPaused()?null:game)}
+ if(!board){board=new Chessboard($("board"),{
+    moveModeCanSelect:square=>!syncBlocked()&&!locked&&!isPaused()&&!finished&&!!game&&game.get(square)?.color===game.turn(),
+position:isPaused()?EMPTY_BOARD:game.fen(),orientation,assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});board.enableMoveInput(handleMove);checkDisplay=createCheckDisplay(board,$("board"),EMPTY_BOARD);checkDisplay.initial(isPaused()?null:game)}
  else{clearAnnotations();checkDisplay.clear();await board.setOrientation(orientation);await checkDisplay.show(isPaused()?null:game,false)}
  $("focusProgress").textContent=freeMode?"Vrije training":"Cyclus "+state.cycle+" van "+TARGETS.length;
  $("turn").textContent=game.turn()==="w"?"Wit aan zet":"Zwart aan zet";

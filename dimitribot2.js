@@ -1,5 +1,5 @@
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
-import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import { Chessboard, COLOR, INPUT_EVENT_TYPE, BORDER_TYPE, mountBoardMoveSettings, getBoardMoveMode, MOVE_MODE_EVENT, MOVE_MODE_KEY, paintMoveSelection } from "/board-move-mode.mjs?v=1";
 import { RightClickAnnotator } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import { MARKER_TYPE, Markers } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
 import { PROMOTION_DIALOG_RESULT_TYPE, PromotionDialog } from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/promotion-dialog/PromotionDialog.js";
@@ -20,7 +20,7 @@ function clearOrigin() {
 
 wrap.addEventListener("mousedown", (event) => {
     const squareEl = event.target.closest?.("[data-square]");
-    if (!squareEl || !board || !gameStarted || botThinking ||
+    if (getBoardMoveMode()==="click" || !squareEl || !board || !gameStarted || botThinking ||
         chess.turn() !== playerColor || isGameOver()) return;
 
     const square = squareEl.getAttribute("data-square");
@@ -1040,10 +1040,15 @@ function handlePromotion(event) {
 }
 
 // Experimental single premove. Never mutate the game before the bot finishes.
-let queuedPremove=null, premoveOrigin=null, premovePointer=null;
+let queuedPremove=null, premoveOrigin=null, premovePointer=null, premoveGesture=null;
 function paintPremove(){
  for(const square of wrap.querySelectorAll(".premove-glow"))square.classList.remove("premove-glow");
- for(const square of [queuedPremove?.from??premoveOrigin,queuedPremove?.to]){
+ const mode=getBoardMoveMode();
+ paintMoveSelection(el,mode==="click"&&!queuedPremove?premoveOrigin:null,"sk-premove-selection");
+ // A queued premove retains its distinct red preview; a drag-only tap
+ // never leaves a selection, while a click-only origin uses the board theme.
+ const origin=queuedPremove?.from??(mode==="both"?premoveOrigin:null);
+ for(const square of [origin,queuedPremove?.to]){
   if(square)wrap.querySelector('.board [data-square="'+square+'"]')?.classList.add("premove-glow");
  }
  // Pure SVG preview, independent of chess.js and board position.
@@ -1071,32 +1076,56 @@ function paintPremove(){
   rendered.classList.add("premove-covered");
  }
 }
-function clearPremove(){queuedPremove=null;premoveOrigin=null;premovePointer=null;paintPremove();}
+function clearPremove(){queuedPremove=null;premoveOrigin=null;premovePointer=null;premoveGesture=null;paintPremove();}
 function canQueuePremove(){return gameStarted&&!gameFinished&&!isGameOver()&&reviewIndex===null&&botThinking&&chess.turn()!==playerColor;}
-function premoveSquare(event){return document.elementFromPoint(event.clientX,event.clientY)?.closest("[data-square]")?.getAttribute("data-square");}
+function premoveSquare(event){const field=document.elementFromPoint(event.clientX,event.clientY)?.closest("[data-square]");return field&&el.contains(field)?field.getAttribute("data-square"):null;}
+function queuePremoveTo(square){queuedPremove={from:premoveOrigin,to:square};premoveOrigin=null;premovePointer=null;premoveGesture=null;paintPremove();}
 el.addEventListener("pointerdown",event=>{
  if(event.button===2){clearPremove();return;}
- if(event.button!==0||!canQueuePremove())return;
+ if(event.button!==0||!event.isPrimary||!canQueuePremove())return;
  const square=premoveSquare(event);
  if(!square)return;
  event.preventDefault();event.stopImmediatePropagation();
- const piece=chess.get(square);
- if(premoveOrigin&&square!==premoveOrigin){
-  queuedPremove={from:premoveOrigin,to:square};premoveOrigin=null;paintPremove();return;
+ const piece=chess.get(square),mode=getBoardMoveMode();
+ if(mode==="click"){
+  premoveGesture={id:event.pointerId,square,x:event.clientX,y:event.clientY,moved:false,mode};return;
  }
+ if(mode==="both"&&premoveOrigin&&square!==premoveOrigin){queuePremoveTo(square);return;}
  clearPremove();
- if(piece?.color===playerColor){premoveOrigin=square;premovePointer=event.pointerId;paintPremove();}
+ if(piece?.color===playerColor){
+  premoveOrigin=square;premovePointer=event.pointerId;
+  if(mode==="drag")premoveGesture={id:event.pointerId,square,x:event.clientX,y:event.clientY,moved:false,mode};
+  paintPremove();
+ }
+},true);
+window.addEventListener("pointermove",event=>{
+ const g=premoveGesture;if(g?.id===event.pointerId&&(Math.abs(event.clientX-g.x)>4||Math.abs(event.clientY-g.y)>4))g.moved=true;
 },true);
 window.addEventListener("pointerup",event=>{
+ const g=premoveGesture;
+ if(g?.id===event.pointerId){
+  premoveGesture=null;premovePointer=null;
+  if(!canQueuePremove()||getBoardMoveMode()!==g.mode){clearPremove();return;}
+  const square=premoveSquare(event),moved=g.moved||Math.abs(event.clientX-g.x)>4||Math.abs(event.clientY-g.y)>4;
+  if(g.mode==="drag"){
+   if(moved&&square&&premoveOrigin&&square!==premoveOrigin)queuePremoveTo(square);else clearPremove();
+  }else if(!moved&&square===g.square){
+   if(square===premoveOrigin){clearPremove();return;}
+   if(chess.get(square)?.color===playerColor){clearPremove();premoveOrigin=square;paintPremove();}
+   else if(premoveOrigin)queuePremoveTo(square);
+   else clearPremove();
+  }
+  return;
+ }
  if(premovePointer!==event.pointerId)return;
  premovePointer=null;
  if(!canQueuePremove()){clearPremove();return;}
  const square=premoveSquare(event);
- if(square&&premoveOrigin&&square!==premoveOrigin){
-  queuedPremove={from:premoveOrigin,to:square};premoveOrigin=null;paintPremove();
- }
+ if(square&&premoveOrigin&&square!==premoveOrigin)queuePremoveTo(square);
 },true);
 window.addEventListener("pointercancel",clearPremove);
+window.addEventListener(MOVE_MODE_EVENT,()=>{if(el.isConnected){clearPremove();clearOrigin();}});
+window.addEventListener("storage",event=>{if(el.isConnected&&(event.key===MOVE_MODE_KEY||event.key===null)){clearPremove();clearOrigin();}});
 function executePremove(){
  const move=queuedPremove;clearPremove();
  if(!move||!gameStarted||gameFinished||isGameOver()||reviewIndex!==null||chess.turn()!==playerColor)return;
@@ -1157,6 +1186,8 @@ function build() {
     clearOrigin();
     if (board) board.destroy();
     board = new Chessboard(el, {
+    moveModeCanSelect:square=>gameStarted&&!gameFinished&&reviewIndex===null&&!promotionPending&&!botThinking&&!isGameOver()&&chess.turn()===playerColor&&chess.get(square)?.color===playerColor,
+
         position: reviewIndex===null?chess.fen():getReviewPositions()[reviewIndex],
         orientation,
         assetsUrl,
@@ -1637,4 +1668,5 @@ if (resizeHandle) {
 }
 
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
+mountBoardMoveSettings(document.getElementById("boardSettingsPopover"));
 mountBoardPicker({settings:document.getElementById("boardSettingsPopover"),theme:document.getElementById("theme"),pieces:document.getElementById("pieceSet"),onChoose:async(select,value)=>{if(select.id==="pieceSet")await switchPieceSet(value);else select.dispatchEvent(new Event("change",{bubbles:true}))}});

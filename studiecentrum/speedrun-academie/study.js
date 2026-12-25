@@ -1,6 +1,6 @@
 import {mountChessAudio} from "/chess-audio.mjs?v=1";
 import {openPractice,practiceMessage} from "/practice-position.js?v=1";
-import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/Chessboard.js";
+import {Chessboard,COLOR,INPUT_EVENT_TYPE,BORDER_TYPE, mountBoardMoveSettings } from "/board-move-mode.mjs?v=1";
 import {Chess} from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import {RightClickAnnotator} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/right-click-annotator/RightClickAnnotator.js";
 import {Markers,MARKER_TYPE} from "https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/src/extensions/markers/Markers.js";
@@ -20,13 +20,16 @@ const demo=records[0];
 let game=new Chess(), positions=[], moves=[], ply=0, orientation=COLOR.white, worker=null, ready=false, running=false, searching=false, pending=null, activeFen=null;
 const saved=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
 const theme=$("theme"),pieces=$("pieceSet");theme.value=saved("schaakkanaal-board-theme","classic-wood");if(!theme.value)theme.value="classic-wood";pieces.value=saved("schaakkanaal-board-pieces","cburnett");if(!pieces.value)pieces.value="cburnett";
-const board=new Chessboard($("board"),{position:game.fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});
+const board=new Chessboard($("board"),{
+    moveModeCanSelect:square=>mode!=="motif"&&game.get(square)?.color===game.turn(),
+position:game.fen(),assetsUrl:"https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/",style:{borderType:BORDER_TYPE.frame,showCoordinates:true,pieces:{file:location.origin+"/pieces/png/"+pieces.value+".svg"}},extensions:[{class:Markers},{class:RightClickAnnotator}]});
 function applyTheme(){ $("board-wrap").className="board theme-"+theme.value;try{localStorage.setItem("schaakkanaal-board-theme",theme.value)}catch{}}
 applyTheme();theme.onchange=applyTheme;let pieceRequest=0,activePieces=pieces.value;
 lifecycle.signal.addEventListener("abort",()=>{running=false;worker?.terminate();worker=null;pieceRequest++;board.destroy?.();},{once:true});
 async function choosePieces(){const n=++pieceRequest,v=pieces.value,url=location.origin+"/pieces/png/"+v+".svg";try{const response=await fetch(url);if(!response.ok)throw Error("HTTP "+response.status);const svg=await response.text();const parsed=new DOMParser().parseFromString(svg,"image/svg+xml");if(parsed.querySelector("parsererror")||!["wk","bk","wp","bp","wn","bn","wb","bb","wr","br","wq","bq"].every(id=>parsed.getElementById(id)))throw Error("Ongeldige stukset");if(n!==pieceRequest)return;const cache=document.getElementById("cm-chessboard-sprite");if(!cache)throw Error("Sprite-cache ontbreekt");cache.innerHTML=svg;board.props.style.pieces.file=url;board.view.redrawPieces();activePieces=v;try{localStorage.setItem("schaakkanaal-board-pieces",v)}catch{}}catch(e){if(n===pieceRequest){pieces.value=activePieces;$("styleStatus").textContent=e.message;}}}
 pieces.onchange=choosePieces;$("boardSettingsToggle").onclick=()=>{$("boardSettingsPopover").hidden=!$("boardSettingsPopover").hidden;};
 import {mountBoardPicker} from "/board-style-picker.js?v=11";
+mountBoardMoveSettings($("boardSettingsPopover"),lifecycle.signal);
 mountBoardPicker({settings:$("boardSettingsPopover"),theme,pieces,onChoose:async(select)=>{if(select===pieces)await choosePieces();else applyTheme();}});
 const boardAudio=mountChessAudio({settings:$("boardSettingsPopover"),study:true,signal:lifecycle.signal});
 
